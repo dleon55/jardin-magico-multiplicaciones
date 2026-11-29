@@ -8,7 +8,7 @@ const leer = (ruta) => readFile(new URL(`../${ruta}`, import.meta.url), "utf8");
 const ARCHIVOS_JS = ["js/datos.js", "js/arte.js", "js/sonido.js", "js/multiplos.js", "js/area.js", "js/dinero.js", "js/porcentajes.js", "js/decimales.js", "js/tiempo.js", "js/calendario.js", "js/mundo.js", "js/ensenar.js", "js/retos.js", "js/qr.js", "js/semillero.js", "js/grupo.js"];
 // Partes del juego que salieron de index.html (Hito 7.7): también solo declaran,
 // pero sus funciones sí leen y guardan cuando se las llama.
-const ARCHIVOS_JUEGO = ["js/juego-mision.js", "js/juego-fracciones.js", "js/juego-ayuda.js", "js/juego-adultos.js", "js/juego-retos.js", "js/juego-lumi.js", "js/juego-aventura.js", "js/juego-trazos.js", "js/juego-hojas.js", "js/juego-grupo.js"];
+const ARCHIVOS_JUEGO = ["js/juego-mision.js", "js/juego-fracciones.js", "js/juego-ayuda.js", "js/juego-adultos.js", "js/juego-retos.js", "js/juego-lumi.js", "js/juego-aventura.js", "js/juego-trazos.js", "js/juego-hojas.js", "js/juego-grupo.js", "js/juego-jardin.js", "js/juego-preguntas.js", "js/juego-temas.js", "js/juego-camino.js", "js/juego-modos.js", "js/juego-victoria.js", "js/juego-niveles.js", "js/juego-perfiles.js"];
 const TODOS_JS = [...ARCHIVOS_JS, ...ARCHIVOS_JUEGO];
 
 test("todo lo que index.html carga del sitio está en la lista del service worker, y existe", async () => {
@@ -47,8 +47,14 @@ test("nada se define dos veces: lo que se fue de index.html ya no está ahí", a
     for (const m of js.matchAll(/^(?:function|const|let) ([A-Za-z_]\w*)/gm)) definiciones.push([archivo, m[1]]);
   }
   expect(definiciones.length).toBeGreaterThan(20);
-  const repetidas = definiciones.filter(([, n]) => new RegExp(`^\\s*(?:function|const|let) ${n}\\b`, "m").test(html));
+  // En index.html, lo de nivel superior del script va con 8 espacios de sangría; más adentro son
+  // variables locales de una función, que pueden llamarse igual sin chocar.
+  const repetidas = definiciones.filter(([, n]) => new RegExp(`^ {0,8}(?:function|const|let) ${n}\\b`, "m").test(html));
   expect(repetidas).toEqual([]);
+  // Y entre los archivos tampoco: dos `const` con el mismo nombre en dos scripts no cargan.
+  const vistos = new Map();
+  const chocan = definiciones.filter(([archivo, n]) => { const antes = vistos.get(n); vistos.set(n, archivo); return antes !== undefined; });
+  expect(chocan).toEqual([]);
   expect(html).not.toContain("<style>");
 });
 
@@ -79,7 +85,7 @@ test("las clases de Tailwind que solo usan los scripts también se compilan", as
 
 test("cada archivo se queda en un tamaño razonable", async () => {
   const kb = async (a) => (await stat(new URL(`../${a}`, import.meta.url))).size / 1000;
-  expect(await kb("index.html")).toBeLessThan(480);
+  expect(await kb("index.html")).toBeLessThan(300);
   for (const a of [...TODOS_JS, "juego.css"]) expect(await kb(a), a).toBeLessThan(150);
 });
 
@@ -91,8 +97,8 @@ test("cada archivo se queda en un tamaño razonable", async () => {
 // comprimido, 44 KB de fuentes y 29 KB de iconos. Los topes dejan un margen
 // de un 20 %: si una prueba de aquí falla, hay que decidir si lo nuevo vale
 // lo que pesa, no subir el tope sin más.
-// Al partir index.html (Hito 7.7) su parte bajó de 140 a 99 KB comprimidos, y su tope con ella.
-const TOPES_KB = { "index.html": 120, total: 270, fuentes: 50, iconos: 35 };
+// Al partir index.html (Hito 7.7) su parte bajó de 140 a 99 KB comprimidos, y con la segunda parte, a 57; su tope baja con ella.
+const TOPES_KB = { "index.html": 75, total: 270, fuentes: 50, iconos: 35 };
 
 test("lo que se descarga la primera vez cabe en su presupuesto, comprimido como lo sirve el sitio", async () => {
   const { gzipSync } = await import("node:zlib");

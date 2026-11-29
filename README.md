@@ -953,6 +953,14 @@ módulos), para que lo que declaran siga siendo global:
 | `js/juego-trazos.js` | Parte del juego: reconocer las cifras escritas con el dedo |
 | `js/juego-hojas.js` | Parte del juego: la hoja de práctica y la nota para la familia |
 | `js/juego-grupo.js` | Parte del juego: mostrar el avance en un QR y la lista «Mi grupo» |
+| `js/juego-jardin.js` | Parte del juego: qué se sabe de cada multiplicación, el riego, el estatus de cada tabla y «Mi jardín» |
+| `js/juego-preguntas.js` | Parte del juego: la partida, sus preguntas y opciones, las pistas y qué pasa al responder |
+| `js/juego-temas.js` | Parte del juego: dividir, problemas cortos y retos de lógica |
+| `js/juego-camino.js` | Parte del juego: «Seguir», el repaso de la semana, la Expedición de hoy, el diagnóstico y «Mi progreso» |
+| `js/juego-modos.js` | Parte del juego: «Antes de multiplicar», «Enséñale a Lumi», lo propio de Pro y jugar en equipo |
+| `js/juego-victoria.js` | Parte del juego: la victoria, las celebraciones, las esperas y compartir el puntaje |
+| `js/juego-niveles.js` | Parte del juego: la Aventura por dentro y el fin de cada nivel |
+| `js/juego-perfiles.js` | Parte del juego: los jardines de un aparato y el jardín de ejemplo |
 | `juego.css` | Estilos propios (los de Tailwind están en `estilos.css`) |
 
 Los `js/juego-*.js` salieron de `index.html` tal cual (Hito 7.7). También solo

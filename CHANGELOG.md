@@ -9,6 +9,13 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-01
 
+- **`index.html` partido, segunda parte** (#162, Hito 7.7): ocho partes más
+  salieron a `js/juego-*.js` (el jardín, la partida y sus preguntas, dividir y
+  lógica, qué toca ahora, otros modos de jugar, la victoria, los niveles de la
+  Aventura y los jardines del aparato), sin cambiar lo que hacen.
+  `index.html` pasa de 426 a 256 KB (de 104 a 57 comprimido) y su script, de
+  5 000 a 1 900 líneas. Queda dentro lo que corre al cargar la página.
+
 - **Lo que encontró una niña jugando** (#161): las primeras observaciones de
   uso real.
   - **Tras vencer al jefe, «Siguiente nivel» no hacía nada.** El juego decía
