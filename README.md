@@ -61,6 +61,8 @@ cuál es la buena, y Lumi lo entiende con la explicación de ese error.
   **nota para la familia** en lenguaje llano.
 - **Diploma** imprimible por jardín, cuando ya se sabe al menos una tabla.
 - Para docentes: `docs/guia-docente.html`, una **guía de cuatro semanas**.
+- Para compartir: `presentacion.html`, una **página de presentación** con un
+  video de un minuto (`medios/`).
 - En Ajustes: **letra grande** y **alto contraste**.
 - **Aviso de privacidad** en `privacidad.html`.
 - En «Para las personas adultas» hay **ayuda** (seis preguntas que se abren

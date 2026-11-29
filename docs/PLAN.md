@@ -20,8 +20,8 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 | 6 · Enseñanza a la medida y uso real | [#145](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/145) | **8 de 8** | **Completo** el 23 de noviembre: seis partes hechas (#146 a #151) y dos descartadas con datos (la compuerta más corta y la carga tardía) |
 
 **Cifras al día:**
-- 72 PRs fusionados desde que empezó el plan (#73 a #158), cada uno verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **1851 pruebas en verde** (unos 27 minutos con 4 procesos), en escritorio y tableta.
+- 73 PRs fusionados desde que empezó el plan (#73 a #159), cada uno verificado en el sitio publicado.
+- La compuerta de calidad (`npm run comprobar`) tiene **1865 pruebas en verde** (unos 28 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
 - El juego, en varios archivos desde #96: `index.html` pesa 405 KB (99 KB comprimido, como lo sirve el sitio; antes de partirlo en #154, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 224 KB de texto comprimido en total, con tope de 270 en una prueba. Sin dependencias externas, y funciona sin internet.
 
@@ -178,6 +178,7 @@ del Hito 8; lo demás conviene decidirlo después de la primera clase.
 | 9.1 El código de la clase | **Hecho** (#157) | No poner la tabla y el tiempo aparato por aparato | La docente proyecta un QR con `#clase=TABLA.MINUTOS`; cada aparato que lo abre queda con esa tabla y empieza a contar ese tiempo | Un aparato que abre el código queda igual que el de la docente |
 | 9.2 Diploma imprimible | **Hecho** (#158) | Celebrar cada tabla aprendida | Una hoja con el nombre, las tablas que se sabe, una flor por tabla y la fecha. Solo se ofrece con al menos una tabla sabida | Se imprime desde la tarjeta de adulto y cabe en una hoja |
 | 9.3 Guía de cuatro semanas | **Hecho** (#158) | Dar la secuencia, no solo las piezas | `docs/guia-docente.html`: una sesión tipo de 15 minutos y qué hacer cada semana, con lo que ya existe. De paso, un reto nuevo es de la tabla de la clase cuando hay una | Cada botón que nombra existe en el juego |
+| 9.7 Página de presentación y video | **Hecho** (#159) | Que quien llega desde la carta vea qué es antes de que le pidan un nombre | `presentacion.html` con un video de un minuto (grabación real del juego con rótulos, sin sonido), qué es, para quién y los enlaces a la guía, la carta y el aviso de privacidad | No pide nada a otros sitios y pasa la revisión de accesibilidad |
 | 9.4 Varios grupos y avance entre fechas | Pendiente (tras la primera clase) | Reportar el cambio, por grupo | Listas con nombre y el avance anterior de cada quien | «Aprendió 6 más desde…» |
 | 9.5 Problemas con texto | Pendiente (tras la primera clase) | Reconocer cuándo se multiplica | Un juego de enunciados cortos | Con sus pruebas |
 | 9.6 Relación con el programa de la SEP | Pendiente | Responder lo que un colegio pregunta | Tabla de contenidos de 2.º a 4.º, investigada | Cada fila con su fuente |
@@ -247,7 +248,7 @@ gantt
     section Hito 8 (salón y casa)
     Privacidad, tabla de la clase, sesión, hojas, letra :done, h8, 2026-11-29, 1d
     section Hito 9 (lo que pida el salón)
-    El código de la clase, diploma y guía           :done,   h9, 2026-11-30, 1d
+    Código de la clase, diploma, guía y presentación :done,  h9, 2026-11-30, 1d
     section Hito 3 con servidor (si se decide)
     Decisión de plataforma (titular)               :crit,    h3d, 2026-11-23, 10d
     Salón por archivos (opción B)                  :         h3b2, after h3d, 5d

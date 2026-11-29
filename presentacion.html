@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jardín Mágico de las Multiplicaciones · Aprende las tablas jugando</title>
+<meta name="description" content="Un juego gratuito, en español, para aprender las tablas de multiplicar. Sin cuentas ni publicidad; funciona en teléfono, tableta y computadora.">
+<meta property="og:title" content="Jardín Mágico de las Multiplicaciones">
+<meta property="og:description" content="Aprende las tablas jugando. Gratis, sin cuentas ni publicidad.">
+<meta property="og:image" content="medios/promo-portada.jpg">
+<link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
+<style>
+:root{--verde:#166534;--verde-o:#14532d;--suave:#f0fdf4;--borde:#bbf7d0;--tinta:#1f2937}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tinta);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff}
+a{color:#075985;font-weight:700}
+a:focus-visible,video:focus-visible{outline:4px solid #0369a1;outline-offset:3px}
+header{background:linear-gradient(160deg,var(--verde-o),#0f766e);color:#fff;padding:2.2rem 1rem 2.6rem}
+.ancho{max-width:60rem;margin:0 auto}
+.portada{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:2rem;align-items:center}
+h1{font-size:2.3rem;line-height:1.12;margin:0 0 .6rem;font-weight:900}
+.lema{font-size:1.2rem;margin:0 0 1.2rem;font-weight:600}
+.boton{display:inline-block;background:#fff;color:var(--verde-o);font-weight:900;font-size:1.2rem;text-decoration:none;padding:.85rem 1.5rem;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.boton:hover{background:var(--suave)}
+.boton:focus-visible{outline:4px solid #fde047;outline-offset:3px}
+.sellos{list-style:none;padding:0;margin:1.2rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.sellos li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.2rem .75rem;font-weight:700;font-size:.95rem}
+video{width:100%;max-width:20rem;aspect-ratio:9/16;border-radius:1.2rem;background:#052e16;display:block;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+main{padding:2rem 1rem 3rem}
+h2{color:var(--verde);font-size:1.5rem;margin:2rem 0 .6rem}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.tarjeta{background:var(--suave);border:2px solid var(--borde);border-radius:1rem;padding:1rem 1.1rem}
+.tarjeta h3{margin:0 0 .3rem;color:var(--verde-o);font-size:1.15rem}
+.tarjeta ul{margin:.3rem 0 0;padding-left:1.15rem}
+.tarjeta li{margin:.25rem 0}
+.aviso{background:#fef3c7;border:2px solid #fde047;border-radius:1rem;padding:.9rem 1.1rem;margin-top:1.5rem}
+.enlaces{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.enlaces a{display:block;border:2px solid var(--borde);border-radius:.9rem;padding:.7rem .9rem;text-decoration:none;min-height:44px}
+.enlaces a:hover{background:var(--suave)}
+.enlaces span{display:block;font-weight:400;color:var(--tinta);font-size:.95rem}
+footer{border-top:2px solid var(--borde);padding:1.2rem 1rem;color:#4b5563;font-size:.95rem;text-align:center}
+@media (max-width:760px){.portada,.tres,.enlaces{grid-template-columns:minmax(0,1fr)}h1{font-size:1.9rem}header{text-align:center}.sellos{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ancho portada">
+    <div>
+      <h1>Jardín Mágico de las Multiplicaciones</h1>
+      <p class="lema">Aprende las tablas jugando, a tu paso y sin prisa.</p>
+      <a class="boton" id="abrir" href="./">Abrir el juego</a>
+      <ul class="sellos">
+        <li>Gratis</li><li>Sin publicidad</li><li>Sin cuentas</li><li>En español</li><li>Funciona sin internet</li>
+      </ul>
+    </div>
+    <video id="video" controls playsinline preload="none" poster="medios/promo-portada.jpg" aria-describedby="video-texto">
+      <source src="medios/jardin-magico-promo.mp4" type="video/mp4">
+      Tu navegador no reproduce el video. <a href="medios/jardin-magico-promo.mp4">Descárgalo aquí</a>.
+    </video>
+  </div>
+</header>
+
+<main class="ancho">
+  <p id="video-texto">El video dura un minuto y no tiene sonido. Muestra cómo se entra escribiendo solo un nombre, el mundo que despierta con cada tabla, una partida con un acierto y un error explicado, cómo se corrige a Lumi, la pantalla de progreso y lo que usa una docente: la tabla de la clase, el código para todo el grupo, la lista del grupo y las hojas para imprimir.</p>
+
+  <h2>Qué es</h2>
+  <p>Un juego para que niñas y niños de primaria aprendan las tablas del 1 al 9 hasta sabérselas de memoria. Cada tabla se descubre con dibujos antes de practicarla. Cuando alguien se equivoca, el juego explica por qué y vuelve a preguntar justo eso más adelante. Lo que se aprende florece en un jardín; lo que se deja de practicar se marchita y pide riego.</p>
+
+  <div class="tres">
+    <section class="tarjeta">
+      <h3>Para quien juega</h3>
+      <ul>
+        <li>Una expedición corta cada día, hecha a su medida.</li>
+        <li>Tres maneras de acompañar: con más ayuda, la de serie o con tiempo.</li>
+        <li>Lumi, un personaje que se equivoca y hay que corregir.</li>
+        <li>Retos para mandar a otra persona con un código.</li>
+      </ul>
+    </section>
+    <section class="tarjeta">
+      <h3>Para docentes</h3>
+      <ul>
+        <li>La tabla de la clase y el tiempo de la sesión, en todos los aparatos con un código.</li>
+        <li>Todo el grupo en una lista, sin servidor ni cuentas.</li>
+        <li>Un reto para proyectar o imprimir.</li>
+        <li>Una guía de cuatro semanas.</li>
+      </ul>
+    </section>
+    <section class="tarjeta">
+      <h3>Para familias</h3>
+      <ul>
+        <li>Un informe de lo que ya sabe y lo que le cuesta.</li>
+        <li>Una hoja de práctica hecha con sus propios tropiezos.</li>
+        <li>Una nota en lenguaje llano y un diploma por tabla aprendida.</li>
+        <li>Letra grande, alto contraste y menos movimiento.</li>
+      </ul>
+    </section>
+  </div>
+
+  <h2>Los datos se quedan en el aparato</h2>
+  <p>El juego no pide cuentas, correos ni contraseñas. Lo que cada quien avanza se guarda solo en el aparato donde juega y no se envía a quienes hicimos el juego. El detalle está en el <a href="privacidad.html">aviso de privacidad</a>.</p>
+
+  <div class="aviso"><strong>Con franqueza.</strong> El juego está terminado y revisado técnicamente, pero todavía no se ha usado de forma ordenada con un grupo. Si lo prueba en su salón o en casa, lo que observe es justo lo que sirve para mejorarlo.</div>
+
+  <h2>Para empezar</h2>
+  <ul class="enlaces">
+    <li><a href="./">Abrir el juego<span>No se instala nada.</span></a></li>
+    <li><a href="docs/guia-docente.html">Guía de cuatro semanas<span>Qué hacer cada semana en clase.</span></a></li>
+    <li><a href="docs/para-escuelas.html">Carta y hoja para docentes<span>Para imprimir y presentar el juego a un colegio.</span></a></li>
+    <li><a href="privacidad.html">Aviso de privacidad<span>Qué se guarda, dónde y cómo se borra.</span></a></li>
+  </ul>
+</main>
+
+<footer>Jardín Mágico de las Multiplicaciones · <a href="https://github.com/dleon55/jardin-magico-multiplicaciones">código abierto del proyecto</a></footer>
+</body>
+</html>
