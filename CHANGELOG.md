@@ -9,6 +9,18 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-11-29
 
+- **Mi grupo** (#156, Hito 8.7): ver a todo el grupo en el aparato de la
+  docente, sin servidor ni cuentas.
+  - En «Mi progreso», **«Mostrar mi avance a mi docente»** dibuja un código QR
+    con el nombre y un resumen: tablas que sabe, tablas a medias,
+    multiplicaciones aprendidas, días de práctica y las dos que más le cuestan.
+  - La docente apunta la cámara de su aparato: el juego se abre allí y suma a
+    esa persona a **«Mi grupo»** (en «Para las personas adultas»). Volver a
+    mostrarlo la pone al día. También se puede sumar a mano con el código.
+  - La lista se imprime, se quita a una persona o se vacía. Caben 60.
+  - El resumen va después de «#» en la dirección, la parte que no se envía al
+    servidor. El aviso de privacidad lo explica.
+
 - **Para el salón y para la casa** (#155, Hito 8).
   - **Aviso de privacidad** (`privacidad.html`), enlazado desde «Para las
     personas adultas»: qué se guarda, qué no se recoge, qué sale del aparato

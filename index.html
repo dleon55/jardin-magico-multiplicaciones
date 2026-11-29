@@ -1088,7 +1088,7 @@
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Cómo se usa con un grupo?</summary>
-                    <p>En «Retos con código» se juega un reto y, al terminar, «Mostrar código QR» lo pone en grande para proyectarlo; «Imprimir la hoja» lo lleva al papel. Todo el grupo responde las mismas diez preguntas. El código no dice quién lo creó.</p>
+                    <p>En «Retos con código» se juega un reto y, al terminar, «Mostrar código QR» lo pone en grande para proyectarlo; «Imprimir la hoja» lo lleva al papel. Todo el grupo responde las mismas diez preguntas. El código no dice quién lo creó. Para ver cómo va cada quien, más abajo está «Mi grupo»: cada estudiante muestra su avance en un código QR y se suma a tu lista.</p>
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Varias personas en un mismo aparato?</summary>
@@ -1111,6 +1111,27 @@
                 <p id="sesion-detalle" class="text-sm text-gray-800">Sesión con tiempo: al cumplirse, el juego deja terminar la partida en curso y después se despide con un resumen.</p>
                 <div id="sesion-minutos" role="group" aria-labelledby="sesion-detalle" class="flex flex-wrap gap-2"><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="0" aria-pressed="false" onclick="empezarSesion(0)">Sin límite</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="10" aria-pressed="false" onclick="empezarSesion(10)">10 min</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="15" aria-pressed="false" onclick="empezarSesion(15)">15 min</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="20" aria-pressed="false" onclick="empezarSesion(20)">20 min</button></div>
                 <p id="sesion-estado" role="status" aria-live="polite" class="min-h-5 text-sm font-bold text-green-800"></p>
+            </section>
+
+            <!-- Mi grupo (Hito 8.7): los avances que cada quien mostró, juntos en este aparato. -->
+            <section id="grupo-adultos" aria-labelledby="grupo-adultos-titulo" class="bg-white border-2 border-gray-200 rounded-2xl p-3 space-y-2">
+                <h3 id="grupo-adultos-titulo" class="bubble-font text-xl text-gray-900">Mi grupo</h3>
+                <p class="text-sm text-gray-800">Para ver a todo el grupo aquí: en el aparato de cada estudiante, «Mi progreso» y «Mostrar mi avance a mi docente». Apunta la cámara de este aparato a su código QR y se suma a la lista. No hace falta internet ni cuentas; el resumen pasa de un aparato a otro.</p>
+                <p id="grupo-vacio" class="text-sm font-bold text-gray-900">Todavía no hay nadie en el grupo.</p>
+                <div id="grupo-lista" class="overflow-x-auto" tabindex="0" role="region" aria-label="Lista del grupo"></div>
+                <div id="grupo-acciones" class="hidden flex flex-wrap gap-2">
+                    <button type="button" id="btn-imprimir-grupo" onclick="imprimirGrupo()" class="min-h-11 bg-green-700 hover:bg-green-800 text-white font-bold px-4 py-2 rounded-lg">Imprimir el grupo</button>
+                    <button type="button" id="btn-vaciar-grupo" onclick="vaciarGrupo()" data-seguro="0" class="min-h-11 bg-white border-2 border-red-300 text-red-800 font-bold px-3 py-2 rounded-lg">Vaciar el grupo</button>
+                </div>
+                <details class="ayuda-adulto">
+                    <summary>Sumar a alguien sin cámara</summary>
+                    <form id="grupo-forma" onsubmit="agregarAlGrupoAMano(event)" class="px-3 pb-3 space-y-2">
+                        <label class="block text-sm font-bold text-gray-900">Nombre <input id="grupo-nombre" type="text" maxlength="20" autocomplete="off" class="mt-1 w-full min-h-11 px-3 rounded-xl border-2 border-gray-400"></label>
+                        <label class="block text-sm font-bold text-gray-900">Código de avance (el que se ve bajo su código QR) <input id="grupo-codigo" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" class="reto-codigo mt-1 w-full min-h-11 px-3 rounded-xl border-2 border-gray-400"></label>
+                        <button type="submit" id="btn-agregar-grupo" class="min-h-11 bg-white border-2 border-green-300 text-green-900 font-bold px-4 py-2 rounded-lg">Agregar</button>
+                    </form>
+                </details>
+                <p id="grupo-aviso" role="status" aria-live="polite" class="min-h-5 text-sm font-bold text-green-800"></p>
             </section>
 
             <!-- Cómo se ve el inicio (Hito 5.4): antes estaba en Ajustes, a mano de quien
@@ -1357,6 +1378,10 @@
                 </button>
             </div>
             <p id="progreso-datos" class="max-w-md mx-auto text-center text-sm font-bold text-indigo-900 empty:hidden"></p>
+            <!-- Para la docente (Hito 8.7): el avance en un código QR que su aparato suma a «Mi grupo». -->
+            <div class="max-w-md mx-auto text-center">
+                <button type="button" id="btn-avance" onclick="abrirQRDeAvance()" class="bg-white hover:bg-indigo-50 border-2 border-indigo-200 text-gray-900 font-bold px-4 py-2 min-h-11 rounded-2xl shadow-sm">Mostrar mi avance a mi docente</button>
+            </div>
         </div>
 
         <div id="screen-camino" class="hidden space-y-4">
@@ -1452,6 +1477,7 @@
     <script src="js/retos.js"></script>
     <script src="js/qr.js"></script>
     <script src="js/semillero.js"></script>
+    <script src="js/grupo.js"></script>
     <script src="js/juego-mision.js"></script>
     <script src="js/juego-fracciones.js"></script>
     <script src="js/juego-ayuda.js"></script>
@@ -1461,6 +1487,7 @@
     <script src="js/juego-aventura.js"></script>
     <script src="js/juego-trazos.js"></script>
     <script src="js/juego-hojas.js"></script>
+    <script src="js/juego-grupo.js"></script>
     <!-- Script del Juego -->
     <script>
         // --- ALMACENAMIENTO ---
@@ -1483,7 +1510,7 @@
         const PREFIJO = "jardin:";
         // «guia»: si este dispositivo ya vio la bienvenida guiada. Es del
         // dispositivo, no de un jardín, y no va en la copia de seguridad.
-        const GLOBALES = new Set(["ajustes", "perfiles", "perfil", "guia"]);
+        const GLOBALES = new Set(["ajustes", "perfiles", "perfil", "guia", "grupo"]);
         // Lo que es de cada jardín y viaja en la copia de seguridad. «vistos»:
         // el estado de cada planta la última vez que se abrió «Mi jardín», para
         // animar lo que cambió desde entonces (también al pasar a otro equipo).
@@ -1955,6 +1982,15 @@
                     history.replaceState(null, "", location.pathname);
                 }
             } catch (e) { /* sin dirección que leer, no hay reto pendiente */ }
+            // Un avance que llegó en el enlace (#avance=…&de=…): se suma al grupo de este
+            // aparato al terminar de cargar, y se quita de la dirección.
+            try {
+                if (location.hash.includes("avance=")) {
+                    avancePendiente = leerEnlaceDeAvance(location.hash);
+                    history.replaceState(null, "", location.pathname);
+                    setTimeout(recibirAvancePendiente, 0);
+                }
+            } catch (e) { /* sin dirección que leer */ }
             cargarAjustes();
             vigilarSesion();
             cargarPerfilActual();
@@ -2664,6 +2700,7 @@
             if (pantallaActual !== "screen-adultos") adultosDesde = pantallaActual;
             pintarAdultos();
             pintarClase();
+            pintarGrupo();
             // Algunos navegadores (Firefox) lo preguntan con un diálogo: que lo
             // vea un adulto, no el niño al abrir el juego.
             pedirQueLoConserve().then(pintarCuidar);

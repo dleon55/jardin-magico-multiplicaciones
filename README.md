@@ -47,6 +47,9 @@ cuál es la buena, y Lumi lo entiende con la explicación de ese error.
   decir de quién eran): corregirla practica lo que más falta.
 - Las preguntas salen de las tablas ya empezadas y de los temas de los
   lugares despiertos.
+- **Mi grupo**: cada jardín muestra su avance en un código QR («Mi progreso»,
+  «Mostrar mi avance a mi docente») y el aparato de la docente lo suma, con la
+  cámara, a una lista del grupo que se imprime. Sin servidor ni cuentas.
 - **En clase** (en «Para las personas adultas»): **la tabla de la clase**, por
   la que empiezan «Seguir» y la Expedición en todos los jardines del aparato,
   y la **sesión con tiempo** (10, 15 o 20 minutos), que deja terminar la
@@ -924,6 +927,7 @@ módulos), para que lo que declaran siga siendo global:
 | `js/retos.js` | Retos con código: el código, sus preguntas y el enlace |
 | `js/qr.js` | El código QR del enlace de un reto, dibujado sin bibliotecas |
 | `js/semillero.js` | «Antes de multiplicar»: contar a saltos, grupos iguales y dobles |
+| `js/grupo.js` | El código de avance y su enlace, para «Mi grupo» |
 | `js/juego-mision.js` | Parte del juego: las estrellas, el vivero y la misión del día |
 | `js/juego-fracciones.js` | Parte del juego: dividir con lo que sobra y fracciones de un número |
 | `js/juego-ayuda.js` | Parte del juego: la ayuda que se toca (el rectángulo de filas y columnas) |
@@ -933,6 +937,7 @@ módulos), para que lo que declaran siga siendo global:
 | `js/juego-aventura.js` | Parte del juego: el camino y las operaciones de cada mundo de la Aventura |
 | `js/juego-trazos.js` | Parte del juego: reconocer las cifras escritas con el dedo |
 | `js/juego-hojas.js` | Parte del juego: la hoja de práctica y la nota para la familia |
+| `js/juego-grupo.js` | Parte del juego: mostrar el avance en un QR y la lista «Mi grupo» |
 | `juego.css` | Estilos propios (los de Tailwind están en `estilos.css`) |
 
 Los `js/juego-*.js` salieron de `index.html` tal cual (Hito 7.7). También solo
