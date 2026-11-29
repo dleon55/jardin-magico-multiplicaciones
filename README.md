@@ -59,6 +59,8 @@ cuál es la buena, y Lumi lo entiende con la explicación de ese error.
 - De cada jardín se imprimen también una **hoja de práctica** (veinte
   multiplicaciones elegidas según lo jugado, con respuestas al pie) y una
   **nota para la familia** en lenguaje llano.
+- **Diploma** imprimible por jardín, cuando ya se sabe al menos una tabla.
+- Para docentes: `docs/guia-docente.html`, una **guía de cuatro semanas**.
 - En Ajustes: **letra grande** y **alto contraste**.
 - **Aviso de privacidad** en `privacidad.html`.
 - En «Para las personas adultas» hay **ayuda** (seis preguntas que se abren

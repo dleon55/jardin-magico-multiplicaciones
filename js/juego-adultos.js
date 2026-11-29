@@ -461,6 +461,8 @@ function pintarAdultos() {
             return b;
         };
         hojas.append(informe, otra("btn-hoja-practica", "Hoja de práctica", armarHojaDePractica), otra("btn-nota-familia", "Nota para la familia", armarNotaParaFamilia));
+        // El diploma solo se ofrece cuando hay algo que celebrar: al menos una tabla sabida.
+        if (tablasSabidasDe(perfil.id).length > 0) hojas.append(otra("btn-diploma", "Diploma", armarDiploma));
         piezas.push(hojas);
 
         // Borrar pide confirmar: no se puede deshacer.

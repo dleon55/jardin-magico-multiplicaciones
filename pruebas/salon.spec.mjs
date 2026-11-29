@@ -392,3 +392,53 @@ test.describe("para ver mejor", () => {
     expect(await page.evaluate(() => getComputedStyle(document.getElementById("fondo")).display)).not.toBe("none");
   });
 });
+
+// --- El diploma (Hito 9.2) ---
+
+test.describe("el diploma", () => {
+  test("solo se ofrece cuando hay al menos una tabla sabida", async ({ page }) => {
+    await alMenu(page);
+    await page.evaluate(() => { abrirJardinDeEjemplo(); mostrarAdultos(); });
+    await expect(tarjetaDe(page, "Ejemplo").locator(".btn-diploma")).toHaveText("Diploma");
+    await expect(tarjetaDe(page, "Ana").locator(".btn-diploma")).toHaveCount(0);
+    expect(await page.evaluate(() => perfiles.map((p) => tablasSabidasDe(p.id).join()))).toEqual(["", "2,3,5"]);
+  });
+
+  test("lleva el nombre, las tablas en palabras, una flor por tabla y la fecha; cabe en una hoja", async ({ page, browserName }) => {
+    await alMenu(page);
+    await page.evaluate(() => { abrirJardinDeEjemplo(); usarPerfil(perfiles.find((p) => p.nombre === "Ana").id); mostrarAdultos(); });
+    await sinImprimir(page);
+    await tarjetaDe(page, "Ejemplo").locator(".btn-diploma").click();
+    const hoja = page.locator("#informe .diploma");
+    expect(await hoja.locator("h1").textContent()).toBe("Diploma");
+    expect(await hoja.locator(".diploma-nombre").textContent()).toBe("Ejemplo");
+    expect(await hoja.locator(".diploma-por").textContent()).toBe("por saberse de memoria las tablas del 2, 3 y 5.");
+    expect(await hoja.locator(".diploma-flores svg").count()).toBe(3);
+    await expect(hoja.locator(".diploma-flores")).toHaveAttribute("aria-hidden", "true");
+    expect(await hoja.locator(".diploma-fecha").textContent()).toMatch(/^\d+ de \w+ de 20\d\d$/);
+    expect(await page.evaluate(() => [window.__impresiones, playerName])).toEqual([1, "Ana"]);
+    if (browserName === "chromium") {
+      await page.emulateMedia({ media: "print" });
+      const pdf = await page.pdf({ format: "Letter" });
+      expect((pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length).toBe(1);
+    }
+  });
+
+  test("las tablas en palabras: una, varias y todas", async ({ page }) => {
+    await page.goto("./");
+    expect(await page.evaluate(() => [tablasEnPalabras([7]), tablasEnPalabras([2, 5]), tablasEnPalabras([2, 3, 5, 9]), tablasEnPalabras([1, 2, 3, 4, 5, 6, 7, 8, 9])]))
+      .toEqual(["la tabla del 7", "las tablas del 2 y 5", "las tablas del 2, 3, 5 y 9", "todas las tablas, del 1 al 9"]);
+  });
+
+  test("un nombre larguísimo no se sale del marco", async ({ page }) => {
+    await page.goto("./");
+    await page.fill("#player-name", "Maximiliano-Alejandr");
+    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await saber(page, 2);
+    await page.evaluate(() => { document.getElementById("informe").replaceChildren(...armarDiploma(perfilEnUso())); document.body.classList.add("imprimiendo"); });
+    await page.emulateMedia({ media: "print" });
+    await page.setViewportSize({ width: 600, height: 900 });
+    const r = await page.evaluate(() => { const m = document.querySelector(".diploma").getBoundingClientRect(); const n = document.querySelector(".diploma-nombre").getBoundingClientRect(); return n.left >= m.left && n.right <= m.right; });
+    expect(r).toBe(true);
+  });
+});

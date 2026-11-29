@@ -107,6 +107,7 @@ test.describe("en el aparato de quien juega", () => {
 
   test("otro código lo cambia; el de «nada» quita la tabla y el límite", async ({ page }) => {
     await llegar(page, "#clase=6.15");
+    await expect(page.locator("#aviso-clase")).toBeVisible();
     await llegar(page, "#clase=8.0");
     await expect(page.locator("#aviso-clase")).toHaveText("Clase lista en este aparato: la tabla del 8, sin límite de tiempo.");
     expect(await page.evaluate(() => [ajustes.tablaClase, ajustes.sesionFin, ajustes.sesionMin, relojSesion])).toEqual([8, 0, 0, null]);
@@ -117,6 +118,7 @@ test.describe("en el aparato de quien juega", () => {
 
   test("un código dañado no cambia nada ni avisa, y la dirección queda limpia", async ({ page }) => {
     await llegar(page, "#clase=6.15");
+    await expect(page.locator("#aviso-clase")).toBeVisible();   // el código se aplica justo después de cargar
     await llegar(page, "#clase=12.99");
     await page.waitForTimeout(150);
     await expect(page.locator("#aviso-clase")).toBeHidden();
@@ -163,4 +165,18 @@ test("cabe en el teléfono: el botón de 44 px, el aviso sin desborde y todo acc
   axe = await new AxeBuilder({ page }).include("#qr-fondo").analyze();
   await testInfo.attach("axe", { body: JSON.stringify(axe.violations, null, 2), contentType: "application/json" });
   expect(axe.violations).toEqual([]);
+});
+
+test("con la tabla de la clase puesta, un reto nuevo es de esa tabla; sin ella, de las empezadas", async ({ page }) => {
+  await alMenu(page);
+  await page.evaluate(() => registrarIntento(3, 4, true, { modo: "e", ms: 2000 }));
+  const sinClase = await page.evaluate(() => tablasParaCrearReto());
+  expect(sinClase).toContain(3);
+  expect(sinClase).not.toEqual([7]);
+  await page.evaluate(() => { elegirTablaDeClase(7); mostrarRetos(); });
+  await expect(page.locator("#reto-crear-detalle")).toHaveText("Diez multiplicaciones de la tabla del 7.");
+  await page.evaluate(() => empezarRetoNuevo());
+  expect(await page.evaluate(() => [retoEnJuego.tablas, retoEnJuego.preguntas.every((p) => /(^|\D)7(\D|$)/.test(p.texto))])).toEqual([[7], true]);
+  await page.evaluate(() => { elegirTablaDeClase(0); });
+  expect(await page.evaluate(() => tablasParaCrearReto())).toEqual(sinClase);
 });

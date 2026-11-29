@@ -885,3 +885,15 @@ html.contraste :focus-visible { outline: 4px solid #000 !important; outline-offs
 .tabla-grupo thead th { background: #f0fdf4; font-weight: 700; }
 .informe .tabla-grupo { font-size: 9.5pt; margin-top: 0.5rem; }
 .informe .tabla-grupo th, .informe .tabla-grupo td { white-space: normal; }
+
+/* El diploma (Hito 9.2), en el recuadro del informe: centrado, con marco y una flor por tabla. */
+.informe .diploma { text-align: center; border: 6px double #15803d; border-radius: 18px; padding: 1.6cm 1.2cm; margin-top: 0.5cm; min-height: 21cm; display: flex; flex-direction: column; justify-content: center; gap: 0.35cm; }
+.informe .diploma h1 { font-size: 44pt; letter-spacing: 0.08em; color: #14532d; }
+.informe .diploma-de { font-size: 13pt; font-weight: 700; color: #15803d; }
+.informe .diploma-chico { font-size: 12pt; color: #374151; }
+.informe .diploma-nombre { font-size: 34pt; font-weight: 800; color: #111827; border-bottom: 2px solid #15803d; padding-bottom: 0.2cm; margin: 0 auto; min-width: 60%; overflow-wrap: anywhere; }
+.informe .diploma-por { font-size: 18pt; font-weight: 700; color: #14532d; }
+.informe .diploma-flores { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3cm; margin: 0.3cm 0; }
+.informe .diploma-flores svg { width: 2cm; height: 2cm; overflow: visible; }
+.informe .diploma-fecha { font-size: 13pt; font-weight: 700; margin-top: 0.4cm; }
+.informe .diploma-firma { margin-top: 1cm; color: #6b7280; }

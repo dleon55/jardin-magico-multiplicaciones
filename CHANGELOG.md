@@ -9,6 +9,13 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-11-30
 
+- **Diploma y guía para docentes** (#158, Hito 9.2 y 9.3).
+  - **Diploma** imprimible desde la tarjeta de cada jardín, cuando ya se sabe
+    al menos una tabla: nombre, tablas, una flor por tabla y la fecha.
+  - **Guía de cuatro semanas** (`docs/guia-docente.html`): cómo es una sesión
+    de 15 minutos y qué hacer cada semana con lo que el juego ya tiene.
+  - Con la tabla de la clase puesta, un **reto nuevo** es de esa tabla.
+
 - **El código de la clase** (#157, Hito 9.1): la tabla de la clase y la sesión
   con tiempo se ponían aparato por aparato. Ahora, en «En clase», «Mostrar el
   código de la clase» dibuja un código QR para proyectar; cada aparato que lo
