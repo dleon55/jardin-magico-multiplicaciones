@@ -3,7 +3,7 @@
 El Jardín Mágico de las Multiplicaciones: de un buen juego de tablas a uno de
 calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
-**Actualizado: 28 de noviembre de 2026.**
+**Actualizado: 29 de noviembre de 2026.**
 - El estado del día a día está en el
   [issue de estado #20](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/20).
 - El detalle de cada cambio, con su PR, está en el [CHANGELOG](../CHANGELOG.md).
@@ -20,8 +20,8 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 | 6 · Enseñanza a la medida y uso real | [#145](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/145) | **8 de 8** | **Completo** el 23 de noviembre: seis partes hechas (#146 a #151) y dos descartadas con datos (la compuerta más corta y la carga tardía) |
 
 **Cifras al día:**
-- 68 PRs fusionados desde que empezó el plan (#73 a #154), cada uno verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **1745 pruebas en verde** (unos 26 minutos con 4 procesos), en escritorio y tableta.
+- 69 PRs fusionados desde que empezó el plan (#73 a #155), cada uno verificado en el sitio publicado.
+- La compuerta de calidad (`npm run comprobar`) tiene **1793 pruebas en verde** (unos 26 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
 - El juego, en varios archivos desde #96: `index.html` pesa 405 KB (99 KB comprimido, como lo sirve el sitio; antes de partirlo en #154, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 224 KB de texto comprimido en total, con tope de 270 en una prueba. Sin dependencias externas, y funciona sin internet.
 
@@ -153,6 +153,21 @@ que no lo conoce. Tampoco depende de nadie más.
 | 7.6 Material para escuelas | **Hecho** (#153) | Presentar el juego a un colegio | Carta de una página y hoja para docentes con el QR, en `docs/para-escuelas.html` | Se imprime en dos hojas |
 | 7.7 Partir `index.html` | **Primera parte hecha** (#154) | Que el código sea más fácil de mantener | Ocho secciones que solo declaran salieron a `js/juego-*.js`, sin cambiar una línea de lo que hacen: `index.html` pasó de 568 a 405 KB (de 140 a 99 comprimido). Queda dentro lo que corre al cargar (teclado, bienvenida, perfiles) y el núcleo de las preguntas | Sin cambios visibles y con la compuerta en verde |
 
+## Hito 8 · Para el salón y para la casa
+
+Lo que una docente notaría en la primera clase y lo que llega a la familia.
+Sin dependencias externas.
+
+| Parte | Estado | Objetivo | Cómo se implementa | Hecho cuando |
+|-------|--------|----------|--------------------|--------------|
+| 8.1 Aviso de privacidad | **Hecho** (#155) | Que un colegio o una familia sepa qué se guarda | `privacidad.html`: qué guarda, qué no recoge, qué sale del aparato y cómo se borra. Enlazado desde «Para las personas adultas» | Se lee sin internet y no pide nada a otros sitios |
+| 8.2 La tabla de la clase | **Hecho** (#155) | Que el grupo practique lo que se ve en clase | La persona adulta elige una tabla; «Seguir» y la Expedición empiezan por ella hasta que cada quien la aprenda | Vale para todos los jardines del aparato y se quita con «Ninguna» |
+| 8.3 Sesión con tiempo | **Hecho** (#155) | Ordenar la clase | 10, 15 o 20 minutos; al cumplirse deja terminar la partida y se despide con un resumen | Nunca corta a media partida |
+| 8.4 Hoja de práctica | **Hecho** (#155) | Practicar sin aparato lo que más falta | Veinte multiplicaciones por estudiante: lo que falló, lo que está a medias, lo que sigue; con respuestas al pie | Cabe en una hoja carta |
+| 8.5 Nota para la familia | **Hecho** (#155) | Decir cómo va, sin tecnicismos | Cinco frases llanas y cuatro consejos para casa, para imprimir | Se arma con lo guardado, sin enviar nada |
+| 8.6 Letra grande y alto contraste | **Hecho** (#155) | Que se vea bien | Dos ajustes: todo un 15 % más grande; texto negro y fondo liso | Sin desbordes en un teléfono de 360 px y con axe en verde |
+| 8.7 Ver al grupo en un solo aparato | **Pendiente** | Que la docente vea a todos sin servidor | Cada estudiante muestra un código de avance y la docente los junta en una tabla | Tabla del grupo imprimible |
+
 ## Pendientes
 
 ### De Claude (orden de trabajo)
@@ -215,6 +230,8 @@ gantt
     section Hito 7 (listo para escuelas)
     Revisión, ayuda, jardín de ejemplo y material   :done,   h7, 2026-11-26, 2d
     Partir index.html (primera parte)               :done,    h7p, 2026-11-28, 1d
+    section Hito 8 (salón y casa)
+    Privacidad, tabla de la clase, sesión, hojas, letra :done, h8, 2026-11-29, 1d
     section Hito 3 con servidor (si se decide)
     Decisión de plataforma (titular)               :crit,    h3d, 2026-11-23, 10d
     Salón por archivos (opción B)                  :         h3b2, after h3d, 5d

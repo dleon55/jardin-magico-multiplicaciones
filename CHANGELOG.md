@@ -7,6 +7,22 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-11-29
+
+- **Para el salón y para la casa** (#155, Hito 8).
+  - **Aviso de privacidad** (`privacidad.html`), enlazado desde «Para las
+    personas adultas»: qué se guarda, qué no se recoge, qué sale del aparato
+    y cómo se borra.
+  - **La tabla de la clase**: la persona adulta elige una tabla y «Seguir» y
+    la Expedición de hoy empiezan por ella en todos los jardines del aparato,
+    hasta que cada quien la aprenda.
+  - **Sesión con tiempo**: 10, 15 o 20 minutos. Al cumplirse, el juego deja
+    terminar la partida en curso y se despide con un resumen.
+  - **Hoja de práctica** por estudiante: veinte multiplicaciones (lo que
+    falló, lo que está a medias, lo que sigue), con las respuestas al pie.
+  - **Nota para la familia**: cómo va, en frases llanas, y cómo ayudar en casa.
+  - **Letra grande** y **alto contraste** en Ajustes.
+
 ## 2026-11-28
 
 - **`index.html` partido, primera parte** (#154, Hito 7.7): ocho secciones del

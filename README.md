@@ -47,6 +47,15 @@ cuál es la buena, y Lumi lo entiende con la explicación de ese error.
   decir de quién eran): corregirla practica lo que más falta.
 - Las preguntas salen de las tablas ya empezadas y de los temas de los
   lugares despiertos.
+- **En clase** (en «Para las personas adultas»): **la tabla de la clase**, por
+  la que empiezan «Seguir» y la Expedición en todos los jardines del aparato,
+  y la **sesión con tiempo** (10, 15 o 20 minutos), que deja terminar la
+  partida en curso y se despide con un resumen.
+- De cada jardín se imprimen también una **hoja de práctica** (veinte
+  multiplicaciones elegidas según lo jugado, con respuestas al pie) y una
+  **nota para la familia** en lenguaje llano.
+- En Ajustes: **letra grande** y **alto contraste**.
+- **Aviso de privacidad** en `privacidad.html`.
 - En «Para las personas adultas» hay **ayuda** (seis preguntas que se abren
   al tocarlas) y un botón **«Ver un jardín de ejemplo»**, que crea un jardín
   ya avanzado para conocer el juego sin tocar el de nadie.
@@ -923,6 +932,7 @@ módulos), para que lo que declaran siga siendo global:
 | `js/juego-lumi.js` | Parte del juego: Lumi crece contigo |
 | `js/juego-aventura.js` | Parte del juego: el camino y las operaciones de cada mundo de la Aventura |
 | `js/juego-trazos.js` | Parte del juego: reconocer las cifras escritas con el dedo |
+| `js/juego-hojas.js` | Parte del juego: la hoja de práctica y la nota para la familia |
 | `juego.css` | Estilos propios (los de Tailwind están en `estilos.css`) |
 
 Los `js/juego-*.js` salieron de `index.html` tal cual (Hito 7.7). También solo

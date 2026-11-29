@@ -858,3 +858,23 @@ body[data-tono="brote"] #btn-semillero { display: flex; }
 .ayuda-adulto[open] summary::before { content: "–"; }
 .ayuda-adulto summary:focus-visible { outline: 3px solid #0369a1; outline-offset: 2px; border-radius: 0.6rem; }
 .ayuda-adulto p { padding: 0 0.75rem 0.7rem 2.5rem; font-size: 0.9rem; color: #1f2937; }
+
+/* Hoja de práctica y nota para la familia (Hito 8), en el recuadro del informe. */
+.informe .hoja-respuestas { margin-top: 1rem; font-size: 9pt; color: #374151; }
+.informe .hoja-respuestas p { word-spacing: 0.1em; line-height: 1.7; }
+.informe .nota-familia p, .informe .nota-familia li { font-size: 13pt; line-height: 1.6; }
+.informe .nota-familia ul { margin: 0.2rem 0 0; padding-left: 1.4rem; list-style: disc; }
+
+/* Para ver mejor (Hito 8). La letra grande agranda todo lo que se mide en rem:
+   texto, botones y espacios crecen juntos, así que nada se encima. */
+html.letra-grande { font-size: 115%; }
+.icono-letra { display: inline-block; width: 1.25em; text-align: center; font-weight: 800; }
+/* Alto contraste: texto negro, bordes oscuros, fondo liso y enlaces subrayados. */
+html.contraste body { background: #fff; }
+html.contraste #fondo { display: none; }
+html.contraste .text-gray-500, html.contraste .text-gray-600, html.contraste .text-gray-700, html.contraste .text-gray-800,
+html.contraste .subtitulo, html.contraste .text-amber-900, html.contraste .text-sky-900, html.contraste .text-indigo-900 { color: #000 !important; }
+html.contraste main button, html.contraste main input, html.contraste main .cara, html.contraste #ajustes button { border-color: #111827 !important; }
+html.contraste main button:not([class*="text-white"]) { color: #000; }
+html.contraste a { text-decoration: underline; }
+html.contraste :focus-visible { outline: 4px solid #000 !important; outline-offset: 2px; }
