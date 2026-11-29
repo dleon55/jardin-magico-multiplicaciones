@@ -3,7 +3,7 @@
 El Jardín Mágico de las Multiplicaciones: de un buen juego de tablas a uno de
 calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
-**Actualizado: 29 de noviembre de 2026.**
+**Actualizado: 30 de noviembre de 2026.**
 - El estado del día a día está en el
   [issue de estado #20](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/20).
 - El detalle de cada cambio, con su PR, está en el [CHANGELOG](../CHANGELOG.md).
@@ -20,8 +20,8 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 | 6 · Enseñanza a la medida y uso real | [#145](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/145) | **8 de 8** | **Completo** el 23 de noviembre: seis partes hechas (#146 a #151) y dos descartadas con datos (la compuerta más corta y la carga tardía) |
 
 **Cifras al día:**
-- 70 PRs fusionados desde que empezó el plan (#73 a #156), cada uno verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **1821 pruebas en verde** (unos 29 minutos con 4 procesos), en escritorio y tableta.
+- 71 PRs fusionados desde que empezó el plan (#73 a #157), cada uno verificado en el sitio publicado.
+- La compuerta de calidad (`npm run comprobar`) tiene **1841 pruebas en verde** (unos 28 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
 - El juego, en varios archivos desde #96: `index.html` pesa 405 KB (99 KB comprimido, como lo sirve el sitio; antes de partirlo en #154, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 224 KB de texto comprimido en total, con tope de 270 en una prueba. Sin dependencias externas, y funciona sin internet.
 
@@ -168,6 +168,20 @@ Sin dependencias externas.
 | 8.6 Letra grande y alto contraste | **Hecho** (#155) | Que se vea bien | Dos ajustes: todo un 15 % más grande; texto negro y fondo liso | Sin desbordes en un teléfono de 360 px y con axe en verde |
 | 8.7 Ver al grupo en un solo aparato | **Hecho** (#156) | Que la docente vea a todos sin servidor | Cada jardín muestra su avance en un código QR (13 signos más el nombre, en la parte de la dirección que no viaja al servidor); el aparato de la docente lo abre con la cámara y lo suma a «Mi grupo». Es la opción B de #66, en su forma más simple | Tabla del grupo en pantalla e imprimible, hasta 60 |
 
+## Hito 9 · Lo que pida el salón
+
+Lo que falta para que una clase de verdad salga bien. La 9.1 tapa un hueco
+del Hito 8; lo demás conviene decidirlo después de la primera clase.
+
+| Parte | Estado | Objetivo | Cómo se implementa | Hecho cuando |
+|-------|--------|----------|--------------------|--------------|
+| 9.1 El código de la clase | **Hecho** (#157) | No poner la tabla y el tiempo aparato por aparato | La docente proyecta un QR con `#clase=TABLA.MINUTOS`; cada aparato que lo abre queda con esa tabla y empieza a contar ese tiempo | Un aparato que abre el código queda igual que el de la docente |
+| 9.2 Diploma imprimible | Pendiente | Celebrar cada tabla aprendida | Una hoja con el nombre, la tabla y la fecha | Se imprime desde la tarjeta de adulto |
+| 9.3 Guía de cuatro semanas | Pendiente | Dar la secuencia, no solo las piezas | Documento para la docente | Cuatro semanas con qué hacer cada una |
+| 9.4 Varios grupos y avance entre fechas | Pendiente (tras la primera clase) | Reportar el cambio, por grupo | Listas con nombre y el avance anterior de cada quien | «Aprendió 6 más desde…» |
+| 9.5 Problemas con texto | Pendiente (tras la primera clase) | Reconocer cuándo se multiplica | Un juego de enunciados cortos | Con sus pruebas |
+| 9.6 Relación con el programa de la SEP | Pendiente | Responder lo que un colegio pregunta | Tabla de contenidos de 2.º a 4.º, investigada | Cada fila con su fuente |
+
 ## Pendientes
 
 ### De Claude (orden de trabajo)
@@ -232,6 +246,8 @@ gantt
     Partir index.html (primera parte)               :done,    h7p, 2026-11-28, 1d
     section Hito 8 (salón y casa)
     Privacidad, tabla de la clase, sesión, hojas, letra :done, h8, 2026-11-29, 1d
+    section Hito 9 (lo que pida el salón)
+    El código de la clase                           :done,   h9, 2026-11-30, 1d
     section Hito 3 con servidor (si se decide)
     Decisión de plataforma (titular)               :crit,    h3d, 2026-11-23, 10d
     Salón por archivos (opción B)                  :         h3b2, after h3d, 5d

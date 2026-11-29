@@ -90,7 +90,7 @@ test.describe("la sesión con tiempo", () => {
     await expect(page.locator("#sesion-estado")).toHaveText("");
     await page.click('.btn-sesion[data-minutos="15"]');
     await expect(page.locator("#sesion-estado")).toHaveText("Sesión en marcha: quedan 15 minutos.");
-    await expect(page.locator('.btn-sesion[aria-pressed="true"]')).toHaveCount(0);
+    await expect(page.locator('.btn-sesion[aria-pressed="true"]')).toHaveText("15 min");   // queda marcado el tiempo elegido
     const queda = await page.evaluate(() => ajustes.sesionFin - Date.now());
     expect(queda).toBeGreaterThan(14.9 * 60000);
     expect(queda).toBeLessThanOrEqual(15 * 60000);

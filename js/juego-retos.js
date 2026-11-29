@@ -189,6 +189,7 @@ function abrirQRDeReto() {
     document.getElementById("qr-detalle").textContent = `Diez multiplicaciones de ${tablasDeReto(r.tablas)}. La marca a vencer: ${r.bien} de ${RETO_PREGUNTAS}. Apunta la cámara al código.`;
     document.getElementById("qr-codigo").textContent = codigoALaVista(r.codigo);
     document.getElementById("qr-titulo").textContent = "Reto con código QR";
+    document.getElementById("qr-escribe").classList.remove("hidden");
     qrVuelveA = document.getElementById("btn-reto-qr");
     document.getElementById("qr-fondo").classList.remove("hidden");
     qrAbierto = true;
