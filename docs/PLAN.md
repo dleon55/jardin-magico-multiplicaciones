@@ -3,7 +3,7 @@
 El Jardín Mágico de las Multiplicaciones: de un buen juego de tablas a uno de
 calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
-**Actualizado: 30 de noviembre de 2026.**
+**Actualizado: 1 de diciembre de 2026.**
 - El estado del día a día está en el
   [issue de estado #20](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/20).
 - El detalle de cada cambio, con su PR, está en el [CHANGELOG](../CHANGELOG.md).
@@ -20,8 +20,8 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 | 6 · Enseñanza a la medida y uso real | [#145](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/145) | **8 de 8** | **Completo** el 23 de noviembre: seis partes hechas (#146 a #151) y dos descartadas con datos (la compuerta más corta y la carga tardía) |
 
 **Cifras al día:**
-- 73 PRs fusionados desde que empezó el plan (#73 a #159), cada uno verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **1865 pruebas en verde** (unos 28 minutos con 4 procesos), en escritorio y tableta.
+- 74 PRs fusionados desde que empezó el plan (#73 a #160), cada uno verificado en el sitio publicado.
+- La compuerta de calidad (`npm run comprobar`) tiene **1883 pruebas en verde** (unos 28 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
 - El juego, en varios archivos desde #96: `index.html` pesa 405 KB (99 KB comprimido, como lo sirve el sitio; antes de partirlo en #154, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 224 KB de texto comprimido en total, con tope de 270 en una prueba. Sin dependencias externas, y funciona sin internet.
 
@@ -150,7 +150,7 @@ que no lo conoce. Tampoco depende de nadie más.
 | 7.3 Ayuda para quien acompaña | **Hecho** (#153) | Que una persona adulta sepa usarlo sin que nadie se lo explique | Seis preguntas que se abren al tocarlas, en «Para las personas adultas» | Se lee en el teléfono y pasa la revisión de accesibilidad |
 | 7.4 Jardín de ejemplo | **Hecho** (#153) | Ver el juego avanzado sin tocar el jardín de nadie | Un perfil «Ejemplo» sembrado: tres tablas sabidas, una a medias, tropiezos y días de práctica | Se crea con un botón, no se duplica y se borra como cualquiera |
 | 7.5 Toda la actividad en la vista de adultos | **Hecho** (#153) | Que el informe no calle lo que se juega | «Antes de multiplicar» y el repaso de la semana se cuentan y se dicen | Aparecen en la tarjeta y en el informe |
-| 7.6 Material para escuelas | **Hecho** (#153) | Presentar el juego a un colegio | Carta de una página y hoja para docentes con el QR, en `docs/para-escuelas.html` | Se imprime en dos hojas |
+| 7.6 Material para escuelas | **Hecho** (#153) | Presentar el juego a un colegio | Carta de una página y hoja para docentes con el QR, en `docs/para-escuelas.html` | Se imprime en cuatro páginas: la carta (1), la hoja para docentes (2) y las imágenes (1) |
 | 7.7 Partir `index.html` | **Primera parte hecha** (#154) | Que el código sea más fácil de mantener | Ocho secciones que solo declaran salieron a `js/juego-*.js`, sin cambiar una línea de lo que hacen: `index.html` pasó de 568 a 405 KB (de 140 a 99 comprimido). Queda dentro lo que corre al cargar (teclado, bienvenida, perfiles) y el núcleo de las preguntas | Sin cambios visibles y con la compuerta en verde |
 
 ## Hito 8 · Para el salón y para la casa
@@ -179,6 +179,7 @@ del Hito 8; lo demás conviene decidirlo después de la primera clase.
 | 9.2 Diploma imprimible | **Hecho** (#158) | Celebrar cada tabla aprendida | Una hoja con el nombre, las tablas que se sabe, una flor por tabla y la fecha. Solo se ofrece con al menos una tabla sabida | Se imprime desde la tarjeta de adulto y cabe en una hoja |
 | 9.3 Guía de cuatro semanas | **Hecho** (#158) | Dar la secuencia, no solo las piezas | `docs/guia-docente.html`: una sesión tipo de 15 minutos y qué hacer cada semana, con lo que ya existe. De paso, un reto nuevo es de la tabla de la clase cuando hay una | Cada botón que nombra existe en el juego |
 | 9.7 Página de presentación y video | **Hecho** (#159) | Que quien llega desde la carta vea qué es antes de que le pidan un nombre | `presentacion.html` con un video de un minuto (grabación real del juego con rótulos, sin sonido), qué es, para quién y los enlaces a la guía, la carta y el aviso de privacidad | No pide nada a otros sitios y pasa la revisión de accesibilidad |
+| 9.8 Pulido y material de promoción | **Hecho** (#160) | Que el primer contacto salga bien | Revisión completa de textos (24 correcciones), auditoría externa con Lighthouse (juego: rendimiento 93, accesibilidad 100; presentación: 100 en las cuatro), vista previa al compartir, video horizontal y de veinte segundos, y capturas en la carta | Lo que señaló la auditoría, corregido o explicado |
 | 9.4 Varios grupos y avance entre fechas | Pendiente (tras la primera clase) | Reportar el cambio, por grupo | Listas con nombre y el avance anterior de cada quien | «Aprendió 6 más desde…» |
 | 9.5 Problemas con texto | Pendiente (tras la primera clase) | Reconocer cuándo se multiplica | Un juego de enunciados cortos | Con sus pruebas |
 | 9.6 Relación con el programa de la SEP | Pendiente | Responder lo que un colegio pregunta | Tabla de contenidos de 2.º a 4.º, investigada | Cada fila con su fuente |
@@ -248,7 +249,7 @@ gantt
     section Hito 8 (salón y casa)
     Privacidad, tabla de la clase, sesión, hojas, letra :done, h8, 2026-11-29, 1d
     section Hito 9 (lo que pida el salón)
-    Código de la clase, diploma, guía y presentación :done,  h9, 2026-11-30, 1d
+    Código de la clase, diploma, guía, presentación y pulido :done, h9, 2026-11-30, 2d
     section Hito 3 con servidor (si se decide)
     Decisión de plataforma (titular)               :crit,    h3d, 2026-11-23, 10d
     Salón por archivos (opción B)                  :         h3b2, after h3d, 5d

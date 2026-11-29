@@ -474,7 +474,7 @@ function responderAventura(valor, soloA = null) {
         quitarEnemigo(e, true);
     }
     mensajeAventura(metaCumplida ? `☀️ ¡Meta de hoy cumplida! +${BONO_MISION} estrellas.`
-        : e.jefe && aventura.enemigos.includes(e) ? `¡Golpe al jefe! Le quedan ${e.vida}.` : "¡Bien!");
+        : e.jefe && aventura.enemigos.includes(e) ? `¡Golpe al jefe! Le ${e.vida === 1 ? "queda 1 golpe" : `quedan ${e.vida} golpes`}.` : "¡Bien!");
     pintarMarcador();
     marcarObjetivo();
     if (aventura.enemigos.length === 0 && aventura.porSalir <= 0 && aventura.pendientes.length === 0) terminarNivel(true);

@@ -72,7 +72,7 @@ test("se puede saltar en cualquier momento, y la segunda vez va directo a practi
   await expect(page.locator("#screen-game")).toBeVisible();
   expect((await preguntaActual(page)).a).toBe(4);
 
-  await page.reload();   // se recuerda en el dispositivo
+  await page.reload();   // se recuerda en el aparato
   await page.click("#screen-welcome button");
   await tabla(page, 4).click();
   await expect(page.locator("#screen-game")).toBeVisible();

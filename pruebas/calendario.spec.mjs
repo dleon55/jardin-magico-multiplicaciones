@@ -268,7 +268,7 @@ test("diez aciertos: la victoria lo dice con la idea que hay que llevarse", asyn
     await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   }
   await page.evaluate(() => endGameSuccess());
-  await expect(page.locator("#victory-table-name")).toHaveText("El Calendario");
+  await expect(page.locator("#victory-table-name")).toHaveText("El calendario");
   await expect(page.locator("#victoria-aprendido")).toHaveText("Resolviste 10 preguntas del calendario. Una semana tiene 7 días: por eso 3 semanas son 21 días, y en 10 días se avanza 1 semana y 3 días más.");
 });
 

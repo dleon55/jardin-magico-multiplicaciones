@@ -1,5 +1,5 @@
 // Informe para adultos imprimible (issue #65): una hoja carta, sin servidor,
-// con lo que ya está en el dispositivo: tablas, lo que cuesta, confusiones,
+// con lo que ya está en el aparato: tablas, lo que cuesta, confusiones,
 // días de práctica, fracciones y retos, y una idea para casa.
 import { test, expect } from "@playwright/test";
 
@@ -155,7 +155,7 @@ test("el informe de otro jardín usa lo de ese jardín, no lo del que juega", as
   await expect(page.locator("#informe")).toContainText("Aún no ha jugado a multiplicar.");
 });
 
-test("no contiene nada que no esté ya guardado en el dispositivo", async ({ page }) => {
+test("no contiene nada que no esté ya guardado en el aparato", async ({ page }) => {
   await page.goto("./");
   await entrar(page, "Ana");
   await jugarMucho(page);

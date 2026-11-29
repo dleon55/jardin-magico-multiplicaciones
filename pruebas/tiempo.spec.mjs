@@ -260,7 +260,7 @@ test("diez aciertos: la victoria lo dice con la idea que hay que llevarse", asyn
     await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   }
   await page.evaluate(() => endGameSuccess());
-  await expect(page.locator("#victory-table-name")).toHaveText("Medidas de Tiempo");
+  await expect(page.locator("#victory-table-name")).toHaveText("Medidas de tiempo");
   await expect(page.locator("#victoria-aprendido")).toHaveText("Resolviste 10 preguntas de tiempo. Una hora tiene 60 minutos, no 100: por eso 3:50 y 20 minutos más son las 4:10. Cada número del reloj son 5 minutos, como la tabla del 5.");
 });
 

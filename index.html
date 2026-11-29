@@ -6,6 +6,16 @@
     <title>El Jardín Mágico de las Multiplicaciones</title>
     <meta name="description" content="Practica las tablas de multiplicar haciendo crecer un jardín. Funciona sin internet.">
     <meta name="theme-color" content="#047857">
+    <!-- La vista previa al compartir el enlace del juego (WhatsApp y las redes piden direcciones completas). -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Jardín Mágico de las Multiplicaciones">
+    <meta property="og:description" content="Aprende las tablas jugando. Gratis, sin cuentas ni publicidad.">
+    <meta property="og:url" content="https://dleon55.github.io/jardin-magico-multiplicaciones/">
+    <meta property="og:image" content="https://dleon55.github.io/jardin-magico-multiplicaciones/medios/promo-compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 
     <!-- Instalable en la pantalla de inicio de una tablet o un teléfono. -->
     <link rel="manifest" href="manifest.webmanifest">
@@ -198,7 +208,7 @@
                 <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="calma" aria-pressed="false">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-calma"/></svg> Menos movimiento</span><span class="estado font-bold">No</span>
                 </button>
-                <!-- Para ver mejor (Hito 8): letra más grande y más contraste, en este dispositivo. -->
+                <!-- Para ver mejor (Hito 8): letra más grande y más contraste, en este aparato. -->
                 <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="grande" aria-pressed="false">
                     <span><span class="icono-letra" aria-hidden="true">A</span> Letra grande</span><span class="estado font-bold">No</span>
                 </button>
@@ -213,7 +223,7 @@
              Lumi lleva al niño paso a paso: se presenta, pide su nombre, el
              mundo y el personaje (uno por pantalla), le enseña a responder con
              una pregunta fácil y lo lleva a su primera tabla. Se puede saltar,
-             y no vuelve a salir en este dispositivo. -->
+             y no vuelve a salir en este aparato. -->
         <!-- Al abrir el código de la clase (Hito 9.1): confirma lo que quedó puesto. -->
         <p id="aviso-clase" role="status" aria-live="polite" class="hidden max-w-md mx-auto mb-3 text-center font-bold text-green-900 bg-green-50 border-2 border-green-300 rounded-2xl px-3 py-2"></p>
         <div id="screen-guia" class="hidden text-center space-y-4 py-2">
@@ -282,7 +292,7 @@
                 ¡Hola! Elige tu mundo, siembra y haz crecer tu jardín descubriendo los secretos de las multiplicaciones.
             </p>
 
-            <!-- Quien ya jugó en este dispositivo toca su jardín y sigue. Cada
+            <!-- Quien ya jugó en este aparato toca su jardín y sigue. Cada
                  quien tiene lo suyo: elegir otro no borra nada. -->
             <section id="perfiles" class="hidden max-w-md mx-auto space-y-3" aria-labelledby="perfiles-titulo">
                 <h2 id="perfiles-titulo" class="bubble-font text-2xl text-green-700">¿Quién juega?</h2>
@@ -468,7 +478,7 @@
                 <button onclick="startTable('mix')" 
                         class="w-full bubble-font bg-gradient-to-r from-violet-300 via-pink-300 to-yellow-300 text-gray-900 py-4 rounded-2xl shadow-md hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 text-lg flex flex-col items-center justify-center gap-1">
                     <span class="flex items-center gap-2">🌈 Desafío del Arcoíris</span>
-                    <span class="text-xs opacity-90 subtitulo font-semibold">Todas las tablas del 2 al 9, mezcladas</span>
+                    <span class="text-xs opacity-90 subtitulo font-semibold">Todas las tablas, mezcladas</span>
                 </button>
             </div>
 
@@ -760,9 +770,9 @@
             <div class="bg-yellow-50 border-4 border-dashed border-yellow-300 rounded-3xl p-6 max-w-sm mx-auto shadow-inner space-y-3 relative">
                 <div class="absolute -top-3 -right-3 text-3xl" aria-hidden="true">✨</div>
                 <div class="absolute -bottom-3 -left-3 text-3xl" aria-hidden="true">✨</div>
-                <p class="text-amber-800 text-xs font-bold uppercase tracking-widest">Premio Especial</p>
+                <p class="text-amber-800 text-xs font-bold uppercase tracking-widest">Premio especial</p>
                 <h3 class="bubble-font text-2xl text-amber-700">Diploma del Jardín Mágico</h3>
-                <p class="text-gray-700 font-bold text-base">Completado con éxito: <span id="victory-table-name" class="text-green-700">La Tabla del X</span></p>
+                <p class="text-gray-700 font-bold text-base">Completado con éxito: <span id="victory-table-name" class="text-green-700">La tabla del X</span></p>
                 <div id="estrellas-victoria" class="estrellas-victoria text-4xl" aria-hidden="true"><span class="estrella-victoria">🌟</span><span class="estrella-victoria">🌟</span><span class="estrella-victoria">🌟</span></div>
             </div>
 
@@ -784,7 +794,7 @@
             <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-xs sm:max-w-md mx-auto">
                 <button onclick="backToSelector()" 
                         class="bubble-font bg-green-700 hover:bg-green-800 text-white text-lg px-6 py-3 rounded-2xl shadow-md transition w-full">
-                    Sigue Cultivando&nbsp;🌱
+                    Sigue cultivando&nbsp;🌱
                 </button>
                 <button onclick="cambiarDeJugador()" 
                         class="bubble-font bg-gray-300 hover:bg-gray-200 text-gray-800 text-lg px-6 py-3 rounded-2xl shadow-md transition w-full">
@@ -1069,7 +1079,7 @@
             </div>
             <div class="text-center space-y-1">
                 <h2 data-foco class="bubble-font text-2xl text-green-700">Para las personas adultas</h2>
-                <p class="text-gray-700 text-sm max-w-md mx-auto">Lo que lleva aprendido cada quien en este dispositivo. Una flor es una multiplicación escrita bien y rápido (6 segundos o menos) en dos días distintos; 7 × 8 y 8 × 7 cuentan como una sola.</p>
+                <p class="text-gray-700 text-sm max-w-md mx-auto">Lo que lleva aprendido cada quien en este aparato. Una flor es una multiplicación escrita bien y rápido (6 segundos o menos) en dos días distintos; 7 × 8 y 8 × 7 cuentan como una sola.</p>
             </div>
             <div id="adultos-perfiles" class="space-y-3"></div>
 
@@ -1078,11 +1088,11 @@
                 <h3 id="ayuda-adultos-titulo" class="bubble-font text-xl text-gray-900">Cómo usarlo en casa o en el salón</h3>
                 <details class="ayuda-adulto">
                     <summary>¿Por dónde se empieza?</summary>
-                    <p>Por la «Expedición de hoy»: dos paradas cortas que el juego elige según lo que cada quien ya sabe. Con 10 a 15 minutos al día basta; es mejor poco y seguido que mucho de una vez.</p>
+                    <p>Por la «Expedición de hoy»: dos paradas cortas que el juego elige según lo que cada quien ya sabe. Con 5 a 10 minutos al día basta; es mejor poco y seguido que mucho de una vez.</p>
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Qué son Brote, Explora y Pro?</summary>
-                    <p>Tres maneras de acompañar. Brote da más ayuda, partidas más cortas y un juego para antes de las tablas. Explora es la de serie. Pro mide el tiempo contra la mejor marca propia. Se cambia en «Mi mundo y mi personaje», sin perder nada.</p>
+                    <p>Tres maneras de acompañar. Brote da más ayuda, partidas más cortas y un juego para antes de las tablas. Explora es la normal. Pro mide el tiempo contra la mejor marca propia. Se cambia en «Mi mundo y mi personaje», sin perder nada.</p>
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Cuándo florece una multiplicación?</summary>
@@ -1105,10 +1115,10 @@
                 <button type="button" id="btn-ejemplo" onclick="abrirJardinDeEjemplo()" aria-describedby="ejemplo-detalle" class="w-full bg-white hover:bg-green-50 border-2 border-green-300 text-green-900 font-bold px-3 py-2 min-h-11 rounded-xl">Ver un jardín de ejemplo</button>
             </section>
 
-            <!-- En clase (Hito 8): la tabla que toca y cuánto dura la sesión, en este dispositivo. -->
+            <!-- En clase (Hito 8): la tabla que toca y cuánto dura la sesión, en este aparato. -->
             <section id="clase-adultos" aria-labelledby="clase-adultos-titulo" class="bg-white border-2 border-gray-200 rounded-2xl p-3 space-y-2">
                 <h3 id="clase-adultos-titulo" class="bubble-font text-xl text-gray-900">En clase</h3>
-                <p id="tabla-clase-detalle" class="text-sm text-gray-800">La tabla de la clase: si eliges una, «Seguir» y la Expedición de hoy empiezan por ella para todos los jardines de este dispositivo, hasta que cada quien la aprenda o la quites.</p>
+                <p id="tabla-clase-detalle" class="text-sm text-gray-800">La tabla de la clase: si eliges una, «Seguir» y la Expedición de hoy empiezan por ella para todos los jardines de este aparato, hasta que cada quien la aprenda o la quites.</p>
                 <div id="tabla-clase" role="group" aria-labelledby="tabla-clase-detalle" class="flex flex-wrap gap-2"><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="0" aria-pressed="false" onclick="elegirTablaDeClase(0)">Ninguna</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="2" aria-pressed="false" onclick="elegirTablaDeClase(2)">2</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="3" aria-pressed="false" onclick="elegirTablaDeClase(3)">3</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="4" aria-pressed="false" onclick="elegirTablaDeClase(4)">4</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="5" aria-pressed="false" onclick="elegirTablaDeClase(5)">5</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="6" aria-pressed="false" onclick="elegirTablaDeClase(6)">6</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="7" aria-pressed="false" onclick="elegirTablaDeClase(7)">7</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="8" aria-pressed="false" onclick="elegirTablaDeClase(8)">8</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="9" aria-pressed="false" onclick="elegirTablaDeClase(9)">9</button></div>
                 <p id="sesion-detalle" class="text-sm text-gray-800">Sesión con tiempo: al cumplirse, el juego deja terminar la partida en curso y después se despide con un resumen.</p>
                 <div id="sesion-minutos" role="group" aria-labelledby="sesion-detalle" class="flex flex-wrap gap-2"><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="0" aria-pressed="false" onclick="empezarSesion(0)">Sin límite</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="10" aria-pressed="false" onclick="empezarSesion(10)">10 min</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="15" aria-pressed="false" onclick="empezarSesion(15)">15 min</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="20" aria-pressed="false" onclick="empezarSesion(20)">20 min</button></div>
@@ -1143,7 +1153,7 @@
                  juega, y dejaba saltarse los lugares que aún duermen. -->
             <section id="inicio-adultos" aria-labelledby="inicio-adultos-titulo" class="bg-white border-2 border-gray-200 rounded-2xl p-3 space-y-2">
                 <h3 id="inicio-adultos-titulo" class="bubble-font text-xl text-gray-900">Cómo se ve el inicio</h3>
-                <p id="inicio-adultos-detalle" class="text-sm text-gray-800">De serie, el inicio es un mundo con lugares que despiertan al aprender tablas. Con el menú en lista se ve todo de una vez, sin lugares dormidos, en este dispositivo.</p>
+                <p id="inicio-adultos-detalle" class="text-sm text-gray-800">Normalmente, el inicio es un mundo con lugares que despiertan al aprender tablas. Con el menú en lista se ve todo de una vez, sin lugares dormidos, en este aparato.</p>
                 <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border-2 border-gray-300 hover:bg-sky-50 text-gray-900 font-bold" data-ajuste="lista" aria-pressed="false" aria-describedby="inicio-adultos-detalle">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-elegir"/></svg> Menú en lista</span><span class="estado font-bold">No</span>
                 </button>
@@ -1154,14 +1164,14 @@
                 </button>
             </section>
 
-            <!-- Todo vive en el navegador de este dispositivo: Safari lo borra
+            <!-- Todo vive en el navegador de este aparato: Safari lo borra
                  si el sitio no se abre en 7 días y no está instalado, y al
                  cambiar de tableta no hay cómo llevárselo. Esto lo cuida. -->
             <section id="cuidar" aria-labelledby="cuidar-titulo" class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 space-y-2">
                 <h3 id="cuidar-titulo" class="bubble-font text-xl text-sky-900"><span aria-hidden="true">🛟</span> Cuidar el progreso</h3>
                 <p id="cuidar-ios" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-2 text-sm text-amber-950">
                     <strong>En iPad o iPhone, instala el juego:</strong> si no, Safari borra lo guardado cuando el sitio pasa 7 días sin abrirse.
-                    Toca <span aria-hidden="true">⬆️</span> Compartir y luego «Añadir a pantalla de inicio», y ábrelo desde ese ícono.
+                    Toca <span aria-hidden="true">⬆️</span> Compartir y luego «Agregar a Inicio» (o «Añadir a pantalla de inicio»), y ábrelo desde ese ícono.
                 </p>
                 <p id="cuidar-estado" class="text-sm text-gray-800"></p>
                 <div class="flex flex-wrap gap-2">
@@ -1180,7 +1190,7 @@
                 </div>
                 <p id="aviso-copia" role="status" aria-live="polite" class="min-h-5 text-sm font-bold text-green-800"></p>
             </section>
-            <p class="text-gray-600 text-xs text-center max-w-md mx-auto">Todo se guarda solo en este dispositivo y no se envía a ningún lado. Las flores miden la memoria de las tablas; las fracciones y los retos de lógica se muestran aparte, igual que «Enséñale a Lumi», las expediciones y los retos con código. Dividir y los problemas cortos no se registran.</p>
+            <p class="text-gray-600 text-xs text-center max-w-md mx-auto">Todo se guarda solo en este aparato y no se envía a ningún lado. Las flores miden la memoria de las tablas; las fracciones y los retos de lógica se muestran aparte, igual que «Enséñale a Lumi», las expediciones y los retos con código. Dividir y los problemas cortos no se registran.</p>
         </div>
 
         <!-- FIN DE LA SESIÓN (Hito 8): cuando se cumple el tiempo que puso la persona adulta. -->
@@ -1505,16 +1515,16 @@
         // Las claves antiguas se migran una vez: quien ya tenía estrellas
         // guardadas no las pierde al actualizar.
         //
-        // PERFILES: varios niños pueden jugar en el mismo dispositivo. Lo de
+        // PERFILES: varios niños pueden jugar en el mismo aparato. Lo de
         // cada uno (nombre, intentos, estrellas, compras, misiones, tablas
         // descubiertas) va bajo "jardin:<perfil>:", p. ej. "jardin:p2:intentos".
         // Solo los ajustes (voz, sonidos, movimiento) y la lista de perfiles
-        // son del dispositivo. Antes había un solo jugador y «Salir / Otro
+        // son del aparato. Antes había un solo jugador y «Salir / Otro
         // nombre» borraba todo: otro niño que tocara ese botón se llevaba
         // semanas de práctica de su hermano.
         const PREFIJO = "jardin:";
-        // «guia»: si este dispositivo ya vio la bienvenida guiada. Es del
-        // dispositivo, no de un jardín, y no va en la copia de seguridad.
+        // «guia»: si este aparato ya vio la bienvenida guiada. Es del
+        // aparato, no de un jardín, y no va en la copia de seguridad.
         const GLOBALES = new Set(["ajustes", "perfiles", "perfil", "guia", "grupo"]);
         // Lo que es de cada jardín y viaja en la copia de seguridad. «vistos»:
         // el estado de cada planta la última vez que se abrió «Mi jardín», para
@@ -1722,7 +1732,7 @@
         // --- EN CLASE (Hito 8): la tabla que toca y la sesión con tiempo ---
         //
         // Las pone la persona adulta, valen para todos los jardines del
-        // dispositivo y se guardan con los ajustes.
+        // aparato y se guardan con los ajustes.
         const TABLAS_DE_CLASE = [2, 3, 4, 5, 6, 7, 8, 9];
         const SESIONES_MIN = [10, 15, 20];
         const SESION_MAXIMA_MS = 60 * 60000;
@@ -1899,7 +1909,7 @@
         // QUÉ VOZ. Antes se pedía `lang = "es-MX"` y se confiaba. Si el sistema
         // no tiene esa voz, el navegador lee el español CON UNA VOZ INGLESA, y
         // "siete por ocho" se vuelve ininteligible. Ahora se elige una voz
-        // española de verdad, por orden de cercanía; y si el dispositivo no
+        // española de verdad, por orden de cercanía; y si el aparato no
         // tiene ninguna, la voz se apaga y se avisa en Ajustes, en vez de leer
         // mal.
         const PREFERENCIA_VOZ = ["es-mx", "es-us", "es-419", "es-es"];
@@ -1921,7 +1931,7 @@
                 hayVozEspanol = true;
                 document.getElementById("aviso-voz").classList.add("hidden");
             } else {
-                marcarSinVoz("Este dispositivo no tiene voz en español, así que la voz está apagada.");
+                marcarSinVoz("Este aparato no tiene voz en español, así que la voz está apagada.");
             }
         }
 
@@ -2020,12 +2030,12 @@
             // entregar: mejor saberlo y avisar que intentar leer a ciegas.
             setTimeout(() => { if (hayVozEspanol === null) elegirVoz(); }, 1500);
             setTimeout(() => {
-                if (hayVozEspanol === null) marcarSinVoz("Este dispositivo no tiene voces para leer en voz alta.");
+                if (hayVozEspanol === null) marcarSinVoz("Este aparato no tiene voces para leer en voz alta.");
             }, 3000);
 
             buildSelectorGrid();
             setupMagicParticles();
-            if (debeGuiar()) mostrarGuia();
+            if (debeGuiar()) mostrarGuia();   // el saludo espera al primer toque: ver decirPasoGuia
         };
 
         function saveNameAndGo() {
@@ -2429,7 +2439,7 @@
         //
         // Una hoja carta para madres, padres y docentes, que se imprime o se
         // guarda como PDF con el diálogo del navegador: sin servidor y solo
-        // con lo que ya está guardado en este dispositivo.
+        // con lo que ya está guardado en este aparato.
         function imprimirInforme(id) {
             const perfil = perfiles.find((p) => p.id === id);
             if (!perfil) return;
@@ -2543,7 +2553,7 @@
             }
             if (puntajeAventura(av) > 0) {
                 const m = Math.floor(av.alcanzado / NIVELES_POR_MUNDO);
-                otrosP.push(el("p", `La Aventura: va en el mundo ${m + 1} de ${AVENTURA_MUNDOS.length}.` + (av.sinPrisa ? " Juega «sin prisa»." : "")));
+                otrosP.push(el("p", `La Aventura: va en el mundo ${m + 1} de ${AVENTURA_MUNDOS.length}.` + (av.sinPrisa ? " Juega con «Sin prisa»." : "")));
             }
             for (const linea of lineasDeActividad(perfil.id)) otrosP.push(el("p", linea, "informe-actividad"));
             // En dos columnas: con los diez temas jugados, sigue cabiendo en una hoja.
@@ -2557,7 +2567,7 @@
             idea.append(el("h2", "Una idea para casa"), el("p", sugerenciaParaCasa({ h, cuesta: datos.cuesta, confusiones, practicados, filas: datos.filas })));
             piezas.push(idea);
 
-            piezas.push(el("footer", "Este informe se hizo en este dispositivo con lo que el juego guarda en él. No se envió nada por internet. " +
+            piezas.push(el("footer", "Este informe se hizo en este aparato con lo que el juego guarda en él. No se envió nada por internet. " +
                 "Cuenta solo lo jugado aquí: si también juega en otro aparato, ese avance no aparece."));
             return piezas;
         }
@@ -2833,7 +2843,7 @@
         // presenta, pide el nombre (si quiere), el mundo, el personaje y el tono,
         // le enseña a responder con 2 × 3, le muestra cómo es su mundo (los
         // lugares que despiertan) y lo lleva a descubrir su primera tabla.
-        // Solo sale en un dispositivo sin jardines que nunca la vio; se puede
+        // Solo sale en un aparato sin jardines que nunca la vio; se puede
         // saltar, y saltarla también cuenta como vista.
         const PASOS_GUIA = ["hola", "nombre", "mundo", "personaje", "tono", "practica", "lugares"];
         const PRIMERA_TABLA = 2;
@@ -2898,7 +2908,24 @@
             if (paso === "nombre") document.getElementById("guia-nombre").focus({ preventScroll: true });
             window.scrollTo(0, 0);
             callarVoz();
-            speak(`${t.titulo}. ${t.texto}`);
+            decirPasoGuia(`${t.titulo}. ${t.texto}`);
+        }
+
+        /**
+         * Lo que dice Lumi en un paso de la guía. Al abrir la página nadie ha tocado
+         * nada y los navegadores no dejan hablar (ni lo dejarán): el saludo se guarda
+         * y se dice al primer toque o tecla, si la guía sigue en ese paso.
+         */
+        function decirPasoGuia(texto) {
+            if (navigator.userActivation?.hasBeenActive !== false) { speak(texto); return; }
+            const paso = pasoGuia;
+            const decir = () => {
+                document.removeEventListener("pointerdown", decir, true);
+                document.removeEventListener("keydown", decir, true);
+                if (pantallaActual === "screen-guia" && pasoGuia === paso) speak(texto);
+            };
+            document.addEventListener("pointerdown", decir, true);
+            document.addEventListener("keydown", decir, true);
         }
 
         function seguirGuia() {
@@ -3960,8 +3987,8 @@
             document.getElementById("estatus-leyenda").innerHTML = ESTATUS
                 .map((e) => `<li class="flex items-center gap-1">${dibujoEstatus(e)} ${nombres[e]}</li>`).join("");
             document.getElementById("estatus-explica").innerText = sinPrisaActiva()
-                ? "Juegas «Sin prisa»: no cuenta el tiempo. La tabla es árbol cuando escribes bien todas sus multiplicaciones en dos días distintos, y da frutos en tres días, si no dejas de repasarla."
-                : "La tabla es árbol cuando escribes rápido todas sus multiplicaciones en dos días distintos, y da frutos en tres días, si no dejas de repasarla. Con «Sin prisa», en la Aventura, no cuenta el tiempo.";
+                ? "Juegas «Sin prisa»: no cuenta el tiempo. La tabla es árbol cuando escribes bien todas sus multiplicaciones en dos días distintos, y da frutos cuando lo logras en tres días distintos, si no dejas de repasarla."
+                : "La tabla es árbol cuando escribes rápido todas sus multiplicaciones en dos días distintos, y da frutos cuando lo logras en tres días distintos, si no dejas de repasarla. Con «Sin prisa», en la Aventura, no cuenta el tiempo.";
         }
 
         // --- DIVIDIR Y PROBLEMAS CORTOS ---
@@ -4017,7 +4044,7 @@
             ],
             "÷": [
                 (a, b) => ({ texto: `Tienes ${a * b} semillas y las repartes en ${a} macetas, las mismas en cada una. ¿Cuántas semillas van en cada maceta?`, solucion: `Van ${b} semillas en cada maceta.` }),
-                (a, b) => ({ texto: `Recoges ${a * b} fresas y las pones en canastas de ${a}. ¿Cuántas canastas llenas?`, solucion: `Llenas ${b} canastas.` }),
+                (a, b) => ({ texto: `Recoges ${a * b} fresas y las pones en canastas de ${a}. ¿Cuántas canastas se llenan?`, solucion: `Llenas ${b} canastas.` }),
                 (a, b) => ({ texto: `Hay ${a * b} tulipanes plantados en ${a} filas iguales. ¿Cuántos tulipanes hay en cada fila?`, solucion: `Hay ${b} tulipanes en cada fila.` }),
                 (a, b) => ({ texto: `${a * b} abejas se reparten en ${a} panales, las mismas en cada uno. ¿Cuántas abejas hay en cada panal?`, solucion: `Hay ${b} abejas en cada panal.` }),
             ],
@@ -5586,19 +5613,19 @@
 
             const tableName = currentTable === "mix" ? "El Desafío del Arcoíris"
                 : currentTable === "falta" ? "Lo que te faltaba"
-                : currentTable === "div" ? "La División del Jardín"
-                : currentTable === "problemas" ? "Los Problemas del Jardín"
-                : currentTable === "logica" ? "Los Retos de Lógica"
-                : currentTable === "residuo" ? "Dividir con lo que Sobra"
-                : currentTable === "multiplos" ? "Múltiplos y Divisores"
-                : currentTable === "area" ? "Perímetro y Área"
-                : currentTable === "dinero" ? "Decimales y Dinero"
+                : currentTable === "div" ? "La división del jardín"
+                : currentTable === "problemas" ? "Los problemas del jardín"
+                : currentTable === "logica" ? "Los retos de lógica"
+                : currentTable === "residuo" ? "Dividir con lo que sobra"
+                : currentTable === "multiplos" ? "Múltiplos y divisores"
+                : currentTable === "area" ? "Perímetro y área"
+                : currentTable === "dinero" ? "Decimales y dinero"
                 : currentTable === "porcentajes" ? "Porcentajes"
-                : currentTable === "decimales" ? "Fracciones Decimales"
-                : currentTable === "tiempo" ? "Medidas de Tiempo"
-                : currentTable === "calendario" ? "El Calendario"
-                : currentTable === "fracciones" ? (claseFracciones === "mezcla" ? "Las Fracciones del Jardín" : `Fracciones: ${NOMBRE_CLASE_FRACCION[claseFracciones]}`)
-                : `La Tabla del ${currentTable}`;
+                : currentTable === "decimales" ? "Fracciones decimales"
+                : currentTable === "tiempo" ? "Medidas de tiempo"
+                : currentTable === "calendario" ? "El calendario"
+                : currentTable === "fracciones" ? (claseFracciones === "mezcla" ? "Las fracciones del jardín" : `Fracciones: ${NOMBRE_CLASE_FRACCION[claseFracciones]}`)
+                : `La tabla del ${currentTable}`;
             document.getElementById("victory-table-name").innerText = tableName;
 
             const aprendido = ["div", "residuo", "multiplos", "area", "dinero", "porcentajes", "decimales", "tiempo", "calendario", "problemas", "logica", "fracciones"].includes(currentTable)
@@ -5655,7 +5682,7 @@
                 setTimeout(() => sonar("nivel"), 700);
             }
 
-            const logro = currentTable === "falta" ? "Has repasado lo que te faltaba" : `Has completado ${tableName}`;
+            const logro = currentTable === "falta" ? "Repasaste lo que te faltaba" : `Completaste ${tableName.charAt(0).toLowerCase()}${tableName.slice(1)}`;
             if (equipo) {
                 speak(`¡Lo lograron juntos, ${nombresEquipo()}! Entre todos acertaron ${score}.`);
                 terminarEquipo();
@@ -5722,12 +5749,12 @@
             }
             if (currentTable === "div") {
                 const total = numA * numB;
-                return `Resolviste ${aciertosPorOp["÷"]} divisiones. Dividir es multiplicar al revés: como ${numA} × ${numB} = ${total}, ${total} ÷ ${numA} = ${numB}.`;
+                return `Resolviste ${aciertosPorOp["÷"] === 1 ? "1 división" : `${aciertosPorOp["÷"]} divisiones`}. Dividir es multiplicar al revés: como ${numA} × ${numB} = ${total}, ${total} ÷ ${numA} = ${numB}.`;
             }
             const m = aciertosPorOp["×"];
             const d = aciertosPorOp["÷"];
             const de = (n, que) => `${n} ${n === 1 ? "problema" : "problemas"} de ${que}`;
-            return `Resolviste ${de(m, "multiplicar")} y ${de(d, "dividir")}. Lo dificil era saber cuál tocaba, ¡y lo supiste!`;
+            return `Resolviste ${de(m, "multiplicar")} y ${de(d, "dividir")}. Lo difícil era saber cuál tocaba, ¡y lo supiste!`;
         }
 
         // --- LA AVENTURA ---
@@ -6305,7 +6332,7 @@
             const m = Math.floor(g.alcanzado / NIVELES_POR_MUNDO);
             c.font = "bold 70px 'Fredoka One', sans-serif";
             c.fillStyle = "#86198f";
-            c.fillText(playerName || "Jugador del Jardín", 540, 600);
+            c.fillText(playerName || "Jardín Mágico", 540, 600);
             c.fillStyle = "#111827";
             c.font = "bold 96px 'Fredoka One', sans-serif";
             c.fillText(`${puntajeAventura()} puntos`, 540, 730);
@@ -6322,7 +6349,7 @@
             const aviso = document.getElementById("aviso-compartir");
             const lienzo = await dibujarTarjetaPuntaje();
             const blob = await new Promise((ok) => lienzo.toBlob(ok, "image/png"));
-            if (!blob) { aviso.textContent = "No se pudo crear la imagen en este dispositivo."; return; }
+            if (!blob) { aviso.textContent = "No se pudo crear la imagen en este aparato."; return; }
             const nombre = `aventura-${(playerName || "jugador").normalize("NFD").replace(/[^\w]+/g, "-").toLowerCase()}-${hoy()}.png`;
             const archivo = typeof File === "function" ? new File([blob], nombre, { type: "image/png" }) : null;
             // En la tableta, el menú de compartir del sistema (WhatsApp, etc.);
@@ -6344,7 +6371,7 @@
             a.click();
             a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
-            aviso.textContent = `Se descargó la imagen ${nombre}. Compártela con tus amigos.`;
+            aviso.textContent = `Se descargó la imagen ${nombre}. Compártela con quien quieras.`;
         }
 
         // --- EFECTOS VISUALES: PARTÍCULAS / MAGIA DE CANVAS ---

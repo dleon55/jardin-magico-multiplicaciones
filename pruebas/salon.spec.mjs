@@ -201,7 +201,7 @@ test.describe("el aviso de privacidad", () => {
     expect(await page.evaluate(() => document.documentElement.lang)).toBe("es");
     expect([...new Set(pedidos)]).toEqual(["localhost:4173"]);
     const texto = await page.locator("main").innerText();
-    for (const frase of ["no pide cuentas", "solo en el aparato", "No se usan cookies", "Borrar este jardín", "GitHub Pages", "No llevan el nombre", "La voz que lee en alto"]) expect(texto, frase).toContain(frase);
+    for (const frase of ["no pide cuentas", "solo en el aparato", "No se usan cookies", "Borrar este jardín", "GitHub Pages", "No llevan el nombre", "La voz que lee en voz alta"]) expect(texto, frase).toContain(frase);
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
     const axe = await new AxeBuilder({ page }).analyze();
     await testInfo.attach("axe", { body: JSON.stringify(axe.violations, null, 2), contentType: "application/json" });
@@ -298,31 +298,31 @@ test.describe("la nota para la familia", () => {
       `Está aprendiendo la tabla del 4: le faltan ${faltan} multiplicaciones.`,
       "Las que más le cuestan ahora: 6 × 8.",
       `En total lleva ${flores} multiplicaciones aprendidas de 54.`,
-      "Practicó 4 días de los últimos 7.",
+      "Practicó 4 días de los últimos 14.",
     ]);
   });
 
   test("los otros casos: sin jugar, sin tabla completa, una sola tabla y todas", async ({ page }) => {
     await alMenu(page);
     const frases = () => page.evaluate(() => frasesDeNotaParaFamilia(perfilEnUso()));
-    expect(await frases()).toEqual(["Todavía no ha jugado a multiplicar.", "En total lleva 0 multiplicaciones aprendidas de 54.", "Practicó 0 días de los últimos 7."]);
+    expect(await frases()).toEqual(["Todavía no ha jugado a multiplicar.", "En total lleva 0 multiplicaciones aprendidas de 54.", "Practicó 0 días de los últimos 14."]);
     await page.evaluate(() => registrarIntento(2, 3, true, { modo: "e", ms: 2000 }));
     expect((await frases()).slice(0, 2)).toEqual(["Todavía no se sabe de memoria una tabla completa. Es normal al empezar.", "Está aprendiendo la tabla del 2: le faltan 9 multiplicaciones."]);
-    expect((await frases()).at(-1)).toBe("Practicó 1 día de los últimos 7.");
-    // Lo de hace más de una semana no cuenta en «los últimos 7», y con una sola por aprender se dice en singular.
+    expect((await frases()).at(-1)).toBe("Practicó 1 día de los últimos 14.");
+    // Lo de hace más de dos semanas no cuenta en «los últimos 14», y con una sola por aprender se dice en singular.
     await page.evaluate(() => {
       hechos = {};
-      for (let b = 1; b <= 9; b++) hechos[claveHecho(2, b)] = [{ d: fechaMenos(hoy(), 10), m: "e", ok: 1, ms: 2000 }, { d: fechaMenos(hoy(), 9), m: "e", ok: 1, ms: 2000 }];
-      hechos[claveHecho(2, 10)] = [{ d: fechaMenos(hoy(), 9), m: "e", ok: 0, ms: 2000 }];
+      for (let b = 1; b <= 9; b++) hechos[claveHecho(2, b)] = [{ d: fechaMenos(hoy(), 20), m: "e", ok: 1, ms: 2000 }, { d: fechaMenos(hoy(), 19), m: "e", ok: 1, ms: 2000 }];
+      hechos[claveHecho(2, 10)] = [{ d: fechaMenos(hoy(), 19), m: "e", ok: 0, ms: 2000 }];
       guardarHechos();
     });
     expect(await page.evaluate(() => faltanEnTabla(2))).toBe(1);
     expect((await frases())[1]).toBe("Está aprendiendo la tabla del 2: le falta 1 multiplicación.");
-    expect((await frases()).at(-1)).toBe("Practicó 0 días de los últimos 7.");
+    expect((await frases()).at(-1)).toBe("Practicó 0 días de los últimos 14.");
     await saber(page, 2);
     expect((await frases())[0]).toBe("Ya se sabe de memoria la tabla del 2.");
     for (let n = 1; n <= 9; n++) await saber(page, n);
-    expect(await frases()).toEqual(["Ya se sabe de memoria todas las tablas, del 1 al 9.", "En total lleva 54 multiplicaciones aprendidas de 54.", "Practicó 2 días de los últimos 7."]);
+    expect(await frases()).toEqual(["Ya se sabe de memoria todas las tablas, del 1 al 9.", "En total lleva 54 multiplicaciones aprendidas de 54.", "Practicó 2 días de los últimos 14."]);
   });
 
   test("se imprime desde la tarjeta, con el nombre en el título y cuatro consejos para casa", async ({ page }) => {

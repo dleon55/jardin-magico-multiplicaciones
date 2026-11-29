@@ -7,6 +7,30 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-01
+
+- **Pulido y material de promoción** (#160).
+  - **Revisión completa de los textos** (1 247 frases): 24 correcciones. Una
+    tilde, tres plurales («Le quedan 1», «1 divisiones», «Son las 1:10»),
+    «aparato» en lugar de «dispositivo» en todo el juego, las felicitaciones
+    en pretérito («Completaste…»), mayúsculas a la española en los nombres de
+    los juegos, «Sin prisa» con su nombre, y varias frases que se entendían
+    de dos maneras. La nota para la familia cuenta los mismos 14 días que el
+    informe.
+  - **Auditoría externa (Lighthouse)**: el juego, rendimiento 93 y
+    accesibilidad 100; la presentación, 100 en las cuatro. Señaló que la guía
+    intentaba hablar al cargar, antes de cualquier toque: los navegadores lo
+    bloquean, así que el saludo de Lumi no se oía. Ahora se dice al primer
+    toque o tecla.
+  - **Vista previa al compartir**: el juego y la presentación traen título,
+    descripción e imagen (1200 × 630) con direcciones completas.
+  - **Dos videos más** en `medios/`: horizontal (para proyectar) y de veinte
+    segundos (para familias). El guion de grabación queda en
+    `herramientas/grabar-video.cjs`.
+  - **Capturas** en `docs/para-escuelas.html`, en una página propia; la carta
+    cabe en una hoja. Se arma con `herramientas/para-escuelas.cjs` y las
+    imágenes con `herramientas/promocion.cjs`.
+
 ## 2026-11-30
 
 - **Página de presentación con video** (#159): `presentacion.html` dice qué es

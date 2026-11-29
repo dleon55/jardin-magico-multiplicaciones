@@ -1,5 +1,5 @@
 // Bienvenida guiada (issue #58): la primera vez, Lumi lleva al niño paso a
-// paso hasta su primera tabla. Estas pruebas parten de un dispositivo vacío
+// paso hasta su primera tabla. Estas pruebas parten de un aparato vacío
 // (las demás, de uno que ya la vio: ver playwright.config.mjs).
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -166,7 +166,7 @@ test("se puede saltar: lleva a la bienvenida de siempre y no vuelve a salir", as
   await expect(page.locator("#screen-guia")).toBeHidden();
 });
 
-test("un dispositivo con jardines de antes no ve la guía", async ({ page }) => {
+test("un aparato con jardines de antes no ve la guía", async ({ page }) => {
   await page.addInitScript(() => {
     if (!localStorage.getItem("jardin:perfiles")) {
       localStorage.setItem("jardin:perfiles", JSON.stringify([{ id: "p1", nombre: "Ana", emoji: "🦊", mundo: "bosque", iniciado: true }]));

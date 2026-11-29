@@ -42,7 +42,7 @@ async function descargarCopia(page, testInfo) {
   return ruta;
 }
 
-test("la copia guarda todos los jardines y se recupera en otro dispositivo", async ({ page, browser }, testInfo) => {
+test("la copia guarda todos los jardines y se recupera en otro aparato", async ({ page, browser }, testInfo) => {
   await dosJardines(page);
   const ruta = await descargarCopia(page, testInfo);
   await expect(page.locator("#cuidar-estado")).toContainText("Última copia descargada: 3 de noviembre.");
@@ -51,7 +51,7 @@ test("la copia guarda todos los jardines y se recupera en otro dispositivo", asy
   expect(copia.perfiles.map((p) => [p.nombre, p.mundo])).toEqual([["Ana", "flores"], ["Leo", "dinos"]]);
   expect(Object.keys(copia.datos.p1)).toEqual(expect.arrayContaining(["intentos", "estrellas", "compras"]));
 
-  // Otro dispositivo: un navegador limpio, con un jardín propio que se reemplaza.
+  // Otro aparato: un navegador limpio, con un jardín propio que se reemplaza.
   const otro = await browser.newPage();
   await otro.clock.setFixedTime(new Date("2026-11-03T12:00:00"));
   await otro.goto("./");
@@ -59,7 +59,7 @@ test("la copia guarda todos los jardines y se recupera en otro dispositivo", asy
   await otro.click("#screen-selector >> text=Para las personas adultas");
   await otro.setInputFiles("#archivo-copia", ruta);
   await expect(otro.locator("#confirmar-copia-texto")).toHaveText(
-    "La copia del 3 de noviembre tiene 2 jardines: Ana, Leo. Reemplaza todos los jardines de este dispositivo. No se puede deshacer.");
+    "La copia del 3 de noviembre tiene 2 jardines: Ana, Leo. Reemplaza todos los jardines de este aparato. No se puede deshacer.");
   await otro.click("#btn-copia-si");
   await expect(otro.locator("#aviso-copia")).toHaveText("Copia recuperada.");
   await expect(otro.locator(".tarjeta-adulto")).toHaveCount(2);
@@ -131,7 +131,7 @@ test("en iPad o iPhone sin instalar, avisa cómo instalarlo; si no, no", async (
 });
 
 test("en un navegador de escritorio no sale el aviso de iPad", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "escritorio", "el proyecto tableta emula otro dispositivo");
+  test.skip(testInfo.project.name !== "escritorio", "el proyecto tableta emula otro aparato");
   await page.goto("./");
   await page.click("#screen-welcome >> text=Para las personas adultas");
   await expect(page.locator("#cuidar-ios")).toBeHidden();
@@ -151,7 +151,7 @@ test.describe("lo que encontró la revisión", () => {
     }));
     await page.setInputFiles("#archivo-copia", ruta);
     await expect(page.locator("#confirmar-copia-texto")).toHaveText(
-      "La copia tiene 1 jardín: Leo. Reemplaza todos los jardines de este dispositivo. No se puede deshacer.");
+      "La copia tiene 1 jardín: Leo. Reemplaza todos los jardines de este aparato. No se puede deshacer.");
     await page.click("#btn-copia-si");
     await expect(page.locator("#aviso-copia")).toHaveText("Copia recuperada.");
     // El «ok» de texto no cuenta como acierto, la fecha mala queda vacía y el tiempo malo, sin medir.
@@ -173,7 +173,7 @@ test.describe("lo que encontró la revisión", () => {
       .toBe("La copia no tiene ningún jardín.");
   });
 
-  test("si el dispositivo no deja guardar a medias, no se cambia nada", async ({ page }, testInfo) => {
+  test("si el aparato no deja guardar a medias, no se cambia nada", async ({ page }, testInfo) => {
     await dosJardines(page);
     const ruta = await descargarCopia(page, testInfo);
     await page.evaluate(() => registrarIntento(9, 9, true));   // lo de ahora, que no debe perderse
@@ -190,7 +190,7 @@ test.describe("lo que encontró la revisión", () => {
     await page.setInputFiles("#archivo-copia", ruta);
     await page.click("#btn-copia-si");
     await expect(page.locator("#aviso-copia")).toHaveText(
-      "No se pudo recuperar la copia: este dispositivo no dejó guardarla (¿sin espacio?). No se cambió nada.");
+      "No se pudo recuperar la copia: este aparato no dejó guardarla (¿sin espacio?). No se cambió nada.");
     await page.evaluate(() => window.__restaurar());
     await page.reload();
     await page.click(".btn-perfil:has-text('Leo')");

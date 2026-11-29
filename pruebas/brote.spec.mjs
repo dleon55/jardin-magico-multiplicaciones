@@ -185,7 +185,7 @@ test.describe("sin voz", () => {
   test("si se sabe tarde que no hay voz, la flecha sale sin esperar a volver al inicio", async ({ page }) => {
     await entrarConVoces(page, "brote", [{ lang: "es-MX" }]);
     await expect(senal(page)).toBeHidden();
-    await page.evaluate(() => marcarSinVoz("Este dispositivo no tiene voces para leer en voz alta."));
+    await page.evaluate(() => marcarSinVoz("Este aparato no tiene voces para leer en voz alta."));
     await expect(senal(page)).toBeVisible();
     // Fuera del inicio no se repinta nada (no hay error ni cambio de pantalla).
     await page.evaluate(() => { mostrarJardin(); hayVozEspanol = true; marcarSinVoz("Sin voz."); });
