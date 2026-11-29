@@ -7,6 +7,15 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-11-30
+
+- **El código de la clase** (#157, Hito 9.1): la tabla de la clase y la sesión
+  con tiempo se ponían aparato por aparato. Ahora, en «En clase», «Mostrar el
+  código de la clase» dibuja un código QR para proyectar; cada aparato que lo
+  abre con la cámara queda con esa tabla y empieza a contar ese tiempo, y lo
+  confirma con un aviso. Un código «sin tabla ni límite» lo quita en todos.
+  El botón del tiempo elegido queda marcado.
+
 ## 2026-11-29
 
 - **Mi grupo** (#156, Hito 8.7): ver a todo el grupo en el aparato de la

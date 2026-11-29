@@ -36,6 +36,7 @@ function abrirQRDeAvance(id = perfilActual) {
     document.getElementById("qr-titulo").textContent = `El avance de ${nombreDe(perfil)}`;
     document.getElementById("qr-detalle").textContent = "Tu docente apunta su cámara a este código y te suma a su grupo. Lleva tu nombre y un resumen de cómo vas; pasa de un aparato a otro, sin internet de por medio.";
     document.getElementById("qr-codigo").textContent = avanceALaVista(codigo);
+    document.getElementById("qr-escribe").classList.remove("hidden");
     qrVuelveA = document.activeElement;
     document.getElementById("qr-fondo").classList.remove("hidden");
     qrAbierto = true;
@@ -169,4 +170,37 @@ function recibirAvancePendiente() {
     mostrarAdultos();
     pintarGrupo(que ? AVISOS_GRUPO[que](nombre) : "");
     document.getElementById("grupo-adultos").scrollIntoView({ block: "start" });
+}
+
+// --- El código de la clase (js/grupo.js) ---
+
+// La clase que llegó en el enlace (#clase=…), hasta que se aplica.
+let clasePendiente = null;
+
+/** El QR de la clase, en grande, para proyectarlo: lleva la tabla elegida y los minutos de la última sesión puesta. */
+function abrirQRDeClase() {
+    const [tabla, minutos] = [ajustes.tablaClase, ajustes.sesionMin];
+    const dibujo = document.getElementById("qr-dibujo");
+    dibujo.innerHTML = svgQR(enlaceDeClase(tabla, minutos));
+    dibujo.setAttribute("aria-label", `Código QR de la clase: ${textoDeClase(tabla, minutos)}`);
+    document.getElementById("qr-titulo").textContent = "El código de la clase";
+    document.getElementById("qr-detalle").textContent = `Cada quien apunta la cámara de su aparato a este código y queda con ${textoDeClase(tabla, minutos)}. El tiempo empieza a contar en cada aparato al abrirlo.`;
+    document.getElementById("qr-escribe").classList.add("hidden");
+    qrVuelveA = document.getElementById("btn-codigo-clase");
+    document.getElementById("qr-fondo").classList.remove("hidden");
+    qrAbierto = true;
+    document.getElementById("qr-titulo").focus({ preventScroll: true });
+}
+
+/** La clase que llegó en el enlace: se pone la tabla, empieza el tiempo y se avisa. */
+function recibirClasePendiente() {
+    if (!clasePendiente) return;
+    const { tabla, minutos } = clasePendiente;
+    clasePendiente = null;
+    elegirTablaDeClase(tabla);
+    empezarSesion(minutos);
+    const aviso = document.getElementById("aviso-clase");
+    aviso.textContent = `Clase lista en este aparato: ${textoDeClase(tabla, minutos)}.`;
+    aviso.classList.remove("hidden");
+    if (pantallaActual === "screen-selector") mostrarPantalla("screen-selector");
 }

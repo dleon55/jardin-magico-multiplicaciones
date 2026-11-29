@@ -214,6 +214,8 @@
              mundo y el personaje (uno por pantalla), le enseña a responder con
              una pregunta fácil y lo lleva a su primera tabla. Se puede saltar,
              y no vuelve a salir en este dispositivo. -->
+        <!-- Al abrir el código de la clase (Hito 9.1): confirma lo que quedó puesto. -->
+        <p id="aviso-clase" role="status" aria-live="polite" class="hidden max-w-md mx-auto mb-3 text-center font-bold text-green-900 bg-green-50 border-2 border-green-300 rounded-2xl px-3 py-2"></p>
         <div id="screen-guia" class="hidden text-center space-y-4 py-2">
             <div class="flex justify-between items-center gap-2">
                 <p id="guia-paso" class="text-sm font-bold text-gray-700"></p>
@@ -1088,7 +1090,7 @@
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Cómo se usa con un grupo?</summary>
-                    <p>En «Retos con código» se juega un reto y, al terminar, «Mostrar código QR» lo pone en grande para proyectarlo; «Imprimir la hoja» lo lleva al papel. Todo el grupo responde las mismas diez preguntas. El código no dice quién lo creó. Para ver cómo va cada quien, más abajo está «Mi grupo»: cada estudiante muestra su avance en un código QR y se suma a tu lista.</p>
+                    <p>En «Retos con código» se juega un reto y, al terminar, «Mostrar código QR» lo pone en grande para proyectarlo; «Imprimir la hoja» lo lleva al papel. Todo el grupo responde las mismas diez preguntas. El código no dice quién lo creó. Para poner la misma tabla y el mismo tiempo en todos los aparatos, en «En clase» está «Mostrar el código de la clase». Para ver cómo va cada quien, más abajo está «Mi grupo»: cada estudiante muestra su avance en un código QR y se suma a tu lista.</p>
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Varias personas en un mismo aparato?</summary>
@@ -1111,6 +1113,9 @@
                 <p id="sesion-detalle" class="text-sm text-gray-800">Sesión con tiempo: al cumplirse, el juego deja terminar la partida en curso y después se despide con un resumen.</p>
                 <div id="sesion-minutos" role="group" aria-labelledby="sesion-detalle" class="flex flex-wrap gap-2"><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="0" aria-pressed="false" onclick="empezarSesion(0)">Sin límite</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="10" aria-pressed="false" onclick="empezarSesion(10)">10 min</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="15" aria-pressed="false" onclick="empezarSesion(15)">15 min</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="20" aria-pressed="false" onclick="empezarSesion(20)">20 min</button></div>
                 <p id="sesion-estado" role="status" aria-live="polite" class="min-h-5 text-sm font-bold text-green-800"></p>
+                <!-- El código de la clase (Hito 9.1): para no poner la tabla y el tiempo aparato por aparato. -->
+                <p id="codigo-clase-detalle" class="text-sm text-gray-800">Con varios aparatos: elige aquí la tabla y el tiempo, y muestra el código. Cada estudiante lo abre con la cámara y su aparato queda igual.</p>
+                <button type="button" id="btn-codigo-clase" onclick="abrirQRDeClase()" aria-describedby="codigo-clase-detalle" class="w-full min-h-11 bg-white hover:bg-green-50 border-2 border-green-300 text-green-900 font-bold px-3 py-2 rounded-xl">Mostrar el código de la clase</button>
             </section>
 
             <!-- Mi grupo (Hito 8.7): los avances que cada quien mostró, juntos en este aparato. -->
@@ -1439,7 +1444,7 @@
                 </div>
                 <p id="qr-detalle" class="text-gray-800 font-bold"></p>
                 <div id="qr-dibujo" class="qr-dibujo mx-auto" role="img"></div>
-                <p class="text-gray-800 font-bold">o escribe el código: <span id="qr-codigo" class="reto-codigo text-2xl text-indigo-900"></span></p>
+                <p id="qr-escribe" class="text-gray-800 font-bold">o escribe el código: <span id="qr-codigo" class="reto-codigo text-2xl text-indigo-900"></span></p>
             </div>
         </div>
 
@@ -1675,7 +1680,7 @@
         // al sistema operativo (y a sus cambios); true o false, lo que se eligió
         // aquí. Si se guardara el valor derivado del sistema, cambiar la voz
         // congelaría "calma" para siempre.
-        const ajustes = { voz: true, efectos: true, musica: true, volumenMusica: 5, velocidad: "normal", calma: null, lista: false, candado: true, tablaClase: 0, sesionFin: 0, grande: false, contraste: false };
+        const ajustes = { voz: true, efectos: true, musica: true, volumenMusica: 5, velocidad: "normal", calma: null, lista: false, candado: true, tablaClase: 0, sesionFin: 0, sesionMin: 0, grande: false, contraste: false };
         // Los juegos de un lugar del mundo vivo, si están abiertos (ver «EL MUNDO VIVO»).
         let lugarAbierto = null;
         let qrAbierto = false;   // el QR de un reto, en grande
@@ -1711,6 +1716,7 @@
             // Una sesión guardada solo vale si aún corre o acaba de terminar: ni a futuro lejano ni de otro día.
             const fin = Number(ajustes.sesionFin);
             ajustes.sesionFin = Number.isFinite(fin) && fin > Date.now() - SESION_GRACIA_MS && fin <= Date.now() + SESION_MAXIMA_MS ? fin : 0;
+            ajustes.sesionMin = ajustes.sesionFin && SESIONES_MIN.includes(ajustes.sesionMin) ? ajustes.sesionMin : 0;
         }
 
         // --- EN CLASE (Hito 8): la tabla que toca y la sesión con tiempo ---
@@ -1740,6 +1746,7 @@
         /** Empieza a contar `minutos`; con 0, quita el límite. */
         function empezarSesion(minutos) {
             ajustes.sesionFin = SESIONES_MIN.includes(minutos) ? Date.now() + minutos * 60000 : 0;
+            ajustes.sesionMin = ajustes.sesionFin ? minutos : 0;
             almacen.guardar("ajustes", JSON.stringify(ajustes));
             vigilarSesion();
             pintarClase();
@@ -1781,7 +1788,7 @@
             });
             const queda = ajustes.sesionFin > 0 ? Math.max(0, Math.ceil((ajustes.sesionFin - Date.now()) / 60000)) : 0;
             document.querySelectorAll(".btn-sesion").forEach((b) => {
-                const activo = Number(b.dataset.minutos) === 0 && ajustes.sesionFin === 0;
+                const activo = Number(b.dataset.minutos) === ajustes.sesionMin;
                 b.setAttribute("aria-pressed", String(activo));
                 b.classList.toggle("bg-green-50", activo);
                 b.classList.toggle("border-green-600", activo);
@@ -1989,6 +1996,12 @@
                     avancePendiente = leerEnlaceDeAvance(location.hash);
                     history.replaceState(null, "", location.pathname);
                     setTimeout(recibirAvancePendiente, 0);
+                }
+                // El código de la clase (#clase=TABLA.MINUTOS): deja este aparato con esa tabla y ese tiempo.
+                if (location.hash.startsWith("#clase=")) {
+                    clasePendiente = leerEnlaceDeClase(location.hash);
+                    history.replaceState(null, "", location.pathname);
+                    setTimeout(recibirClasePendiente, 0);
                 }
             } catch (e) { /* sin dirección que leer */ }
             cargarAjustes();
@@ -3029,6 +3042,8 @@
             }
             if (id !== "screen-aventura-juego") detenerAventura();   // el nivel no sigue de fondo
             pantallaActual = id;
+            // El aviso de «clase lista» se ve al llegar; al ponerse a jugar ya no hace falta.
+            if (!["screen-welcome", "screen-guia", "screen-selector"].includes(id)) document.getElementById("aviso-clase").classList.add("hidden");
             // Con el tiempo de la sesión cumplido, la despedida sale al volver al inicio.
             if (id === "screen-selector" && sesionVencida()) setTimeout(despedirSiToca, 0);
             if (id === "screen-welcome") despertarLumi();

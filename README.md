@@ -53,7 +53,9 @@ cuál es la buena, y Lumi lo entiende con la explicación de ese error.
 - **En clase** (en «Para las personas adultas»): **la tabla de la clase**, por
   la que empiezan «Seguir» y la Expedición en todos los jardines del aparato,
   y la **sesión con tiempo** (10, 15 o 20 minutos), que deja terminar la
-  partida en curso y se despide con un resumen.
+  partida en curso y se despide con un resumen. Con varios aparatos,
+  **«Mostrar el código de la clase»** dibuja un QR que pone lo mismo en cada
+  aparato que lo abre.
 - De cada jardín se imprimen también una **hoja de práctica** (veinte
   multiplicaciones elegidas según lo jugado, con respuestas al pie) y una
   **nota para la familia** en lenguaje llano.

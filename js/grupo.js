@@ -97,3 +97,33 @@ function leerEnlaceDeAvance(hash) {
         return avance && nombre ? { codigo: codigoDeAvance(avance), nombre, avance } : null;
     } catch (e) { return null; }
 }
+
+// EL CÓDIGO DE LA CLASE (Hito 9.1). La tabla de la clase y la sesión con tiempo
+// se ponían aparato por aparato; con 25 tabletas nadie lo haría. La docente
+// proyecta un código QR con «#clase=TABLA.MINUTOS» y cada aparato que lo abre
+// queda con esa tabla y ese tiempo.
+const CLASE_TABLAS = [0, 2, 3, 4, 5, 6, 7, 8, 9];   // 0: sin tabla fija
+const CLASE_MINUTOS = [0, 10, 15, 20];              // 0: sin límite
+
+function enlaceDeClase(tabla, minutos, base = location.href) {
+    const url = new URL(base);
+    url.search = "";
+    url.hash = `clase=${CLASE_TABLAS.includes(tabla) ? tabla : 0}.${CLASE_MINUTOS.includes(minutos) ? minutos : 0}`;
+    return url.href;
+}
+
+/** Lo que trae un enlace de clase en su «#…»: { tabla, minutos }, o null. */
+function leerEnlaceDeClase(hash) {
+    const m = /^#?clase=(\d{1,2})\.(\d{1,2})$/.exec(String(hash ?? ""));
+    if (!m) return null;
+    const [tabla, minutos] = [Number(m[1]), Number(m[2])];
+    return CLASE_TABLAS.includes(tabla) && CLASE_MINUTOS.includes(minutos) ? { tabla, minutos } : null;
+}
+
+/** «la tabla del 6 y 15 minutos», «la tabla del 6, sin límite de tiempo»… */
+function textoDeClase(tabla, minutos) {
+    if (tabla && minutos) return `la tabla del ${tabla} y ${minutos} minutos`;
+    if (tabla) return `la tabla del ${tabla}, sin límite de tiempo`;
+    if (minutos) return `sin tabla fija y ${minutos} minutos`;
+    return "sin tabla fija ni límite de tiempo";
+}
