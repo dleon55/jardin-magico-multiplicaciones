@@ -18,6 +18,8 @@
 
 /** 2, 5 → «2:05». */
 const escribirHora = (h, m) => `${h}:${String(m).padStart(2, "0")}`;
+// «la 1:10», «las 3:10»: la una va en singular.
+const lasHora = (h, m) => `${h === 1 ? "la" : "las"} ${escribirHora(h, m)}`;
 /** Del 1 al 12, dando la vuelta: 13 → 1, 0 → 12. */
 const horaDelReloj = (h) => ((h - 1 + 12) % 12) + 1;
 /** «las 3 y cuarto», «la 1 en punto», «las 4 y 50»: como se dice. */
@@ -142,7 +144,7 @@ function armarTiempo(reto) {
             descripcion: manecillasEnPalabras(h, m),
             dibujo: relojSVG(h, m, { tam: 104 }),
             pista: "La manecilla corta marca la hora. La larga, los minutos: cuenta de 5 en 5 desde el 12 hasta donde apunta.",
-            explicacion: `El reloj marca las ${escribirHora(h, m)}: la corta ${m === 0 ? "está en el" : "pasó el"} ${h}, y la larga marca ${m} minutos.`,
+            explicacion: `El reloj marca ${lasHora(h, m)}: la corta ${m === 0 ? "está en el" : "pasó el"} ${h}, y la larga marca ${m} minutos.`,
             voz: "¿Qué hora marca el reloj?" };
     } else if (clase === "sumar") {
         const { h, m, d } = reto;
@@ -156,10 +158,10 @@ function armarTiempo(reto) {
         conHora(h + 1, (e + 10) % 60, camino, r);
         conHora(h + 2, e, `Es una hora de más. ${camino}`, r);
         p = { respuesta: r, opcionBuena: buena,
-            texto: `Son las ${escribirHora(h, m)}. ¿Qué hora será en ${d} minutos?`,
+            texto: `${h === 1 ? "Es" : "Son"} ${lasHora(h, m)}. ¿Qué hora será en ${d} minutos?`,
             pista: `Primero llega a la hora en punto: de ${escribirHora(h, m)} a ${escribirHora(h + 1, 0)} son ${60 - m} minutos. Luego suma lo que falta.`,
             explicacion: `En ${d} minutos serán las ${buena.etiqueta}. ${camino}`,
-            voz: `Son ${horaEnVoz(h, m)}. ¿Qué hora será en ${d} minutos?` };
+            voz: `${h === 1 ? "Es" : "Son"} ${horaEnVoz(h, m)}. ¿Qué hora será en ${d} minutos?` };
     } else if (clase === "duracion") {
         const { h, m, d } = reto;
         const e = m + d - 60;
@@ -171,7 +173,7 @@ function armarTiempo(reto) {
         conMinutos(60 - d, `Restaste solo los minutos, ${Math.max(m, e)} − ${Math.min(m, e)}. ${camino}`, d);
         conMinutos(d + 60, `Es una hora de más. ${camino}`, d);
         p = { respuesta: d, opcionBuena: buena,
-            texto: `Sale a las ${escribirHora(h, m)} y llega a las ${escribirHora(h + 1, e)}. ¿Cuántos minutos tardó?`,
+            texto: `Sale a ${lasHora(h, m)} y llega a las ${escribirHora(h + 1, e)}. ¿Cuántos minutos tardó?`,
             pista: `Ve por partes: primero hasta las ${escribirHora(h + 1, 0)}, y luego hasta las ${escribirHora(h + 1, e)}.`,
             explicacion: `Tardó ${d} minutos. ${camino}`,
             voz: `Sale a ${horaEnVoz(h, m)} y llega a ${horaEnVoz(h + 1, e)}. ¿Cuántos minutos tardó?` };

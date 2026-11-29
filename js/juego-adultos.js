@@ -13,7 +13,7 @@
 //   - se pide al navegador que lo conserve (storage.persist);
 //   - en iPad o iPhone sin instalar, se avisa cómo instalarlo;
 //   - la copia de seguridad es un archivo que guarda el adulto: sin
-//     servidor ni cuentas, y se recupera aquí o en otro dispositivo.
+//     servidor ni cuentas, y se recupera aquí o en otro aparato.
 const APP_COPIA = "jardin-magico-multiplicaciones";
 const VERSION_COPIA = 1;
 let conservado = null;   // true, false o null si el navegador no lo dice
@@ -44,11 +44,11 @@ function pintarCuidar() {
         : conservado === false ? " Este navegador podría borrar los datos si le falta espacio: conviene guardar una copia de vez en cuando."
         : "";
     document.getElementById("cuidar-estado").textContent =
-        // «Todo se guarda solo en este dispositivo» ya lo dice el pie de la pantalla.
+        // «Todo se guarda solo en este aparato» ya lo dice el pie de la pantalla.
         `${textoUltima}${textoConserva}`;
 }
 
-/** Todo lo de los jardines (no los ajustes del dispositivo), como objeto. */
+/** Todo lo de los jardines (no los ajustes del aparato), como objeto. */
 function armarCopia() {
     const datos = {};
     for (const p of perfiles) {
@@ -131,7 +131,7 @@ function mostrarCopia(texto) {
     document.getElementById("confirmar-copia-texto").textContent =
         `La copia${deCuando} tiene ${nombres.length === 1 ? "1 jardín" : `${nombres.length} jardines`}` +
         (nombres.length ? `: ${nombres.join(", ")}` : "") +
-        ". Reemplaza todos los jardines de este dispositivo. No se puede deshacer.";
+        ". Reemplaza todos los jardines de este aparato. No se puede deshacer.";
     document.getElementById("confirmar-copia").classList.remove("hidden");
     document.getElementById("btn-copia-no").focus();
 }
@@ -167,7 +167,7 @@ function aplicarCopia() {
         copiaPendiente = null;
         document.getElementById("confirmar-copia").classList.add("hidden");
         document.getElementById("aviso-copia").textContent =
-            "No se pudo recuperar la copia: este dispositivo no dejó guardarla (¿sin espacio?). No se cambió nada.";
+            "No se pudo recuperar la copia: este aparato no dejó guardarla (¿sin espacio?). No se cambió nada.";
         return;
     }
     perfiles = lista;
@@ -295,7 +295,7 @@ function pintarAdultos() {
     if (iniciados.length === 0) {
         const p = document.createElement("p");
         p.className = "text-center text-gray-700";
-        p.textContent = "Todavía nadie ha jugado en este dispositivo.";
+        p.textContent = "Todavía nadie ha jugado en este aparato.";
         contenedor.replaceChildren(p);
         return;
     }
@@ -380,7 +380,7 @@ function pintarAdultos() {
             const m = Math.floor(av.alcanzado / NIVELES_POR_MUNDO);
             piezas.push(parrafo("adulto-aventura text-gray-800",
                 `La Aventura: ${puntajeAventura(av)} puntos, ${estrellasAventura(av)} estrellas; va en el mundo ${m + 1} (${AVENTURA_MUNDOS[m].retos.toLowerCase()}).` +
-                (av.sinPrisa ? " Juega «sin prisa»: los enemigos lo esperan." : "")));
+                (av.sinPrisa ? " Juega con «Sin prisa»: los enemigos esperan su respuesta." : "")));
         }
         const actividad = lineasDeActividad(perfil.id);
         if (actividad.length) {
@@ -394,7 +394,7 @@ function pintarAdultos() {
             const lista = cifrasLetra.map((c) => `el ${c}`);
             const caja = document.createElement("div");
             caja.className = "adulto-letra text-gray-800 space-y-1";
-            caja.appendChild(parrafo("", `Escribir con el dedo: aprendió cómo escribe ${lista.length === 1 ? lista[0] : `${lista.slice(0, -1).join(", ")} y ${lista.at(-1)}`}. Si lo enseñó mal jugando y ahora lee cosas raras, se puede olvidar.`));
+            caja.appendChild(parrafo("", `Escribir con el dedo: el juego aprendió cómo escribe ${lista.length === 1 ? lista[0] : `${lista.slice(0, -1).join(", ")} y ${lista.at(-1)}`}. Si se le enseñó mal y ahora el juego lee cosas raras, se puede borrar lo aprendido.`));
             const olvidar = document.createElement("button");
             olvidar.type = "button";
             olvidar.className = "btn-olvidar-letra enlace-tactil text-sm font-bold text-indigo-800 underline";

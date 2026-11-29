@@ -406,7 +406,7 @@ test("la vista para adultos dice qué cifras aprendió de cada quien, y se puede
     registrarIntento(2, 3, true);   // para que el jardín cuente como empezado
   });
   await page.click("#screen-selector >> text=Para las personas adultas");
-  await expect(page.locator(".adulto-letra")).toContainText("Escribir con el dedo: aprendió cómo escribe el 4 y el 7.");
+  await expect(page.locator(".adulto-letra")).toContainText("Escribir con el dedo: el juego aprendió cómo escribe el 4 y el 7.");
   await page.click(".btn-olvidar-letra");
   await expect(page.locator(".adulto-letra")).toHaveCount(0);
   expect(await page.evaluate(() => [letra.muestras, JSON.parse(almacen.leer("letra")).muestras])).toEqual([{}, {}]);

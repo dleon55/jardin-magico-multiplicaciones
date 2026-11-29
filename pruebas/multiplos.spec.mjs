@@ -168,7 +168,7 @@ test("diez aciertos: la victoria deja la idea clave", async ({ page }) => {
   await page.click("#btn-multiplos");
   for (let i = 0; i < 10; i++) await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   await page.evaluate(() => endGameSuccess());
-  await expect(page.locator("#victory-table-name")).toHaveText("Múltiplos y Divisores");
+  await expect(page.locator("#victory-table-name")).toHaveText("Múltiplos y divisores");
   await expect(page.locator("#victoria-aprendido")).toContainText("Resolviste 10 preguntas de múltiplos y divisores.");
 });
 

@@ -213,7 +213,7 @@ test("diez aciertos: la victoria lo dice con la idea que hay que llevarse", asyn
     await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   }
   await page.evaluate(() => endGameSuccess());
-  await expect(page.locator("#victory-table-name")).toHaveText("Fracciones Decimales");
+  await expect(page.locator("#victory-table-name")).toHaveText("Fracciones decimales");
   await expect(page.locator("#victoria-aprendido")).toHaveText("Resolviste 10 preguntas de fracciones decimales. 3/10 es 0.3 y 25/100 es 0.25: los décimos van en la primera cifra después del punto, y los centésimos en las dos primeras.");
 });
 

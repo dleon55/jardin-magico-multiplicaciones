@@ -1,4 +1,4 @@
-// Varios niños en el mismo dispositivo: cada quien con su jardín, cambiar de
+// Varios niños en el mismo aparato: cada quien con su jardín, cambiar de
 // jugador no borra nada, y una vista para las personas adultas.
 import { test, expect } from "@playwright/test";
 import { ponerIntentos, rapida, fallo, elegida } from "./ayudas.mjs";
@@ -126,7 +126,7 @@ test.describe("para las personas adultas", () => {
   test("Volver regresa a donde estaba, también con Esc", async ({ page }, testInfo) => {
     await page.goto("./");
     await page.click("#screen-welcome >> text=Para las personas adultas");
-    await expect(page.locator("#adultos-perfiles")).toHaveText("Todavía nadie ha jugado en este dispositivo.");
+    await expect(page.locator("#adultos-perfiles")).toHaveText("Todavía nadie ha jugado en este aparato.");
     await page.click("text=Volver");
     await expect(page.locator("#screen-welcome")).toBeVisible();
     if (testInfo.project.name === "escritorio") {
@@ -182,7 +182,7 @@ test("lo de antes de los perfiles pasa al primero, sin perder nada", async ({ pa
   await page.goto("./");
   const guardado = await page.evaluate(() => ({ ...localStorage }));
   expect(Object.keys(guardado).filter((k) => /^jardin:(nombre|estrellas|intentos|compras)$/.test(k))).toEqual([]);
-  expect(guardado["jardin:ajustes"]).toBeDefined();   // los ajustes son del dispositivo
+  expect(guardado["jardin:ajustes"]).toBeDefined();   // los ajustes son del aparato
   await page.click(".btn-perfil:has-text('Ana')");
   expect(await page.evaluate(() => [globalStars, compras, estadoHecho(3, 3)])).toEqual([25, ["mariposa"], "casi"]);
 });

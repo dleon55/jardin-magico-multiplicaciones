@@ -1,5 +1,5 @@
 // Héroes y enemigos de la Aventura en SVG propio (issues #53 y #54): se ven
-// igual en cualquier dispositivo, cambian de pose y siguen la guía de estilo.
+// igual en cualquier aparato, cambian de pose y siguen la guía de estilo.
 import { test, expect } from "@playwright/test";
 
 const EMOJI = /\p{Extended_Pictographic}/u;

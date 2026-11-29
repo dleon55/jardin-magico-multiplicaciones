@@ -172,7 +172,7 @@ test("diez aciertos: la victoria dice cuántos retos se resolvieron y cuenta par
     await page.locator("#btn-siguiente:not([disabled])").click();
   }
   await expect(page.locator("#screen-victory")).toBeVisible();
-  await expect(page.locator("#victory-table-name")).toHaveText("Los Retos de Lógica");
+  await expect(page.locator("#victory-table-name")).toHaveText("Los retos de lógica");
   await expect(page.locator("#victoria-aprendido")).toHaveText(
     "Resolviste 10 retos de lógica. Pensar con las tablas, y no solo recordarlas, es saberlas de verdad.");
 });

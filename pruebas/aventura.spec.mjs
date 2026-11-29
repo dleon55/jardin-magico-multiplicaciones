@@ -297,7 +297,7 @@ test("la vista para adultos dice si juega sin prisa", async ({ page }) => {
   await page.click("#arena-fin >> text=Mapa");
   await page.click("#screen-aventura button:has-text('Menú')");
   await page.click("#screen-selector >> text=Para las personas adultas");
-  await expect(page.locator(".adulto-aventura")).toContainText("Juega «sin prisa»: los enemigos lo esperan.");
+  await expect(page.locator(".adulto-aventura")).toContainText("Juega con «Sin prisa»: los enemigos esperan su respuesta.");
 });
 
 test("sin prisa: dos del mismo lado hacen fila, y el de detrás avanza al vencer al primero", async ({ page }) => {

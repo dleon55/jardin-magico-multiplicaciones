@@ -71,8 +71,8 @@ test("vista para adultos: un tema por tarjeta, con una pastilla por clase, y los
     return [...new Set(tops)].map((t) => tops.filter((x) => x === t).length);
   });
   expect(filas).toEqual([7, 7]);
-  // «Todo se guarda solo en este dispositivo» una sola vez en la pantalla.
-  const veces = await page.locator("#screen-adultos").evaluate((s) => (s.innerText.match(/Todo se guarda solo en este dispositivo/g) || []).length);
+  // «Todo se guarda solo en este aparato» una sola vez en la pantalla.
+  const veces = await page.locator("#screen-adultos").evaluate((s) => (s.innerText.match(/Todo se guarda solo en este aparato/g) || []).length);
   expect(veces).toBe(1);
 });
 

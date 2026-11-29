@@ -112,7 +112,7 @@ test.describe("tablas del 1 al 9", () => {
       await siguiente(page);
     }
     expect([...vistas].sort((x, y) => x - y)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-    await expect(page.locator("#victory-table-name")).toHaveText("La Tabla del 9");
+    await expect(page.locator("#victory-table-name")).toHaveText("La tabla del 9");
   });
 
   test("con teclado, del 1 al 9 abren su tabla y el 0 ya no abre nada", async ({ page }, testInfo) => {
@@ -376,7 +376,7 @@ test.describe("la victoria dice lo aprendido", () => {
     for (let i = 0; i < 10; i++) { await responder(page, true); await siguiente(page); }
     await expect(page.locator("#victoria-aprendido")).toHaveText(/^¡Florecieron 7 × [89] y 7 × [89]! Ya te las sabes de memoria\.$/);
     const dicho = (await page.evaluate(() => window.__dicho)).at(-1).texto;
-    expect(dicho).toMatch(/Has repasado lo que te faltaba\. ¡Florecieron 7 por [89] y 7 por [89]!/);
+    expect(dicho).toMatch(/Repasaste lo que te faltaba\. ¡Florecieron 7 por [89] y 7 por [89]!/);
   });
 
   test("desde la victoria se llega al mapa", async ({ page }) => {

@@ -61,14 +61,14 @@ function armarHojaDePractica(perfil) {
     respuestas.append(el("h2", "Respuestas, para quien acompaña"),
         el("p", preguntas.map(({ a, b }, i) => `${i + 1}) ${a * b}`).join("   ")));
     return [cabecera, papel, respuestas,
-        el("footer", "Hecha con lo que el juego tiene guardado en este dispositivo. Para practicar en pantalla lo mismo: «Practicar lo que me falta».")];
+        el("footer", "Hecha con lo que el juego tiene guardado en este aparato. Para practicar en pantalla lo mismo: «Practicar lo que me falta».")];
 }
 
 /** Lo que dice la nota, en frases: sirve igual para imprimir que para probar. */
 function frasesDeNotaParaFamilia(perfil) {
     const h = intentosDePerfil(perfil.id);
     const dias = diasDePractica(h, otrosDePerfil(perfil.id), diasDeActividad(perfil.id));
-    const semana = Array.from({ length: 7 }, (_, i) => fechaMenos(hoy(), i)).filter((d) => dias.has(d)).length;
+    const practicados = Array.from({ length: DIAS_VISTOS }, (_, i) => fechaMenos(hoy(), i)).filter((d) => dias.has(d)).length;   // como el informe
     return conIntentos(h, () => {
         const sabidas = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((n) => tablaSabida(n));
         const enCurso = ORDEN_TABLAS.find((n) => tablaYaJugada(n) && faltanEnTabla(n) > 0);
@@ -83,7 +83,7 @@ function frasesDeNotaParaFamilia(perfil) {
             enCurso ? `Está aprendiendo la tabla del ${enCurso}: le ${faltanEnTabla(enCurso) === 1 ? "falta 1 multiplicación" : `faltan ${faltanEnTabla(enCurso)} multiplicaciones`}.` : "",
             cuesta.length ? `Las que más le cuestan ahora: ${cuesta.join(", ")}.` : "",
             `En total lleva ${flores === 1 ? "1 multiplicación aprendida" : `${flores} multiplicaciones aprendidas`} de ${plantas().length}.`,
-            `Practicó ${semana === 1 ? "1 día" : `${semana} días`} de los últimos 7.`,
+            `Practicó ${practicados === 1 ? "1 día" : `${practicados} días`} de los últimos ${DIAS_VISTOS}.`,
         ].filter(Boolean);
     });
 }
@@ -106,7 +106,7 @@ function armarNotaParaFamilia(perfil) {
     ]) lista.append(el("li", consejo));
     ayuda.append(el("h2", "Cómo ayudar en casa"), lista);
     return [cabecera, como, ayuda,
-        el("footer", "«Aprendida» quiere decir escrita bien y rápido en dos días distintos. Esta nota se arma con lo que el juego tiene guardado en este dispositivo; no se envía a ningún lado.")];
+        el("footer", "«Aprendida» quiere decir escrita bien y rápido en dos días distintos. Esta nota se arma con lo que el juego tiene guardado en este aparato; no se envía a ningún lado.")];
 }
 
 /** Las tablas que un jardín se sabe de memoria, del 1 al 9. */

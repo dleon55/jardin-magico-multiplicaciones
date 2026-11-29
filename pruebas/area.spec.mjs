@@ -155,7 +155,7 @@ test("diez aciertos: la victoria deja la idea clave", async ({ page }) => {
   await page.click("#btn-area");
   for (let i = 0; i < 10; i++) await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   await page.evaluate(() => endGameSuccess());
-  await expect(page.locator("#victory-table-name")).toHaveText("Perímetro y Área");
+  await expect(page.locator("#victory-table-name")).toHaveText("Perímetro y área");
   await expect(page.locator("#victoria-aprendido")).toHaveText("Resolviste 10 preguntas de perímetro y área. El área son los cuadritos de adentro (largo × ancho); el perímetro, la orilla (los cuatro lados sumados).");
 });
 

@@ -175,7 +175,7 @@ test("diez aciertos: la victoria deja la idea clave", async ({ page }) => {
   await page.click("#btn-dinero");
   for (let i = 0; i < 10; i++) await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   await page.evaluate(() => endGameSuccess());
-  await expect(page.locator("#victory-table-name")).toHaveText("Decimales y Dinero");
+  await expect(page.locator("#victory-table-name")).toHaveText("Decimales y dinero");
   await expect(page.locator("#victoria-aprendido")).toHaveText("Resolviste 10 preguntas de decimales y dinero. 100 centavos son un peso: al sumar se lleva y al restar se pide prestado, como con los números de siempre.");
 });
 

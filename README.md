@@ -62,7 +62,10 @@ cuál es la buena, y Lumi lo entiende con la explicación de ese error.
 - **Diploma** imprimible por jardín, cuando ya se sabe al menos una tabla.
 - Para docentes: `docs/guia-docente.html`, una **guía de cuatro semanas**.
 - Para compartir: `presentacion.html`, una **página de presentación** con un
-  video de un minuto (`medios/`).
+  video de un minuto (`medios/`). Hay también un video horizontal y uno de veinte
+  segundos. Se vuelven a hacer con `herramientas/grabar-video.cjs`; las
+  capturas, con `herramientas/promocion.cjs`; y la carta para colegios, con
+  `herramientas/para-escuelas.cjs`.
 - En Ajustes: **letra grande** y **alto contraste**.
 - **Aviso de privacidad** en `privacidad.html`.
 - En «Para las personas adultas» hay **ayuda** (seis preguntas que se abren

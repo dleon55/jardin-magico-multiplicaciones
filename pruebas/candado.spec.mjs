@@ -1,7 +1,7 @@
 // El candado de la pantalla de adultos (Hito 6.3): para entrar hay que
 // mantener presionado un momento; un toque corto solo lo explica. Con el
 // teclado o un lector de pantalla se activa dos veces. Se quita desde dentro.
-// (Las demás pruebas parten de un dispositivo con el candado quitado: ver
+// (Las demás pruebas parten de un aparato con el candado quitado: ver
 // pruebas/estado-inicial.json.)
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
