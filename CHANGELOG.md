@@ -9,6 +9,12 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-11-30
 
+- **Página de presentación con video** (#159): `presentacion.html` dice qué es
+  el juego, para quién y cómo empezar, con un video de un minuto (grabación
+  real con rótulos, sin sonido) y enlaces a la guía de cuatro semanas, la
+  carta para colegios y el aviso de privacidad. Enlazada desde «Para las
+  personas adultas». El video y su portada están en `medios/`.
+
 - **Diploma y guía para docentes** (#158, Hito 9.2 y 9.3).
   - **Diploma** imprimible desde la tarjeta de cada jardín, cuando ya se sabe
     al menos una tabla: nombre, tablas, una flor por tabla y la fecha.
