@@ -98,7 +98,7 @@ td,th{border:1px solid #d1d5db;padding:6px 8px;text-align:left;vertical-align:to
 <h2>Para la docente</h2>
 <ul>
 <li><strong>«Para las personas adultas»</strong> (se mantiene presionado el botón un momento): muestra por estudiante qué tablas domina, cuáles le cuestan y cuáles confunde, y permite imprimir un informe.</li>
-<li><strong>Varios estudiantes en un mismo aparato:</strong> cada quien tiene su jardín; se cambia con «Cambiar de jugador».</li>
+<li><strong>Varios estudiantes en un mismo aparato:</strong> cada quien tiene su jardín; se cambia con «Cambiar de jardín».</li>
 <li><strong>Guardar una copia:</strong> el avance vive en el aparato. Desde la misma pantalla se guarda una copia en un archivo y se recupera después.</li>
 <li><strong>«En clase»</strong> (en esa misma pantalla): elija <strong>la tabla de la clase</strong> para que todo el grupo empiece por ella, y ponga una <strong>sesión de 10, 15 o 20 minutos</strong>; al cumplirse, el juego deja terminar la partida y se despide. Con varios aparatos, <strong>«Mostrar el código de la clase»</strong> lo pone en todos: usted proyecta el código QR y cada estudiante lo abre con la cámara.</li>
 <li><strong>«Mi grupo»:</strong> para ver a todo el grupo en su aparato, cada estudiante abre «Mi progreso» y «Mostrar mi avance a mi docente»; usted apunta su cámara al código QR y se suma a su lista, que se imprime. Sin internet ni cuentas.</li>
@@ -122,6 +122,7 @@ td,th{border:1px solid #d1d5db;padding:6px 8px;text-align:left;vertical-align:to
 <li>¿Quieren seguir cuando se acaba el tiempo?</li>
 </ul>
 <p>Guía de cuatro semanas: <span class="url">${URL_}docs/guia-docente.html</span></p>
+<p>El juego y el programa de la SEP: <span class="url">${URL_}docs/programa-sep.html</span></p>
 <p>Aviso de privacidad: <span class="url">${URL_}privacidad.html</span></p>
 <p>Contacto: <span class="hueco">nombre · teléfono · correo</span></p>
 </section>

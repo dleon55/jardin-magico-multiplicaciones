@@ -14,7 +14,7 @@ async function entrar(page, nombre) {
 async function dosJardines(page) {
   await page.goto("./");
   await entrar(page, "Leo");
-  await page.click("#screen-selector >> text=Cambiar de jugador");
+  await page.click("#screen-selector >> text=Cambiar de jardín");
   await entrar(page, "Ana");
 }
 

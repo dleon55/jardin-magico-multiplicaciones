@@ -114,3 +114,48 @@ test("los tres videos existen y no pesan de más", async () => {
     expect(size, archivo).toBeLessThan(tope);
   }
 });
+
+// --- Coherencia y programa (Hito 9) ---
+
+test("el primer mundo de la Aventura es de las tablas del 2 y del 5: ya no pregunta por 10 ni lo anuncia", async ({ page }) => {
+  await page.goto("./");
+  const r = await page.evaluate(() => {
+    const ops = Array.from({ length: 300 }, () => operacionAventura(0));
+    return { tablas: AVENTURA_MUNDOS[0].tablas, rotulo: AVENTURA_MUNDOS[0].retos, deLaTabla: ops.every((o) => [2, 5].includes(o.a) || [2, 5].includes(o.b)), diezPorDiez: ops.some((o) => o.a === 10 && o.b === 10),
+      delDiez: AVENTURA_MUNDOS.some((m) => (m.tablas || []).some((t) => t > 9) || /del 10/.test(m.retos)) };
+  });
+  expect(r).toEqual({ tablas: [2, 5], rotulo: "Tablas del 2 y del 5", deLaTabla: true, diezPorDiez: false, delDiez: false });
+});
+
+test("el botón para pasar de un jardín a otro se llama «Cambiar de jardín», y la ayuda lo cita igual", async ({ page }) => {
+  await page.goto("./");
+  await page.fill("#player-name", "Ana");
+  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await expect(page.locator("#screen-selector button", { hasText: "Cambiar de jardín" })).toBeVisible();
+  expect(await page.evaluate(() => document.body.innerHTML.includes("Cambiar de jugador"))).toBe(false);
+  await page.evaluate(() => mostrarAdultos());
+  await expect(page.locator("#ayuda-adultos")).toContainText("«Cambiar de jardín»");
+  await page.evaluate(() => volverDeAdultos());
+  await page.click("#screen-selector button:has-text('Cambiar de jardín')");
+  await expect(page.locator("#screen-welcome")).toBeVisible();
+});
+
+test("la hoja del programa de la SEP: resume sin citar, dice lo que no cubre, enlaza los documentos oficiales y nombra juegos que existen", async ({ page }) => {
+  await page.goto("docs/programa-sep.html");
+  await expect(page.locator("h1")).toHaveText("El juego y el programa de la SEP");
+  const texto = await page.locator("section").innerText();
+  for (const frase of ["resumido con nuestras palabras", "no es un material oficial", "Lo que el juego no cubre", "Fase 3", "Fase 4", "Consultados el"]) expect(texto, frase).toContain(frase);
+  const oficiales = await page.locator('a[href^="https://educacionbasica.sep.gob.mx/"]').evaluateAll((as) => as.map((a) => a.getAttribute("href").split("/").pop()));
+  expect(oficiales).toEqual(["Programa_Sintetico_Fase_3.pdf", "Programa_Sintetico_Fase_4.pdf", "Cuadernillo-Matematicas-Fase-4.pdf"]);
+  // Cada juego que nombra entre comillas existe en el juego con ese nombre.
+  const nombrados = [...new Set(await page.locator("td strong").allTextContents())].filter((t) => t.startsWith("«")).map((t) => t.replace(/[«»]/g, ""));
+  expect(nombrados).toEqual(expect.arrayContaining(["Antes de multiplicar", "Dividir", "Dividir con lo que sobra", "Problemas cortos"]));
+  await page.goto("./");
+  const juego = await page.evaluate(() => document.body.innerHTML + JSON.stringify(LUGARES));
+  for (const n of nombrados) expect(juego, n).toContain(n);
+  // Se llega desde la presentación y desde la guía.
+  for (const [pagina, href] of [["presentacion.html", "docs/programa-sep.html"], ["docs/guia-docente.html", "programa-sep.html"]]) {
+    await page.goto(pagina);
+    await expect(page.locator(`a[href="${href}"]`)).toHaveCount(1);
+  }
+});

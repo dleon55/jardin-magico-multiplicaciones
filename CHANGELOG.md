@@ -9,6 +9,32 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-01
 
+- **Lo que encontró una niña jugando** (#161): las primeras observaciones de
+  uso real.
+  - **Tras vencer al jefe, «Siguiente nivel» no hacía nada.** El juego decía
+    «Se abre el mundo 2», pero ese mundo pide además saberse sus tablas en el
+    jardín, y el botón quedaba muerto. Ahora dice qué tablas faltan, el botón
+    pasa a ser «Aprender la tabla del 3» y lleva a ella; en el mapa, el mundo
+    que espera trae el mismo botón.
+  - **La voz se repetía en fila** al tocar muchas veces un lugar del mundo.
+    Ahora, pedir la misma frase mientras aún suena no la repite.
+  - **Más variedad al florecer**: en el jardín de flores, ocho flores
+    (margarita, tulipán, girasol, rosa, diente de león, amapola, lavanda y
+    campanilla); en el huerto, seis cosechas (tomate, zanahoria, fresa,
+    calabaza, berenjena y maíz). Cada multiplicación tiene siempre la suya.
+- **Coherencia, grupos y programa** (#161).
+  - El primer mundo de la Aventura es de **las tablas del 2 y del 5**: ya no
+    pregunta por 10, que no existe en el resto del juego.
+  - El botón **«Cambiar de jugador»** pasa a **«Cambiar de jardín»**.
+  - **Mi grupo, varios grupos**: los avances se suman al «grupo en uso»
+    (3.º A, 3.º B…); cada grupo tiene su lista y se pasa de uno a otro con un
+    toque. Quitar, vaciar e imprimir tocan solo el grupo en uso.
+  - **Cambio entre dos fechas**: cuando alguien vuelve a mostrar su avance otro
+    día, la lista dice cuántas multiplicaciones aprendió desde el anterior.
+  - **`docs/programa-sep.html`**: lo que hace el juego frente al contenido de
+    multiplicación y división de las fases 3 y 4 del programa de la SEP,
+    resumido y con los enlaces a los documentos oficiales.
+
 - **Pulido y material de promoción** (#160).
   - **Revisión completa de los textos** (1 247 frases): 24 correcciones. Una
     tilde, tres plurales («Le quedan 1», «1 divisiones», «Son las 1:10»),

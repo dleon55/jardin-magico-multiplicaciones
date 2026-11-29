@@ -116,6 +116,8 @@ function pintarMundoVivo() {
 function avisarLugarDormido(lugar, faltan) {
     const texto = `${lugar.nombre} sigue dormido: despierta cuando sepas ${listaTablas(faltan)}.`;
     document.getElementById("mundo-aviso").textContent = texto;
+    // Tocar varias veces el mismo lugar no debe poner el aviso en fila, una vez por toque.
+    callarVoz();
     speak(texto);
 }
 
@@ -165,6 +167,7 @@ function abrirLugar(id) {
     document.getElementById("lugar-fondo").classList.remove("hidden");
     titulo.focus();
     sonar("lugar");
+    callarVoz();   // abrir y cerrar seguido no debe encimar las presentaciones
     speak(`${lugar.nombre}. ${lugar.sub}`);
 }
 

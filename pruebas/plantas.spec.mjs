@@ -29,7 +29,8 @@ test("lo florecido es propio de cada mundo y cambia de color con la tabla", asyn
   const r = await page.evaluate((ms) => ({
     mundos: new Set(ms.map((m) => svgPlanta("florecida", m, 1))).size,
     // Sin el número de tabla escrito: lo que cambia tiene que ser el dibujo (su color).
-    tablas: new Set([1, 2, 3, 4, 5, 6, 7, 8, 9].map((t) => svgPlanta("florecida", "huerto", t).replace(/data-tabla="\d+"/, ""))).size,
+    // (La misma variedad, el tomate: desde que hay varias cosechas, algunas tienen su color propio.)
+    tablas: new Set([1, 2, 3, 4, 5, 6, 7, 8, 9].map((t) => svgPlanta("florecida", "huerto", t, 0).replace(/data-tabla="\d+"/, ""))).size,
     emojis: ms.some((m) => /\p{Extended_Pictographic}/u.test(svgPlanta("florecida", m, 3))),
   }), MUNDOS);
   expect(r).toEqual({ mundos: 8, tablas: 9, emojis: false });

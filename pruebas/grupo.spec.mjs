@@ -227,7 +227,7 @@ test.describe("en el aparato de la docente", () => {
     const hoja = page.locator("#informe");
     expect(await hoja.locator("h1").textContent()).toBe("Mi grupo en el Jardín Mágico");
     expect(await hoja.locator(".informe-quien").textContent()).toMatch(/^2 estudiantes · /);
-    expect(await hoja.locator("thead th").allTextContents()).toEqual(["Nombre", "Tablas que sabe", "A medias", "Le cuestan", "Aprendidas", "Días de práctica", "Al día"]);
+    expect(await hoja.locator("thead th").allTextContents()).toEqual(["Nombre", "Tablas que sabe", "A medias", "Le cuestan", "Aprendidas", "Días de práctica", "Al día", "Cambio en aprendidas"]);
     expect(await hoja.locator("tbody tr").count()).toBe(2);
     expect(await hoja.locator("button").count()).toBe(0);
     expect(await page.evaluate(() => [window.__impresiones, document.body.classList.contains("imprimiendo")])).toEqual([1, true]);
@@ -256,4 +256,129 @@ test.describe("en el aparato de la docente", () => {
     axe = await new AxeBuilder({ page }).include("#qr-fondo").analyze();
     expect(axe.violations).toEqual([]);
   });
+});
+
+// --- Varios grupos y el cambio entre dos fechas (Hito 9.4) ---
+
+const cambios = (page) => page.locator("#grupo-lista tbody tr").evaluateAll((trs) => trs.map((tr) => `${tr.children[0].textContent}: ${tr.children[7].textContent}`));
+
+test.describe("el cambio entre dos fechas", () => {
+  test("la primera vez no hay con qué comparar; al volver otro día dice cuántas aprendió desde entonces", async ({ page }) => {
+    await alMenu(page);
+    const k = (flores, fecha) => codigo(page, { ...AV, flores, fecha });
+    const [a, b, c, d] = [await k(23, "2026-11-20"), await k(30, "2026-11-27"), await k(31, "2026-11-27"), await k(31, "2026-12-04")];
+    await page.evaluate((a) => { agregarAlGrupo("Beto", a); mostrarAdultos(); }, a);
+    expect(await cambios(page)).toEqual(["Beto: —"]);
+    const larga = (f) => page.evaluate((f) => fechaLarga(f), f);
+    await page.evaluate((b) => { agregarAlGrupo("Beto", b); pintarGrupo(); }, b);
+    expect(await cambios(page)).toEqual([`Beto: +7 desde el ${await larga("2026-11-20")}`]);
+    // Otro avance el mismo día: se pone al día, pero la referencia sigue siendo la del día 20.
+    await page.evaluate((c) => { agregarAlGrupo("Beto", c); pintarGrupo(); }, c);
+    expect(await cambios(page)).toEqual([`Beto: +8 desde el ${await larga("2026-11-20")}`]);
+    // Una semana después, la referencia pasa a ser la del 27; sin cambio, se dice «igual».
+    await page.evaluate((d) => { agregarAlGrupo("Beto", d); pintarGrupo(); }, d);
+    expect(await cambios(page)).toEqual([`Beto: igual desde el ${await larga("2026-11-27")}`]);
+    expect(await page.evaluate(() => leerGrupo())).toEqual([{ nombre: "Beto", codigo: d, grupo: "", antes: c }]);
+  });
+
+  test("si bajó, se dice con el signo menos; un avance más viejo que el guardado no se vuelve referencia", async ({ page }) => {
+    await alMenu(page);
+    const k = (flores, fecha) => codigo(page, { ...AV, flores, fecha });
+    const [a, b, viejo] = [await k(30, "2026-11-20"), await k(28, "2026-11-27"), await k(10, "2026-11-01")];
+    await page.evaluate(([a, b]) => { agregarAlGrupo("Ana", a); agregarAlGrupo("Ana", b); mostrarAdultos(); }, [a, b]);
+    expect(await cambios(page)).toEqual([`Ana: −2 desde el ${await page.evaluate(() => fechaLarga("2026-11-20"))}`]);
+    await page.evaluate((v) => agregarAlGrupo("Ana", v), viejo);
+    expect(await page.evaluate(() => leerGrupo()[0].antes)).toBe(a);   // la referencia no se mueve hacia atrás
+    expect(await page.evaluate(() => [cambioDeAvance({ flores: 5 }, null), cambioDeAvance({ flores: 5 }, { flores: 5, fecha: "2026-11-20" }).startsWith("igual desde el ")])).toEqual(["—", true]);
+  });
+
+  test("un «antes» guardado que no es un avance se descarta", async ({ page }) => {
+    await alMenu(page);
+    const k = await codigo(page, AV);
+    await page.evaluate((k) => localStorage.setItem("jardin:grupo", JSON.stringify([{ nombre: "Ana", codigo: k, antes: "A222", grupo: 7 }, { nombre: "Beto", codigo: k, antes: k, grupo: "  3.º   A  " }])), k);
+    expect(await page.evaluate(() => leerGrupo())).toEqual([{ nombre: "Ana", codigo: k, grupo: "7" }, { nombre: "Beto", codigo: k, grupo: "3.º A", antes: k }]);
+  });
+});
+
+test.describe("varios grupos", () => {
+  test("los avances se suman al grupo en uso; cada grupo tiene su lista, y se pasa de uno a otro con un toque", async ({ page }) => {
+    await alMenu(page);
+    const k = await codigo(page, AV);
+    await page.evaluate(() => mostrarAdultos());
+    await expect(page.locator("#grupo-en-uso")).toHaveValue("");
+    await expect(page.locator("#grupo-otros-caja")).toBeHidden();
+    await page.fill("#grupo-en-uso", "  3.º   A ");
+    await page.locator("#grupo-en-uso").blur();
+    expect(await page.evaluate(() => [ajustes.grupo, JSON.parse(almacen.leer("ajustes")).grupo])).toEqual(["3.º A", "3.º A"]);
+    await expect(page.locator("#grupo-vacio")).toHaveText("Todavía no hay nadie en el grupo «3.º A».");
+    expect(await page.evaluate((k) => [agregarAlGrupo("Ana", k), agregarAlGrupo("Beto", k)], k)).toEqual(["nuevo", "nuevo"]);
+    await page.evaluate(() => usarGrupo("3.º B"));
+    await expect(page.locator("#grupo-en-uso")).toHaveValue("3.º B");
+    // La misma Ana puede estar en dos grupos: son personas distintas.
+    expect(await page.evaluate((k) => [agregarAlGrupo("Ana", k), agregarAlGrupo("ana", k)], k)).toEqual(["nuevo", "actualizado"]);
+    await page.evaluate(() => pintarGrupo());
+    expect((await filas(page)).map((f) => f[0])).toEqual(["ana"]);
+    await expect(page.locator(".btn-otro-grupo")).toHaveText(["3.º A (2)"]);
+    await page.click(".btn-otro-grupo");
+    expect(await page.evaluate(() => ajustes.grupo)).toBe("3.º A");
+    expect((await filas(page)).map((f) => f[0])).toEqual(["Ana", "Beto"]);
+    await expect(page.locator(".btn-otro-grupo")).toHaveText(["3.º B (1)"]);
+    // Sobrevive a recargar.
+    await page.reload();
+    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.evaluate(() => mostrarAdultos());
+    await expect(page.locator("#grupo-en-uso")).toHaveValue("3.º A");
+    expect((await filas(page)).map((f) => f[0])).toEqual(["Ana", "Beto"]);
+  });
+
+  test("quitar, vaciar e imprimir tocan solo el grupo en uso; el grupo sin nombre se llama «Sin nombre»", async ({ page }) => {
+    await alMenu(page);
+    const k = await codigo(page, AV);
+    await page.evaluate((k) => { agregarAlGrupo("Suelta", k); usarGrupo("3.º A"); agregarAlGrupo("Ana", k); agregarAlGrupo("Beto", k); usarGrupo("3.º B"); agregarAlGrupo("Ana", k); agregarAlGrupo("Carla", k); mostrarAdultos();
+      window.__impresiones = 0; window.print = () => { window.__impresiones++; }; }, k);
+    await expect(page.locator(".btn-otro-grupo")).toHaveText(["Sin nombre (1)", "3.º A (2)"]);
+    await page.click('button[aria-label="Quitar a Ana del grupo"]');
+    expect(await page.evaluate(() => leerGrupo().map((x) => `${x.grupo}/${x.nombre}`))).toEqual(["/Suelta", "3.º A/Ana", "3.º A/Beto", "3.º B/Carla"]);
+    await page.click("#btn-imprimir-grupo");
+    expect(await page.locator("#informe h1").textContent()).toBe("Grupo 3.º B en el Jardín Mágico");
+    expect(await page.locator("#informe .informe-quien").textContent()).toMatch(/^1 estudiante · /);
+    expect(await page.locator("#informe footer").textContent()).toContain("«Cambio» compara");
+    await page.click("#btn-vaciar-grupo");
+    await page.click("#btn-vaciar-grupo");
+    expect(await page.evaluate(() => leerGrupo().map((x) => `${x.grupo}/${x.nombre}`))).toEqual(["/Suelta", "3.º A/Ana", "3.º A/Beto"]);
+    await page.click('.btn-otro-grupo:has-text("Sin nombre")');
+    await expect(page.locator("#grupo-en-uso")).toHaveValue("");
+    await page.click("#btn-imprimir-grupo");
+    expect(await page.locator("#informe h1").textContent()).toBe("Mi grupo en el Jardín Mágico");
+  });
+
+  test("un avance que llega por enlace cae en el grupo en uso; caben 60 por grupo", async ({ page }) => {
+    await alMenu(page);
+    const k = await codigo(page, AV);
+    await page.evaluate(() => usarGrupo("4.º C"));
+    await page.goto("about:blank");
+    await page.goto(`./#avance=${k}&de=Beto`);
+    await expect(page.locator("#grupo-aviso")).toHaveText("Se sumó a Beto al grupo.");
+    expect(await page.evaluate(() => leerGrupo())).toEqual([{ nombre: "Beto", codigo: k, grupo: "4.º C" }]);
+    const r = await page.evaluate((k) => { let n = 0; for (let i = 0; i < 61; i++) if (agregarAlGrupo(`E${i}`, k) === "nuevo") n++; usarGrupo("Otro"); return [n, delGrupo("4.º C").length, agregarAlGrupo("Nueva", k)]; }, k);
+    expect(r).toEqual([59, 60, "nuevo"]);
+  });
+
+  test("el campo del grupo cabe en el teléfono, mide 44 px y es accesible", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await alMenu(page);
+    const k = await codigo(page, AV);
+    await page.evaluate((k) => { agregarAlGrupo("Ana", k); usarGrupo("Un grupo de nombre l"); agregarAlGrupo("Beto", k); usarGrupo("3.º B"); mostrarAdultos(); }, k);
+    const m = await page.evaluate(() => ({ desborda: document.documentElement.scrollWidth > innerWidth,
+      chicos: [...document.querySelectorAll("#grupo-en-uso, .btn-otro-grupo")].filter((e) => e.getBoundingClientRect().height < 44).length, otros: document.querySelectorAll(".btn-otro-grupo").length }));
+    expect(m).toEqual({ desborda: false, chicos: 0, otros: 2 });
+    const axe = await new AxeBuilder({ page }).include("#grupo-adultos").analyze();
+    expect(axe.violations.map((v) => `${v.id}: ${v.nodes[0]?.html.slice(0, 80)}`)).toEqual([]);
+  });
+});
+
+test("los otros grupos salen por orden alfabético, no por orden de llegada", async ({ page }) => {
+  await alMenu(page);
+  const k = await codigo(page, AV);
+  expect(await page.evaluate((k) => { for (const g of ["4.º B", "2.º A", "3.º C"]) { usarGrupo(g); agregarAlGrupo("Ana", k); } usarGrupo("Otro"); return otrosGrupos().map(([n]) => n); }, k)).toEqual(["2.º A", "3.º C", "4.º B"]);
 });

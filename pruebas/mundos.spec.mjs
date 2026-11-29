@@ -51,7 +51,7 @@ test("quien no elige empieza en el huerto, con el jardinero", async ({ page }) =
   await page.goto("./");
   await crear(page, "Sam");
   expect(await page.evaluate(() => [perfilEnUso().mundo, perfilEnUso().emoji])).toEqual(["huerto", "🧑‍🌾"]);
-  await page.click("#screen-selector >> text=Cambiar de jugador");
+  await page.click("#screen-selector >> text=Cambiar de jardín");
   expect(await page.evaluate(() => document.body.dataset.mundo)).toBeUndefined();   // la bienvenida vuelve a ser neutra
   await expect(page.locator(".btn-perfil")).toContainText("🥕 Huerto · 0 de 54 cosechas");
 });
@@ -125,7 +125,7 @@ for (const [mundo, nombre] of [["espacio", "Espacio", "⭐", "🌙"], ["mar", "F
     await expect(page.locator('[data-planta="3x4"] svg.planta-arte')).toHaveAttribute("data-estado", "florecida");
     await expect(page.locator('[data-planta="5x6"] svg.planta-arte')).toHaveAttribute("data-estado", "casi");
     await page.click("#screen-jardin button:has-text('Menú')");
-    await page.click("#screen-selector >> text=Cambiar de jugador");
+    await page.click("#screen-selector >> text=Cambiar de jardín");
     await expect(page.locator(".btn-perfil")).toContainText(nombre);
   });
 }

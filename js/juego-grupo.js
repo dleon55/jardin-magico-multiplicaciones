@@ -43,50 +43,94 @@ function abrirQRDeAvance(id = perfilActual) {
     document.getElementById("qr-titulo").focus({ preventScroll: true });
 }
 
-/** El grupo guardado en este aparato: [{ nombre, codigo }], limpio. */
+// Varios grupos y el cambio entre dos fechas (Hito 9.4). Cada entrada lleva el
+// grupo al que pertenece («3.º A»; vacío, el grupo sin nombre) y, si la persona
+// ya había mostrado un avance otro día, ese avance anterior. El grupo en uso es
+// un ajuste del aparato: a él se suman los avances que llegan.
+const GRUPOS_TOTAL = 300;
+const grupoLimpio = (g) => String(g ?? "").replace(/\s+/g, " ").trim().slice(0, 20);
+const grupoEnUso = () => grupoLimpio(ajustes.grupo);
+const mismaPersona = (x, nombre, grupo) => x.grupo === grupo && x.nombre.toLowerCase() === String(nombre).toLowerCase();
+
+/** Todo lo guardado en este aparato: [{ nombre, codigo, grupo, antes? }], limpio y sin repetir persona dentro de un grupo. */
 function leerGrupo() {
     try {
         const lista = JSON.parse(almacen.leer("grupo") || "[]");
         if (!Array.isArray(lista)) return [];
         const vistos = new Set();
-        return lista.filter((x) => x && typeof x.nombre === "string" && x.nombre.trim() && leerCodigoDeAvance(x.codigo)
-            && !vistos.has(x.nombre.toLowerCase()) && vistos.add(x.nombre.toLowerCase()))
-            .map((x) => ({ nombre: x.nombre.slice(0, 20), codigo: String(x.codigo) })).slice(0, GRUPO_MAXIMO);
+        return lista.filter((x) => x && typeof x.nombre === "string" && x.nombre.trim() && leerCodigoDeAvance(x.codigo))
+            .map((x) => ({ nombre: x.nombre.slice(0, 20), codigo: String(x.codigo), grupo: grupoLimpio(x.grupo), ...(leerCodigoDeAvance(x.antes) ? { antes: String(x.antes) } : {}) }))
+            .filter((x) => { const clave = `${x.grupo}\n${x.nombre.toLowerCase()}`; return !vistos.has(clave) && vistos.add(clave); })
+            .slice(0, GRUPOS_TOTAL);
     } catch (e) { return []; }
+}
+
+/** Las personas del grupo en uso. */
+const delGrupo = (grupo = grupoEnUso()) => leerGrupo().filter((x) => x.grupo === grupo);
+/** Los otros grupos guardados, con cuántas personas tiene cada uno, por nombre. */
+function otrosGrupos() {
+    const cuenta = new Map();
+    for (const x of leerGrupo()) if (x.grupo !== grupoEnUso()) cuenta.set(x.grupo, (cuenta.get(x.grupo) ?? 0) + 1);
+    return [...cuenta].sort(([a], [b]) => a.localeCompare(b, "es"));
 }
 
 const guardarGrupo = (lista) => almacen.guardar("grupo", JSON.stringify(lista));
 
-/** Suma o pone al día a alguien. Devuelve "nuevo", "actualizado", "lleno" o "" si el código o el nombre no sirven. */
+/** Cambia el grupo en uso (vacío: el grupo sin nombre). */
+function usarGrupo(nombre) {
+    ajustes.grupo = grupoLimpio(nombre);
+    almacen.guardar("ajustes", JSON.stringify(ajustes));
+    pintarGrupo();
+}
+
+/**
+ * Suma o pone al día a alguien en el grupo en uso. Si ya estaba y el avance es de un día
+ * posterior, el que tenía queda como «antes», para decir cuánto cambió.
+ * Devuelve "nuevo", "actualizado", "lleno" o "" si el código o el nombre no sirven.
+ */
 function agregarAlGrupo(nombre, codigo) {
     const limpio = String(nombre ?? "").replace(/\s+/g, " ").trim().slice(0, 20);
     const avance = leerCodigoDeAvance(codigo);
     if (!limpio || !avance) return "";
-    const grupo = leerGrupo();
-    const i = grupo.findIndex((x) => x.nombre.toLowerCase() === limpio.toLowerCase());
-    if (i < 0 && grupo.length >= GRUPO_MAXIMO) return "lleno";
-    const entrada = { nombre: limpio, codigo: codigoDeAvance(avance) };
-    if (i < 0) grupo.push(entrada); else grupo[i] = entrada;
-    guardarGrupo(grupo);
+    const todo = leerGrupo();
+    const grupo = grupoEnUso();
+    const i = todo.findIndex((x) => mismaPersona(x, limpio, grupo));
+    if (i < 0 && (todo.filter((x) => x.grupo === grupo).length >= GRUPO_MAXIMO || todo.length >= GRUPOS_TOTAL)) return "lleno";
+    const entrada = { nombre: limpio, codigo: codigoDeAvance(avance), grupo };
+    if (i >= 0) {
+        const anterior = leerCodigoDeAvance(todo[i].codigo);
+        // De otro día: el de antes pasa a ser la referencia. Del mismo día: se conserva la que hubiera.
+        const antes = avance.fecha > anterior.fecha ? todo[i].codigo : todo[i].antes;
+        if (antes) entrada.antes = antes;
+    }
+    if (i < 0) todo.push(entrada); else todo[i] = entrada;
+    guardarGrupo(todo);
     return i < 0 ? "nuevo" : "actualizado";
 }
 
 function quitarDelGrupo(nombre) {
-    guardarGrupo(leerGrupo().filter((x) => x.nombre.toLowerCase() !== String(nombre).toLowerCase()));
+    guardarGrupo(leerGrupo().filter((x) => !mismaPersona(x, nombre, grupoEnUso())));
     pintarGrupo();
+}
+
+/** «+6 desde el 26 de noviembre», «igual desde…», «−2 desde…»; sin avance anterior, «—». */
+function cambioDeAvance(ahora, antes) {
+    if (!antes) return "—";
+    const d = ahora.flores - antes.flores;
+    return `${d > 0 ? `+${d}` : d === 0 ? "igual" : `−${-d}`} desde el ${fechaLarga(antes.fecha)}`;
 }
 
 /** El grupo, por nombre, con lo que dice cada código en palabras. */
 function filasDeGrupo() {
-    return leerGrupo().sort((x, y) => x.nombre.localeCompare(y.nombre, "es")).map(({ nombre, codigo }) => {
+    return delGrupo().sort((x, y) => x.nombre.localeCompare(y.nombre, "es")).map(({ nombre, codigo, antes }) => {
         const av = leerCodigoDeAvance(codigo);
         const cuales = (estado) => av.tablas.map((e, i) => (e === estado ? i + 1 : 0)).filter(Boolean).join(", ") || "—";
         return { nombre, sabe: cuales(2), aprende: cuales(1), cuesta: av.cuesta.map(([a, b]) => `${a} × ${b}`).join(", ") || "—",
-            flores: `${av.flores} de 54`, dias: `${av.dias} de 14`, fecha: fechaLarga(av.fecha) };
+            flores: `${av.flores} de 54`, dias: `${av.dias} de 14`, fecha: fechaLarga(av.fecha), cambio: cambioDeAvance(av, leerCodigoDeAvance(antes)) };
     });
 }
 
-const COLUMNAS_GRUPO = [["nombre", "Nombre"], ["sabe", "Tablas que sabe"], ["aprende", "A medias"], ["cuesta", "Le cuestan"], ["flores", "Aprendidas"], ["dias", "Días de práctica"], ["fecha", "Al día"]];
+const COLUMNAS_GRUPO = [["nombre", "Nombre"], ["sabe", "Tablas que sabe"], ["aprende", "A medias"], ["cuesta", "Le cuestan"], ["flores", "Aprendidas"], ["dias", "Días de práctica"], ["fecha", "Al día"], ["cambio", "Cambio en aprendidas"]];
 
 function tablaDeGrupo(conQuitar) {
     const tabla = document.createElement("table");
@@ -117,7 +161,21 @@ function tablaDeGrupo(conQuitar) {
 }
 
 function pintarGrupo(aviso = "") {
-    const n = leerGrupo().length;
+    const n = delGrupo().length;
+    const campo = document.getElementById("grupo-en-uso");
+    if (document.activeElement !== campo) campo.value = grupoEnUso();
+    // Los otros grupos de este aparato, a un toque.
+    const otros = document.getElementById("grupo-otros");
+    otros.replaceChildren(...otrosGrupos().map(([nombre, cuantos]) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn-otro-grupo min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900";
+        b.textContent = `${nombre || "Sin nombre"} (${cuantos})`;
+        b.onclick = () => usarGrupo(nombre);
+        return b;
+    }));
+    document.getElementById("grupo-otros-caja").classList.toggle("hidden", otros.childElementCount === 0);
+    document.getElementById("grupo-vacio").textContent = grupoEnUso() ? `Todavía no hay nadie en el grupo «${grupoEnUso()}».` : "Todavía no hay nadie en el grupo.";
     document.getElementById("grupo-vacio").classList.toggle("hidden", n > 0);
     document.getElementById("grupo-lista").replaceChildren(...(n ? [tablaDeGrupo(true)] : []));
     document.getElementById("grupo-acciones").classList.toggle("hidden", n === 0);
@@ -136,7 +194,7 @@ function agregarAlGrupoAMano(evento) {
     const que = agregarAlGrupo(nombre.value, codigo.value);
     if (!que) { pintarGrupo("Revisa el nombre y el código: son 13 letras y números, como se ven bajo el código QR."); return; }
     if (que !== "lleno") { nombre.value = ""; codigo.value = ""; }
-    pintarGrupo(AVISOS_GRUPO[que](nombre.value || leerGrupo().at(-1)?.nombre));
+    pintarGrupo(AVISOS_GRUPO[que](nombre.value || delGrupo().at(-1)?.nombre));
 }
 
 /** Pide confirmar con un segundo toque: no se puede deshacer. */
@@ -147,16 +205,16 @@ function vaciarGrupo() {
         boton.textContent = "¿Seguro? Tócalo otra vez para vaciarlo";
         return;
     }
-    guardarGrupo([]);
+    guardarGrupo(leerGrupo().filter((x) => x.grupo !== grupoEnUso()));   // solo el grupo en uso
     pintarGrupo("El grupo quedó vacío.");
 }
 
 function imprimirGrupo() {
     const el = piezaDeHoja;
     const cabecera = el("header");
-    cabecera.append(el("h1", "Mi grupo en el Jardín Mágico"), el("p", `${leerGrupo().length === 1 ? "1 estudiante" : `${leerGrupo().length} estudiantes`} · ${fechaDeHoja()}`, "informe-quien"));
+    cabecera.append(el("h1", grupoEnUso() ? `Grupo ${grupoEnUso()} en el Jardín Mágico` : "Mi grupo en el Jardín Mágico"), el("p", `${delGrupo().length === 1 ? "1 estudiante" : `${delGrupo().length} estudiantes`} · ${fechaDeHoja()}`, "informe-quien"));
     document.getElementById("informe").replaceChildren(cabecera, tablaDeGrupo(false),
-        el("footer", "«Al día» es la fecha en que cada quien mostró su avance. «Aprendidas» son las multiplicaciones escritas bien y rápido en dos días distintos, de 54. Los días de práctica son de los 14 anteriores a esa fecha."));
+        el("footer", "«Al día» es la fecha en que cada quien mostró su avance. «Aprendidas» son las multiplicaciones escritas bien y rápido en dos días distintos, de 54. Los días de práctica son de los 14 anteriores a esa fecha. «Cambio» compara las aprendidas con las del avance anterior de cada quien."));
     document.body.classList.add("imprimiendo");
     window.print();
 }
