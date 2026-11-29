@@ -109,6 +109,38 @@ function armarNotaParaFamilia(perfil) {
         el("footer", "«Aprendida» quiere decir escrita bien y rápido en dos días distintos. Esta nota se arma con lo que el juego tiene guardado en este dispositivo; no se envía a ningún lado.")];
 }
 
+/** Las tablas que un jardín se sabe de memoria, del 1 al 9. */
+function tablasSabidasDe(id) {
+    return conIntentos(intentosDePerfil(id), () => [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((n) => tablaSabida(n)));
+}
+
+/** «la tabla del 2», «las tablas del 2, 3 y 5», «todas las tablas, del 1 al 9». */
+function tablasEnPalabras(tablas) {
+    if (tablas.length === 9) return "todas las tablas, del 1 al 9";
+    return tablas.length === 1 ? `la tabla del ${tablas[0]}` : `las tablas del ${tablas.slice(0, -1).join(", ")} y ${tablas.at(-1)}`;
+}
+
+/** El diploma (Hito 9.2): una hoja para celebrar las tablas que ya se sabe, con una flor por tabla. */
+function armarDiploma(perfil) {
+    const el = piezaDeHoja;
+    const tablas = tablasSabidasDe(perfil.id);
+    const hoja = el("section", undefined, "diploma");
+    const flores = el("div", undefined, "diploma-flores");
+    flores.setAttribute("aria-hidden", "true");
+    flores.innerHTML = tablas.map((n) => svgPlanta("florecida", "flores", n)).join("");
+    hoja.append(el("p", "Jardín Mágico de las Multiplicaciones", "diploma-de"),
+        el("h1", "Diploma"),
+        el("p", "Se otorga a", "diploma-chico"),
+        el("p", nombreDe(perfil), "diploma-nombre"),
+        el("p", `por saberse de memoria ${tablasEnPalabras(tablas)}.`, "diploma-por"),
+        flores,
+        el("p", "Contestó bien cada multiplicación de esas tablas. ¡Eso se celebra!", "diploma-chico"),
+        el("p", fechaDeHoja(), "diploma-fecha"),
+        el("p", "______________________________", "diploma-firma"),
+        el("p", "Firma de quien acompaña", "diploma-chico"));
+    return [hoja];
+}
+
 /** Pone una hoja en el recuadro de imprimir y abre el diálogo de impresión. */
 function imprimirHoja(id, armar) {
     const perfil = perfiles.find((p) => p.id === id);

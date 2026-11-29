@@ -11,8 +11,9 @@
 // preguntas y, al terminar, tiene su propio código para la revancha.
 const piezaReto = (id) => document.getElementById(`reto-${id}`);
 
-/** Las tablas de un reto nuevo: las que ya se empezaron (o la del 2). */
+/** Las tablas de un reto nuevo: la de la clase si hay una; si no, las que ya se empezaron (o la del 2). */
 function tablasParaCrearReto() {
+    if (RETO_TABLAS.includes(ajustes.tablaClase)) return [ajustes.tablaClase];
     const empezadas = RETO_TABLAS.filter((n) => tablaYaJugada(n));
     return empezadas.length ? empezadas : [2];
 }
