@@ -177,6 +177,9 @@ async function compartirReto() {
 }
 
 /** El enlace del reto como código QR, en grande: para proyectarlo y abrirlo con la cámara. */
+// A dónde vuelve el foco al cerrar el QR en grande: lo abre un reto o un avance (js/juego-grupo.js).
+let qrVuelveA = null;
+
 function abrirQRDeReto() {
     const r = retoEnJuego;
     if (r?.paso !== "fin") return;
@@ -185,6 +188,8 @@ function abrirQRDeReto() {
     dibujo.setAttribute("aria-label", `Código QR con el enlace del reto ${r.codigo.split("").join(" ")}`);
     document.getElementById("qr-detalle").textContent = `Diez multiplicaciones de ${tablasDeReto(r.tablas)}. La marca a vencer: ${r.bien} de ${RETO_PREGUNTAS}. Apunta la cámara al código.`;
     document.getElementById("qr-codigo").textContent = codigoALaVista(r.codigo);
+    document.getElementById("qr-titulo").textContent = "Reto con código QR";
+    qrVuelveA = document.getElementById("btn-reto-qr");
     document.getElementById("qr-fondo").classList.remove("hidden");
     qrAbierto = true;
     document.getElementById("qr-titulo").focus({ preventScroll: true });
@@ -194,7 +199,8 @@ function cerrarQRDeReto(devolverFoco = true) {
     if (!qrAbierto) return;
     qrAbierto = false;
     document.getElementById("qr-fondo").classList.add("hidden");
-    if (devolverFoco) document.getElementById("btn-reto-qr").focus({ preventScroll: true });
+    if (devolverFoco) qrVuelveA?.focus?.({ preventScroll: true });
+    qrVuelveA = null;
 }
 
 /**

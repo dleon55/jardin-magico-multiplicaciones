@@ -878,3 +878,10 @@ html.contraste main button, html.contraste main input, html.contraste main .cara
 html.contraste main button:not([class*="text-white"]) { color: #000; }
 html.contraste a { text-decoration: underline; }
 html.contraste :focus-visible { outline: 4px solid #000 !important; outline-offset: 2px; }
+
+/* Mi grupo (Hito 8.7): la tabla de avances, en pantalla y en papel. */
+.tabla-grupo { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+.tabla-grupo th, .tabla-grupo td { border: 1px solid #d1d5db; padding: 0.3rem 0.45rem; text-align: left; vertical-align: middle; white-space: nowrap; }
+.tabla-grupo thead th { background: #f0fdf4; font-weight: 700; }
+.informe .tabla-grupo { font-size: 9.5pt; margin-top: 0.5rem; }
+.informe .tabla-grupo th, .informe .tabla-grupo td { white-space: normal; }

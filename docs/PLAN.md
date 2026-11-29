@@ -20,8 +20,8 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 | 6 · Enseñanza a la medida y uso real | [#145](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/145) | **8 de 8** | **Completo** el 23 de noviembre: seis partes hechas (#146 a #151) y dos descartadas con datos (la compuerta más corta y la carga tardía) |
 
 **Cifras al día:**
-- 69 PRs fusionados desde que empezó el plan (#73 a #155), cada uno verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **1793 pruebas en verde** (unos 26 minutos con 4 procesos), en escritorio y tableta.
+- 70 PRs fusionados desde que empezó el plan (#73 a #156), cada uno verificado en el sitio publicado.
+- La compuerta de calidad (`npm run comprobar`) tiene **1821 pruebas en verde** (unos 29 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
 - El juego, en varios archivos desde #96: `index.html` pesa 405 KB (99 KB comprimido, como lo sirve el sitio; antes de partirlo en #154, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 224 KB de texto comprimido en total, con tope de 270 en una prueba. Sin dependencias externas, y funciona sin internet.
 
@@ -166,7 +166,7 @@ Sin dependencias externas.
 | 8.4 Hoja de práctica | **Hecho** (#155) | Practicar sin aparato lo que más falta | Veinte multiplicaciones por estudiante: lo que falló, lo que está a medias, lo que sigue; con respuestas al pie | Cabe en una hoja carta |
 | 8.5 Nota para la familia | **Hecho** (#155) | Decir cómo va, sin tecnicismos | Cinco frases llanas y cuatro consejos para casa, para imprimir | Se arma con lo guardado, sin enviar nada |
 | 8.6 Letra grande y alto contraste | **Hecho** (#155) | Que se vea bien | Dos ajustes: todo un 15 % más grande; texto negro y fondo liso | Sin desbordes en un teléfono de 360 px y con axe en verde |
-| 8.7 Ver al grupo en un solo aparato | **Pendiente** | Que la docente vea a todos sin servidor | Cada estudiante muestra un código de avance y la docente los junta en una tabla | Tabla del grupo imprimible |
+| 8.7 Ver al grupo en un solo aparato | **Hecho** (#156) | Que la docente vea a todos sin servidor | Cada jardín muestra su avance en un código QR (13 signos más el nombre, en la parte de la dirección que no viaja al servidor); el aparato de la docente lo abre con la cámara y lo suma a «Mi grupo». Es la opción B de #66, en su forma más simple | Tabla del grupo en pantalla e imprimible, hasta 60 |
 
 ## Pendientes
 

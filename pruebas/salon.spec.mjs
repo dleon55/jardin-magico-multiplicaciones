@@ -167,9 +167,9 @@ test("«En clase» cabe en el teléfono: sin desborde, botones de 44 px y accesi
   const m = await page.evaluate(() => ({
     desborda: document.documentElement.scrollWidth > innerWidth,
     chicos: [...document.querySelectorAll("#clase-adultos button")].filter((b) => { const r = b.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).length,
-    orden: [...document.querySelectorAll("#screen-adultos > section")].map((s) => s.id),
+    orden: [...document.querySelectorAll("#screen-adultos > section")].map((s) => s.id).slice(0, 2),
   }));
-  expect(m).toEqual({ desborda: false, chicos: 0, orden: ["ayuda-adultos", "clase-adultos", "inicio-adultos", "cuidar"] });
+  expect(m).toEqual({ desborda: false, chicos: 0, orden: ["ayuda-adultos", "clase-adultos"] });   // el orden completo, en grupo.spec
   let axe = await new AxeBuilder({ page }).include("#clase-adultos").analyze();
   await testInfo.attach("axe-clase", { body: JSON.stringify(axe.violations, null, 2), contentType: "application/json" });
   expect(axe.violations).toEqual([]);
