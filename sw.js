@@ -19,7 +19,7 @@
 // olvidara cambiarla, quien ya tuviera el juego instalado se quedaría para
 // siempre en la versión vieja, porque todo se sirve desde la caché.
 
-const VERSION = "3a922af3bffb";
+const VERSION = "d19bde382e5c";
 const CACHE = `jardin-${VERSION}`;
 
 const ARCHIVOS = [
@@ -54,6 +54,14 @@ const ARCHIVOS = [
   "js/juego-trazos.js",
   "js/juego-hojas.js",
   "js/juego-grupo.js",
+  "js/juego-jardin.js",
+  "js/juego-preguntas.js",
+  "js/juego-temas.js",
+  "js/juego-camino.js",
+  "js/juego-modos.js",
+  "js/juego-victoria.js",
+  "js/juego-niveles.js",
+  "js/juego-perfiles.js",
   "manifest.webmanifest",
   "fuentes/fredoka-one-latin.woff2",
   "fuentes/quicksand-latin.woff2",

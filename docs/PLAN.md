@@ -20,10 +20,10 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 | 6 · Enseñanza a la medida y uso real | [#145](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/145) | **8 de 8** | **Completo** el 23 de noviembre: seis partes hechas (#146 a #151) y dos descartadas con datos (la compuerta más corta y la carga tardía) |
 
 **Cifras al día:**
-- 75 PRs fusionados desde que empezó el plan (#73 a #161), cada uno verificado en el sitio publicado.
+- 76 PRs fusionados desde que empezó el plan (#73 a #162), cada uno verificado en el sitio publicado.
 - La compuerta de calidad (`npm run comprobar`) tiene **1931 pruebas en verde** (unos 28 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
-- El juego, en varios archivos desde #96: `index.html` pesa 405 KB (99 KB comprimido, como lo sirve el sitio; antes de partirlo en #154, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 224 KB de texto comprimido en total, con tope de 270 en una prueba. Sin dependencias externas, y funciona sin internet.
+- El juego, en varios archivos desde #96: `index.html` pesa 256 KB (57 KB comprimido, como lo sirve el sitio; antes de partirlo en #154 y #162, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 224 KB de texto comprimido en total, con tope de 270 en una prueba. Sin dependencias externas, y funciona sin internet.
 
 ## Objetivos cumplidos
 
@@ -151,7 +151,7 @@ que no lo conoce. Tampoco depende de nadie más.
 | 7.4 Jardín de ejemplo | **Hecho** (#153) | Ver el juego avanzado sin tocar el jardín de nadie | Un perfil «Ejemplo» sembrado: tres tablas sabidas, una a medias, tropiezos y días de práctica | Se crea con un botón, no se duplica y se borra como cualquiera |
 | 7.5 Toda la actividad en la vista de adultos | **Hecho** (#153) | Que el informe no calle lo que se juega | «Antes de multiplicar» y el repaso de la semana se cuentan y se dicen | Aparecen en la tarjeta y en el informe |
 | 7.6 Material para escuelas | **Hecho** (#153) | Presentar el juego a un colegio | Carta de una página y hoja para docentes con el QR, en `docs/para-escuelas.html` | Se imprime en cuatro páginas: la carta (1), la hoja para docentes (2) y las imágenes (1) |
-| 7.7 Partir `index.html` | **Primera parte hecha** (#154) | Que el código sea más fácil de mantener | Ocho secciones que solo declaran salieron a `js/juego-*.js`, sin cambiar una línea de lo que hacen: `index.html` pasó de 568 a 405 KB (de 140 a 99 comprimido). Queda dentro lo que corre al cargar (teclado, bienvenida, perfiles) y el núcleo de las preguntas | Sin cambios visibles y con la compuerta en verde |
+| 7.7 Partir `index.html` | **Hecho** (#154 y #162) | Que el código sea más fácil de mantener | En dos pasos, 16 partes salieron a `js/juego-*.js` sin cambiar una línea de lo que hacen: `index.html` pasó de 568 a 256 KB (de 140 a 57 comprimido) y su script, de 7 700 a 1 900 líneas. Queda dentro lo que corre al cargar (almacenamiento, perfiles, ajustes, voz, teclado, bienvenida, candado, informe) y el estado común | Sin cambios visibles y con la compuerta en verde |
 
 ## Hito 8 · Para el salón y para la casa
 
