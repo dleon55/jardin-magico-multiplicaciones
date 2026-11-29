@@ -449,7 +449,19 @@ function pintarAdultos() {
         informe.className = "btn-informe min-h-11 bg-green-700 hover:bg-green-800 text-white font-bold px-4 py-2 rounded-lg";
         informe.textContent = "Imprimir o guardar el informe";
         informe.onclick = () => imprimirInforme(perfil.id);
-        piezas.push(informe);
+        // Dos hojas más para llevar a casa (js/juego-hojas.js).
+        const hojas = document.createElement("div");
+        hojas.className = "flex flex-wrap gap-2";
+        const otra = (clase, texto, armar) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = `${clase} min-h-11 bg-white hover:bg-green-50 border-2 border-green-300 text-green-900 font-bold px-3 py-2 rounded-lg`;
+            b.textContent = texto;
+            b.onclick = () => imprimirHoja(perfil.id, armar);
+            return b;
+        };
+        hojas.append(informe, otra("btn-hoja-practica", "Hoja de práctica", armarHojaDePractica), otra("btn-nota-familia", "Nota para la familia", armarNotaParaFamilia));
+        piezas.push(hojas);
 
         // Borrar pide confirmar: no se puede deshacer.
         const borrar = document.createElement("div");

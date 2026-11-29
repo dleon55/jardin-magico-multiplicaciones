@@ -8,7 +8,7 @@ const leer = (ruta) => readFile(new URL(`../${ruta}`, import.meta.url), "utf8");
 const ARCHIVOS_JS = ["js/datos.js", "js/arte.js", "js/sonido.js", "js/multiplos.js", "js/area.js", "js/dinero.js", "js/porcentajes.js", "js/decimales.js", "js/tiempo.js", "js/calendario.js", "js/mundo.js", "js/ensenar.js", "js/retos.js", "js/qr.js", "js/semillero.js"];
 // Partes del juego que salieron de index.html (Hito 7.7): también solo declaran,
 // pero sus funciones sí leen y guardan cuando se las llama.
-const ARCHIVOS_JUEGO = ["js/juego-mision.js", "js/juego-fracciones.js", "js/juego-ayuda.js", "js/juego-adultos.js", "js/juego-retos.js", "js/juego-lumi.js", "js/juego-aventura.js", "js/juego-trazos.js"];
+const ARCHIVOS_JUEGO = ["js/juego-mision.js", "js/juego-fracciones.js", "js/juego-ayuda.js", "js/juego-adultos.js", "js/juego-retos.js", "js/juego-lumi.js", "js/juego-aventura.js", "js/juego-trazos.js", "js/juego-hojas.js"];
 const TODOS_JS = [...ARCHIVOS_JS, ...ARCHIVOS_JUEGO];
 
 test("todo lo que index.html carga del sitio está en la lista del service worker, y existe", async () => {
