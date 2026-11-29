@@ -133,7 +133,7 @@ test("en equipo: la elección de jugadores y la partida con la banda del turno",
   await page.goto("./");
   await page.fill("#player-name", "Leo");
   await page.click("#screen-welcome button");
-  await page.click("#screen-selector >> text=Cambiar de jugador");
+  await page.click("#screen-selector >> text=Cambiar de jardín");
   await page.fill("#player-name", "Ana");
   await page.click("#screen-welcome button");
   await page.click("#btn-equipo");
@@ -287,7 +287,7 @@ test("«¿Quién juega?» y la vista para las personas adultas", async ({ page }
   await page.fill("#player-name", "Ana");
   await page.click("#screen-welcome button");
   await page.evaluate(() => { registrarIntento(7, 8, false); registrarIntento(5, 5, true); });
-  await page.click("#screen-selector >> text=Cambiar de jugador");
+  await page.click("#screen-selector >> text=Cambiar de jardín");
   await auditar(page, "la bienvenida con un jardín");
   await page.click("#screen-welcome >> text=Para las personas adultas");
   await page.click(".btn-borrar");

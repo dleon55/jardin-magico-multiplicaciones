@@ -371,7 +371,7 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" onclick="cambiarDeJugador()" class="chip-cabecera min-h-11 bg-white hover:bg-sky-100 border-2 border-sky-200 rounded-full px-3 py-1 text-sm font-bold text-sky-900 shadow-sm"><span aria-hidden="true">👥</span> Cambiar de jugador</button>
+                    <button type="button" onclick="cambiarDeJugador()" class="chip-cabecera min-h-11 bg-white hover:bg-sky-100 border-2 border-sky-200 rounded-full px-3 py-1 text-sm font-bold text-sky-900 shadow-sm"><span aria-hidden="true">👥</span> Cambiar de jardín</button>
                     <button type="button" onclick="mostrarMiMundo()" class="chip-cabecera min-h-11 bg-white hover:bg-sky-100 border-2 border-sky-200 rounded-full px-3 py-1 text-sm font-bold text-sky-900 shadow-sm"><span aria-hidden="true">🎨</span> Mi mundo y mi personaje</button>
                 </div>
             </div>
@@ -798,7 +798,7 @@
                 </button>
                 <button onclick="cambiarDeJugador()" 
                         class="bubble-font bg-gray-300 hover:bg-gray-200 text-gray-800 text-lg px-6 py-3 rounded-2xl shadow-md transition w-full">
-                    Cambiar de jugador <span aria-hidden="true">👥</span>
+                    Cambiar de jardín <span aria-hidden="true">👥</span>
                 </button>
             </div>
             <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
@@ -969,7 +969,7 @@
                     <p id="fin-estrellas" class="text-4xl text-amber-600 tracking-widest"></p>
                     <p id="fin-texto" class="font-bold text-gray-800"></p>
                     <div class="flex flex-wrap justify-center gap-2">
-                        <button type="button" id="btn-fin-siguiente" onclick="siguienteNivel()" class="bubble-font bg-green-700 hover:bg-green-800 text-white text-lg px-5 py-2 rounded-2xl shadow-md">Siguiente nivel <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-siguiente"/></svg></button>
+                        <button type="button" id="btn-fin-siguiente" onclick="siguienteNivel()" class="bubble-font bg-green-700 hover:bg-green-800 text-white text-lg px-5 py-2 rounded-2xl shadow-md"><span id="fin-siguiente-texto">Siguiente nivel</span> <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-siguiente"/></svg></button>
                         <button type="button" id="btn-fin-otra" onclick="reintentarNivel()" class="bubble-font bg-indigo-600 hover:bg-indigo-700 text-white text-lg px-5 py-2 rounded-2xl shadow-md">¡Otra vez!</button>
                         <button type="button" onclick="salirDeNivel()" class="bubble-font bg-white border-2 border-gray-300 text-gray-800 text-lg px-5 py-2 rounded-2xl shadow-sm">Mapa</button>
                     </div>
@@ -1104,7 +1104,7 @@
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Varias personas en un mismo aparato?</summary>
-                    <p>Cada quien tiene su jardín. Se cambia con «Cambiar de jugador» y se agrega uno nuevo escribiendo otro nombre. Aquí arriba se ve el avance de cada jardín y se imprime su informe.</p>
+                    <p>Cada quien tiene su jardín. Se cambia con «Cambiar de jardín» y se agrega uno nuevo escribiendo otro nombre. Aquí arriba se ve el avance de cada jardín y se imprime su informe.</p>
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Qué se guarda y dónde?</summary>
@@ -1132,6 +1132,13 @@
             <section id="grupo-adultos" aria-labelledby="grupo-adultos-titulo" class="bg-white border-2 border-gray-200 rounded-2xl p-3 space-y-2">
                 <h3 id="grupo-adultos-titulo" class="bubble-font text-xl text-gray-900">Mi grupo</h3>
                 <p class="text-sm text-gray-800">Para ver a todo el grupo aquí: en el aparato de cada estudiante, «Mi progreso» y «Mostrar mi avance a mi docente». Apunta la cámara de este aparato a su código QR y se suma a la lista. No hace falta internet ni cuentas; el resumen pasa de un aparato a otro.</p>
+                <!-- Varios grupos (Hito 9.4): los avances que llegan se suman al grupo escrito aquí. -->
+                <label class="block text-sm font-bold text-gray-900" for="grupo-en-uso">Grupo en uso (los avances que lleguen se suman a este)</label>
+                <input id="grupo-en-uso" type="text" maxlength="20" autocomplete="off" placeholder="Sin nombre; por ejemplo, 3.º A" onchange="usarGrupo(this.value)" class="w-full min-h-11 px-3 rounded-xl border-2 border-gray-400">
+                <div id="grupo-otros-caja" class="hidden space-y-1">
+                    <p class="text-sm text-gray-800">Otros grupos en este aparato:</p>
+                    <div id="grupo-otros" class="flex flex-wrap gap-2"></div>
+                </div>
                 <p id="grupo-vacio" class="text-sm font-bold text-gray-900">Todavía no hay nadie en el grupo.</p>
                 <div id="grupo-lista" class="overflow-x-auto" tabindex="0" role="region" aria-label="Lista del grupo"></div>
                 <div id="grupo-acciones" class="hidden flex flex-wrap gap-2">
@@ -1690,7 +1697,7 @@
         // al sistema operativo (y a sus cambios); true o false, lo que se eligió
         // aquí. Si se guardara el valor derivado del sistema, cambiar la voz
         // congelaría "calma" para siempre.
-        const ajustes = { voz: true, efectos: true, musica: true, volumenMusica: 5, velocidad: "normal", calma: null, lista: false, candado: true, tablaClase: 0, sesionFin: 0, sesionMin: 0, grande: false, contraste: false };
+        const ajustes = { voz: true, efectos: true, musica: true, volumenMusica: 5, velocidad: "normal", calma: null, lista: false, candado: true, tablaClase: 0, sesionFin: 0, sesionMin: 0, grande: false, contraste: false, grupo: "" };
         // Los juegos de un lugar del mundo vivo, si están abiertos (ver «EL MUNDO VIVO»).
         let lugarAbierto = null;
         let qrAbierto = false;   // el QR de un reto, en grande
@@ -1956,8 +1963,15 @@
         // anterior: la felicitación se quedaba a medias en cuanto llegaba la
         // pregunta siguiente. speechSynthesis ya encola por sí mismo; basta con
         // no cancelar. Solo se calla a propósito al saltar o al salir.
+        // Lo último que se mandó decir: si se pide lo mismo mientras aún suena o espera turno, no se
+        // repite. Tocar muchas veces el mismo botón ponía la frase en fila, una vez por toque.
+        let ultimoDicho = "";
+
         function speak(text) {
             if (!ajustes.voz || hayVozEspanol === false || !("speechSynthesis" in window)) return;
+            const voz = window.speechSynthesis;
+            if (text === ultimoDicho && (voz.speaking || voz.pending)) return;
+            ultimoDicho = text;
             const frase = new SpeechSynthesisUtterance(sinEmojis(text));
             if (vozElegida) {
                 frase.voice = vozElegida;
@@ -3953,7 +3967,7 @@
                     const cambio = vistos && cambioDePlanta(vistos[`${a}x${b}`], p.estado);
                     if (cambio) li.classList.add(`cambia-${cambio}`);
                     const otra = b !== a && b <= TABLAS ? ` y ${b} por ${a}` : "";
-                    li.innerHTML = `<span class="dibujo">${svgPlanta(p.estado, perfilEnUso().mundo, a)}</span>` +
+                    li.innerHTML = `<span class="dibujo">${svgPlanta(p.estado, perfilEnUso().mundo, a, variedadDePlanta(a, b))}</span>` +
                         `<span class="etiqueta" aria-hidden="true">${a}×${b}</span>` +
                         `<span class="sr-only">${a} por ${b}${otra}: ${p.nombre}</span>`;
                     fila.appendChild(li);
@@ -5581,7 +5595,7 @@
             const swayDelay = Math.random() * 2;
             // Cada acierto deja un capullo del color de la tabla; lo que
             // florece de verdad (se sabe de memoria) sale ya florecido.
-            const dibujo = svgPlanta(florecio ? "florecida" : "casi", perfilEnUso().mundo, numA || 1);
+            const dibujo = svgPlanta(florecio ? "florecida" : "casi", perfilEnUso().mundo, numA || 1, variedadDePlanta(numA || 1, numB || 1));
 
             flower.style.left = `${leftPos}%`;
             flower.style.bottom = "8px";
@@ -6259,22 +6273,40 @@
                 ganarEstrellas(est);
             }
             const ultimo = indiceNivel(mi, n) === AVENTURA_MUNDOS.length * NIVELES_POR_MUNDO - 1;
+            // Vencer al jefe no basta para abrir el mundo siguiente: también pide sus tablas en el
+            // jardín. Antes se anunciaba «Se abre el mundo 2» y «Siguiente nivel» no hacía nada.
+            const faltan = gano && !ultimo ? tablasParaSeguir() : [];
             document.getElementById("fin-titulo").textContent = !gano ? "¡Casi!"
-                : n === NIVELES_POR_MUNDO - 1 ? (ultimo ? "¡Terminaste la aventura!" : `¡Venciste al jefe! Se abre el mundo ${mi + 2}`) : "¡Nivel superado!";
+                : n === NIVELES_POR_MUNDO - 1 ? (ultimo ? "¡Terminaste la aventura!" : faltan.length ? "¡Venciste al jefe!" : `¡Venciste al jefe! Se abre el mundo ${mi + 2}`) : "¡Nivel superado!";
             document.getElementById("fin-estrellas").textContent = gano ? "★".repeat(est) + "☆".repeat(3 - est) : "";
             document.getElementById("fin-estrellas").setAttribute("aria-label", gano ? `${est} de 3 estrellas` : "");
             document.getElementById("fin-texto").textContent = gano
-                ? `${aventura.puntos} puntos.${record ? " ¡Nuevo récord en este nivel!" : ""} Ganaste ${est} ${est === 1 ? "estrella" : "estrellas"} para el vivero.`
+                ? `${aventura.puntos} puntos.${record ? " ¡Nuevo récord en este nivel!" : ""} Ganaste ${est} ${est === 1 ? "estrella" : "estrellas"} para el vivero.` +
+                    (faltan.length ? ` El mundo ${mi + 2} se abre cuando sepas ${listaTablas(faltan)} en el jardín.` : "")
                 : `Los ${AVENTURA_MUNDOS[mi].plural} llegaron hasta tu héroe. Hiciste ${aventura.puntos} puntos. ¡Inténtalo otra vez!`;
             document.getElementById("btn-fin-siguiente").classList.toggle("hidden", !gano || ultimo);
+            // El botón lleva a lo que de verdad sigue: el nivel, o la tabla que falta para abrirlo.
+            document.getElementById("fin-siguiente-texto").textContent = faltan.length ? `Aprender la tabla del ${primeraTablaQueFalta(faltan)}` : "Siguiente nivel";
             document.getElementById("arena-fin").classList.remove("hidden");
             (gano && !ultimo ? document.getElementById("btn-fin-siguiente") : document.getElementById("btn-fin-otra")).focus();
-            speak(gano ? `¡Muy bien! ${aventura.puntos} puntos.` : "¡Casi! Inténtalo otra vez.");
+            speak(gano ? `¡Muy bien! ${aventura.puntos} puntos.${faltan.length ? ` El mundo ${mi + 2} se abre cuando sepas ${listaTablas(faltan)} en el jardín.` : ""}` : "¡Casi! Inténtalo otra vez.");
             actualizarResumenMenuAventura();
         }
 
+        /** Las tablas que faltan para abrir el nivel que sigue al que se acaba de jugar (vacío si ya se puede). */
+        function tablasParaSeguir() {
+            const i = indiceNivel(aventura.mundo, aventura.nivel) + 1;
+            return faltanParaMundo(Math.floor(i / NIVELES_POR_MUNDO));
+        }
+
+        /** De las que faltan, la que toca aprender primero, en el orden del jardín. */
+        const primeraTablaQueFalta = (faltan) => ORDEN_TABLAS.find((t) => faltan.includes(t)) ?? faltan[0];
+
         function siguienteNivel() {
             const i = indiceNivel(aventura.mundo, aventura.nivel) + 1;
+            const faltan = tablasParaSeguir();
+            // Con el mundo siguiente cerrado por sus tablas, «seguir» es ir a aprender la primera.
+            if (faltan.length) { detenerAventura(); elegirTabla(primeraTablaQueFalta(faltan)); return; }
             empezarNivel(Math.floor(i / NIVELES_POR_MUNDO), i % NIVELES_POR_MUNDO);
         }
 

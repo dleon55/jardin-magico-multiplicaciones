@@ -28,7 +28,7 @@ async function dosJardines(page) {
   await entrar(page, "Ana", "flores");
   await ponerIntentos(page, "7x8", flor);
   await page.evaluate(() => { ganarEstrellas(40); comprar("mariposa"); });
-  await page.click("#screen-selector >> text=Cambiar de jugador");
+  await page.click("#screen-selector >> text=Cambiar de jardín");
   await entrar(page, "Leo", "dinos");
   await ponerIntentos(page, "3x4", flor);
 }

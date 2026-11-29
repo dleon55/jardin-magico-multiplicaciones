@@ -46,7 +46,7 @@ test("cada mundo trae sus retos, de menos a más difícil", async ({ page }) => 
   await page.goto("./");
   const r = await page.evaluate(() => {
     const muestra = (m) => Array.from({ length: 200 }, () => operacionAventura(m));
-    const t0 = muestra(0).every((o) => [o.a, o.b].some((x) => [2, 5, 10].includes(x)) && o.respuesta === o.a * o.b && o.texto.includes("×"));
+    const t0 = muestra(0).every((o) => [o.a, o.b].some((x) => [2, 5].includes(x)) && o.respuesta === o.a * o.b && o.texto.includes("×"));
     const t2 = muestra(2).every((o) => [o.a, o.b].some((x) => [7, 8, 9].includes(x)));
     const div = muestra(4).every((o) => o.texto.includes("÷") && Number(o.texto.split(" ÷ ")[0]) / Number(o.texto.split(" ÷ ")[1]) === o.respuesta);
     const frac = muestra(5).every((o) => /^\d\/\d de \d+$/.test(o.texto) && o.respuesta === o.m * o.b);
@@ -121,7 +121,7 @@ test("ganar un nivel: estrellas, récord, se abre el siguiente y se recuerda", a
   await expect(page.locator("#aventura-menu-resumen")).toHaveCount(1);
 });
 
-test("el jefe necesita varias respuestas, y vencerlo abre el siguiente mundo", async ({ page }) => {
+test("el jefe necesita varias respuestas, y vencerlo deja llegar al siguiente mundo", async ({ page }) => {
   await alMapa(page);
   await page.evaluate(() => { aventuraGuardada.alcanzado = 3; guardarAventura(); pintarAventura(); });
   await page.click('.btn-nivel[data-nivel="0-3"]');
@@ -143,7 +143,7 @@ test("el jefe necesita varias respuestas, y vencerlo abre el siguiente mundo", a
     return n;
   });
   expect(golpes).toBe(6);
-  await expect(page.locator("#fin-titulo")).toHaveText("¡Venciste al jefe! Se abre el mundo 2");
+  await expect(page.locator("#fin-titulo")).toHaveText("¡Venciste al jefe!");   // el mundo 2 aún pide sus tablas: no se anuncia que se abre
   expect(await page.evaluate(() => aventuraGuardada.alcanzado)).toBe(4);
 });
 
@@ -182,7 +182,7 @@ test("la vista para adultos dice cómo va en la aventura; la copia la incluye; l
   await page.click("#screen-aventura button:has-text('Menú')");
   await page.click("#screen-selector >> text=Para las personas adultas");
   await expect(page.locator(".adulto-aventura")).toContainText("La Aventura:");
-  await expect(page.locator(".adulto-aventura")).toContainText("3 estrellas; va en el mundo 1 (tablas del 2, del 5 y del 10).");
+  await expect(page.locator(".adulto-aventura")).toContainText("3 estrellas; va en el mundo 1 (tablas del 2 y del 5).");
   expect(await page.evaluate(() => Object.keys(armarCopia().datos[perfilActual]))).toContain("aventura");
   const r = await page.evaluate(() => {
     almacen.guardar("aventura", JSON.stringify({ heroe: "<b>", alcanzado: 999, estrellas: { "0-0": 9, "x": 1, "1-1": 2 }, mejores: { "0-0": -5, "2-3": 40 } }));
@@ -279,7 +279,7 @@ test("sin prisa: el nivel y el jefe se ganan igual, y cuentan para avanzar", asy
     return { jefeEspero, terminado: aventura.terminado, alcanzado: aventuraGuardada.alcanzado, estrellas: aventuraGuardada.estrellas["0-3"] };
   });
   expect(r).toEqual({ jefeEspero: true, terminado: true, alcanzado: 4, estrellas: 3 });
-  await expect(page.locator("#fin-titulo")).toHaveText("¡Venciste al jefe! Se abre el mundo 2");
+  await expect(page.locator("#fin-titulo")).toHaveText("¡Venciste al jefe!");   // el mundo 2 aún pide sus tablas: no se anuncia que se abre
 });
 
 test("sin «sin prisa», el enemigo sí llega y quita un corazón", async ({ page }) => {
@@ -316,4 +316,90 @@ test("sin prisa: dos del mismo lado hacen fila, y el de detrás avanza al vencer
   });
   expect(r.antes).toEqual([0.22, 0.36]);
   expect(r.despues).toBeLessThan(0.36);
+});
+
+// --- Un fallo que encontró una niña jugando (1 de diciembre de 2026) ---
+// Venció al jefe del mundo 1; el juego dijo «Se abre el mundo 2» y ofreció «Siguiente nivel»,
+// pero el mundo 2 pide saberse las tablas del 3, del 4 y del 6: el botón no hacía nada.
+
+/** Gana el nivel en curso sin jugarlo. */
+const vencerNivel = (page, mundo, nivel) => page.evaluate(([m, n]) => {
+  aventuraGuardada.alcanzado = Math.max(aventuraGuardada.alcanzado, m * NIVELES_POR_MUNDO + n);
+  if (n > 0 || m > 0) aventuraGuardada.estrellas[claveNivel(m, Math.max(0, n - 1))] = 3;
+  aventuraGuardada.estrellas[claveNivel(m, 0)] = 3;
+  empezarNivel(m, n); aventura.corazones = 3; aventura.puntos = 185; terminarNivel(true);
+}, [mundo, nivel]);
+const saberLaTabla = (page, n) => page.evaluate((n) => {
+  for (let b = 1; b <= 10; b++) hechos[claveHecho(n, b)] = [{ d: fechaMenos(hoy(), 2), m: "e", ok: 1, ms: 2000 }, { d: fechaMenos(hoy(), 1), m: "e", ok: 1, ms: 2000 }];
+  guardarHechos();
+}, n);
+async function aLaAventura(page) {
+  await page.goto("./");
+  await page.fill("#player-name", "Ana");
+  await page.evaluate(() => almacen.guardar("diagnostico", "saltado"));
+  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.evaluate(() => mostrarAventura());
+}
+
+test("al vencer al jefe sin saber las tablas del mundo siguiente, no se promete lo que no se da: dice qué falta y el botón lleva a aprenderlo", async ({ page }) => {
+  await aLaAventura(page);
+  await vencerNivel(page, 0, 3);
+  await expect(page.locator("#fin-titulo")).toHaveText("¡Venciste al jefe!");
+  await expect(page.locator("#fin-texto")).toHaveText("185 puntos. ¡Nuevo récord en este nivel! Ganaste 3 estrellas para el vivero. El mundo 2 se abre cuando sepas la del 3, la del 4 y la del 6 en el jardín.");
+  const boton = page.locator("#btn-fin-siguiente");
+  await expect(boton).toBeVisible();
+  await expect(boton).toHaveText(/^Aprender la tabla del 3/);
+  await expect(boton).toBeFocused();
+  // El botón hace algo: lleva a la tabla del 3 (a descubrirla, porque es nueva).
+  await boton.click();
+  expect(await page.evaluate(() => pantallaActual)).toBe("screen-descubrir");
+  await expect(page.locator("#screen-descubrir h2")).toContainText("tabla del 3");
+});
+
+test("con las tablas sabidas, vencer al jefe sí abre el mundo siguiente y «Siguiente nivel» entra en él", async ({ page }) => {
+  await aLaAventura(page);
+  for (const n of [3, 4, 6]) await saberLaTabla(page, n);
+  await vencerNivel(page, 0, 3);
+  await expect(page.locator("#fin-titulo")).toHaveText("¡Venciste al jefe! Se abre el mundo 2");
+  await expect(page.locator("#fin-texto")).not.toContainText("se abre cuando sepas");
+  await expect(page.locator("#btn-fin-siguiente")).toHaveText(/^Siguiente nivel/);
+  await page.click("#btn-fin-siguiente");
+  expect(await page.evaluate(() => [pantallaActual, aventura.mundo, aventura.nivel, aventura.activo])).toEqual(["screen-aventura-juego", 1, 0, true]);
+});
+
+test("si falta una sola tabla, se dice esa, y de varias se empieza por la primera del orden del jardín", async ({ page }) => {
+  await aLaAventura(page);
+  for (const n of [3, 6]) await saberLaTabla(page, n);
+  await vencerNivel(page, 0, 3);
+  await expect(page.locator("#fin-texto")).toContainText("El mundo 2 se abre cuando sepas la del 4 en el jardín.");
+  await expect(page.locator("#btn-fin-siguiente")).toHaveText(/^Aprender la tabla del 4/);
+  expect(await page.evaluate(() => [primeraTablaQueFalta([6, 4, 3]), primeraTablaQueFalta([9, 6]), primeraTablaQueFalta([8, 7])])).toEqual([3, 9, 7]);
+});
+
+test("un nivel que no es el del jefe sigue igual: «¡Nivel superado!» y «Siguiente nivel» pasa al siguiente", async ({ page }) => {
+  await aLaAventura(page);
+  await vencerNivel(page, 0, 1);
+  await expect(page.locator("#fin-titulo")).toHaveText("¡Nivel superado!");
+  await expect(page.locator("#btn-fin-siguiente")).toHaveText(/^Siguiente nivel/);
+  await page.click("#btn-fin-siguiente");
+  expect(await page.evaluate(() => [aventura.mundo, aventura.nivel, aventura.activo])).toEqual([0, 2, true]);
+});
+
+test("en el mapa, el mundo que espera sus tablas lo dice arriba y trae un botón para ir a aprenderlas", async ({ page }) => {
+  await aLaAventura(page);
+  await vencerNivel(page, 0, 3);
+  await page.evaluate(() => salirDeNivel());
+  await expect(page.locator("#aventura-resumen")).toContainText("El mundo 2 se abre cuando sepas la del 3, la del 4 y la del 6 en el jardín.");
+  await expect(page.locator("#aventura-resumen")).not.toContainText("Vas en el mundo 2");
+  const ir = page.locator(".btn-aprender-mundo");
+  await expect(ir).toHaveCount(1);                        // solo en el mundo al que ya se llegó, no en los de más adelante
+  await expect(ir).toHaveText("Aprender la tabla del 3");
+  expect((await ir.boundingBox()).height).toBeGreaterThanOrEqual(44);
+  await ir.click();
+  expect(await page.evaluate(() => pantallaActual)).toBe("screen-descubrir");
+  // Con las tablas sabidas, el botón se va y el resumen vuelve a decir por dónde va.
+  for (const n of [3, 4, 6]) await saberLaTabla(page, n);
+  await page.evaluate(() => mostrarAventura());
+  await expect(page.locator(".btn-aprender-mundo")).toHaveCount(0);
+  await expect(page.locator("#aventura-resumen")).toContainText("Vas en el mundo 2.");
 });

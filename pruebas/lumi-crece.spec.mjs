@@ -88,12 +88,12 @@ test("cada quien tiene su Lumi: se guarda por jardín, y en la bienvenida es sem
   await alMenu(page, "Ana");
   await saber(page, [2, 5, 3, 4]);
   expect(await page.evaluate(() => almacen.leer("lumi"))).toBe("2");
-  await page.click("#screen-selector >> text=Cambiar de jugador");
+  await page.click("#screen-selector >> text=Cambiar de jardín");
   expect(await etapaDe(page, "#lumi-bienvenida")).toBe("0");
   await page.fill("#player-name", "Leo");
   await page.click("#screen-welcome button:has-text('Comenzar')");
   expect(await etapaDe(page, "#lumi-seguir")).toBe("0");
-  await page.click("#screen-selector >> text=Cambiar de jugador");
+  await page.click("#screen-selector >> text=Cambiar de jardín");
   await page.locator(".btn-perfil", { hasText: "Ana" }).click();
   expect(await etapaDe(page, "#lumi-seguir")).toBe("2");
   // Y va en la copia de seguridad.

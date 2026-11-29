@@ -20,8 +20,8 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 | 6 · Enseñanza a la medida y uso real | [#145](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/145) | **8 de 8** | **Completo** el 23 de noviembre: seis partes hechas (#146 a #151) y dos descartadas con datos (la compuerta más corta y la carga tardía) |
 
 **Cifras al día:**
-- 74 PRs fusionados desde que empezó el plan (#73 a #160), cada uno verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **1883 pruebas en verde** (unos 28 minutos con 4 procesos), en escritorio y tableta.
+- 75 PRs fusionados desde que empezó el plan (#73 a #161), cada uno verificado en el sitio publicado.
+- La compuerta de calidad (`npm run comprobar`) tiene **1931 pruebas en verde** (unos 28 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
 - El juego, en varios archivos desde #96: `index.html` pesa 405 KB (99 KB comprimido, como lo sirve el sitio; antes de partirlo en #154, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 224 KB de texto comprimido en total, con tope de 270 en una prueba. Sin dependencias externas, y funciona sin internet.
 
@@ -180,9 +180,11 @@ del Hito 8; lo demás conviene decidirlo después de la primera clase.
 | 9.3 Guía de cuatro semanas | **Hecho** (#158) | Dar la secuencia, no solo las piezas | `docs/guia-docente.html`: una sesión tipo de 15 minutos y qué hacer cada semana, con lo que ya existe. De paso, un reto nuevo es de la tabla de la clase cuando hay una | Cada botón que nombra existe en el juego |
 | 9.7 Página de presentación y video | **Hecho** (#159) | Que quien llega desde la carta vea qué es antes de que le pidan un nombre | `presentacion.html` con un video de un minuto (grabación real del juego con rótulos, sin sonido), qué es, para quién y los enlaces a la guía, la carta y el aviso de privacidad | No pide nada a otros sitios y pasa la revisión de accesibilidad |
 | 9.8 Pulido y material de promoción | **Hecho** (#160) | Que el primer contacto salga bien | Revisión completa de textos (24 correcciones), auditoría externa con Lighthouse (juego: rendimiento 93, accesibilidad 100; presentación: 100 en las cuatro), vista previa al compartir, video horizontal y de veinte segundos, y capturas en la carta | Lo que señaló la auditoría, corregido o explicado |
-| 9.4 Varios grupos y avance entre fechas | Pendiente (tras la primera clase) | Reportar el cambio, por grupo | Listas con nombre y el avance anterior de cada quien | «Aprendió 6 más desde…» |
-| 9.5 Problemas con texto | Pendiente (tras la primera clase) | Reconocer cuándo se multiplica | Un juego de enunciados cortos | Con sus pruebas |
-| 9.6 Relación con el programa de la SEP | Pendiente | Responder lo que un colegio pregunta | Tabla de contenidos de 2.º a 4.º, investigada | Cada fila con su fuente |
+| 9.10 Primeras observaciones de uso real | **Hecho** (#161) | Arreglar lo que encontró una niña jugando | Tras el jefe, el botón lleva a la tabla que falta en vez de no hacer nada; la voz no repite en fila la misma frase; ocho flores y seis cosechas distintas al florecer | Cada fallo, con su prueba |
+| 9.9 Coherencia | **Hecho** (#161) | Que el juego diga una sola cosa | El primer mundo de la Aventura es de las tablas del 2 y del 5 (ya no pregunta por 10); el botón «Cambiar de jugador» pasa a «Cambiar de jardín» | Ningún texto habla de la tabla del 10 ni de «jugador» |
+| 9.4 Varios grupos y avance entre fechas | **Hecho** (#161) | Reportar el cambio, por grupo | Cada avance se suma al «grupo en uso» (3.º A, 3.º B…); al volver otro día, la lista dice cuántas aprendió desde el avance anterior | «+7 desde el 20 de noviembre», por grupo |
+| 9.5 Problemas con texto | **Ya existía** | Reconocer cuándo se multiplica | «Problemas cortos», en el Bosque de dividir, desde el Hito 3: enunciados breves en los que hay que decidir si se multiplica o se divide. Lo propuse sin revisar que ya estaba | — |
+| 9.6 Relación con el programa de la SEP | **Hecho** (#161) | Responder lo que un colegio pregunta | `docs/programa-sep.html`: el contenido de multiplicación y división de las fases 3 y 4, resumido (no citado), frente a lo que hace el juego, con lo que no cubre y los enlaces a los documentos oficiales | Cada juego que nombra existe; cada resumen remite a su documento |
 
 ## Pendientes
 

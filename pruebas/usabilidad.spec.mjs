@@ -132,7 +132,7 @@ test("cada pantalla empieza arriba: abrir «Mi jardín» desde el final del men�
 test("la cabecera del menú es del niño; lo de las personas adultas va aparte, al final", async ({ page }) => {
   await alMenu(page);
   const cabecera = page.locator("#cabecera-menu");
-  await expect(cabecera.locator("button")).toHaveText([/Cambiar de jugador/, /Mi mundo y mi personaje/]);
+  await expect(cabecera.locator("button")).toHaveText([/Cambiar de jardín/, /Mi mundo y mi personaje/]);
   await expect(cabecera).not.toContainText("personas adultas");
   await expect(cabecera).toContainText("Tus estrellas:");
   // El de adultos es lo último del menú.

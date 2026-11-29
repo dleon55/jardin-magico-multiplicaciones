@@ -145,7 +145,7 @@ test("el informe de otro jardín usa lo de ese jardín, no lo del que juega", as
   await page.goto("./");
   await entrar(page, "Ana");
   await jugarMucho(page);
-  await page.click("#screen-selector >> text=Cambiar de jugador");
+  await page.click("#screen-selector >> text=Cambiar de jardín");
   await entrar(page, "Leo");
   await abrirInforme(page, "Ana");
   await expect(page.locator("#informe .informe-quien")).toContainText("Ana");

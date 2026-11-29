@@ -49,7 +49,13 @@ cuál es la buena, y Lumi lo entiende con la explicación de ese error.
   lugares despiertos.
 - **Mi grupo**: cada jardín muestra su avance en un código QR («Mi progreso»,
   «Mostrar mi avance a mi docente») y el aparato de la docente lo suma, con la
-  cámara, a una lista del grupo que se imprime. Sin servidor ni cuentas.
+  cámara, a una lista del grupo que se imprime. Sin servidor ni cuentas. Admite
+  varios grupos y, cuando alguien vuelve a mostrar su avance otro día, dice
+  cuántas multiplicaciones aprendió desde el anterior.
+- Lo que florece **cambia de planta en planta**: ocho flores en el jardín de
+  flores y seis cosechas en el huerto.
+- Para colegios: `docs/programa-sep.html`, lo que el juego practica del
+  programa de la SEP (fases 3 y 4).
 - **En clase** (en «Para las personas adultas»): **la tabla de la clase**, por
   la que empiezan «Seguir» y la Expedición en todos los jardines del aparato,
   y la **sesión con tiempo** (10, 15 o 20 minutos), que deja terminar la
@@ -787,7 +793,7 @@ mismo.
   jardín con su cuenta de flores; quien es nuevo escribe su nombre. Escribir
   un nombre que ya tiene jardín sigue con ese, sin duplicarlo; sin nombre,
   cada quien tiene su propio jardín.
-  «👥 Cambiar de jugador» (en el menú y al ganar) ya no borra nada: antes
+  «👥 Cambiar de jardín» (en el menú y al ganar) ya no borra nada: antes
   «Salir / Otro nombre» borraba todo, y otro niño que lo tocara se llevaba
   semanas de práctica. Los ajustes (voz, sonidos, movimiento) son del
   dispositivo. Lo que había antes de los perfiles pasa al primero.

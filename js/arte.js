@@ -183,6 +183,35 @@ const FLORECIDA = {
     flores: (c) => `${TALLO(22)}${HOJA(32, 40, -1)}${HOJA(32, 36, 1)}<g fill="${c}" ${TRAZO_P} stroke-width="2"><circle cx="32" cy="12" r="6"/><circle cx="41" cy="18" r="6"/><circle cx="38" cy="28" r="6"/><circle cx="26" cy="28" r="6"/><circle cx="23" cy="18" r="6"/></g><circle cx="32" cy="21" r="5" fill="#fde047" ${TRAZO_P} stroke-width="2"/>`,
 };
 
+// VARIEDAD (pedida por una niña que juega: «que no sean todas iguales»). En el
+// jardín de flores y en el huerto, lo florecido cambia de planta en planta:
+// ocho flores y seis cosechas. La misma multiplicación da siempre la misma
+// (7 × 8 y 8 × 7 son una sola planta), y las vecinas de un bancal salen distintas.
+const TALLO_HOJAS = (alto = 22) => `${TALLO(alto)}${HOJA(32, 42, -1)}${HOJA(32, 37, 1)}`;
+const PETALOS = (n, color, rx, ry, cy, extra = "") => `<g fill="${color}" ${TRAZO_P} stroke-width="1.8"${extra}>${Array.from({ length: n }, (_, i) => `<ellipse cx="32" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${(360 / n) * i} 32 18)"/>`).join("")}</g>`;
+const VARIEDADES = {
+    flores: [
+        ["margarita", (c) => FLORECIDA.flores(c)],
+        ["tulipán", (c) => `${TALLO_HOJAS(24)}<path d="M21 11 L27 18 L32 9 L37 18 L43 11 L43 23 Q43 32 32 32 Q21 32 21 23 Z" fill="${c}" ${TRAZO_P}/><path d="M32 12 L32 24" stroke="var(--contorno)" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>`],
+        ["girasol", () => `${TALLO_HOJAS(22)}${PETALOS(12, "#facc15", 3.6, 6.5, 7.5)}<circle cx="32" cy="18" r="7.5" fill="#92400e" ${TRAZO_P} stroke-width="2"/><circle cx="29.5" cy="16" r="1.3" fill="#fde68a"/><circle cx="34" cy="19.5" r="1.3" fill="#fde68a"/><circle cx="31" cy="21" r="1.1" fill="#fde68a"/>`],
+        ["rosa", () => `${TALLO_HOJAS(22)}<path d="M23 25 L32 30 L41 25 L37 31 L27 31 Z" fill="#22c55e" ${TRAZO_P} stroke-width="1.6"/><circle cx="32" cy="18" r="11.5" fill="#fb7185" ${TRAZO_P}/><path d="M32 9.5 Q41 11 40 19 Q38 26 30 25 Q24 22 27 16 Q31 12 35 16 Q37 20 32 20" fill="none" ${TRAZO_P} stroke-width="1.8"/>`],
+        ["diente de león", () => `${TALLO(24)}<path d="M32 44 L24 38 L26 42 L19 41 L24 46 Z" fill="#4ade80" ${TRAZO_P} stroke-width="1.8"/><path d="M32 44 L40 38 L38 42 L45 41 L40 46 Z" fill="#4ade80" ${TRAZO_P} stroke-width="1.8"/><path d="${Array.from({ length: 28 }, (_, i) => { const r = i % 2 ? 7.5 : 12, a = (Math.PI * 2 * i) / 28; return `${i ? "L" : "M"}${(32 + r * Math.sin(a)).toFixed(1)} ${(18 - r * Math.cos(a)).toFixed(1)}`; }).join(" ")} Z" fill="#fde047" ${TRAZO_P} stroke-width="1.8"/><circle cx="32" cy="18" r="3.4" fill="#f59e0b"/>`],
+        ["amapola", (c) => `${TALLO_HOJAS(22)}<g fill="${c}" ${TRAZO_P} stroke-width="2"><circle cx="32" cy="10.5" r="8"/><circle cx="40" cy="19" r="8"/><circle cx="32" cy="26.5" r="8"/><circle cx="24" cy="19" r="8"/></g><circle cx="32" cy="18.5" r="4.2" fill="var(--contorno)"/><circle cx="32" cy="18.5" r="1.6" fill="#fde047"/>`],
+        ["lavanda", (c) => `${TALLO(34)}${HOJA(32, 44, -1)}${HOJA(32, 41, 1)}<g fill="${c}" ${TRAZO_P} stroke-width="1.6">${[[32, 8, 3.6], [28, 13, 4], [36, 13, 4], [28, 20, 4.2], [36, 20, 4.2], [28, 27, 4], [36, 27, 4], [32, 32, 3.6]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`],
+        ["campanilla", (c) => `<path d="M32 48 Q30 22 40 10" stroke="#16a34a" stroke-width="3.4" fill="none" stroke-linecap="round"/>${HOJA(32, 42, -1)}${HOJA(31, 36, 1)}<g fill="${c}" ${TRAZO_P} stroke-width="1.9"><path d="M40 10 Q49 10 48 20 L51 26 L38 26 L41 20 Q40 14 40 10 Z"/><path d="M33 21 Q25 19 22 27 L18 32 L30 34 L29 28 Q31 24 33 21 Z"/></g><circle cx="44.5" cy="27.5" r="1.8" fill="#fde047"/><circle cx="24" cy="34" r="1.8" fill="#fde047"/>`],
+    ],
+    huerto: [
+        ["tomate", (c) => FLORECIDA.huerto(c)],
+        ["zanahoria", () => `<path d="M32 22 Q26 12 22 14 M32 22 Q32 9 32 8 M32 22 Q38 12 42 14" stroke="#16a34a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M23 22 Q32 18 41 22 Q38 38 32 47 Q26 38 23 22 Z" fill="#fb923c" ${TRAZO_P}/><path d="M27 27 L31 28 M33 33 L37 32 M29 38 L32 39" stroke="#c2410c" stroke-width="1.6" stroke-linecap="round"/>`],
+        ["fresa", () => `${TALLO(12)}<path d="M21 22 Q21 16 32 17 Q43 16 43 22 Q43 34 32 42 Q21 34 21 22 Z" fill="#ef4444" ${TRAZO_P}/><path d="M24 18 L28 21 L32 16 L36 21 L40 18 L38 23 L26 23 Z" fill="#22c55e" ${TRAZO_P} stroke-width="1.6"/><g fill="#fde68a"><circle cx="27" cy="28" r="1.2"/><circle cx="33" cy="27" r="1.2"/><circle cx="38" cy="29" r="1.2"/><circle cx="30" cy="33" r="1.2"/><circle cx="35" cy="34" r="1.2"/></g>`],
+        ["calabaza", () => `<path d="M32 22 Q30 16 34 13" stroke="#16a34a" stroke-width="3.6" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="34" rx="17" ry="13" fill="#fb923c" ${TRAZO_P}/><path d="M32 21 Q26 34 32 47 M32 21 Q38 34 32 47 M22 25 Q17 34 22 43 M42 25 Q47 34 42 43" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-linecap="round"/>`],
+        ["berenjena", () => `<path d="M32 14 Q33 9 37 8" stroke="#16a34a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M32 16 Q44 20 44 33 Q44 46 32 46 Q20 46 20 33 Q20 20 32 16 Z" fill="#7c3aed" ${TRAZO_P}/><path d="M24 20 L28 17 L32 22 L36 17 L40 20 Q32 12 24 20 Z" fill="#22c55e" ${TRAZO_P} stroke-width="1.6"/><ellipse cx="26.5" cy="30" rx="2.2" ry="5" fill="#fff" opacity=".35"/>`],
+        ["maíz", () => `<ellipse cx="32" cy="26" rx="8.5" ry="16" fill="#facc15" ${TRAZO_P}/><path d="M26 18 L38 18 M24.5 24 L39.5 24 M24.5 30 L39.5 30 M26 36 L38 36 M32 11 L32 41" stroke="#ca8a04" stroke-width="1.4" stroke-linecap="round"/><path d="M32 47 Q19 42 21 26 Q26 34 32 47 Z" fill="#4ade80" ${TRAZO_P} stroke-width="2"/><path d="M32 47 Q45 42 43 26 Q38 34 32 47 Z" fill="#4ade80" ${TRAZO_P} stroke-width="2"/>`],
+    ],
+};
+/** Qué variedad le toca a una multiplicación: la misma para a × b que para b × a, y distinta de sus vecinas. */
+const variedadDePlanta = (a, b) => Math.min(a, b) * 3 + Math.max(a, b);
+
 const DIBUJO_ESTADO = {
     nuevo: () => `<ellipse cx="32" cy="45" rx="5" ry="3.5" fill="#fde68a" ${TRAZO_P} stroke-width="2"/>`,
     practica: () => `${TALLO(14)}${HOJA(32, 36, -1)}${HOJA(32, 36, 1)}`,
@@ -190,14 +219,16 @@ const DIBUJO_ESTADO = {
     marchita: () => `<path d="M32 48 Q34 34 42 30 Q48 30 48 38" stroke="#a8a29e" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M48 38 Q54 40 50 46 Q44 44 48 38 Z" fill="#d6d3d1" ${TRAZO_P} stroke-width="2"/>${HOJA(32, 42, -1, "#d6d3d1")}`,
 };
 
-/** Una planta del jardín: estado, mundo y tabla (para su color). */
-function svgPlanta(estado, clave = "flores", tabla = 1) {
+/** Una planta del jardín: estado, mundo, tabla (para su color) y variedad (qué flor o cosecha, donde hay varias). */
+function svgPlanta(estado, clave = "flores", tabla = 1, variedad = tabla) {
     const tono = TONOS_TABLA[(tabla - 1) % TONOS_TABLA.length];
-    const dibujo = estado === "florecida"
-        ? BRILLO_P + (FLORECIDA[clave] || FLORECIDA.flores)(tono)
-        : (DIBUJO_ESTADO[estado] || DIBUJO_ESTADO.nuevo)(tono);
     const mundoDibujo = FLORECIDA[clave] ? clave : "flores";
-    return `<svg class="arte planta-arte" data-estado="${estado}" data-mundo="${mundoDibujo}" data-tabla="${tabla}" viewBox="0 0 64 60" aria-hidden="true" focusable="false">${TIERRA}${dibujo}</svg>`;
+    const opciones = estado === "florecida" ? VARIEDADES[mundoDibujo] : null;
+    const [nombre, pintar] = opciones ? opciones[((Math.trunc(variedad) % opciones.length) + opciones.length) % opciones.length] : ["", null];
+    const dibujo = estado === "florecida"
+        ? BRILLO_P + (pintar || FLORECIDA[mundoDibujo])(tono)
+        : (DIBUJO_ESTADO[estado] || DIBUJO_ESTADO.nuevo)(tono);
+    return `<svg class="arte planta-arte" data-estado="${estado}" data-mundo="${mundoDibujo}" data-tabla="${tabla}"${nombre ? ` data-variedad="${nombre}"` : ""} viewBox="0 0 64 60" aria-hidden="true" focusable="false">${TIERRA}${dibujo}</svg>`;
 }
 
 // --- ARTE DE LA AVENTURA (docs/ESTILO.md) ---

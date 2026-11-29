@@ -159,7 +159,7 @@ const HEROES = [
     { emoji: "🐯", nombre: "tigrito" }, { emoji: "🐨", nombre: "koala" },
 ];
 const AVENTURA_MUNDOS = [
-    { nombre: "El huerto de los brócolis", enemigo: "🥦", plural: "brócolis", retos: "Tablas del 2, del 5 y del 10", cruce: 16, tablas: [2, 5, 10] },
+    { nombre: "El huerto de los brócolis", enemigo: "🥦", plural: "brócolis", retos: "Tablas del 2 y del 5", cruce: 16, tablas: [2, 5] },
     { nombre: "El bosque de los monstruos", enemigo: "👾", plural: "monstruos", retos: "Tablas del 3, del 4 y del 6", cruce: 15, tablas: [3, 4, 6] },
     { nombre: "El castillo de los fantasmas", enemigo: "👻", plural: "fantasmas", retos: "Tablas del 7, del 8 y del 9", cruce: 15, tablas: [7, 8, 9] },
     { nombre: "La noche de los zombis", enemigo: "🧟", plural: "zombis", retos: "Todas las tablas, más rápido", cruce: 12, tablas: [2, 3, 4, 5, 6, 7, 8, 9] },

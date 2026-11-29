@@ -137,7 +137,7 @@ function pintarAventura() {
     const g = aventuraGuardada;
     const m = Math.floor(g.alcanzado / NIVELES_POR_MUNDO);
     document.getElementById("aventura-resumen").textContent =
-        `Puntaje: ${puntajeAventura()} · Estrellas de nivel: ${estrellasAventura()} de ${AVENTURA_MUNDOS.length * NIVELES_POR_MUNDO * 3} · Vas en el mundo ${m + 1}. Cada estrella que ganas va a tus estrellas del vivero.`;
+        `Puntaje: ${puntajeAventura()} · Estrellas de nivel: ${estrellasAventura()} de ${AVENTURA_MUNDOS.length * NIVELES_POR_MUNDO * 3} · ${faltanParaMundo(m).length ? `El mundo ${m + 1} se abre cuando sepas ${listaTablas(faltanParaMundo(m))} en el jardín` : `Vas en el mundo ${m + 1}`}. Cada estrella que ganas va a tus estrellas del vivero.`;
     pintarFichas(document.querySelector("#screen-aventura .elegir-heroe"),
         HEROES.map((h) => ({ valor: h.emoji, emoji: svgHeroe(h.emoji), texto: { visible: false, valor: h.nombre } })), g.heroe);
     document.querySelectorAll('#screen-aventura input[name="heroe"]').forEach((i) => {
@@ -184,6 +184,16 @@ function pintarAventura() {
             niveles.appendChild(b);
         }
         li.append(titulo, retos, niveles);
+        // El mundo al que ya se llegó pero que espera sus tablas: un botón lleva a aprender la primera.
+        if (faltan.length && indiceNivel(mi, 0) <= g.alcanzado) {
+            const tabla = primeraTablaQueFalta(faltan);
+            const ir = document.createElement("button");
+            ir.type = "button";
+            ir.className = "btn-aprender-mundo mt-2 w-full min-h-11 bubble-font bg-green-700 hover:bg-green-800 text-white text-lg px-4 py-2 rounded-2xl shadow-md";
+            ir.textContent = `Aprender la tabla del ${tabla}`;
+            ir.onclick = () => elegirTabla(tabla);
+            li.append(ir);
+        }
         return li;
     }));
     actualizarResumenMenuAventura();
