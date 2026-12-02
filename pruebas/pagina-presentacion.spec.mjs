@@ -16,6 +16,10 @@ test("dice qué es, trae el video con su texto y lleva al juego; no pide nada a 
   await expect(video).toHaveAttribute("aria-describedby", "video-texto");
   await expect(page.locator("#video-texto")).toContainText("no tiene sonido");
   expect([...new Set(pedidos)]).toEqual(["localhost:4173"]);
+  // Dice de quién es, con un enlace discreto: sin lista de productos ni nada que vender.
+  await expect(page.locator("footer")).toContainText("Un proyecto de Lion Systems, sin costo y sin fines de lucro");
+  await expect(page.locator("#credito")).toHaveAttribute("href", /^https:\/\/(www\.)?lionsystems\.com\.mx\/$/);
+  expect(await page.locator("main").innerText()).not.toMatch(/Lion Systems|precio|\$\s?\d/);
   await page.click("#abrir");
   await expect(page.locator("#screen-welcome")).toBeVisible();
 });
