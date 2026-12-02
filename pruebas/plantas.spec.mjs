@@ -9,7 +9,7 @@ const MUNDOS = ["huerto", "bosque", "dinos", "espacio", "mar", "granja", "desier
 
 async function alMenu(page) {
   await page.goto("./");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
 }
 const abrirJardin = (page) => page.click("#screen-selector >> text=Mi jardín");
 

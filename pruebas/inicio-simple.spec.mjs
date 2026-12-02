@@ -12,7 +12,7 @@ const LISTA = { cookies: [], origins: [{ origin: "http://localhost:4173", localS
 async function entrar(page, conDiagnostico = true) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   if (conDiagnostico) await page.evaluate(() => { almacen.guardar("diagnostico", "saltado"); mostrarPantalla("screen-selector"); });
 }
 const saber = (page, tablas) => page.evaluate((tablas) => {

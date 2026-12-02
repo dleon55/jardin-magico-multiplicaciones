@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 async function alNivel(page) {
   await page.goto("./");
   await page.fill("#player-name", "Leo");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.click("#screen-selector >> text=La Aventura");
   await page.evaluate(() => { aventura.manual = true; });
   await page.click('.btn-nivel[data-nivel="0-0"]');
@@ -398,7 +398,7 @@ test("al seguir escribiendo, «¿Leí mal?» se esconde: lo leído ya no vale", 
 test("la vista para adultos dice qué cifras aprendió de cada quien, y se puede olvidar", async ({ page }) => {
   await page.goto("./");
   await page.fill("#player-name", "Leo");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => {
     const raya = [Array.from({ length: 20 }, (_, i) => ({ x: 30, y: i * 5 }))];
     aprenderCifra(raya, 7); aprenderCifra(raya, 4);

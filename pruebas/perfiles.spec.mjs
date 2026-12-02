@@ -8,7 +8,7 @@ const HOY = "2026-11-12";
 /** Entra con un nombre desde la bienvenida (como alguien nuevo). */
 async function entrarComo(page, nombre) {
   await page.fill("#player-name", nombre);
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 
@@ -23,7 +23,7 @@ test("la primera vez solo se pide el nombre; al volver, «¿Quién juega?»", as
   await expect(page.locator("#display-name")).toHaveText("El jardín de Ana");
   await page.reload();
   await expect(page.locator("#perfiles")).toBeVisible();
-  await expect(page.locator("#bienvenida-texto")).toHaveText("¡Hola! Toca tu jardín para seguir cultivándolo.");
+  await expect(page.locator("#bienvenida-texto")).toHaveText("¡Hola de nuevo! Toca tu nombre y sigue haciendo crecer tu mundo.");
   await expect(page.locator(".btn-perfil")).toHaveCount(1);
   await expect(page.locator(".btn-perfil")).toContainText("Ana");
   await expect(page.locator(".btn-perfil")).toContainText("0 de 54 ");
@@ -196,10 +196,10 @@ test("una lista de perfiles dañada no rompe nada", async ({ page }) => {
 
 test("dos niños sin nombre son dos jardines, no uno", async ({ page }) => {
   await page.goto("./");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => ganarEstrellas(50));
   await page.click("text=Cambiar de jardín");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   expect(await page.evaluate(() => [perfiles.length, globalStars])).toEqual([2, 0]);
   await page.click("text=Cambiar de jardín");
   await expect(page.locator(".btn-perfil")).toHaveCount(2);

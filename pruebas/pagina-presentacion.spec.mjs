@@ -8,7 +8,7 @@ test("dice qué es, trae el video con su texto y lleva al juego; no pide nada a 
   page.on("request", (r) => pedidos.push(new URL(r.url()).host));
   await page.goto("presentacion.html");
   expect(await page.evaluate(() => document.documentElement.lang)).toBe("es");
-  await expect(page.locator("h1")).toHaveText("Jardín Mágico de las Multiplicaciones");
+  await expect(page.locator("h1")).toHaveText("Lumi y las tablas");
   await expect(page.locator(".sellos li")).toHaveText(["Gratis", "Sin publicidad", "Sin cuentas", "En español", "Funciona sin internet"]);
   const video = page.locator("#video");
   await expect(video).toHaveAttribute("controls", "");
@@ -71,7 +71,12 @@ test("el video se puede reproducir: el navegador lee su duración y su tamaño",
   if (datos.error) {
     const cabeza = (await (await page.request.get("medios/jardin-magico-promo.mp4")).body()).subarray(4, 8).toString("latin1");
     expect(cabeza).toBe("ftyp");
-  } else expect(datos).toEqual({ dur: 65, ancho: 720, alto: 1280 });
+  } else {
+    // Cerca de un minuto: cada grabación dura un par de segundos más o menos.
+    expect(datos).toMatchObject({ ancho: 720, alto: 1280 });
+    expect(datos.dur).toBeGreaterThanOrEqual(55);
+    expect(datos.dur).toBeLessThanOrEqual(70);
+  }
 });
 
 for (const [nombre, ancho] of [["teléfono", 360], ["escritorio", 1200]]) {
@@ -92,7 +97,7 @@ for (const [nombre, ancho] of [["teléfono", 360], ["escritorio", 1200]]) {
 test("desde el juego se llega a la presentación, en la pantalla de adultos", async ({ page }) => {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => mostrarAdultos());
   const enlace = page.locator('#ayuda-adultos a[href="presentacion.html"]');
   await expect(enlace).toHaveText("Presentación del juego");

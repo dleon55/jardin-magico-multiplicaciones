@@ -45,7 +45,7 @@ test("al florecer suena «florecer», no el acierto de siempre", async ({ page }
 
 test("en la Aventura: vencer, el último golpe al jefe y el nivel superado", async ({ page }) => {
   await page.goto("./");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.click("#screen-selector >> text=La Aventura");
   await page.evaluate(() => { aventura.manual = true; aventuraGuardada.alcanzado = 3; mostrarAventura(); });
   await page.click('.btn-nivel[data-nivel="0-3"]');
@@ -66,7 +66,7 @@ test("en la Aventura: vencer, el último golpe al jefe y el nivel superado", asy
 
 test("comprar en el vivero tiene su sonido", async ({ page }) => {
   await page.goto("./");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await espiar(page);
   await page.evaluate(() => { ganarEstrellas(500); comprar(VIVERO[0].id); });
   expect(await pedidos(page)).toEqual(["comprar"]);

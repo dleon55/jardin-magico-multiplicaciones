@@ -20,7 +20,7 @@ for (const mundo of ["bosque", "desierto", "mar"]) {
   test(`al jugar en «${mundo}», el fondo es su paisaje y cubre la pantalla`, async ({ page }) => {
     await page.goto("./");
     await page.click(`#screen-welcome .elegir-mundo label:has(input[value="${mundo}"])`);
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     const svg = page.locator("#fondo svg.paisaje");
     await expect(svg).toHaveAttribute("data-paisaje", mundo);
     const [caja, vista] = await Promise.all([svg.boundingBox(), page.evaluate(() => [innerWidth, innerHeight])]);
@@ -32,7 +32,7 @@ for (const mundo of ["bosque", "desierto", "mar"]) {
 test("cambiar de mundo cambia el paisaje", async ({ page }) => {
   await page.goto("./");
   await page.click('#screen-welcome .elegir-mundo label:has(input[value="granja"])');
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#fondo svg.paisaje")).toHaveAttribute("data-paisaje", "granja");
   await page.click("#screen-selector >> text=Mi mundo y mi personaje");
   await page.click('#screen-mundo .elegir-mundo label:has(input[value="flores"])');
@@ -42,7 +42,7 @@ test("cambiar de mundo cambia el paisaje", async ({ page }) => {
 
 test("cada arena de la Aventura tiene su paisaje, sin emojis, detrás del héroe y los enemigos", async ({ page }) => {
   await page.goto("./");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.click("#screen-selector >> text=La Aventura");
   await page.evaluate(() => { aventura.manual = true; for (let n = 1; n <= 9; n++) for (let b = 1; b <= 10; b++) hechos[claveHecho(n, b)] = [{ d: "", m: "o", ok: 1, ms: null }, { d: "", m: "o", ok: 1, ms: null }]; aventuraGuardada.alcanzado = 23; mostrarAventura(); });   // sabidas: abre los mundos (#46)
   const dibujos = await page.evaluate(() => AVENTURA_MUNDOS.map((_, m) => svgPaisajeArena(m)));

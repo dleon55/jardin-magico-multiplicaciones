@@ -156,7 +156,7 @@ function terminarReto() {
 /** El mensaje para mandar: el reto y la marca, sin nombres. */
 function textoDeReto() {
     const r = retoEnJuego;
-    return `¡Te reto en el Jardín Mágico! Hice ${r.bien} de ${RETO_PREGUNTAS} en ${tablasDeReto(r.tablas)}. Código: ${codigoALaVista(r.codigo)}`;
+    return `¡Te reto en Lumi y las tablas! Hice ${r.bien} de ${RETO_PREGUNTAS} en ${tablasDeReto(r.tablas)}. Código: ${codigoALaVista(r.codigo)}`;
 }
 
 async function copiarReto() {
@@ -173,7 +173,7 @@ async function copiarReto() {
 async function compartirReto() {
     if (retoEnJuego?.paso !== "fin") return;
     try {
-        await navigator.share({ title: "Reto del Jardín Mágico", text: textoDeReto(), url: enlaceDeReto(retoEnJuego.codigo) });
+        await navigator.share({ title: "Reto de Lumi y las tablas", text: textoDeReto(), url: enlaceDeReto(retoEnJuego.codigo) });
     } catch (e) { /* se cerró la hoja de compartir: no pasa nada */ }
 }
 
@@ -218,7 +218,7 @@ function armarHojaDeReto(r) {
         return e;
     };
     const cabecera = el("header");
-    cabecera.append(el("h1", "Reto del Jardín Mágico"),
+    cabecera.append(el("h1", "Reto de Lumi y las tablas"),
         el("p", `Diez multiplicaciones de ${tablasDeReto(r.tablas)}. La marca a vencer: ${r.bien} de ${RETO_PREGUNTAS}.`, "informe-quien"));
     const entrada = el("section", undefined, "hoja-entrada");
     const qr = el("div", undefined, "hoja-qr");

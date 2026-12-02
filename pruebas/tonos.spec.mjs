@@ -10,7 +10,7 @@ async function entrar(page, tono, nombre = "Ana") {
   await page.goto("./");
   if (tono) await page.click(`#screen-welcome .elegir-tono label:has(input[value="${tono}"])`);
   await page.fill("#player-name", nombre);
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 const tonoDelCuerpo = (page) => page.evaluate(() => document.body.dataset.tono);
@@ -137,7 +137,7 @@ test("el tono se cambia en «Mi mundo y mi personaje», se recuerda y es de cada
   expect(await tonoDelCuerpo(page)).toBeUndefined();
   await page.click('#screen-welcome .elegir-tono label:has(input[value="brote"])');
   await page.fill("#player-name", "Leo");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   expect(await tonoDelCuerpo(page)).toBe("brote");
   expect(await page.evaluate(() => perfiles.map((p) => [p.nombre, p.tono]))).toEqual([["Ana", "pro"], ["Leo", "brote"]]);
 });

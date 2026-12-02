@@ -9,7 +9,7 @@ async function alMenu(page, nombre = "Ana") {
   await page.goto("./");
   await page.fill("#player-name", nombre);
   await page.evaluate(() => almacen.guardar("diagnostico", "saltado"));
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 const paso = (page) => page.evaluate(() => { const p = siguientePaso(); return `${p.tipo}:${p.tabla ?? ""}:${p.detalle}`; });
@@ -42,7 +42,7 @@ test.describe("la tabla de la clase", () => {
     expect(await page.evaluate(() => ajustes.tablaClase)).toBe(7);
     await page.fill("#player-name", "Beto");
     await page.evaluate(() => almacen.guardar("diagnostico", "saltado"));
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     expect(await page.evaluate(() => playerName)).toBe("Beto");
     expect(await paso(page)).toBe("tabla:7:La tabla de la clase.");
   });
@@ -124,7 +124,7 @@ test.describe("la sesión con tiempo", () => {
     await page.click("#btn-fin-sesion");
     await expect(page.locator("#screen-welcome")).toBeVisible();
     expect(await page.evaluate(() => [ajustes.sesionFin, JSON.parse(almacen.leer("ajustes")).sesionFin])).toEqual([0, 0]);
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     await page.waitForTimeout(150);
     await expect(page.locator("#screen-selector")).toBeVisible();
   });
@@ -155,7 +155,7 @@ test.describe("la sesión con tiempo", () => {
       expect(await page.evaluate(() => ajustes.sesionFin), malo).toBe(0);
     }
     // Vencida hace poco y sin recargar: al pasar la gracia, tampoco hay despedida.
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     expect(await page.evaluate(() => { ajustes.sesionFin = Date.now() - 11 * 60000; return [despedirSiToca(), ajustes.sesionFin, pantallaActual]; })).toEqual([false, 0, "screen-selector"]);
   });
 });
@@ -259,7 +259,7 @@ test.describe("la hoja de práctica", () => {
     await tarjetaDe(page, "Ejemplo").locator(".btn-hoja-practica").click();
     expect(await page.evaluate(() => [window.__impresiones, document.body.classList.contains("imprimiendo"), playerName])).toEqual([1, true, "Ana"]);
     const hoja = page.locator("#informe");
-    expect(await hoja.locator("h1").textContent()).toBe("Hoja de práctica del Jardín Mágico");
+    expect(await hoja.locator("h1").textContent()).toBe("Hoja de práctica de Lumi y las tablas");
     expect(await hoja.locator(".informe-quien").textContent()).toMatch(/Ejemplo · \d+ de \w+ de 20\d\d$/);
     const renglones = await hoja.locator(".hoja-preguntas li").allTextContents();
     expect(renglones).toHaveLength(20);
@@ -381,7 +381,7 @@ test.describe("para ver mejor", () => {
     expect(await page.evaluate(() => getComputedStyle(document.getElementById("fondo")).display)).toBe("none");
     await page.reload();
     expect(await page.evaluate(() => [ajustes.contraste, document.documentElement.classList.contains("contraste")])).toEqual([true, true]);
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     for (const [nombre, abrir] of [["inicio", () => {}], ["partida", () => startTable(4)], ["adultos", () => mostrarAdultos()]]) {
       await page.evaluate(abrir);
       const axe = await new AxeBuilder({ page }).include("main").analyze();
@@ -433,7 +433,7 @@ test.describe("el diploma", () => {
   test("un nombre larguísimo no se sale del marco", async ({ page }) => {
     await page.goto("./");
     await page.fill("#player-name", "Maximiliano-Alejandr");
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     await saber(page, 2);
     await page.evaluate(() => { document.getElementById("informe").replaceChildren(...armarDiploma(perfilEnUso())); document.body.classList.add("imprimiendo"); });
     await page.emulateMedia({ media: "print" });

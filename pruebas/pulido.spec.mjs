@@ -66,7 +66,7 @@ test("en el reloj, la una va en singular: «Es la 1:10», «Sale a la 1:10», «
 test("la nota para la familia y el informe cuentan los mismos días: los últimos 14", async ({ page }) => {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => { abrirJardinDeEjemplo(); mostrarAdultos(); });
   const nota = await page.evaluate(() => frasesDeNotaParaFamilia(perfilEnUso()).at(-1));
   expect(nota).toBe("Practicó 4 días de los últimos 14.");
@@ -92,7 +92,7 @@ test("la presentación trae lo que piden las aplicaciones al compartir: direccio
   // El enlace del juego también trae su vista previa.
   await page.goto("./");
   const j = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll('meta[property^="og:"]')].map((e) => [e.getAttribute("property"), e.content])));
-  expect(j).toMatchObject({ "og:url": BASE, "og:image": `${BASE}medios/promo-compartir.jpg`, "og:title": "Jardín Mágico de las Multiplicaciones" });
+  expect(j).toMatchObject({ "og:url": BASE, "og:image": `${BASE}medios/promo-compartir.jpg`, "og:title": "Lumi y las tablas" });
   await page.goto("presentacion.html");
   // La imagen existe, mide lo que se dice y no pesa de más.
   const tam = await page.evaluate(() => new Promise((ok) => { const i = new Image(); i.onload = () => ok([i.naturalWidth, i.naturalHeight]); i.onerror = () => ok(null); i.src = "medios/promo-compartir.jpg"; }));
@@ -130,7 +130,7 @@ test("el primer mundo de la Aventura es de las tablas del 2 y del 5: ya no pregu
 test("el botón para pasar de un jardín a otro se llama «Cambiar de jardín», y la ayuda lo cita igual", async ({ page }) => {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector button", { hasText: "Cambiar de jardín" })).toBeVisible();
   expect(await page.evaluate(() => document.body.innerHTML.includes("Cambiar de jugador"))).toBe(false);
   await page.evaluate(() => mostrarAdultos());

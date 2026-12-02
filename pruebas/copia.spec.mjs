@@ -19,7 +19,7 @@ test.beforeEach(async ({ page }) => {
 async function entrar(page, nombre, mundo) {
   await page.fill("#player-name", nombre);
   if (mundo) await page.click(`#screen-welcome .elegir-mundo label:has(input[value="${mundo}"])`);
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 

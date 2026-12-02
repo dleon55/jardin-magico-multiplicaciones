@@ -10,7 +10,7 @@ test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:41
 async function alMundo(page) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => { almacen.guardar("diagnostico", "saltado"); mostrarPantalla("screen-selector"); });
   await expect(page.locator("#mundo-vivo")).toBeVisible();
 }
@@ -250,7 +250,7 @@ test.describe("con el menú en lista", () => {
   test("siguen los cuatro botones de siempre y no hay tarjeta; al cambiar a mundo en Ajustes, se intercambian", async ({ page }) => {
     await page.goto("./");
     await page.fill("#player-name", "Ana");
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     await expect(page.locator("#btn-progreso")).toBeHidden();
     await expect(page.locator("#btn-camino")).toBeVisible();
     await expect(page.locator("#progreso-lista button")).toHaveCount(4);

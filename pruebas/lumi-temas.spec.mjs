@@ -8,7 +8,7 @@ const TEMAS = ["residuo", "multiplos", "area", "dinero", "porcentajes", "decimal
 async function alMenu(page) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
 }
 
 /** Responde la pregunta en pantalla, bien o mal, sin esperar la siguiente. */

@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 async function alMenu(page) {
   await page.goto("./");
   await page.fill("#player-name", "Leo");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 
@@ -262,7 +262,7 @@ test("suena la música del mundo de quien juega; la bienvenida, la neutra; al ca
   await page.fill("#player-name", "Ana");
   await page.click('#screen-welcome .elegir-mundo label:has(input[value="desierto"])');
   expect(await page.evaluate(() => musica.pieza)).toBe("jardin");               // aún en la bienvenida
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect.poll(() => page.evaluate(() => musica.pieza)).toBe("jardin_desierto");
   await page.click("#screen-selector >> text=Mi mundo y mi personaje");
   await page.click('#screen-mundo .elegir-mundo label:has(input[value="espacio"])');

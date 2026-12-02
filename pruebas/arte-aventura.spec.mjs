@@ -8,7 +8,7 @@ async function alMapa(page) {
   await page.goto("./");
   // El navegador escribe el SVG a su manera: se compara lo que queda en la página.
   await page.evaluate(() => { window.normalizar = (html) => { const d = document.createElement("span"); d.innerHTML = html; return d.innerHTML; }; });
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.click("#screen-selector >> text=La Aventura");
   await page.evaluate(() => { aventura.manual = true; });
 }

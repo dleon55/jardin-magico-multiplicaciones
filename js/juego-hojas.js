@@ -49,7 +49,7 @@ function armarHojaDePractica(perfil) {
     const el = piezaDeHoja;
     const preguntas = preguntasDeHojaDePractica(intentosDePerfil(perfil.id));
     const cabecera = el("header");
-    cabecera.append(el("h1", "Hoja de práctica del Jardín Mágico"),
+    cabecera.append(el("h1", "Hoja de práctica de Lumi y las tablas"),
         el("p", `${nombreDe(perfil)} · ${fechaDeHoja()}`, "informe-quien"));
     const papel = el("section");
     const lista = el("ol", undefined, "hoja-preguntas");
@@ -92,7 +92,7 @@ function armarNotaParaFamilia(perfil) {
     const el = piezaDeHoja;
     const cabecera = el("header");
     cabecera.append(el("h1", `Así va ${nombreDe(perfil)} con las multiplicaciones`),
-        el("p", `Jardín Mágico de las Multiplicaciones · ${fechaDeHoja()}`, "informe-quien"));
+        el("p", `Lumi y las tablas · ${fechaDeHoja()}`, "informe-quien"));
     const como = el("section", undefined, "nota-familia");
     como.append(el("h2", "Cómo va"));
     for (const frase of frasesDeNotaParaFamilia(perfil)) como.append(el("p", frase));
@@ -128,7 +128,7 @@ function armarDiploma(perfil) {
     const flores = el("div", undefined, "diploma-flores");
     flores.setAttribute("aria-hidden", "true");
     flores.innerHTML = tablas.map((n) => svgPlanta("florecida", "flores", n)).join("");
-    hoja.append(el("p", "Jardín Mágico de las Multiplicaciones", "diploma-de"),
+    hoja.append(el("p", "Lumi y las tablas", "diploma-de"),
         el("h1", "Diploma"),
         el("p", "Se otorga a", "diploma-chico"),
         el("p", nombreDe(perfil), "diploma-nombre"),

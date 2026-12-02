@@ -139,7 +139,7 @@ test.describe("la meta de hoy: acertar 10", () => {
   test("cuentan los aciertos de cualquier juego, también vencer en la Aventura; terminar una partida no suma", async ({ page }) => {
     await preparar(page, { misiones: mision("meta") });
     await page.goto("./");
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     expect(await page.evaluate(() => [avanzarMision("partida"), avanzarMision("escrita"), misiones.hoy.cuenta])).toEqual([false, false, 0]);
     await page.click("#screen-selector >> text=La Aventura");
     await page.evaluate(() => { aventura.manual = true; });

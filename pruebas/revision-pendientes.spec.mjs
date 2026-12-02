@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
 async function alMenu(page, nombre = "Ana") {
   await page.goto("./");
   await page.fill("#player-name", nombre);
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
 }
 
 test("«Mi mundo y mi personaje»: quien no eligió ve marcado al jardinero", async ({ page }) => {
@@ -166,7 +166,7 @@ test("lo que se cuenta en el jardín es de cada mundo: dinosaurios, estrellas…
   await page.goto("./");
   await page.click('#screen-welcome .elegir-mundo label:has(input[value="dinos"])');
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toContainText("Mi jardín (0 de 54 dinosaurios)");
   await page.evaluate(() => mostrarJardin());
   await expect(page.locator("#jardin-resumen")).toHaveText("0 de 54 dinosaurios");
@@ -179,7 +179,7 @@ test("el bancal de la partida: dice qué va a pasar mientras está vacío, se pi
   await page.click('#screen-welcome .elegir-mundo label:has(input[value="espacio"])');
   await page.click('#screen-welcome .elegir-personaje label:has(input[value="🦊"])');
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => startTable(3));
   await expect(page.locator("#garden-vacio")).toHaveText("Aquí crece lo que aciertes");
   await expect(page.locator("#watering-can")).toHaveText("💧🦊");

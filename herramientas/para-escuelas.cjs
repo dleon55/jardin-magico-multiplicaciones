@@ -10,7 +10,7 @@ vm.runInContext(fs.readFileSync(path.join(RAIZ, "js/qr.js"), "utf8") + "\nthis.s
 const URL_ = "https://dleon55.github.io/jardin-magico-multiplicaciones/";
 const qr = ctx.svgQR(URL_);
 const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jardín Mágico · carta y hoja para docentes (borrador)</title>
+<title>Lumi y las tablas · carta y hoja para docentes (borrador)</title>
 <style>
 :root{--tinta:#1f2937;--verde:#166534;--suave:#f0fdf4;--borde:#bbf7d0;--nota:#fef3c7}
 body{margin:0;background:#e5e7eb;color:var(--tinta);font:16px/1.55 Georgia,"Times New Roman",serif}
@@ -43,7 +43,7 @@ td,th{border:1px solid #d1d5db;padding:6px 8px;text-align:left;vertical-align:to
 <span class="hueco">Nombre del colegio y campus</span></p>
 <p><strong>Asunto: propuesta de piloto gratuito de un juego para aprender las tablas de multiplicar</strong></p>
 <p>Estimada <span class="hueco">maestra / maestro ________</span>:</p>
-<p>Le escribo para poner a disposición del colegio <strong>Jardín Mágico de las Multiplicaciones</strong>, un juego educativo en español para que niñas y niños de primaria aprendan las tablas del 1 al 9 con soltura. Es gratuito, no tiene publicidad y se abre desde un enlace, sin instalar nada.</p>
+<p>Le escribo para poner a disposición del colegio <strong>Lumi y las tablas</strong>, un juego educativo en español para que niñas y niños de primaria aprendan las tablas del 1 al 9 con soltura. Es gratuito, no tiene publicidad y se abre desde un enlace, sin instalar nada.</p>
 <p>Lo que creo que puede interesarle:</p>
 <ul>
 <li><strong>Enseña, no solo pregunta.</strong> Cada tabla se descubre con dibujos antes de practicarla; cuando alguien se equivoca, el juego explica por qué y vuelve a preguntar justo eso más adelante.</li>
@@ -75,7 +75,7 @@ td,th{border:1px solid #d1d5db;padding:6px 8px;text-align:left;vertical-align:to
 
 <section class="hoja">
 <span class="borrador">BORRADOR PARA REVISIÓN</span>
-<h1>Jardín Mágico de las Multiplicaciones</h1>
+<h1>Lumi y las tablas</h1>
 <p class="sub">Hoja para docentes · las tablas del 1 al 9, paso a paso</p>
 <div class="caja qr">${qr}
 <div><strong>Para abrirlo</strong><br>Apunte la cámara al código o escriba la dirección:<br><span class="url">${URL_}</span><br>No se instala nada ni se crea cuenta.</div></div>

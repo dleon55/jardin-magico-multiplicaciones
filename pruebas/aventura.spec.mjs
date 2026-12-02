@@ -13,7 +13,7 @@ test.beforeEach(async ({ page }) => {
 async function alMapa(page, nombre = "Leo") {
   await page.goto("./");
   await page.fill("#player-name", nombre);
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.click("#screen-selector >> text=La Aventura");
   await expect(page.locator("#screen-aventura")).toBeVisible();
   await page.evaluate(() => { aventura.manual = true; });
@@ -337,7 +337,7 @@ async function aLaAventura(page) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
   await page.evaluate(() => almacen.guardar("diagnostico", "saltado"));
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => mostrarAventura());
 }
 

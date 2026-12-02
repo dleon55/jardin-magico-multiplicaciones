@@ -102,7 +102,7 @@ test.describe("con movimiento", () => {
   test.use({ reducedMotion: "no-preference" });
 
   test("Lumi respira y da un saltito al cambiar de cara", async ({ page }) => {
-    // Se entra sin movimiento: «¡Comenzar a jugar!» late y Playwright no lo
+    // Se entra sin movimiento: «¡A jugar!» late y Playwright no lo
     // da por quieto. Dentro de la partida se enciende el movimiento.
     await page.emulateMedia({ reducedMotion: "reduce" });
     await entrarATabla(page, 5);

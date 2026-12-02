@@ -11,7 +11,7 @@ test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:41
 async function alInicio(page) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 const aviso = (page, boton) => page.locator(`${boton} + .aviso-adultos`);

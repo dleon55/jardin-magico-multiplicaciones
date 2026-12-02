@@ -1,29 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Fondo a sangre: el icono "maskable" lo recorta el sistema en círculo,
-       gota o cuadrado redondeado, y no puede quedar ningún borde transparente. -->
-  <rect width="512" height="512" fill="#fef6e4"/>
-  <!-- Todo el dibujo dentro del 70 % central: es la zona segura que ningún
-       recorte de Android corta. -->
-  <g transform="translate(256 256)">
-    <g fill="#facc15">
-      <ellipse rx="34" ry="78" transform="rotate(0)   translate(0 -96)"/>
-      <ellipse rx="34" ry="78" transform="rotate(45)  translate(0 -96)"/>
-      <ellipse rx="34" ry="78" transform="rotate(90)  translate(0 -96)"/>
-      <ellipse rx="34" ry="78" transform="rotate(135) translate(0 -96)"/>
-      <ellipse rx="34" ry="78" transform="rotate(180) translate(0 -96)"/>
-      <ellipse rx="34" ry="78" transform="rotate(225) translate(0 -96)"/>
-      <ellipse rx="34" ry="78" transform="rotate(270) translate(0 -96)"/>
-      <ellipse rx="34" ry="78" transform="rotate(315) translate(0 -96)"/>
-    </g>
-    <circle r="78" fill="#f59e0b"/>
-    <circle r="66" fill="#92400e"/>
-    <!-- Semillas en filas y columnas: un girasol es, literalmente, una tabla
-         de multiplicar. Sin aspa blanca: una "x" en un círculo se lee como
-         "cerrar" o "error", que es lo último que debe decir el icono. -->
-    <g fill="#fbbf24">
-      <circle cx="-30" cy="-30" r="8"/><circle cx="0" cy="-30" r="8"/><circle cx="30" cy="-30" r="8"/>
-      <circle cx="-30" cy="0"   r="8"/><circle cx="0" cy="0"   r="8"/><circle cx="30" cy="0"   r="8"/>
-      <circle cx="-30" cy="30"  r="8"/><circle cx="0" cy="30"  r="8"/><circle cx="30" cy="30"  r="8"/>
-    </g>
-  </g>
+  <!-- Icono de «Lumi y las tablas». Fondo a sangre (el icono "maskable" lo recorta
+       el sistema) y Lumi dentro del 70 % central, la zona que ningún recorte corta.
+       El dibujo es el mismo de js/arte.js, con los colores ya resueltos. -->
+  <rect width="512" height="512" fill="#0f766e"/>
+  <circle cx="256" cy="256" r="182" fill="#fef3c7"/>
+  <g transform="translate(101 92) scale(3.1)"><defs><clipPath id="r"><ellipse cx="50" cy="61" rx="30" ry="28"></ellipse></clipPath></defs><ellipse cx="50" cy="94" rx="24" ry="3.5" fill="rgba(46, 42, 59, 0.18)"></ellipse><g stroke="#2e2a3b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="39" cy="87" rx="8" ry="5" fill="#d99a4e"></ellipse><ellipse cx="61" cy="87" rx="8" ry="5" fill="#d99a4e"></ellipse><g><ellipse cx="20" cy="66" rx="5.5" ry="7.5" fill="#f4c27a" transform="rotate(20 20 66)"></ellipse></g><g><ellipse cx="80" cy="66" rx="5.5" ry="7.5" fill="#f4c27a" transform="rotate(-20 80 66)"></ellipse></g><path d="M50 34 C50 26 52 20 51 13" fill="none" stroke="#15803d"></path><path d="M51 21 C44 10 30 10 28 18 C34 25 45 25 51 21 Z" fill="#4ade80"></path><path d="M51 21 C58 10 72 10 74 18 C68 25 57 25 51 21 Z" fill="#4ade80"></path><ellipse cx="50" cy="61" rx="30" ry="28" fill="#d99a4e" stroke="none"></ellipse><ellipse cx="45" cy="56" rx="29" ry="27" fill="#f4c27a" stroke="none" clip-path="url(#r)"></ellipse><ellipse cx="50" cy="61" rx="30" ry="28" fill="none"></ellipse></g><g fill="none" stroke="#15803d" stroke-width="1.6" stroke-linecap="round"><path d="M48 20 C42 17 37 17 33 18"></path><path d="M54 20 C60 17 65 17 69 18"></path></g><ellipse cx="35" cy="45" rx="6" ry="3.5" fill="rgba(255, 255, 255, 0.55)" transform="rotate(-35 35 45)"></ellipse><g><circle cx="51" cy="9" r="7" fill="#fff" opacity=".7"></circle><path d="M51 2.5 L53 7 L57.5 9 L53 11 L51 15.5 L49 11 L44.5 9 L49 7 Z" fill="#facc15" stroke="#2e2a3b" stroke-width="1.8" stroke-linejoin="round"></path></g><ellipse cx="33" cy="68" rx="5.5" ry="3.2" fill="rgba(251, 113, 133, 0.55)"></ellipse><ellipse cx="67" cy="68" rx="5.5" ry="3.2" fill="rgba(251, 113, 133, 0.55)"></ellipse><g fill="#2e2a3b"><g><g><ellipse cx="40" cy="58" rx="4.5" ry="6"></ellipse><ellipse cx="60" cy="58" rx="4.5" ry="6"></ellipse><circle cx="41.6" cy="55.6" r="1.7" fill="#fff"></circle><circle cx="61.6" cy="55.6" r="1.7" fill="#fff"></circle></g></g></g><g fill="none" stroke="#2e2a3b" stroke-width="3" stroke-linecap="round"><path d="M44 68 Q50 74 56 68"></path></g><g stroke="#2e2a3b" stroke-width="2.5" stroke-linejoin="round"></g></g>
 </svg>

@@ -8,7 +8,7 @@ const ACOSTADO = { width: 740, height: 360 };
 async function alMenu(page) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
 }
 const caja = (page, sel) => page.locator(sel).evaluate((e) => e.getBoundingClientRect().toJSON());
 const seCruzan = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;

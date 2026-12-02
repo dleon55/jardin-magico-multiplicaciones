@@ -6,7 +6,7 @@ import { instalarDobles } from "./ayudas.mjs";
 async function alMenu(page, nombre = "Ana") {
   await page.goto("./");
   await page.fill("#player-name", nombre);
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 
@@ -91,7 +91,7 @@ test("cada quien tiene su Lumi: se guarda por jardín, y en la bienvenida es sem
   await page.click("#screen-selector >> text=Cambiar de jardín");
   expect(await etapaDe(page, "#lumi-bienvenida")).toBe("0");
   await page.fill("#player-name", "Leo");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   expect(await etapaDe(page, "#lumi-seguir")).toBe("0");
   await page.click("#screen-selector >> text=Cambiar de jardín");
   await page.locator(".btn-perfil", { hasText: "Ana" }).click();

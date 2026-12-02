@@ -1,4 +1,4 @@
-// Service worker del Jardín Mágico: hace que el juego funcione SIN INTERNET.
+// Service worker de Lumi y las tablas: hace que el juego funcione SIN INTERNET.
 //
 // Para qué: en un aula con wifi flojo, o sin conexión, el sitio no se podía
 // usar. No solo se veía sin estilos: sin la hoja de Tailwind, el lienzo de
@@ -19,7 +19,7 @@
 // olvidara cambiarla, quien ya tuviera el juego instalado se quedaría para
 // siempre en la versión vieja, porque todo se sirve desde la caché.
 
-const VERSION = "d19bde382e5c";
+const VERSION = "02440d290b73";
 const CACHE = `jardin-${VERSION}`;
 
 const ARCHIVOS = [

@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 async function alMenu(page, nombre = "Sofía") {
   await page.goto("./");
   await page.fill("#player-name", nombre);
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 
@@ -19,7 +19,7 @@ const seTocan = (a, b) => !(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y 
 
 test("la bienvenida invita a jugar, sin confundir con «La Aventura»", async ({ page }) => {
   await page.goto("./");
-  await expect(page.locator("#screen-welcome button.bubble-font").last()).toContainText("¡Comenzar a jugar!");
+  await expect(page.locator("#screen-welcome button.bubble-font").last()).toContainText("¡A jugar!");
   await expect(page.locator("#screen-welcome")).not.toContainText("Comenzar Aventura");
 });
 

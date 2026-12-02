@@ -12,7 +12,7 @@ async function entrar(page, tono) {
   if (tono) await page.click(`#screen-welcome .elegir-tono label:has(input[value="${tono}"])`);
   await page.fill("#player-name", "Ana");
   await page.evaluate(() => almacen.guardar("diagnostico", "saltado"));
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 const dicho = (page) => page.evaluate(() => window.__dicho.map((d) => d.texto));
@@ -54,7 +54,7 @@ test.describe("con el mundo a la vista", () => {
     await page.goto("./");
     await page.click('#screen-welcome .elegir-tono label:has(input[value="brote"])');
     await page.fill("#player-name", "Ana");
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     await expect(page.locator("#seguir")).toBeVisible();
     expect(await ultimo(page)).toBe("¡Hola, Ana! Vamos a jugar con las matemáticas.");
   });
@@ -143,7 +143,7 @@ test.describe("sin voz", () => {
     await page.click(`#screen-welcome .elegir-tono label:has(input[value="${tono}"])`);
     await page.fill("#player-name", "Ana");
     await page.evaluate(() => almacen.guardar("diagnostico", "saltado"));
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     await expect(page.locator("#expedicion")).toBeVisible();
   }
   const senal = (page) => page.locator("#expedicion-senal");
