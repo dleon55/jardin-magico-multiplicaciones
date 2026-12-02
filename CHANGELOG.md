@@ -7,6 +7,12 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-02
+
+- La página de presentación dice de quién es el juego: «Un proyecto de Lion
+  Systems, sin costo y sin fines de lucro», con un enlace discreto en el pie
+  (#163).
+
 ## 2026-12-01
 
 - **`index.html` partido, segunda parte** (#162, Hito 7.7): ocho partes más
