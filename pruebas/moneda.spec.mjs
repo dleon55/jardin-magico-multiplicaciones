@@ -7,7 +7,7 @@ import { entrarATabla, responder, siguiente } from "./ayudas.mjs";
 async function alMenu(page, nombre = "Ana") {
   await page.goto("./");
   await page.fill("#player-name", nombre);
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
 }
 const usaIcono = (loc, nombre) => loc.locator(`svg.icono use[href="#i-${nombre}"]`).count();
 

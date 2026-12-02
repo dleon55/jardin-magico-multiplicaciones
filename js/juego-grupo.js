@@ -212,7 +212,7 @@ function vaciarGrupo() {
 function imprimirGrupo() {
     const el = piezaDeHoja;
     const cabecera = el("header");
-    cabecera.append(el("h1", grupoEnUso() ? `Grupo ${grupoEnUso()} en el Jardín Mágico` : "Mi grupo en el Jardín Mágico"), el("p", `${delGrupo().length === 1 ? "1 estudiante" : `${delGrupo().length} estudiantes`} · ${fechaDeHoja()}`, "informe-quien"));
+    cabecera.append(el("h1", grupoEnUso() ? `Grupo ${grupoEnUso()} en Lumi y las tablas` : "Mi grupo en Lumi y las tablas"), el("p", `${delGrupo().length === 1 ? "1 estudiante" : `${delGrupo().length} estudiantes`} · ${fechaDeHoja()}`, "informe-quien"));
     document.getElementById("informe").replaceChildren(cabecera, tablaDeGrupo(false),
         el("footer", "«Al día» es la fecha en que cada quien mostró su avance. «Aprendidas» son las multiplicaciones escritas bien y rápido en dos días distintos, de 54. Los días de práctica son de los 14 anteriores a esa fecha. «Cambio» compara las aprendidas con las del avance anterior de cada quien."));
     document.body.classList.add("imprimiendo");

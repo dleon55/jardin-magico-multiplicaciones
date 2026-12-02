@@ -9,7 +9,7 @@ async function alMenu(page, direccion = "./") {
   await page.goto(direccion);
   await page.fill("#player-name", "Ana");
   await page.evaluate(() => almacen.guardar("diagnostico", "saltado"));
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 const codigo = (page, av) => page.evaluate((a) => codigoDeAvance(a), av);
@@ -225,7 +225,7 @@ test.describe("en el aparato de la docente", () => {
     await page.evaluate((k) => { agregarAlGrupo("Beto", k); agregarAlGrupo("Ana", k); mostrarAdultos(); window.__impresiones = 0; window.print = () => { window.__impresiones++; }; }, k);
     await page.click("#btn-imprimir-grupo");
     const hoja = page.locator("#informe");
-    expect(await hoja.locator("h1").textContent()).toBe("Mi grupo en el Jardín Mágico");
+    expect(await hoja.locator("h1").textContent()).toBe("Mi grupo en Lumi y las tablas");
     expect(await hoja.locator(".informe-quien").textContent()).toMatch(/^2 estudiantes · /);
     expect(await hoja.locator("thead th").allTextContents()).toEqual(["Nombre", "Tablas que sabe", "A medias", "Le cuestan", "Aprendidas", "Días de práctica", "Al día", "Cambio en aprendidas"]);
     expect(await hoja.locator("tbody tr").count()).toBe(2);
@@ -325,7 +325,7 @@ test.describe("varios grupos", () => {
     await expect(page.locator(".btn-otro-grupo")).toHaveText(["3.º B (1)"]);
     // Sobrevive a recargar.
     await page.reload();
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     await page.evaluate(() => mostrarAdultos());
     await expect(page.locator("#grupo-en-uso")).toHaveValue("3.º A");
     expect((await filas(page)).map((f) => f[0])).toEqual(["Ana", "Beto"]);
@@ -340,7 +340,7 @@ test.describe("varios grupos", () => {
     await page.click('button[aria-label="Quitar a Ana del grupo"]');
     expect(await page.evaluate(() => leerGrupo().map((x) => `${x.grupo}/${x.nombre}`))).toEqual(["/Suelta", "3.º A/Ana", "3.º A/Beto", "3.º B/Carla"]);
     await page.click("#btn-imprimir-grupo");
-    expect(await page.locator("#informe h1").textContent()).toBe("Grupo 3.º B en el Jardín Mágico");
+    expect(await page.locator("#informe h1").textContent()).toBe("Grupo 3.º B en Lumi y las tablas");
     expect(await page.locator("#informe .informe-quien").textContent()).toMatch(/^1 estudiante · /);
     expect(await page.locator("#informe footer").textContent()).toContain("«Cambio» compara");
     await page.click("#btn-vaciar-grupo");
@@ -349,7 +349,7 @@ test.describe("varios grupos", () => {
     await page.click('.btn-otro-grupo:has-text("Sin nombre")');
     await expect(page.locator("#grupo-en-uso")).toHaveValue("");
     await page.click("#btn-imprimir-grupo");
-    expect(await page.locator("#informe h1").textContent()).toBe("Mi grupo en el Jardín Mágico");
+    expect(await page.locator("#informe h1").textContent()).toBe("Mi grupo en Lumi y las tablas");
   });
 
   test("un avance que llega por enlace cae en el grupo en uso; caben 60 por grupo", async ({ page }) => {

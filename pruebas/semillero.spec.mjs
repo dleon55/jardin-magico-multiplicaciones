@@ -13,7 +13,7 @@ async function entrar(page, tono) {
   if (tono) await page.click(`#screen-welcome .elegir-tono label:has(input[value="${tono}"])`);
   await page.fill("#player-name", "Ana");
   await page.evaluate(() => almacen.guardar("diagnostico", "saltado"));
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 /** Abre una ronda con preguntas fijas: [clase, a, b]. */

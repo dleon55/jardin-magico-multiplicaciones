@@ -7,7 +7,7 @@ import { instalarDobles } from "./ayudas.mjs";
 async function alMenu(page) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
 }
 /** Abre la ronda con dudas fijas: cada una, [código que arma la pregunta, azar]. azar < 0.25: Lumi acierta. */
 async function ronda(page, dudas) {

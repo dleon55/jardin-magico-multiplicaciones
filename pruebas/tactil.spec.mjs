@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-11-15T12:00:00"));
   await page.goto("./");
   await page.fill("#player-name", "Leo");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 });
 

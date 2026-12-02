@@ -13,7 +13,7 @@ async function entrar(page) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
   await page.evaluate(() => almacen.guardar("diagnostico", "saltado"));
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#mundo-vivo")).toBeVisible();
 }
 /** Se saben (y florecen) esas tablas, practicadas ayer y hoy; la Aventura, terminada. */

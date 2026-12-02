@@ -9,6 +9,16 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-02
 
+- **El juego tiene identidad: ahora se llama «Lumi y las tablas».** Lema:
+  «Aprende las tablas, crece tu mundo». Al entrar se dice qué se va a lograr
+  («Sábete las tablas del 1 al 9. Diez minutos al día.») y el botón es
+  «¡A jugar!», en el naranja de la marca. El icono es Lumi sobre verde mar; el
+  aparato lo instala como «Lumi». El nombre cambia en el juego, las hojas que
+  se imprimen, los retos, la página de presentación, el aviso de privacidad, la
+  carta y las guías para docentes; los tres videos se grabaron de nuevo. La
+  imagen que sale al compartir el enlace se rehízo: la anterior mostraba a Lumi
+  con todas sus expresiones encimadas. La dirección del sitio no cambia. La
+  identidad queda escrita en `docs/ESTILO.md`.
 - La página de presentación dice de quién es el juego: «Un proyecto de Lion
   Systems, sin costo y sin fines de lucro», con un enlace discreto en el pie
   (#163).

@@ -1,4 +1,4 @@
-# El Jardín Mágico de las Multiplicaciones
+# Lumi y las tablas
 
 Sitio web para practicar las tablas de multiplicar, pensado para niñas y niños
 que están aprendiéndolas.

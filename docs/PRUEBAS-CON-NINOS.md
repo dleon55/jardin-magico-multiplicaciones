@@ -151,7 +151,7 @@ serán agregadas y anónimas, y se describirán en el aviso de privacidad (#67).
 ## Modelo de permiso para la madre, el padre o el tutor
 
 > Le pedimos permiso para que **[nombre del niño]** juegue unos 20 minutos
-> con «El Jardín Mágico de las Multiplicaciones», un juego para practicar las
+> con «Lumi y las tablas», un juego para practicar las
 > tablas, mientras observamos cómo lo usa. Queremos mejorar el juego, no
 > evaluar a su hijo o hija.
 >

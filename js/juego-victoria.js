@@ -352,14 +352,14 @@ async function dibujarTarjetaPuntaje() {
     c.textAlign = "center";
     c.fillStyle = "#312e81";
     c.font = "bold 58px 'Fredoka One', sans-serif";
-    c.fillText("La Aventura del Jardín Mágico", 540, 190);
+    c.fillText("La Aventura de Lumi y las tablas", 540, 190);
     const heroe = await imagenDeArte(svgHeroe(aventuraGuardada.heroe));
     if (heroe) c.drawImage(heroe, 540 - 150, 215, 300, 300);
     const g = aventuraGuardada;
     const m = Math.floor(g.alcanzado / NIVELES_POR_MUNDO);
     c.font = "bold 70px 'Fredoka One', sans-serif";
     c.fillStyle = "#86198f";
-    c.fillText(playerName || "Jardín Mágico", 540, 600);
+    c.fillText(playerName || "Lumi y las tablas", 540, 600);
     c.fillStyle = "#111827";
     c.font = "bold 96px 'Fredoka One', sans-serif";
     c.fillText(`${puntajeAventura()} puntos`, 540, 730);
@@ -383,7 +383,7 @@ async function compartirPuntaje() {
     // si no lo hay, se descarga la imagen.
     if (archivo && navigator.canShare?.({ files: [archivo] })) {
         try {
-            await navigator.share({ files: [archivo], title: "Mi puntaje en La Aventura", text: `¡Llevo ${puntajeAventura()} puntos en La Aventura del Jardín Mágico!` });
+            await navigator.share({ files: [archivo], title: "Mi puntaje en La Aventura", text: `¡Llevo ${puntajeAventura()} puntos en La Aventura de Lumi y las tablas!` });
             aviso.textContent = "¡Listo para compartir!";
             return;
         } catch (e) {

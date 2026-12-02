@@ -193,7 +193,7 @@ test.describe("el dibujo", () => {
 async function alFinalDeUnReto(page, aciertos = 8) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate((aciertos) => {
     mostrarRetos();
     empezarReto({ tablas: [2, 5], semilla: 77, marca: null });
@@ -306,7 +306,7 @@ test("«Imprimir la hoja» arma una hoja con el QR, el código y las diez pregun
   await page.click("#btn-reto-hoja");
   expect(await page.evaluate(() => [window.__impresiones, document.body.classList.contains("imprimiendo")])).toEqual([1, true]);
   const hoja = page.locator("#informe");
-  await expect(hoja.locator("h1")).toHaveText("Reto del Jardín Mágico");
+  await expect(hoja.locator("h1")).toHaveText("Reto de Lumi y las tablas");
   await expect(hoja.locator("header p")).toHaveText("Diez multiplicaciones de las tablas del 2 y del 5. La marca a vencer: 8 de 10.");
   await expect(hoja.locator(".hoja-codigo")).toHaveText("NKW K4S");
   const base = await page.evaluate(() => location.origin + location.pathname);
@@ -331,7 +331,7 @@ test("la hoja cabe en una sola hoja carta, también con el enlace más largo y t
   test.skip(browserName !== "chromium", "page.pdf solo existe en Chromium");
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => {
     window.print = () => {};
     mostrarRetos();
@@ -356,7 +356,7 @@ test("la hoja cabe en una sola hoja carta, también con el enlace más largo y t
 test("sin un reto terminado no se imprime nada, y el botón es táctil", async ({ page }) => {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => { window.__impresiones = 0; window.print = () => { window.__impresiones++; }; mostrarRetos(); imprimirHojaDeReto(); });
   expect(await page.evaluate(() => [window.__impresiones, document.body.classList.contains("imprimiendo"), document.getElementById("informe").children.length])).toEqual([0, false, 0]);
   await alFinalDeUnReto(page);

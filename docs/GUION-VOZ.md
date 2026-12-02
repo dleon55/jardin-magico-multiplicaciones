@@ -142,8 +142,8 @@ Todo eso cambia en cada pregunta y lo dice la voz sintética.
 Antes de publicar las grabaciones hace falta el permiso por escrito de quien
 graba. Un modelo:
 
-> Yo, **[nombre]**, grabé las frases de este guion para «El Jardín Mágico de
-> las Multiplicaciones» y autorizo, sin pago *(o: a cambio de ___)*, que se
+> Yo, **[nombre]**, grabé las frases de este guion para «Lumi y las
+> tablas» y autorizo, sin pago *(o: a cambio de ___)*, que se
 > publiquen y se usen **solo dentro de ese juego**: en el sitio, en sus copias
 > instaladas y en sus actualizaciones. No autorizo otros usos, como anuncios o
 > venderlas aparte.

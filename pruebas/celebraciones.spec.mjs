@@ -86,7 +86,7 @@ test.describe("con movimiento", () => {
   test.use({ reducedMotion: "no-preference" });
 
   async function entrar(page, tabla) {
-    // «¡Comenzar a jugar!» late: se entra sin movimiento y luego se enciende.
+    // «¡A jugar!» late: se entra sin movimiento y luego se enciende.
     await page.emulateMedia({ reducedMotion: "reduce" });
     await entrarATabla(page, tabla);
     await page.emulateMedia({ reducedMotion: "no-preference" });

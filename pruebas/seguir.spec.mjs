@@ -9,7 +9,7 @@ const ORDEN = [2, 5, 3, 4, 9, 6, 7, 8, 1];
 async function alMenu(page) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => { almacen.guardar("diagnostico", "saltado"); mostrarPantalla("screen-selector"); });
 }
 

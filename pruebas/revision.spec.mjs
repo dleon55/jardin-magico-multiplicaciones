@@ -11,7 +11,7 @@ async function entrar(page, { tono, voces = [{ lang: "es-MX" }] } = {}) {
   if (tono) await page.click(`#screen-welcome .elegir-tono label:has(input[value="${tono}"])`);
   await page.fill("#player-name", "Ana");
   await page.evaluate(() => almacen.guardar("diagnostico", "saltado"));
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 
@@ -22,7 +22,7 @@ test("en el teléfono más angosto, cada personaje de la bienvenida y de «Mi mu
     fs.map((f) => f.getBoundingClientRect()).filter((r) => r.width < 44 || r.height < 44).length + (fs.length ? 0 : 99));
   expect(await chicas("#screen-welcome .elegir-personaje")).toBe(0);
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.click("button:has-text('Mi mundo y mi personaje')");
   await expect(page.locator('[data-nombre="personaje-cambio"]')).toBeVisible();
   expect(await chicas('[data-nombre="personaje-cambio"]')).toBe(0);

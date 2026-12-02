@@ -7,7 +7,7 @@ import { instalarDobles } from "./ayudas.mjs";
 async function alMenu(page) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
 }
 
 const DE = { clase: "de", p: 25, n: 40 };

@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
 
 async function entrar(page, nombre) {
   await page.fill("#player-name", nombre);
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 
@@ -46,7 +46,7 @@ test("el botón de la vista para adultos arma el informe y abre el diálogo de i
   await abrirInforme(page);
   expect(await page.evaluate(() => window.__impresiones)).toBe(1);
   const informe = page.locator("#informe");
-  await expect(informe.locator("h1")).toHaveText("Informe del Jardín Mágico de las Multiplicaciones");
+  await expect(informe.locator("h1")).toHaveText("Informe de Lumi y las tablas");
   await expect(informe.locator(".informe-quien")).toContainText("Ana · ");
   await expect(informe.locator(".informe-quien")).toContainText(String(new Date().getFullYear()));
 });

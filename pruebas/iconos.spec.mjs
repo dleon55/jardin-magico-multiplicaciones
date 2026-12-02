@@ -6,7 +6,7 @@ const EMOJI = /\p{Extended_Pictographic}/u;
 
 async function alMenu(page) {
   await page.goto("./");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
 }
 
 /** Lo que se ve de un elemento, sin el texto oculto para lectores de pantalla. */

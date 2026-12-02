@@ -7,7 +7,7 @@ async function alMenu(page) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
   await page.evaluate(() => almacen.guardar("diagnostico", "saltado"));
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 const llegar = async (page, hash) => { await page.goto("about:blank"); await page.goto(`./${hash}`); };
@@ -91,7 +91,7 @@ test.describe("en el aparato de quien juega", () => {
     // Al entrar, «Seguir» ya va por la tabla de la clase; el aviso sigue hasta que se empieza a jugar.
     await page.fill("#player-name", "Ana");
     await page.evaluate(() => almacen.guardar("diagnostico", "saltado"));
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     await expect(page.locator("#seguir")).toContainText("Tabla del 6");
     await expect(page.locator("#aviso-clase")).toBeVisible();
     await page.evaluate(() => startTable(6));
@@ -129,7 +129,7 @@ test.describe("en el aparato de quien juega", () => {
     await llegar(page, "#clase=5.10");
     await page.fill("#player-name", "Ana");
     await page.evaluate(() => almacen.guardar("diagnostico", "saltado"));
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     await page.evaluate(() => { ajustes.sesionFin = Date.now() + 300; vigilarSesion(); });
     await expect(page.locator("#screen-fin-sesion")).toBeVisible({ timeout: 3000 });
     await expect(page.locator("#aviso-clase")).toBeHidden();
@@ -155,7 +155,7 @@ test("cabe en el teléfono: el botón de 44 px, el aviso sin desborde y todo acc
   let axe = await new AxeBuilder({ page }).include("#aviso-clase").analyze();
   expect(axe.violations).toEqual([]);
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => { mostrarAdultos(); });
   const b = await page.locator("#btn-codigo-clase").boundingBox();
   expect(b.height).toBeGreaterThanOrEqual(44);

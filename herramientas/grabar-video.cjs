@@ -61,7 +61,7 @@ const { ancho, alto, zoom } = VARIANTES[variante];
       await p.keyboard.press("Enter");
     }
   };
-  const portada = async (ms) => { await tarjeta(`<div class="l">${await p.evaluate(() => window.__lumi)}</div><h1>Jardín Mágico de las Multiplicaciones</h1><p>Aprende las tablas jugando</p>`); await espera(ms); await tarjeta(""); await espera(600); };
+  const portada = async (ms) => { await tarjeta(`<div class="l">${await p.evaluate(() => window.__lumi)}</div><h1>Lumi y las tablas</h1><p>Aprende las tablas, crece tu mundo</p>`); await espera(ms); await tarjeta(""); await espera(600); };
   const cierre = async (ms) => { await rotulo(""); await tarjeta(`<div class="l">${await p.evaluate(() => window.__lumi)}</div><h1>Gratis · Sin publicidad<br>Sin cuentas</h1><p>Funciona en teléfono, tableta y computadora,<br>también sin internet</p><div class="u">dleon55.github.io/jardin-magico-multiplicaciones</div>`); await espera(ms); };
   /** Entra con un nombre y deja un jardín ya avanzado, para que el mundo se vea vivo. */
   const entrar = async (teclear) => {
@@ -105,7 +105,7 @@ const { ancho, alto, zoom } = VARIANTES[variante];
     await espera(1500);
     await p.evaluate(() => startTable(4));
     await espera(1400);
-    await rotulo("Cada acierto hace crecer tu jardín");
+    await rotulo("Cada acierto hace crecer tu mundo");
     await responder(true); await espera(2300);
     await responder(true); await espera(2300);
     await rotulo("Si te equivocas, el juego te explica por qué");

@@ -8,7 +8,7 @@ import { instalarDobles } from "./ayudas.mjs";
 async function alMenu(page, direccion = "./") {
   await page.goto(direccion);
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
 }
 const codigo = (page, reto) => page.evaluate((r) => codigoDeReto(r), reto);
 const estrellas = (page) => page.evaluate(() => globalStars);
@@ -313,7 +313,7 @@ test("el enlace: tras la bienvenida abre el reto con lo que trae, y la direcció
   expect(new URL(page.url()).search).toBe("");
   await expect(page.locator("#screen-welcome")).toBeVisible();   // primero, quién juega
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-reto")).toBeVisible();
   await expect(page.locator("#reto-llego")).toHaveText("¡Te llegó un reto! Son diez multiplicaciones de las tablas del 2 y del 5. La marca a vencer: 8 de 10.");
   await expect(page.locator("#reto-codigo")).toHaveValue("NKW K4S");
@@ -341,7 +341,7 @@ test("un enlace con un código dañado lo dice y no rompe nada; uno larguísimo 
   await page.goto(`./?reto=${"<b>x</b>".repeat(50)}`);
   expect(await page.evaluate(() => retoPendiente)).toHaveLength(20);
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-reto")).toBeVisible();
   expect(await page.locator("#screen-reto b").count()).toBe(0);   // se escribe como texto, nunca como HTML
   // Sin ?reto no hay nada pendiente.
@@ -359,7 +359,7 @@ test("copiar: el mensaje lleva la marca, las tablas, el código y el enlace, y n
   await expect(page.locator("#reto-copiado")).toHaveText("Copiado. Pégalo en un mensaje.");
   const copiado = await page.evaluate(() => navigator.clipboard.readText());
   const base = await page.evaluate(() => location.origin + location.pathname);
-  expect(copiado).toBe(`¡Te reto en el Jardín Mágico! Hice 8 de 10 en las tablas del 2 y del 5. Código: NKW K4S\n${base}?reto=NKWK4S`);
+  expect(copiado).toBe(`¡Te reto en Lumi y las tablas! Hice 8 de 10 en las tablas del 2 y del 5. Código: NKW K4S\n${base}?reto=NKWK4S`);
   expect(copiado).not.toContain("Ana");
   // El enlace copiado abre este mismo reto, con la marca nueva.
   expect(await page.evaluate(() => leerCodigoDeReto("NKWK4S").marca)).toBe(8);
@@ -390,8 +390,8 @@ test("si no se puede copiar, se dicta el código; «Compartir» solo sale donde 
   await page.click("#btn-reto-compartir");
   const base = await page.evaluate(() => location.origin + location.pathname);
   const c10 = await codigo(page, { tablas: [2, 5], semilla: 77, marca: 10 });
-  expect(await page.evaluate(() => window.__compartido)).toEqual([{ title: "Reto del Jardín Mágico",
-    text: `¡Te reto en el Jardín Mágico! Hice 10 de 10 en las tablas del 2 y del 5. Código: ${c10.slice(0, 3)} ${c10.slice(3)}`, url: `${base}?reto=${c10}` }]);
+  expect(await page.evaluate(() => window.__compartido)).toEqual([{ title: "Reto de Lumi y las tablas",
+    text: `¡Te reto en Lumi y las tablas! Hice 10 de 10 en las tablas del 2 y del 5. Código: ${c10.slice(0, 3)} ${c10.slice(3)}`, url: `${base}?reto=${c10}` }]);
   await expect(page.locator("#reto-fin")).toBeVisible();
 });
 

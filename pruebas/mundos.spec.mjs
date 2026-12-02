@@ -13,7 +13,7 @@ async function crear(page, nombre, { mundo = null, personaje = null } = {}) {
   await page.fill("#player-name", nombre);
   if (mundo) await page.click(`#screen-welcome .elegir-mundo label:has(input[value="${mundo}"])`);
   if (personaje) await page.click(`#screen-welcome .elegir-personaje label:has(input[value="${personaje}"])`);
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 

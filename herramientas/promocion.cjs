@@ -45,13 +45,18 @@ const BASE = process.env.BASE || "http://localhost:4173/jardin-magico-multiplica
   await p.screenshot({ path: path.join(MEDIOS, "captura-docente.jpg"), type: "jpeg", quality: 82 });
   await c.close();
 
-  // La imagen para compartir.
+  // La imagen para compartir. Lumi sale del icono (iconos/icono.svg), que ya trae una sola
+  // expresión y los colores resueltos: el dibujo del juego, fuera de su hoja de estilos,
+  // muestra todas las expresiones encimadas (así salió la primera versión de esta imagen).
+  const icono = require("fs").readFileSync(path.join(__dirname, "..", "iconos", "icono.svg"), "utf8");
+  const lumiLimpia = `<svg viewBox="0 0 100 100" style="width:100%;height:100%;overflow:visible">${icono.match(/<g transform="[^"]*">([\s\S]*)<\/g>\s*<\/svg>/)[1]}</svg>`;
   const q = await b.newPage({ viewport: { width: 1200, height: 630 } });
-  await q.setContent(`<body style="margin:0;width:1200px;height:630px;background:linear-gradient(150deg,#14532d,#0f766e);color:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;gap:56px;padding:0 80px;box-sizing:border-box">
-    <div style="width:300px;height:300px;flex:none;background:rgba(255,255,255,.14);border-radius:50%;display:flex;align-items:center;justify-content:center"><div style="width:230px;height:230px">${lumi.replace("<svg", '<svg style="width:100%;height:100%"')}</div></div>
-    <div><div style="font-size:66px;font-weight:900;line-height:1.08">Jardín Mágico de las Multiplicaciones</div>
-    <div style="font-size:34px;font-weight:700;margin-top:22px">Aprende las tablas jugando</div>
-    <div style="font-size:25px;font-weight:700;margin-top:26px;opacity:.95">Gratis · Sin publicidad · Sin cuentas</div></div></body>`);
+  await q.setContent(`<body style="margin:0;width:1200px;height:630px;background:#0f766e;color:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;gap:56px;padding:0 80px;box-sizing:border-box">
+    <div style="width:320px;height:320px;flex:none;background:#fef3c7;border-radius:50%;display:flex;align-items:center;justify-content:center"><div style="width:240px;height:240px">${lumiLimpia}</div></div>
+    <div><div style="font-size:120px;font-weight:900;line-height:1">Lumi</div>
+    <div style="font-size:58px;font-weight:900;line-height:1.1">y las tablas</div>
+    <div style="font-size:34px;font-weight:700;margin-top:22px;color:#fde68a">Aprende las tablas, crece tu mundo</div>
+    <div style="font-size:25px;font-weight:700;margin-top:26px">Gratis · Sin publicidad · Sin cuentas</div></div></body>`);
   await q.screenshot({ path: path.join(MEDIOS, "promo-compartir.jpg"), type: "jpeg", quality: 86 });
   await b.close();
   console.log("hecho");

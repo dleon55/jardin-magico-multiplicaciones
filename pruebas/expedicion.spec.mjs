@@ -11,7 +11,7 @@ test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:41
 async function alMundo(page, conDiagnostico = true) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   if (conDiagnostico) await page.evaluate(() => { almacen.guardar("diagnostico", "saltado"); mostrarPantalla("screen-selector"); });
   await expect(page.locator("#mundo-vivo")).toBeVisible();
 }
@@ -277,7 +277,7 @@ test.describe("con el menú en lista", () => {
   test("no hay tarjeta de expedición ni banderines: «Seguir» queda como estaba", async ({ page }) => {
     await page.goto("./");
     await page.fill("#player-name", "Ana");
-    await page.click("#screen-welcome button:has-text('Comenzar')");
+    await page.click("#screen-welcome button:has-text('A jugar')");
     await page.evaluate(() => { almacen.guardar("diagnostico", "saltado"); almacen.guardar("expediciones", JSON.stringify([hoy()])); mostrarPantalla("screen-selector"); });
     await expect(page.locator("#btn-seguir")).toBeVisible();
     await expect(page.locator("#expedicion")).toBeHidden();

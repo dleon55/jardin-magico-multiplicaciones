@@ -55,5 +55,5 @@ createServer(async (peticion, respuesta) => {
     respuesta.writeHead(404).end("No encontrado");
   }
 }).listen(PUERTO, () => {
-  console.log(`Jardín Mágico en http://localhost:${PUERTO}${PREFIJO}`);
+  console.log(`Lumi y las tablas en http://localhost:${PUERTO}${PREFIJO}`);
 });

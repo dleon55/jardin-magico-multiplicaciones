@@ -7,7 +7,7 @@ import AxeBuilder from "@axe-core/playwright";
 async function alMenu(page) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 const lineas = (page, id = null) => page.evaluate((id) => lineasDeActividad(id ?? perfilActual), id);

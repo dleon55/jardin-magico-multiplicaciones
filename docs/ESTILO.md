@@ -5,9 +5,29 @@ paisajes e iconos) se vea del **mismo juego**. Es la tarea F1.1 del
 [plan](PLAN.md) ([#48](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/48)).
 Cada regla es medible, para poder revisar un dibujo nuevo contra ella.
 
+## La identidad
+
+- **Nombre:** «Lumi y las tablas». En el aparato, bajo el icono, solo «Lumi».
+- **Lema:** «Aprende las tablas, crece tu mundo».
+- **Objetivo, dicho a quien juega al entrar:** «Sábete las tablas del 1 al 9.
+  Diez minutos al día.»
+- **Concepto:** Lumi es una semilla. Cada tabla que te sabes la hace crecer a
+  ella y despierta un lugar de tu mundo. El jardín, el espacio, el mar o los
+  dinosaurios son escenarios de esa misma idea; ninguno es «el» juego.
+- **Método:** descubrir (ver por qué 3 × 4 es 12), practicar (a tu paso, con
+  pistas) y recordar (el repaso vuelve antes de que se olvide).
+- **Colores de la marca:** verde mar `#0f766e` (nombre, barra del navegador,
+  fondo del icono), naranja `#c2410c` (el botón de entrar y el lema), sol
+  `#facc15` y papel `#fef3c7`. Sin rosa ni pastel como base: es para niñas y
+  niños por igual.
+- **Icono:** Lumi contenta sobre un disco de papel, con fondo verde mar
+  (`iconos/icono.svg`; los PNG salen de él, en paleta de 48 colores).
+- La dirección del sitio y el nombre del repositorio conservan
+  «jardin-magico-multiplicaciones» para no romper los enlaces ya repartidos.
+
 ## La idea
 
-**Un jardín mágico hecho a mano:** formas redondas y gorditas, contorno oscuro
+**Un mundo hecho a mano:** formas redondas y gorditas, contorno oscuro
 y cálido, colores planos con una sola sombra y un brillo. Amable, nunca de
 miedo; claro antes que detallado. Público: de 8 a 12 años, niñas y niños por
 igual.

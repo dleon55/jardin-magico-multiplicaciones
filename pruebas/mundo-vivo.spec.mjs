@@ -11,7 +11,7 @@ test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:41
 async function alMundo(page) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await expect(page.locator("#mundo-vivo")).toBeVisible();
 }
 
@@ -196,7 +196,7 @@ test("en otro mundo (el espacio) el suelo y el cielo cambian", async ({ page }) 
   await page.goto("./");
   await page.click('#screen-welcome .elegir-mundo label:has(input[value="espacio"])');
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   const pasto = await page.evaluate(() => getComputedStyle(document.body).getPropertyValue("--mundo-pasto").trim());
   expect(pasto).toBe("#2b2a5e");
 });

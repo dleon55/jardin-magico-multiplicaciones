@@ -13,7 +13,7 @@ async function entrar(page, nombre = "Leo", mundo = null) {
   await page.fill("#player-name", nombre);
   if (mundo) await page.click(`#screen-welcome .elegir-mundo label:has(input[value="${mundo}"])`);
   // Con movimiento, el botón late sin parar y nunca está «quieto»: se fuerza.
-  await page.click("#screen-welcome button:has-text('Comenzar')", { force: true });
+  await page.click("#screen-welcome button:has-text('A jugar')", { force: true });
   await expect(page.locator("#screen-selector")).toBeVisible();
 }
 
@@ -59,9 +59,9 @@ test("los botones con sombra tienen relieve", async ({ page }) => {
 
 test("el color del navegador ya no es rosa", async ({ page }) => {
   await page.goto("./");
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#047857");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#0f766e");
   const manifiesto = JSON.parse(await readFile(new URL("../manifest.webmanifest", import.meta.url), "utf8"));
-  expect(manifiesto.theme_color).toBe("#047857");
+  expect(manifiesto.theme_color).toBe("#0f766e");
 });
 
 test.describe("con movimiento", () => {

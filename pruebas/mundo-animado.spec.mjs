@@ -10,7 +10,7 @@ test.use({ storageState: MUNDO });
 async function alMundo(page) {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
-  await page.click("#screen-welcome button:has-text('Comenzar')");
+  await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => { almacen.guardar("diagnostico", "saltado"); mostrarPantalla("screen-selector"); });
   await expect(page.locator("#mundo-vivo")).toBeVisible();
 }
@@ -28,7 +28,7 @@ const PIEZAS = [["#mundo-mapa .mundo-sol", "mundo-late"], ["#mundo-mapa .niebla-
   ["#mundo-mapa .flor-mundo", "mundo-mece"], ["#mundo-mapa .banderin-mundo path:last-child", "mundo-ondea"]];
 
 test.describe("con movimiento", () => {
-  // Se entra con movimiento reducido (con animaciones, «Comenzar» late y no se deja tocar) y se activa después.
+  // Se entra con movimiento reducido (con animaciones, «¡A jugar!» late y no se deja tocar) y se activa después.
   const conMovimiento = (page) => page.emulateMedia({ reducedMotion: "no-preference" });
 
   test("el sol late, la niebla deriva, las zetas flotan y las flores y los banderines se mecen, despacio y sin parar", async ({ page }) => {
