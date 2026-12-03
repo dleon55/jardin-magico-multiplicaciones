@@ -14,7 +14,7 @@ test("«Mi mundo y mi personaje»: quien no eligió ve marcado al jardinero", as
   await expect(page.locator("#screen-mundo .elegir-personaje input")).toHaveCount(13);
   await expect(page.locator("#screen-mundo .elegir-personaje input:checked")).toHaveCount(1);
   await expect(page.locator("#screen-mundo .elegir-personaje input:checked")).toHaveValue("🧑‍🌾");
-  await expect(page.locator("#screen-mundo .elegir-personaje label:has(input:checked)")).toContainText("jardinero");
+  await expect(page.locator("#screen-mundo .elegir-personaje label:has(input:checked)")).toContainText("sombrero de paja");
 });
 
 test("en equipo, a quien se suma le toca un personaje que nadie usa", async ({ page }) => {

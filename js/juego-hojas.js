@@ -120,14 +120,14 @@ function tablasEnPalabras(tablas) {
     return tablas.length === 1 ? `la tabla del ${tablas[0]}` : `las tablas del ${tablas.slice(0, -1).join(", ")} y ${tablas.at(-1)}`;
 }
 
-/** El diploma (Hito 9.2): una hoja para celebrar las tablas que ya se sabe, con una flor por tabla. */
+/** El diploma (Hito 9.2): una hoja para celebrar las tablas que ya se sabe, con lo que crece en su mundo, uno por tabla. */
 function armarDiploma(perfil) {
     const el = piezaDeHoja;
     const tablas = tablasSabidasDe(perfil.id);
     const hoja = el("section", undefined, "diploma");
     const flores = el("div", undefined, "diploma-flores");
     flores.setAttribute("aria-hidden", "true");
-    flores.innerHTML = tablas.map((n) => svgPlanta("florecida", "flores", n)).join("");
+    flores.innerHTML = tablas.map((n) => svgPlanta("florecida", perfil.mundo, n, n)).join("");   // lo que crece en el mundo de quien lo recibe
     hoja.append(el("p", "Lumi y las tablas", "diploma-de"),
         el("h1", "Diploma"),
         el("p", "Se otorga a", "diploma-chico"),

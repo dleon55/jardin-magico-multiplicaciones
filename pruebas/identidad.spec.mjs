@@ -136,3 +136,32 @@ test("la tabla crece como su mundo: arbolito en el huerto, estrella en el cielo,
   }
   expect(await page.evaluate(() => ["bosque", "desierto", "flores"].map((m) => MUNDOS[m].crece === MUNDOS.huerto.crece))).toEqual([true, true, true]);
 });
+
+// La entrada corta: el botón no puede quedar debajo de tres listas de opciones.
+test("en un teléfono, «¡A jugar!» se ve sin desplazarse y va antes de elegir mundo, personaje y modo", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("./");
+  const boton = page.locator("#screen-welcome button.bubble-font").last();
+  await expect(boton).toBeInViewport({ ratio: 1 });
+  const orden = await page.evaluate(() => {
+    const b = [...document.querySelectorAll("#screen-welcome button.bubble-font")].at(-1);
+    return [...document.querySelectorAll("#screen-welcome fieldset")].map((f) => !!(b.compareDocumentPosition(f) & Node.DOCUMENT_POSITION_FOLLOWING));
+  });
+  expect(orden).toEqual([true, true, true]);
+  await expect(page.locator("#elige-si-quieres")).toContainText("También se puede cambiar después");
+  // Y elegir sigue funcionando desde ahí mismo.
+  await page.locator('#screen-welcome .elegir-mundo label:has(input[value="espacio"])').click();
+  await boton.click();
+  expect(await page.evaluate(() => perfilEnUso().mundo)).toBe("espacio");
+});
+
+test("el diploma dibuja lo que crece en el mundo de quien lo recibe, no siempre flores", async ({ page }) => {
+  await page.goto("./");
+  await page.fill("#player-name", "Ana");
+  await page.click("#screen-welcome button:has-text('A jugar')");
+  const mundos = await page.evaluate(() => { sembrarJardinDeEjemplo(); cargarPerfilActual();
+    return ["dinos", "flores"].map((m) => { const p = { ...perfilEnUso(), mundo: m }; return [...armarDiploma(p)[0].querySelectorAll(".diploma-flores svg")].map((s) => s.dataset.mundo); }); });
+  expect(mundos[0].length).toBeGreaterThan(0);
+  expect(new Set(mundos[0])).toEqual(new Set(["dinos"]));
+  expect(new Set(mundos[1])).toEqual(new Set(["flores"]));
+});

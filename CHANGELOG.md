@@ -9,6 +9,13 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-03
 
+- **La entrada es corta.** «¡A jugar!» va justo después del nombre y se ve sin
+  desplazarse en un teléfono; elegir mundo, personaje y modo queda debajo, como
+  algo opcional que también se cambia después.
+- El diploma dibuja lo que crece en el mundo de quien lo recibe (antes, siempre
+  flores). La Aventura se presenta como un viaje de Lumi por seis tierras. Las
+  capturas y los tres videos de promoción se rehicieron con el nombre, las
+  palabras y los dibujos actuales.
 - **Cada tabla crece como su mundo.** En la selva una tabla es huella, cría,
   dinosaurio grande y dinosaurio con corona; en el cielo, chispa, estrella, sol
   y sol con planetas; en el mar, burbuja, pececito, delfín y ballena; en la
