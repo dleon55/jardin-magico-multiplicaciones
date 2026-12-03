@@ -119,7 +119,7 @@ test.describe("la sesión con tiempo", () => {
     await expect(page.locator("#screen-fin-sesion")).toBeVisible();
     await expect(page.locator("#screen-fin-sesion h2")).toHaveText("¡Terminó el tiempo de hoy!");
     await expect(page.locator("#screen-fin-sesion h2")).toBeFocused();
-    await expect(page.locator("#fin-sesion-resumen")).toHaveText("Ana, tienes 7 estrellas y 0 flores en tu mundo.");
+    await expect(page.locator("#fin-sesion-resumen")).toHaveText("Ana, tienes 7 estrellas y 0 cosechas en tu mundo.");
     // «Listo» quita el límite y deja el aparato listo para quien siga.
     await page.click("#btn-fin-sesion");
     await expect(page.locator("#screen-welcome")).toBeVisible();
@@ -134,13 +134,13 @@ test.describe("la sesión con tiempo", () => {
     await page.evaluate(() => { ajustes.sesionFin = Date.now() + 400; vigilarSesion(); });
     await expect(page.locator("#screen-selector")).toBeVisible();
     await expect(page.locator("#screen-fin-sesion")).toBeVisible({ timeout: 3000 });
-    await expect(page.locator("#fin-sesion-resumen")).toHaveText("Ana, tienes 0 estrellas y 0 flores en tu mundo.");
+    await expect(page.locator("#fin-sesion-resumen")).toHaveText("Ana, tienes 0 estrellas y 0 cosechas en tu mundo.");
   });
 
   test("el resumen cuida el singular", async ({ page }) => {
     await alMenu(page);
     await page.evaluate(() => { ganarEstrellas(1); ajustes.sesionFin = Date.now() - 500; despedirSiToca(); });
-    await expect(page.locator("#fin-sesion-resumen")).toHaveText("Ana, tienes 1 estrella y 0 flores en tu mundo.");
+    await expect(page.locator("#fin-sesion-resumen")).toHaveText("Ana, tienes 1 estrella y 0 cosechas en tu mundo.");
   });
 
   test("sobrevive a recargar; una sesión vieja o imposible se olvida sin despedida", async ({ page }) => {

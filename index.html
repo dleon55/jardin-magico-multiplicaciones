@@ -1791,7 +1791,7 @@
             if (Date.now() > ajustes.sesionFin + SESION_GRACIA_MS) { empezarSesion(0); return false; }
             const flores = cuentaPorEstado().florecida;
             document.getElementById("fin-sesion-resumen").textContent =
-                `${playerName ? `${playerName}, tienes` : "Tienes"} ${globalStars === 1 ? "1 estrella" : `${globalStars} estrellas`} y ${flores === 1 ? "1 flor" : `${flores} flores`} en tu mundo.`;
+                `${playerName ? `${playerName}, tienes` : "Tienes"} ${globalStars === 1 ? "1 estrella" : `${globalStars} estrellas`} y ${flores === 1 ? `1 ${mundo().nombreFlor}` : `${flores} ${mundo().nombreFlores}`} en tu mundo.`;
             cerrarLugar(false);
             mostrarPantalla("screen-fin-sesion");
             lumi("lumi-fin-sesion", "celebrando");

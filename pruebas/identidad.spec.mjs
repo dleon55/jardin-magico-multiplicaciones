@@ -56,6 +56,11 @@ test("el lugar de las 54 se llama como el mundo de cada quien, y el perfil es «
     await page.evaluate((c) => { perfilEnUso().mundo = c; aplicarMundo(); actualizarCuentaFlores(); }, clave);
     await expect(boton).toContainText(`Mi ${lugar} (0 de 54`);
   }
+  // En el espacio lo que florece son planetas: «estrellas» es solo la moneda del juego.
+  await page.evaluate(() => { perfilEnUso().mundo = "espacio"; aplicarMundo(); actualizarCuentaFlores(); });
+  await expect(boton).toContainText("Mi cielo (0 de 54 planetas)");
+  expect(await page.evaluate(() => Object.values(MUNDOS).filter((m) => /estrella/.test(m.nombreFlor + m.nombreFlores)).length)).toBe(0);
+  await page.evaluate(() => { perfilEnUso().mundo = "flores"; aplicarMundo(); actualizarCuentaFlores(); });
   await boton.click();
   await expect(page.locator("#screen-jardin h2")).toHaveText("Mi jardín");   // el último mundo puesto fue el de flores
 });

@@ -9,6 +9,12 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-03
 
+- La carta para colegios ya no ofrece una demostración en persona o por
+  videollamada: ofrece una guía por escrito, y las preguntas del final del
+  piloto también van por escrito. Dice en una frase quién es Lion Systems.
+- En el mundo del espacio lo que florece son **planetas** (antes «estrellas»,
+  igual que la moneda del juego). El resumen al terminar la sesión cuenta lo
+  que florece con la palabra de cada mundo, no siempre «flores».
 - **Una sola palabra para cada cosa.** Todo lo de quien juega es su «mundo»
   («El mundo de Sofía», «¡Tu mundo va creciendo!»); ya no se llama «jardín» al
   perfil. El lugar de las 54 multiplicaciones toma el nombre del mundo

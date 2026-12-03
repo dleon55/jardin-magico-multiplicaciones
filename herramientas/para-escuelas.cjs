@@ -59,13 +59,14 @@ td,th{border:1px solid #d1d5db;padding:6px 8px;text-align:left;vertical-align:to
 <li>Un grupo de <span class="hueco">2.º, 3.º o 4.º</span>, con su docente.</li>
 <li>Dos o tres sesiones de 15 a 20 minutos, a lo largo de <span class="hueco">dos semanas</span>.</li>
 <li>Sin costo y sin compromiso. No se recogen datos personales del alumnado.</li>
-<li>Al final, una conversación breve con la docente sobre qué funcionó y qué no; con eso se mejora el juego.</li>
+<li>Al final, unas preguntas breves, por escrito, a la docente sobre qué funcionó y qué no; con eso se mejora el juego.</li>
 </ul>
 </div>
-<p>Si le parece, con gusto se lo muestro en diez minutos, en persona o por videollamada. Puede probarlo desde ahora en:</p>
+<p>Si le parece, con gusto le envío por escrito una guía paso a paso para la primera sesión. Puede probarlo desde ahora en:</p>
 <p class="url">${URL_}</p>
 <p>Hay una presentación con un video de un minuto en:</p>
 <p class="url">${URL_}presentacion.html</p>
+<p>Lion Systems es una empresa mexicana de software. Este juego lo ofrecemos sin costo y sin fines de lucro.</p>
 <p>Agradezco su tiempo y quedo a sus órdenes.</p>
 <p>Atentamente,<br><br>
 <span class="hueco">Nombre y apellidos</span><br>
