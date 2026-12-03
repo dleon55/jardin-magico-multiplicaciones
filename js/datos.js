@@ -49,7 +49,7 @@ const MUNDOS = {
         crecen: ["🦕", "🦖", "🌴", "🐊", "🦎", "🐢", "🌋", "🥚", "🌿", "🐉"],
     },
     espacio: {
-        nombre: "Espacio", lugar: "cielo", emoji: "🚀", flor: "🌟", nombreFlor: "estrella", nombreFlores: "estrellas", capullo: "🌙", nombreCapullo: "luna, casi",
+        nombre: "Espacio", lugar: "cielo", emoji: "🚀", flor: "🌍", nombreFlor: "planeta", nombreFlores: "planetas", capullo: "🌙", nombreCapullo: "luna, casi",
         flora: ["🌍", "🌙", "⭐", "☄️", "🛸", "🌌", "🛰️", "🌠", "🚀"],
         crecen: ["⭐", "🌟", "🌙", "☄️", "🛸", "🛰️", "🌠", "🌍", "🌌", "✨"],
     },
