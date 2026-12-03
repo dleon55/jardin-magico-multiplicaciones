@@ -58,7 +58,7 @@ test("en la Aventura, un mundo alcanzado sin saber sus tablas espera, y dice quÃ
   await alMenu(page);
   await page.evaluate(() => { aventuraGuardada.alcanzado = NIVELES_POR_MUNDO; guardarAventura(); mostrarAventura(); });
   const mundo1 = page.locator('.mundo-aventura[data-mundo="1"]');
-  await expect(mundo1).toContainText("Se abre cuando sepas la del 3, la del 4 y la del 6 en el jardÃ­n");
+  await expect(mundo1).toContainText("Se abre cuando sepas la del 3, la del 4 y la del 6");
   await expect(mundo1.locator('.btn-nivel[data-nivel="1-0"]')).toBeDisabled();
   // Ni a mano.
   await page.evaluate(() => empezarNivel(1, 0));

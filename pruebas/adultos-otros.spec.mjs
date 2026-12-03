@@ -55,7 +55,7 @@ test("sin fracciones ni retos no sale nada de eso; otro jardín muestra lo suyo"
   await page.goto("./");
   await entrar(page, "Ana");
   await page.evaluate(() => registrarOtro("logica:intruso", true));
-  await page.click("#screen-selector >> text=Cambiar de jardín");
+  await page.click("#screen-selector >> text=¿Quién juega?");
   await entrar(page, "Leo");
   await page.click("#screen-selector >> text=Para las personas adultas");
   await expect(page.locator(".tarjeta-adulto", { hasText: "Leo" }).locator(".adulto-retos")).toHaveCount(0);

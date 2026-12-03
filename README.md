@@ -75,7 +75,7 @@ cuál es la buena, y Lumi lo entiende con la explicación de ese error.
 - En Ajustes: **letra grande** y **alto contraste**.
 - **Aviso de privacidad** en `privacidad.html`.
 - En «Para las personas adultas» hay **ayuda** (seis preguntas que se abren
-  al tocarlas) y un botón **«Ver un jardín de ejemplo»**, que crea un jardín
+  al tocarlas) y un botón **«Ver un ejemplo ya avanzado»**, que crea un jardín
   ya avanzado para conocer el juego sin tocar el de nadie.
 - La vista de adultos y el informe cuentan también «Antes de multiplicar» y
   el repaso de la semana.
@@ -109,7 +109,7 @@ código de seis signos («NKW K4S») o un enlace.
 
 **Mi progreso.** Con el mundo a la vista, el inicio tiene una sola tarjeta
 de progreso. Abre una pantalla con cuatro resúmenes: el camino, el jardín,
-el mapa de tablas y el vivero.
+el mapa de tablas y la tienda.
 - Cada tarjeta abre su pantalla completa, y «Menú» vuelve a Mi progreso.
 - Con el «Menú en lista» siguen los cuatro botones de siempre.
 
@@ -234,7 +234,7 @@ todo queda quieto.
 - vencer a un enemigo;
 - el último golpe al jefe;
 - superar un nivel;
-- comprar en el vivero;
+- comprar en la tienda;
 - un toque suave en los botones del menú (los de responder no lo llevan).
 
 Cada nota se arma con tres capas: un ataque breve, el cuerpo y un brillo. Todas
@@ -344,7 +344,7 @@ mismo.
   retroceder. Vencerlo abre el mundo siguiente. **Puntos:** 10 por enemigo
   (20 por golpe al jefe), hasta 10 más si estaba lejos y 5 más con racha de
   3. **Estrellas** por nivel según los corazones que quedan, que también
-  suman al vivero. Se guarda por jugador el héroe, hasta dónde llegó, las
+  suman a la tienda. Se guarda por jugador el héroe, hasta dónde llegó, las
   estrellas y el mejor puntaje de cada nivel (el puntaje total es la suma), y
   la vista para adultos lo muestra. **«📤 Compartir mi puntaje»** crea una
   imagen con el héroe, el nombre, el puntaje y el mundo: en la tableta abre
@@ -372,7 +372,7 @@ mismo.
   nombre de saberla de memoria. Quien no elige empieza en el huerto; los
   jardines de antes de los mundos siguen siendo de flores. Desde el menú,
   «🎨 Mi mundo y mi personaje» lo cambia sin borrar nada. Solo se usan emojis
-  que existen en tabletas viejas (Unicode 13 o anterior). El vivero suma
+  que existen en tabletas viejas (Unicode 13 o anterior). La tienda suma
   premios variados: tortuga, búho, tractor, dinosaurio, cohete y dragón.
 
 - **Presentación.** Cada mundo tiene su paisaje de fondo: colinas de su
@@ -501,10 +501,10 @@ mismo.
 - **Al ganar, el juego dice lo aprendido**: qué multiplicaciones florecieron
   en esa partida, cuántas flores se regaron, cuántas quedan «casi» (y qué
   falta: escribirlas rápido otro día) o cuántas van en camino. También dice
-  cuántas estrellas se ganaron y cuántas faltan para lo siguiente del vivero.
-- **Las estrellas se gastan en el «🛍️ Vivero mágico».** Hay 18 amigos y
+  cuántas estrellas se ganaron y cuántas faltan para lo siguiente de la tienda.
+- **Las estrellas se gastan en el «🛍️ Tienda de Lumi».** Hay 18 amigos y
   adornos, de la mariposa (10 ⭐, alcanza con la primera partida) al dragón y
-  el unicornio (180 ⭐). Lo comprado vive para siempre en «Mi jardín» y acompaña cada
+  el unicornio (180 ⭐). Lo comprado vive para siempre en el mundo de quien juega y acompaña cada
   partida. Las estrellas premian sobre todo aprender: 1 por acierto, **5 cuando
   una multiplicación florece**, 10 por la meta de hoy y de 1 a 3 por cada
   nivel de la Aventura. Es **la única moneda** del juego: la estrella solo se
@@ -787,13 +787,13 @@ mismo.
   la meta de hoy. Se responde escribiendo solo si la multiplicación de
   debajo ya floreció; si no, eligiendo.
 
-- **Varios niños en el mismo dispositivo.** Cada quien tiene su jardín:
-  intentos, flores, estrellas, amigos del vivero, misiones y tablas
+- **Varios niños en el mismo dispositivo.** Cada quien tiene su mundo:
+  intentos, flores, estrellas, amigos de la tienda, misiones y tablas
   descubiertas. Al abrir el juego, «¿Quién juega?» muestra un botón por
   jardín con su cuenta de flores; quien es nuevo escribe su nombre. Escribir
   un nombre que ya tiene jardín sigue con ese, sin duplicarlo; sin nombre,
   cada quien tiene su propio jardín.
-  «👥 Cambiar de jardín» (en el menú y al ganar) ya no borra nada: antes
+  «👥 ¿Quién juega?» (en el menú y al ganar) ya no borra nada: antes
   «Salir / Otro nombre» borraba todo, y otro niño que lo tocara se llevaba
   semanas de práctica. Los ajustes (voz, sonidos, movimiento) son del
   dispositivo. Lo que había antes de los perfiles pasa al primero.
@@ -852,7 +852,7 @@ Con teclado (en una tableta estos atajos no se muestran):
 | `←` `→` | Mover el corte del rectángulo de la ayuda |
 | `Enter` o `Espacio` | Seguir a la siguiente pregunta |
 | `Espacio` | Otra fila, al descubrir una tabla |
-| `Esc` | Volver al menú, desde el juego, el mapa, el jardín, el vivero o al descubrir una tabla; desde la vista para adultos, volver a donde se estaba |
+| `Esc` | Volver al menú, desde el juego, el mapa, el jardín, la tienda o al descubrir una tabla; desde la vista para adultos, volver a donde se estaba |
 
 En **Ajustes** se pueden apagar por separado la voz, los sonidos y la música, ajustar el volumen de la música (de 0 a 10; se oye al momento), elegir la
 velocidad de la voz (despacio, normal o rápida) y activar «menos movimiento».
@@ -943,7 +943,7 @@ módulos), para que lo que declaran siga siendo global:
 | `js/qr.js` | El código QR del enlace de un reto, dibujado sin bibliotecas |
 | `js/semillero.js` | «Antes de multiplicar»: contar a saltos, grupos iguales y dobles |
 | `js/grupo.js` | El código de avance y su enlace, para «Mi grupo» |
-| `js/juego-mision.js` | Parte del juego: las estrellas, el vivero y la misión del día |
+| `js/juego-mision.js` | Parte del juego: las estrellas, la tienda y la misión del día |
 | `js/juego-fracciones.js` | Parte del juego: dividir con lo que sobra y fracciones de un número |
 | `js/juego-ayuda.js` | Parte del juego: la ayuda que se toca (el rectángulo de filas y columnas) |
 | `js/juego-adultos.js` | Parte del juego: las copias de seguridad y la actividad que ve la persona adulta |
@@ -1012,7 +1012,7 @@ fondo), el teléfono acostado (lado a lado en 667 × 375 y 640 × 360, sin nada 
 «menos movimiento» lo apague), los perfiles y la vista para
 adultos (cada quien lo suyo, cambiar sin borrar, borrar solo uno, lo que
 más falla, días de práctica, lo de antes de los perfiles), el jardín (parejas, bancales y riego), las
-estrellas y la meta de hoy (vivero, bono por florecer, meta de 10 aciertos que
+estrellas y la meta de hoy (tienda, bono por florecer, meta de 10 aciertos que
 premia una sola vez, días seguidos), dividir y los problemas
 cortos (de dónde salen, opciones, ayuda, repaso y que no tocan el mapa), los
 retos de lógica (cada clase, cien retos al azar bien calculados, repaso,

@@ -133,7 +133,7 @@ test("el tono se cambia en «Mi mundo y mi personaje», se recuerda y es de cada
   await page.locator(".btn-perfil", { hasText: "Ana" }).click();
   expect(await tonoDelCuerpo(page)).toBe("pro");
   // Otra persona, en el mismo aparato, con el suyo.
-  await page.click("#screen-selector >> text=Cambiar de jardín");
+  await page.click("#screen-selector >> text=¿Quién juega?");
   expect(await tonoDelCuerpo(page)).toBeUndefined();
   await page.click('#screen-welcome .elegir-tono label:has(input[value="brote"])');
   await page.fill("#player-name", "Leo");

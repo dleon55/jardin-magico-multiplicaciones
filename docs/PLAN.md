@@ -3,7 +3,7 @@
 El Jardín Mágico de las Multiplicaciones: de un buen juego de tablas a uno de
 calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
-**Actualizado: 2 de diciembre de 2026.**
+**Actualizado: 3 de diciembre de 2026.**
 - El estado del día a día está en el
   [issue de estado #20](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/20).
 - El detalle de cada cambio, con su PR, está en el [CHANGELOG](../CHANGELOG.md).
@@ -181,7 +181,8 @@ del Hito 8; lo demás conviene decidirlo después de la primera clase.
 | 9.7 Página de presentación y video | **Hecho** (#159) | Que quien llega desde la carta vea qué es antes de que le pidan un nombre | `presentacion.html` con un video de un minuto (grabación real del juego con rótulos, sin sonido), qué es, para quién y los enlaces a la guía, la carta y el aviso de privacidad | No pide nada a otros sitios y pasa la revisión de accesibilidad |
 | 9.8 Pulido y material de promoción | **Hecho** (#160) | Que el primer contacto salga bien | Revisión completa de textos (24 correcciones), auditoría externa con Lighthouse (juego: rendimiento 93, accesibilidad 100; presentación: 100 en las cuatro), vista previa al compartir, video horizontal y de veinte segundos, y capturas en la carta | Lo que señaló la auditoría, corregido o explicado |
 | 9.10 Primeras observaciones de uso real | **Hecho** (#161) | Arreglar lo que encontró una niña jugando | Tras el jefe, el botón lleva a la tabla que falta en vez de no hacer nada; la voz no repite en fila la misma frase; ocho flores y seis cosechas distintas al florecer | Cada fallo, con su prueba |
-| 9.11 Identidad del juego | **Hecho** | Un nombre, un lema, un objetivo y un concepto | «Lumi y las tablas»: nombre, lema y objetivo en la bienvenida, icono con Lumi, color de marca, imagen para compartir y videos rehechos, y la identidad escrita en `docs/ESTILO.md`. Falta unificar el vocabulario dentro del juego (jardín, vivero, expedición, banderines). |
+| 9.11 Identidad del juego | **Hecho** (#164) | Un nombre, un lema, un objetivo y un concepto | «Lumi y las tablas»: nombre, lema y objetivo en la bienvenida, icono con Lumi, color de marca, imagen para compartir y videos rehechos, y la identidad escrita en `docs/ESTILO.md`. |
+| 9.12 Vocabulario | **Hecho** | Una sola palabra para cada cosa | «Mundo» para todo lo de quien juega; el lugar de las 54 con el nombre de cada mundo («Mi huerto», «Mi selva»…); «¿Quién juega?» y «Tienda de Lumi»; «avance» con personas adultas. Tabla en `docs/ESTILO.md`. Sigue pendiente: en el mundo del espacio lo que florece se llama «estrellas», igual que la moneda. |
 | 9.9 Coherencia | **Hecho** (#161) | Que el juego diga una sola cosa | El primer mundo de la Aventura es de las tablas del 2 y del 5 (ya no pregunta por 10); el botón «Cambiar de jugador» pasa a «Cambiar de jardín» | Ningún texto habla de la tabla del 10 ni de «jugador» |
 | 9.4 Varios grupos y avance entre fechas | **Hecho** (#161) | Reportar el cambio, por grupo | Cada avance se suma al «grupo en uso» (3.º A, 3.º B…); al volver otro día, la lista dice cuántas aprendió desde el avance anterior | «+7 desde el 20 de noviembre», por grupo |
 | 9.5 Problemas con texto | **Ya existía** | Reconocer cuándo se multiplica | «Problemas cortos», en el Bosque de dividir, desde el Hito 3: enunciados breves en los que hay que decidir si se multiplica o se divide. Lo propuse sin revisar que ya estaba | — |

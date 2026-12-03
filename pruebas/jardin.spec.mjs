@@ -73,7 +73,7 @@ test.describe("7 × 8 y 8 × 7 son la misma planta", () => {
 test.describe("Mi jardín", () => {
   async function abrirJardin(page) {
     await page.click("#screen-welcome button");
-    await page.click("#screen-selector >> text=Mi jardín");
+    await page.click('#screen-selector button[onclick="mostrarJardin()"]');
     await expect(page.locator("#screen-jardin")).toBeVisible();
   }
 
@@ -110,7 +110,7 @@ test.describe("Mi jardín", () => {
     await page.goto("./");
     await ponerIntentos(page, "2x3", [rapida("2026-01-01"), rapida("2026-01-02")]);
     await page.click("#screen-welcome button");
-    await expect(page.locator("#screen-selector")).toContainText("Mi jardín (1 de 54 cosechas)");
+    await expect(page.locator("#screen-selector")).toContainText("Mi huerto (1 de 54 cosechas)");
   });
 
   test("tocar un bancal empieza a practicar esa tabla, y Esc vuelve al menú", async ({ page }, testInfo) => {
@@ -119,7 +119,7 @@ test.describe("Mi jardín", () => {
     if (testInfo.project.name === "escritorio") {
       await page.keyboard.press("Escape");
       await expect(page.locator("#screen-selector")).toBeVisible();
-      await page.click("#screen-selector >> text=Mi jardín");
+      await page.click('#screen-selector button[onclick="mostrarJardin()"]');
     }
     await page.click('#jardin-bancales button:text-is("Tabla del 6")');
     await expect(page.locator("#screen-game")).toBeVisible();
@@ -129,7 +129,7 @@ test.describe("Mi jardín", () => {
   test("desde la victoria se llega al jardín", async ({ page }) => {
     await page.goto("./");
     await page.evaluate(() => { currentTable = 2; endGameSuccess(); });
-    await page.click("text=Ver mi jardín");
+    await page.click("text=Ver mi huerto");
     await expect(page.locator("#screen-jardin")).toBeVisible();
   });
 });
@@ -154,7 +154,7 @@ test.describe("regar: lo que no se repasa se marchita", () => {
     await ponerIntentos(page, "3x3", [rapida(await haceDias(page, 30)), rapida(await haceDias(page, 20))]);
     await page.click("#screen-welcome button");
     await expect(page.locator("#screen-selector .btn-falta")).toContainText("(1)");
-    await page.click("#screen-selector >> text=Mi jardín");
+    await page.click('#screen-selector button[onclick="mostrarJardin()"]');
     await expect(page.locator('[data-planta="3x3"]')).toHaveAttribute("data-estado", "marchita");
     await expect(page.locator('[data-planta="3x3"] svg.planta-arte')).toHaveAttribute("data-estado", "marchita");
     await expect(page.locator("#jardin-consejo")).toContainText("Una flor se está marchitando");
@@ -170,7 +170,7 @@ test.describe("regar: lo que no se repasa se marchita", () => {
     await page.click("#screen-selector .btn-falta");
     const { escribir: _e, responder, siguiente } = await import("./ayudas.mjs");
     for (let i = 0; i < 10; i++) { await responder(page, true); await siguiente(page); }
-    await expect(page.locator("#victoria-aprendido")).toHaveText("¡Regaste 1 flor que se estaba marchitando! Sigue fresca en tu jardín.");
+    await expect(page.locator("#victoria-aprendido")).toHaveText("¡Regaste 1 flor que se estaba marchitando! Sigue fresca en tu mundo.");
     expect(await page.evaluate(() => [estaMarchita(3, 3), estadoHecho(3, 3)])).toEqual([false, "florecida"]);
   });
 });

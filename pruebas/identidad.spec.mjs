@@ -42,3 +42,36 @@ test("el nombre de antes no queda en nada de lo que ve quien juega, enseña o re
   for (const a of archivos) if (/jard[ií]n m[aá]gico/i.test(await readFile(raiz(a), "utf8"))) quedan.push(a);
   expect(quedan).toEqual([]);
 });
+
+// El vocabulario (docs/ESTILO.md, «Las palabras»).
+test("el lugar de las 54 se llama como el mundo de cada quien, y el perfil es «tu mundo»", async ({ page }) => {
+  await page.goto("./");
+  await page.fill("#player-name", "Ana");
+  await page.click("#screen-welcome button:has-text('A jugar')");
+  await expect(page.locator("#display-name")).toHaveText("El mundo de Ana");
+  const boton = page.locator('#screen-selector button[onclick="mostrarJardin()"]');
+  const lugares = { huerto: "huerto", bosque: "bosque", dinos: "selva", espacio: "cielo", mar: "mar", granja: "granja", desierto: "desierto", flores: "jardín" };
+  expect(await page.evaluate(() => Object.fromEntries(Object.entries(MUNDOS).map(([k, m]) => [k, m.lugar])))).toEqual(lugares);
+  for (const [clave, lugar] of Object.entries(lugares)) {
+    await page.evaluate((c) => { perfilEnUso().mundo = c; aplicarMundo(); actualizarCuentaFlores(); }, clave);
+    await expect(boton).toContainText(`Mi ${lugar} (0 de 54`);
+  }
+  await boton.click();
+  await expect(page.locator("#screen-jardin h2")).toHaveText("Mi jardín");   // el último mundo puesto fue el de flores
+});
+
+test("ya no se dice «Vivero» ni «Cambiar de jardín», y «jardín» solo queda en nombres propios", async ({ page }) => {
+  await page.goto("./");
+  const frases = await page.evaluate(async () => {
+    const fuentes = [document.body.innerHTML];
+    for (const s of document.querySelectorAll("script[src]")) fuentes.push(await (await fetch(s.src)).text());
+    // Solo lo que va entre comillas o entre etiquetas: lo que alguien puede llegar a leer.
+    const visibles = fuentes.join("\n").split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*|<!--)/.test(l))
+      .flatMap((l) => l.match(/[>"`][^<>"`]*(?:[Jj]ardín|[Jj]ardines|[Vv]ivero)[^<>"`]*[<"`]/g) || []);
+    return [...new Set(visibles)];
+  });
+  const permitidas = [/Jardín de flores/, /Jardín de las partes/, /un jardín/, /En el jardín hay \$\{a\} macetas/, /lugar: "jardín"/,
+    /^"[\w#-]*(jardin|vivero)[\w-]*(\(\))?"$/i, /^"jardín"$/, /vivero-texto/];   // identificadores y el nombre del lugar del mundo de flores
+  const sobran = frases.filter((f) => !permitidas.some((p) => p.test(f)));
+  expect(sobran).toEqual([]);
+});

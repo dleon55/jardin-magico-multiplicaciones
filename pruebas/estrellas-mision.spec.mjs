@@ -1,4 +1,4 @@
-// Fase 3: las estrellas se gastan en el vivero, y cada día hay una meta
+// Fase 3: las estrellas se gastan en la tienda, y cada día hay una meta
 // (acertar 10; antes, una misión que cambiaba cada día).
 // Las dos dan una razón para volver mañana, que es cuando de verdad se
 // aprende: florecer exige acertar rápido en dos días distintos.
@@ -28,23 +28,23 @@ async function preparar(page, { estrellas = null, compras = null, misiones = nul
 /** Una misión de hoy ya elegida, para que no dependa del día de la semana. */
 const mision = (tipo = "meta", extra = {}) => ({ hoy: { d: HOY, tipo, cuenta: 0, cumplida: false, ...extra }, dias: [] });
 
-test.describe("las estrellas se gastan en el vivero", () => {
+test.describe("las estrellas se gastan en la tienda", () => {
   test("con estrellas suficientes se compra: se descuenta y se queda para siempre en el jardín", async ({ page }) => {
     await preparar(page, { estrellas: 25, misiones: mision("partida") });
     await page.goto("./");
     await page.click("#screen-welcome button");
     await expect(page.locator("#vivero-antojo")).toHaveText("¡Ya te alcanza para la mariposa!");
-    await page.click("text=Vivero mágico");
+    await page.click("text=Tienda de Lumi");
 
     await page.getByRole("button", { name: "Comprar Mariposa por 10 estrellas" }).click();
     await expect(page.locator("#screen-vivero .cuenta-estrellas")).toHaveText("15");
-    await expect(page.locator('[data-vivero="mariposa"]')).toContainText("✓ En tu jardín");
-    await expect(page.locator("#vivero-aviso")).toContainText("Mariposa llegó a tu jardín");
+    await expect(page.locator('[data-vivero="mariposa"]')).toContainText("✓ En tu mundo");
+    await expect(page.locator("#vivero-aviso")).toContainText("Mariposa llegó a tu mundo");
 
     await page.reload();
     expect(await page.evaluate(() => [globalStars, compras])).toEqual([15, ["mariposa"]]);
     await page.click("#screen-welcome button");
-    await page.click("text=Mi jardín");
+    await page.click('#screen-selector button[onclick="mostrarJardin()"]');
     await expect(page.locator('#jardin-amigos [data-amigo="mariposa"]')).toHaveCount(1);
     await expect(page.locator("#jardin-amigos-vacio")).toBeHidden();
   });
@@ -54,7 +54,7 @@ test.describe("las estrellas se gastan en el vivero", () => {
     await page.goto("./");
     await page.click("#screen-welcome button");
     await expect(page.locator("#vivero-antojo")).toHaveText("Te faltan 5 ⭐ para la mariposa");
-    await page.click("text=Vivero mágico");
+    await page.click("text=Tienda de Lumi");
     const boton = page.getByRole("button", { name: "Catarina: cuesta 20 estrellas, te faltan 15" });
     await expect(boton).toBeDisabled();
     expect(await page.evaluate(() => [comprar("catarina"), globalStars, compras])).toEqual([false, 5, []]);
@@ -109,7 +109,7 @@ test.describe("la meta de hoy: acertar 10", () => {
     await expect(page.locator("#victoria-mision")).toContainText("¡Meta de hoy cumplida!");
     // 10 aciertos + 10 de la meta; con 20, ya alcanza para la mariposa.
     await expect(page.locator("#victoria-estrellas")).toContainText("Ganaste 20 estrellas en esta partida");
-    await expect(page.locator("#victoria-estrellas")).toContainText("¡Ya te alcanza para la mariposa en el Vivero!");
+    await expect(page.locator("#victoria-estrellas")).toContainText("¡Ya te alcanza para la mariposa en la Tienda!");
 
     await page.click("text=Sigue Cultivando");
     await expect(page.locator("#mision-texto")).toContainText("✓ ¡Meta de hoy cumplida!");
@@ -230,7 +230,7 @@ test.describe("accesibilidad de lo nuevo", () => {
     await preparar(page, { estrellas: 30, compras: ["mariposa"], misiones: mision("partida") });
     await page.goto("./");
     await page.click("#screen-welcome button");
-    await page.click("text=Vivero mágico");
+    await page.click("text=Tienda de Lumi");
     await auditar(page, "el vivero");
   });
 
@@ -238,7 +238,7 @@ test.describe("accesibilidad de lo nuevo", () => {
     await preparar(page, { estrellas: 0, compras: ["mariposa", "fuente"], misiones: mision("partida") });
     await page.goto("./");
     await page.click("#screen-welcome button");
-    await page.click("text=Mi jardín");
+    await page.click('#screen-selector button[onclick="mostrarJardin()"]');
     await auditar(page, "el jardín con amigos");
     await page.evaluate(() => { currentTable = 2; estrellasAlEmpezar = 0; metaEnEstaPartida = true; endGameSuccess(); });
     await expect(page.locator("#victoria-mision")).toBeVisible();

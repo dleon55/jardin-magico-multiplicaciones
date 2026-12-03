@@ -57,7 +57,7 @@ test("la tabla del 1 y la del 2 lo dicen a su medida", async ({ page }) => {
   await page.goto("./");
   const r = await page.evaluate(() => [nuevasDeTabla(1), nuevasDeTabla(2), nuevasDeTabla(9), trucoDeTabla(1), trucoDeTabla(9)]);
   expect(r).toEqual([
-    "Todas sus multiplicaciones son nuevas: es la primera tabla de tu jardín.",
+    "Todas sus multiplicaciones son nuevas: es la primera tabla de tu mundo.",
     "2 × 1 es lo mismo que 1 × 2, que ya está en la tabla del 1. Las nuevas son 9: 2 × 2, 2 × 3, 2 × 4, 2 × 5, 2 × 6, 2 × 7, 2 × 8, 2 × 9 y 2 × 10.",
     "De 9 × 1 a 9 × 8 son las mismas que 1 × 9 a 8 × 9, de las tablas de antes. Las nuevas son 2: 9 × 9 y 9 × 10.",
     "Truco del 1: por 1, el número se queda igual.",
@@ -89,14 +89,14 @@ test("a quien ya practicaba una tabla no se le interrumpe", async ({ page }) => 
 
 test("desde Mi jardín se vuelve a ver cualquier tabla", async ({ page }) => {
   await alMenu(page);
-  await page.click("#screen-selector >> text=Mi jardín");
+  await page.click('#screen-selector button[onclick="mostrarJardin()"]');
   await page.click("text=Ver la tabla del 6");
   await expect(page.locator("#screen-descubrir h2")).toHaveText("Descubre la tabla del 6");
   await page.click("#descubrir-otra");
   await expect(page.locator("#descubrir-cuenta")).toHaveText("1 × 6 = 6: 1 fila de 6");
   // Volver a entrar empieza de cero.
   await page.click("#screen-descubrir button:has-text('Menú')");
-  await page.click("#screen-selector >> text=Mi jardín");
+  await page.click('#screen-selector button[onclick="mostrarJardin()"]');
   await page.click("text=Ver la tabla del 6");
   await expect(page.locator("#descubrir-rejilla .punto")).toHaveCount(0);
 });

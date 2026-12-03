@@ -42,9 +42,9 @@ tal cual; los signos de admiración marcan entusiasmo, no gritos.
 
 | # | Archivo | Frase | Cuándo suena |
 |---|---------|-------|--------------|
-| 1 | `bienvenida-hola.mp3` | ¡Hola! Soy Lumi. Soy una semilla mágica. ¿Me ayudas a hacer crecer un jardín con las multiplicaciones? | Primer paso de la bienvenida guiada |
-| 2 | `bienvenida-nombre.mp3` | ¿Cómo te llamas? Así sabré de quién es el jardín. Si no quieres, sigue sin escribirlo. | Paso del nombre |
-| 3 | `bienvenida-mundo.mp3` | Elige tu mundo. Es donde crecerá tu jardín. Puedes cambiarlo cuando quieras. | Paso del mundo (sin nombre) |
+| 1 | `bienvenida-hola.mp3` | ¡Hola! Soy Lumi. Soy una semilla mágica. ¿Me ayudas a hacer crecer un mundo con las tablas de multiplicar? | Primer paso de la bienvenida guiada |
+| 2 | `bienvenida-nombre.mp3` | ¿Cómo te llamas? Así sabré de quién es este mundo. Si no quieres, sigue sin escribirlo. | Paso del nombre |
+| 3 | `bienvenida-mundo.mp3` | Elige tu mundo. Es el lugar donde vas a crecer conmigo. Puedes cambiarlo cuando quieras. | Paso del mundo (sin nombre) |
 | 4 | `bienvenida-personaje.mp3` | Elige tu personaje. Te acompañará en el jardín. | Paso del personaje |
 | 5 | `bienvenida-practica.mp3` | Vamos a practicar. Dos por tres son dos filas de tres puntos. ¿Cuántos puntos hay? Toca la respuesta. | Pregunta de práctica |
 | 6 | `bienvenida-bien.mp3` | ¡Eso es! Dos por tres, seis. | Acierto en la práctica |
@@ -60,7 +60,7 @@ tal cual; los signos de admiración marcan entusiasmo, no gritos.
 | 11 | `acierto-excelente.mp3` | ¡Excelente trabajo! | Acierto |
 | 12 | `acierto-correcto.mp3` | ¡Correcto! | Acierto |
 | 13 | `acierto-super.mp3` | ¡Súper bien hecho! | Acierto |
-| 14 | `acierto-jardin.mp3` | ¡Tu jardín va creciendo! | Acierto |
+| 14 | `acierto-jardin.mp3` | ¡Tu mundo va creciendo! | Acierto |
 | 15 | `racha-3.mp3` | ¡Tres seguidas! | Tres aciertos seguidos |
 | 16 | `racha-5.mp3` | ¡Cinco seguidas! ¡Imparable! | Cinco seguidos |
 | 17 | `racha-8.mp3` | ¡Ocho seguidas! ¡Qué memoria! | Ocho seguidos |
@@ -105,7 +105,7 @@ tal cual; los signos de admiración marcan entusiasmo, no gritos.
 | 36 | `estatus-arbolito.mp3` | ¡Tu tabla ya es un arbolito! | Sube a arbolito |
 | 37 | `estatus-arbol.mp3` | ¡Tu tabla ya es un árbol! | Sube a árbol |
 | 38 | `estatus-frutos.mp3` | ¡Tu tabla ya es un árbol con frutos! | Sube a árbol con frutos |
-| 39 | `vivero-llego.mp3` | ¡Llegó un amigo nuevo a tu jardín! | Compra en el vivero |
+| 39 | `vivero-llego.mp3` | ¡Llegó un amigo nuevo a tu mundo! | Compra en la tienda |
 | 40 | `aventura-gano.mp3` | ¡Muy bien! | Gana un nivel de la Aventura (los puntos siguen con la voz sintética) |
 | 41 | `aventura-jefe.mp3` | ¡Venciste al jefe! | Vence a un jefe |
 

@@ -23,7 +23,7 @@ function cargarPerfilActual() {
     actualizarEstrellas();
     aplicarMundo();
     document.getElementById("display-name").innerText =
-        playerName ? `El jardín de ${playerName}` : "Tu jardín";
+        playerName ? `El mundo de ${playerName}` : "Tu mundo";
 }
 
 /** Fondo, personaje y leyendas del mundo en uso. */
@@ -75,7 +75,7 @@ function abrirJardinDeEjemplo() {
     entrarAlJardin();
 }
 
-const nombreDe = (p) => p.nombre || "Jardín sin nombre";
+const nombreDe = (p) => p.nombre || "Sin nombre";
 
 /** Los intentos guardados de un perfil, sin cargarlo. */
 function intentosDePerfil(id) {

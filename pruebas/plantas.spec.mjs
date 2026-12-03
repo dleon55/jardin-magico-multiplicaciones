@@ -11,7 +11,7 @@ async function alMenu(page) {
   await page.goto("./");
   await page.click("#screen-welcome button:has-text('A jugar')");
 }
-const abrirJardin = (page) => page.click("#screen-selector >> text=Mi jardín");
+const abrirJardin = (page) => page.click('#screen-selector button[onclick="mostrarJardin()"]');
 
 test("cada estado tiene su forma: por sembrar, brote, casi y marchita son dibujos distintos", async ({ page }) => {
   await alMenu(page);

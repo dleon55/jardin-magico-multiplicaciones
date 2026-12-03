@@ -148,7 +148,7 @@ test.describe("dividir: la multiplicación al revés", () => {
       await contestar(page, true);
       await siguiente(page);
     }
-    await expect(page.locator("#victory-table-name")).toHaveText("La división del jardín");
+    await expect(page.locator("#victory-table-name")).toHaveText("La división de Lumi");
     await expect(page.locator("#victoria-aprendido")).toContainText("Resolviste 10 divisiones. Dividir es multiplicar al revés");
     await expect(page.locator("#victoria-mision")).toBeVisible();
     expect(await page.evaluate(() => Object.keys(hechos))).toEqual([]);
@@ -241,7 +241,7 @@ test.describe("problemas cortos del jardín", () => {
       await contestar(page, true);
       await siguiente(page);
     }
-    await expect(page.locator("#victory-table-name")).toHaveText("Los problemas del jardín");
+    await expect(page.locator("#victory-table-name")).toHaveText("Los problemas de Lumi");
     const frase = await page.textContent("#victoria-aprendido");
     const [, m, d] = frase.match(/Resolviste (\d+) problemas? de multiplicar y (\d+) problemas? de dividir/);
     expect(Number(m) + Number(d)).toBe(10);

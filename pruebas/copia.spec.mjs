@@ -28,7 +28,7 @@ async function dosJardines(page) {
   await entrar(page, "Ana", "flores");
   await ponerIntentos(page, "7x8", flor);
   await page.evaluate(() => { ganarEstrellas(40); comprar("mariposa"); });
-  await page.click("#screen-selector >> text=Cambiar de jardín");
+  await page.click("#screen-selector >> text=¿Quién juega?");
   await entrar(page, "Leo", "dinos");
   await ponerIntentos(page, "3x4", flor);
 }
@@ -59,7 +59,7 @@ test("la copia guarda todos los jardines y se recupera en otro aparato", async (
   await otro.click("#screen-selector >> text=Para las personas adultas");
   await otro.setInputFiles("#archivo-copia", ruta);
   await expect(otro.locator("#confirmar-copia-texto")).toHaveText(
-    "La copia del 3 de noviembre tiene 2 jardines: Ana, Leo. Reemplaza todos los jardines de este aparato. No se puede deshacer.");
+    "La copia del 3 de noviembre tiene a 2 personas: Ana, Leo. Reemplaza todo el avance guardado en este aparato. No se puede deshacer.");
   await otro.click("#btn-copia-si");
   await expect(otro.locator("#aviso-copia")).toHaveText("Copia recuperada.");
   await expect(otro.locator(".tarjeta-adulto")).toHaveCount(2);
@@ -90,12 +90,12 @@ test("un archivo que no es una copia, dañado o de una versión más nueva, no c
   await entrar(page, "Ana");
   await page.click("#screen-selector >> text=Para las personas adultas");
   const casos = [
-    ["{no es json", "El archivo no es una copia del jardín."],
-    [JSON.stringify({ app: "otra-cosa", perfiles: [], datos: {} }), "El archivo no es una copia del jardín."],
+    ["{no es json", "El archivo no es una copia del juego."],
+    [JSON.stringify({ app: "otra-cosa", perfiles: [], datos: {} }), "El archivo no es una copia del juego."],
     [JSON.stringify({ app: "jardin-magico-multiplicaciones", version: 99, perfiles: [{ id: "p1", nombre: "X" }], datos: {} }),
       "La copia es de una versión más nueva del juego: actualízalo y vuelve a intentarlo."],
     [JSON.stringify({ app: "jardin-magico-multiplicaciones", version: 1, perfiles: [{ id: "../x", nombre: 3 }], datos: {} }),
-      "La copia no tiene ningún jardín."],
+      "La copia no tiene a nadie."],
   ];
   for (const [i, [contenido, mensaje]] of casos.entries()) {
     const ruta = join(await carpeta(), `mala-${i}.json`);
@@ -151,7 +151,7 @@ test.describe("lo que encontró la revisión", () => {
     }));
     await page.setInputFiles("#archivo-copia", ruta);
     await expect(page.locator("#confirmar-copia-texto")).toHaveText(
-      "La copia tiene 1 jardín: Leo. Reemplaza todos los jardines de este aparato. No se puede deshacer.");
+      "La copia tiene a 1 persona: Leo. Reemplaza todo el avance guardado en este aparato. No se puede deshacer.");
     await page.click("#btn-copia-si");
     await expect(page.locator("#aviso-copia")).toHaveText("Copia recuperada.");
     // El «ok» de texto no cuenta como acierto, la fecha mala queda vacía y el tiempo malo, sin medir.
@@ -166,11 +166,11 @@ test.describe("lo que encontró la revisión", () => {
     await page.goto("./");
     await page.click("#screen-welcome >> text=Para las personas adultas");
     await page.click("#btn-copia");
-    await expect(page.locator("#aviso-copia")).toHaveText("Aún no hay ningún jardín que guardar.");
+    await expect(page.locator("#aviso-copia")).toHaveText("Aún no hay ningún avance que guardar.");
     await expect(page.locator("#cuidar-estado")).toContainText("Aún no has guardado ninguna copia.");
     expect(await page.evaluate(() => revisarCopia(JSON.stringify({
       app: "jardin-magico-multiplicaciones", version: 1, perfiles: [{ id: "p1", nombre: "", iniciado: false }], datos: {} }))))
-      .toBe("La copia no tiene ningún jardín.");
+      .toBe("La copia no tiene a nadie.");
   });
 
   test("si el aparato no deja guardar a medias, no se cambia nada", async ({ page }, testInfo) => {

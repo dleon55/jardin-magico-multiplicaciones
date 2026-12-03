@@ -65,7 +65,7 @@ function actualizarEstrellas() {
     document.querySelectorAll(".cuenta-estrellas").forEach((e) => { e.textContent = String(globalStars); });
     const antojo = siguienteAntojo();
     document.getElementById("vivero-antojo").textContent = !antojo
-        ? "¡Ya tienes todo el vivero!"
+        ? "¡Ya tienes todo lo de la tienda!"
         : globalStars >= antojo.precio
             ? `¡Ya te alcanza para ${articulo(antojo)}!`
             : `Te faltan ${antojo.precio - globalStars} ⭐ para ${articulo(antojo)}`;
@@ -90,9 +90,9 @@ function comprar(id) {
     almacen.guardar("compras", JSON.stringify(compras));
     ganarEstrellas(-v.precio);
     sonar("comprar");
-    const aviso = `¡${v.emoji} ${v.nombre} llegó a tu jardín!`;
+    const aviso = `¡${v.emoji} ${v.nombre} llegó a tu mundo!`;
     document.getElementById("vivero-aviso").textContent = aviso;
-    speak(`¡${articulo(v).replace(/^./, (c) => c.toUpperCase())} llegó a tu jardín!`);
+    speak(`¡${articulo(v).replace(/^./, (c) => c.toUpperCase())} llegó a tu mundo!`);
     pintarVivero();
     return true;
 }
@@ -108,7 +108,7 @@ function pintarVivero() {
         li.innerHTML = `<span class="text-4xl" aria-hidden="true">${v.emoji}</span>` +
             `<span class="font-bold text-gray-800">${v.nombre}</span>`;
         if (tiene) {
-            li.insertAdjacentHTML("beforeend", '<span class="text-sm font-bold text-green-800">✓ En tu jardín</span>');
+            li.insertAdjacentHTML("beforeend", '<span class="text-sm font-bold text-green-800">✓ En tu mundo</span>');
         } else {
             const boton = document.createElement("button");
             boton.type = "button";

@@ -199,15 +199,15 @@ function terminarNivel(gano) {
     document.getElementById("fin-estrellas").textContent = gano ? "★".repeat(est) + "☆".repeat(3 - est) : "";
     document.getElementById("fin-estrellas").setAttribute("aria-label", gano ? `${est} de 3 estrellas` : "");
     document.getElementById("fin-texto").textContent = gano
-        ? `${aventura.puntos} puntos.${record ? " ¡Nuevo récord en este nivel!" : ""} Ganaste ${est} ${est === 1 ? "estrella" : "estrellas"} para el vivero.` +
-            (faltan.length ? ` El mundo ${mi + 2} se abre cuando sepas ${listaTablas(faltan)} en el jardín.` : "")
+        ? `${aventura.puntos} puntos.${record ? " ¡Nuevo récord en este nivel!" : ""} Ganaste ${est} ${est === 1 ? "estrella" : "estrellas"} para la tienda.` +
+            (faltan.length ? ` El mundo ${mi + 2} se abre cuando sepas ${listaTablas(faltan)}.` : "")
         : `Los ${AVENTURA_MUNDOS[mi].plural} llegaron hasta tu héroe. Hiciste ${aventura.puntos} puntos. ¡Inténtalo otra vez!`;
     document.getElementById("btn-fin-siguiente").classList.toggle("hidden", !gano || ultimo);
     // El botón lleva a lo que de verdad sigue: el nivel, o la tabla que falta para abrirlo.
     document.getElementById("fin-siguiente-texto").textContent = faltan.length ? `Aprender la tabla del ${primeraTablaQueFalta(faltan)}` : "Siguiente nivel";
     document.getElementById("arena-fin").classList.remove("hidden");
     (gano && !ultimo ? document.getElementById("btn-fin-siguiente") : document.getElementById("btn-fin-otra")).focus();
-    speak(gano ? `¡Muy bien! ${aventura.puntos} puntos.${faltan.length ? ` El mundo ${mi + 2} se abre cuando sepas ${listaTablas(faltan)} en el jardín.` : ""}` : "¡Casi! Inténtalo otra vez.");
+    speak(gano ? `¡Muy bien! ${aventura.puntos} puntos.${faltan.length ? ` El mundo ${mi + 2} se abre cuando sepas ${listaTablas(faltan)}.` : ""}` : "¡Casi! Inténtalo otra vez.");
     actualizarResumenMenuAventura();
 }
 

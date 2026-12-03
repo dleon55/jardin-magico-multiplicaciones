@@ -120,10 +120,10 @@ test("al terminar un nivel de la aventura, el teclado se va y las estrellas son 
 
 test("cada pantalla empieza arriba: abrir «Mi jardín» desde el final del menú no la deja a media altura", async ({ page }) => {
   await alMenu(page);
-  await page.locator("#screen-selector >> text=Mi jardín").scrollIntoViewIfNeeded();
+  await page.locator('#screen-selector button[onclick="mostrarJardin()"]').scrollIntoViewIfNeeded();
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(200);
-  await page.click("#screen-selector >> text=Mi jardín");
+  await page.click('#screen-selector button[onclick="mostrarJardin()"]');
   await expect(page.locator("#screen-jardin")).toBeVisible();
   expect(await page.evaluate(() => document.body.scrollHeight > innerHeight + 200)).toBe(true);   // es larga
   expect(await page.evaluate(() => scrollY)).toBe(0);
@@ -132,7 +132,7 @@ test("cada pantalla empieza arriba: abrir «Mi jardín» desde el final del men�
 test("la cabecera del menú es del niño; lo de las personas adultas va aparte, al final", async ({ page }) => {
   await alMenu(page);
   const cabecera = page.locator("#cabecera-menu");
-  await expect(cabecera.locator("button")).toHaveText([/Cambiar de jardín/, /Mi mundo y mi personaje/]);
+  await expect(cabecera.locator("button")).toHaveText([/¿Quién juega\?/, /Mi mundo y mi personaje/]);
   await expect(cabecera).not.toContainText("personas adultas");
   await expect(cabecera).toContainText("Tus estrellas:");
   // El de adultos es lo último del menú.

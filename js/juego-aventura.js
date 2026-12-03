@@ -137,7 +137,7 @@ function pintarAventura() {
     const g = aventuraGuardada;
     const m = Math.floor(g.alcanzado / NIVELES_POR_MUNDO);
     document.getElementById("aventura-resumen").textContent =
-        `Puntaje: ${puntajeAventura()} · Estrellas de nivel: ${estrellasAventura()} de ${AVENTURA_MUNDOS.length * NIVELES_POR_MUNDO * 3} · ${faltanParaMundo(m).length ? `El mundo ${m + 1} se abre cuando sepas ${listaTablas(faltanParaMundo(m))} en el jardín` : `Vas en el mundo ${m + 1}`}. Cada estrella que ganas va a tus estrellas del vivero.`;
+        `Puntaje: ${puntajeAventura()} · Estrellas de nivel: ${estrellasAventura()} de ${AVENTURA_MUNDOS.length * NIVELES_POR_MUNDO * 3} · ${faltanParaMundo(m).length ? `El mundo ${m + 1} se abre cuando sepas ${listaTablas(faltanParaMundo(m))}` : `Vas en el mundo ${m + 1}`}. Cada estrella que ganas va a tus estrellas de la tienda.`;
     pintarFichas(document.querySelector("#screen-aventura .elegir-heroe"),
         HEROES.map((h) => ({ valor: h.emoji, emoji: svgHeroe(h.emoji), texto: { visible: false, valor: h.nombre } })), g.heroe);
     document.querySelectorAll('#screen-aventura input[name="heroe"]').forEach((i) => {
@@ -162,7 +162,7 @@ function pintarAventura() {
         const retos = document.createElement("p");
         retos.className = "text-sm text-gray-700";
         retos.textContent = abierto ? mundo.retos
-            : faltan.length ? `${mundo.retos} · Se abre cuando sepas ${listaTablas(faltan)} en el jardín`
+            : faltan.length ? `${mundo.retos} · Se abre cuando sepas ${listaTablas(faltan)}`
             : `${mundo.retos} · Se abre al vencer al jefe del mundo ${mi}`;
         const niveles = document.createElement("div");
         niveles.className = "grid grid-cols-4 gap-2 mt-2";

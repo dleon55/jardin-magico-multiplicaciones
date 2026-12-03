@@ -134,7 +134,7 @@ test("diez aciertos: la victoria dice cuántas se resolvieron y cómo se saca", 
     } else await page.click(`.btn-option[data-valor="${c}"]`);
     await page.locator("#btn-siguiente:not([disabled])").click();
   }
-  await expect(page.locator("#victory-table-name")).toHaveText("Las fracciones del jardín");
+  await expect(page.locator("#victory-table-name")).toHaveText("Las fracciones de Lumi");
   // La idea que se lleva depende de la última pregunta.
   await expect(page.locator("#victoria-aprendido")).toHaveText(/^Resolviste 10 fracciones\. (Con el mismo número de abajo|Con distinto número de abajo|Una fracción no cambia|Para comparar|Para sacar 3\/4)/);
 });

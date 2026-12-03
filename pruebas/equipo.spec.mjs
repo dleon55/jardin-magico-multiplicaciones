@@ -1,5 +1,5 @@
 // En equipo (issue #70): dos o tres niños se turnan en el mismo aparato, sin
-// servidor. Cada respuesta crece en el jardín de quien la contesta; la meta
+// servidor. Cada respuesta crece en el mundo de quien la contesta; la meta
 // es común; no se compara a nadie y no hay mensajes entre niños.
 import { test, expect } from "@playwright/test";
 import { instalarDobles } from "./ayudas.mjs";
@@ -14,7 +14,7 @@ async function entrar(page, nombre) {
 async function dosJardines(page) {
   await page.goto("./");
   await entrar(page, "Leo");
-  await page.click("#screen-selector >> text=Cambiar de jardín");
+  await page.click("#screen-selector >> text=¿Quién juega?");
   await entrar(page, "Ana");
 }
 
@@ -115,8 +115,8 @@ test("diez aciertos entre todos: la victoria es del equipo, sin decir quién ace
   await page.evaluate(() => endGameSuccess());
   await expect(page.locator("#screen-victory")).toBeVisible();
   await expect(page.locator("#victory-player-name")).toHaveText(", Ana y Leo");
-  await expect(page.locator("#victoria-aprendido")).toHaveText("Entre todos acertaron 10. Cada respuesta creció en el jardín de quien la contestó.");
-  await expect(page.locator("#victoria-estrellas")).toHaveText("⭐ Cada quien se lleva las estrellas de sus aciertos a su jardín.");
+  await expect(page.locator("#victoria-aprendido")).toHaveText("Entre todos acertaron 10. Cada respuesta creció en el mundo de quien la contestó.");
+  await expect(page.locator("#victoria-estrellas")).toHaveText("⭐ Cada quien se lleva las estrellas de sus aciertos a su mundo.");
   // Nada que compare: ni nombres con números, ni «ganó».
   const texto = await page.locator("#screen-victory").innerText();
   expect(texto).not.toMatch(/Ana[^\n]*\d+ (aciertos|estrellas)|ganó|primer lugar/i);

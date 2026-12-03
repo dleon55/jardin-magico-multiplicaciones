@@ -35,7 +35,7 @@ test("el fondo es neutro en la bienvenida y del mundo de cada quien después; no
   expect(await page.evaluate(() => getComputedStyle(document.body).getPropertyValue("--colina1").trim())).toBe("#c7d2fe");
   // Cambiar de pantalla en el mismo mundo no lo vuelve a pintar.
   await page.evaluate(() => { document.querySelector("#fondo svg.paisaje").dataset.marca = "1"; });
-  await page.click("#screen-selector >> text=Mi jardín");
+  await page.click('#screen-selector button[onclick="mostrarJardin()"]');
   expect(await page.locator("#fondo svg.paisaje[data-marca]").count()).toBe(1);
 });
 

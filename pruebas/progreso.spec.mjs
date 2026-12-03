@@ -61,7 +61,7 @@ test("la pantalla, en un jardín que empieza: todo en cero, dicho con claridad",
   expect(await anchos(page, "#progreso-jardin-barra .tramo-barra")).toEqual(["0%", "0%", "0%"]);
   await expect(page.locator("#progreso-mapa-texto")).toHaveText("Sabes 0 de 9 tablas");
   expect(await fichas(page)).toEqual(["1|nueva", "2|nueva", "3|nueva", "4|nueva", "5|nueva", "6|nueva", "7|nueva", "8|nueva", "9|nueva"]);
-  await expect(page.locator("#progreso-vivero-texto")).toHaveText("0 estrellas · Tienes 0 de 18 del vivero");
+  await expect(page.locator("#progreso-vivero-texto")).toHaveText("0 estrellas · Tienes 0 de 18 de la tienda");
   await expect(page.locator("#progreso-vivero-detalle")).toHaveText("Te faltan 10 ⭐ para la mariposa");
   await expect(page.locator("#progreso-datos")).toBeHidden();
 });
@@ -93,7 +93,7 @@ test("con avance: cada tarjeta cuenta lo suyo, con sus barras y fichas", async (
   // El mapa: la del 2 y la del 5 se saben; las demás ya se empezaron (comparten plantas con ellas).
   await expect(page.locator("#progreso-mapa-texto")).toHaveText("Sabes 2 de 9 tablas");
   expect(await fichas(page)).toEqual(["1 •|empezada", "2 ✓|sabida", "3 •|empezada", "4 •|empezada", "5 ✓|sabida", "6 •|empezada", "7 •|empezada", "8 •|empezada", "9 •|empezada"]);
-  await expect(page.locator("#progreso-vivero-texto")).toHaveText("24 estrellas · Tienes 1 de 18 del vivero");
+  await expect(page.locator("#progreso-vivero-texto")).toHaveText("24 estrellas · Tienes 1 de 18 de la tienda");
   await expect(page.locator("#progreso-vivero-detalle")).toHaveText(r.antojo);
   await expect(page.locator("#progreso-datos")).toHaveText("2 banderines de expedición · 3 días seguidos con la meta");
 });
@@ -193,11 +193,11 @@ test("al volver del vivero, Mi progreso ya cuenta lo comprado", async ({ page })
   await alMundo(page);
   await page.evaluate(() => ganarEstrellas(12));
   await page.click("#btn-progreso");
-  await expect(page.locator("#progreso-vivero-texto")).toHaveText("12 estrellas · Tienes 0 de 18 del vivero");
+  await expect(page.locator("#progreso-vivero-texto")).toHaveText("12 estrellas · Tienes 0 de 18 de la tienda");
   await page.click("#progreso-vivero");
   await page.evaluate(() => comprar("mariposa"));
   await page.click("#screen-vivero .btn-volver");
-  await expect(page.locator("#progreso-vivero-texto")).toHaveText("2 estrellas · Tienes 1 de 18 del vivero");
+  await expect(page.locator("#progreso-vivero-texto")).toHaveText("2 estrellas · Tienes 1 de 18 de la tienda");
 });
 
 test("en otro mundo, el jardín cuenta lo suyo (dinosaurios, no cosechas)", async ({ page }) => {

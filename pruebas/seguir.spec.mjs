@@ -74,7 +74,7 @@ test("si algo se marchita, primero se riega", async ({ page }) => {
   await ponerTabla(page, 3, "a medias");
   await page.evaluate(() => { hechos[claveHecho(2, 2)] = [{ d: "2020-01-01", t: 1, m: "e", ok: 1, ms: 2000 }, { d: "2020-01-02", t: 1, m: "e", ok: 1, ms: 2000 }]; guardarHechos(); });
   await refrescar(page);
-  expect(await que(page)).toBe("Regar tu jardín");
+  expect(await que(page)).toBe("Regar tu huerto");
   expect(await detalle(page)).toBe("Una flor se marchita: repásala y revivirá.");
   await page.click("#btn-seguir");
   await expect(page.locator("#screen-game")).toBeVisible();
