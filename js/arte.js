@@ -166,19 +166,32 @@ function despertarLumi() {
 // así cada bancal se distingue del otro.
 const TRAZO_P = 'stroke="var(--contorno)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
 const TONOS_TABLA = ["#f43f5e", "#f97316", "#facc15", "#84cc16", "#22c55e", "#14b8a6", "#38bdf8", "#818cf8", "#d946ef"];
-const TIERRA = `<path d="M8 50 Q32 38 56 50 L56 54 Q32 60 8 54 Z" fill="#a16207" ${TRAZO_P}/><path d="M16 49 Q22 46 28 47" stroke="#ca8a04" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+// El suelo: tierra en casi todos los mundos; roca de luna, arena y pasto en los que no son de plantas.
+const SUELOS = { espacio: ["#94a3b8", "#cbd5e1"], mar: ["#fcd34d", "#fef3c7"], granja: ["#65a30d", "#a3e635"] };
+const SUELO = (clave) => { const [c, luz] = SUELOS[clave] || ["#a16207", "#ca8a04"]; return `<path d="M8 50 Q32 38 56 50 L56 54 Q32 60 8 54 Z" fill="${c}" ${TRAZO_P}/><path d="M16 49 Q22 46 28 47" stroke="${luz}" stroke-width="2" fill="none" stroke-linecap="round"/>`; };
 const TALLO = (alto = 26, curva = 0) => `<path d="M32 48 Q${32 + curva} ${48 - alto / 2} 32 ${48 - alto}" stroke="#16a34a" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
 const HOJA = (x, y, lado, c = "#4ade80") => `<path d="M${x} ${y} Q${x + lado * 12} ${y - 12} ${x + lado * 16} ${y - 2} Q${x + lado * 8} ${y + 4} ${x} ${y} Z" fill="${c}" ${TRAZO_P} stroke-width="2"/>`;
 const BRILLO_P = `<circle cx="32" cy="22" r="22" fill="#fef08a" opacity=".45"/>`;
+
+// Piezas de los mundos que no son de plantas.
+const GRIS = "#d6d3d1";
+const OJOS = (x1, x2, y) => `<circle cx="${x1}" cy="${y}" r="1.7" fill="var(--contorno)"/><circle cx="${x2}" cy="${y}" r="1.7" fill="var(--contorno)"/>`;
+const OJOS_CERRADOS = (x1, x2, y) => `<path d="M${x1 - 2} ${y} Q${x1} ${y + 2} ${x1 + 2} ${y} M${x2 - 2} ${y} Q${x2} ${y + 2} ${x2 + 2} ${y}" fill="none" stroke="var(--contorno)" stroke-width="1.6" stroke-linecap="round"/>`;
+const ZETA = `<path d="M45 6 L51 6 L45 13 L51 13" fill="none" stroke="#78716c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+const PLANETA = (c, anillo) => `<ellipse cx="32" cy="26" rx="21" ry="6" fill="none" stroke="${anillo}" stroke-width="3" transform="rotate(-18 32 26)"/><circle cx="32" cy="26" r="13" fill="${c}" ${TRAZO_P}/><path d="M12 32.5 A21 6 -18 0 0 52 19.5" fill="none" stroke="${anillo}" stroke-width="3" stroke-linecap="round"/>`;
+const CASCARON = `<path d="M18 48 Q16 30 32 26 Q48 30 46 48 Z" fill="#fef3c7" ${TRAZO_P}/><path d="M18 36 L23 40 L28 35 L33 40 L38 35 L43 40 L46 37" fill="none" ${TRAZO_P} stroke-width="2"/>`;
+const HUEVO = (rx, ry, cy, c) => `<ellipse cx="32" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fef3c7" ${TRAZO_P}/><circle cx="${32 - rx / 2.5}" cy="${cy - ry / 4}" r="${rx / 5}" fill="${c}"/><circle cx="${32 + rx / 3}" cy="${cy + ry / 3}" r="${rx / 4}" fill="${c}"/>`;
+const NIDO = `<path d="M17 43 Q32 56 47 43" fill="none" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/><path d="M20 42 L15 38 M44 42 L49 38" stroke="#ca8a04" stroke-width="2" stroke-linecap="round"/>`;
+const GALLINA = (c) => `<ellipse cx="32" cy="36" rx="13" ry="11" fill="${c}" ${TRAZO_P}/><circle cx="32" cy="22" r="8" fill="${c}" ${TRAZO_P}/><path d="M38 22 L43 24 L38 26 Z" fill="#f97316" ${TRAZO_P} stroke-width="1.6"/><path d="M29 14 Q31 10 33 14 Q35 11 36 15" fill="#ef4444" ${TRAZO_P} stroke-width="1.6"/>`;
 
 // Lo florecido de cada mundo: (tono de la tabla) => dibujo sobre la tierra.
 const FLORECIDA = {
     huerto: (c) => `${TALLO(18)}${HOJA(32, 40, -1)}${HOJA(32, 36, 1)}<circle cx="32" cy="20" r="11" fill="${c}" ${TRAZO_P}/><path d="M27 11 L32 14 L37 11 L35 16 L29 16 Z" fill="#22c55e" ${TRAZO_P} stroke-width="1.6"/><circle cx="28" cy="17" r="2.6" fill="#fff" opacity=".6"/>`,
     bosque: (c) => `<rect x="29" y="30" width="6" height="18" rx="2" fill="#a16207" ${TRAZO_P} stroke-width="2"/><circle cx="32" cy="22" r="15" fill="${c}" ${TRAZO_P}/><circle cx="26" cy="17" r="4" fill="#fff" opacity=".35"/>`,
-    dinos: (c) => `<path d="M18 48 Q16 30 32 26 Q48 30 46 48 Z" fill="#fef3c7" ${TRAZO_P}/><path d="M18 36 L23 40 L28 35 L33 40 L38 35 L43 40 L46 37" fill="none" ${TRAZO_P} stroke-width="2"/><circle cx="32" cy="22" r="9" fill="${c}" ${TRAZO_P}/><circle cx="29" cy="20" r="1.8" fill="var(--contorno)"/><circle cx="35" cy="20" r="1.8" fill="var(--contorno)"/><path d="M29 25 Q32 27 35 25" fill="none" stroke="var(--contorno)" stroke-width="1.6" stroke-linecap="round"/>`,
-    espacio: (c) => `${TALLO(14)}<path d="M32 6 L36 16 L47 17 L39 24 L41 35 L32 29 L23 35 L25 24 L17 17 L28 16 Z" fill="${c}" ${TRAZO_P}/><circle cx="29" cy="19" r="1.6" fill="var(--contorno)"/><circle cx="35" cy="19" r="1.6" fill="var(--contorno)"/>`,
+    dinos: (c) => `${CASCARON}<circle cx="32" cy="22" r="9" fill="${c}" ${TRAZO_P}/><circle cx="29" cy="20" r="1.8" fill="var(--contorno)"/><circle cx="35" cy="20" r="1.8" fill="var(--contorno)"/><path d="M29 25 Q32 27 35 25" fill="none" stroke="var(--contorno)" stroke-width="1.6" stroke-linecap="round"/>`,
+    espacio: (c) => PLANETA(c, "#fde047") + OJOS(28, 36, 25),
     mar: (c) => `${TALLO(10, 4)}<path d="M18 24 Q30 10 42 24 Q30 36 18 24 Z" fill="${c}" ${TRAZO_P}/><path d="M42 24 L50 17 L50 31 Z" fill="${c}" ${TRAZO_P}/><circle cx="25" cy="22" r="2" fill="var(--contorno)"/><circle cx="12" cy="14" r="2.2" fill="none" stroke="#38bdf8" stroke-width="1.6"/>`,
-    granja: (c) => `<ellipse cx="32" cy="36" rx="13" ry="11" fill="${c}" ${TRAZO_P}/><circle cx="32" cy="22" r="8" fill="${c}" ${TRAZO_P}/><path d="M38 22 L43 24 L38 26 Z" fill="#f97316" ${TRAZO_P} stroke-width="1.6"/><circle cx="34" cy="20" r="1.6" fill="var(--contorno)"/><path d="M29 14 Q31 10 33 14 Q35 11 36 15" fill="#ef4444" ${TRAZO_P} stroke-width="1.6"/>`,
+    granja: (c) => GALLINA(c) + `<circle cx="34" cy="20" r="1.6" fill="var(--contorno)"/>`,
     desierto: (c) => `<rect x="26" y="18" width="12" height="31" rx="6" fill="#22c55e" ${TRAZO_P}/><path d="M26 34 L20 34 Q17 34 17 31 L17 25" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/><path d="M38 30 L44 30 Q47 30 47 27 L47 22" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="15" r="5" fill="${c}" ${TRAZO_P} stroke-width="2"/>`,
     flores: (c) => `${TALLO(22)}${HOJA(32, 40, -1)}${HOJA(32, 36, 1)}<g fill="${c}" ${TRAZO_P} stroke-width="2"><circle cx="32" cy="12" r="6"/><circle cx="41" cy="18" r="6"/><circle cx="38" cy="28" r="6"/><circle cx="26" cy="28" r="6"/><circle cx="23" cy="18" r="6"/></g><circle cx="32" cy="21" r="5" fill="#fde047" ${TRAZO_P} stroke-width="2"/>`,
 };
@@ -219,6 +232,36 @@ const DIBUJO_ESTADO = {
     marchita: () => `<path d="M32 48 Q34 34 42 30 Q48 30 48 38" stroke="#a8a29e" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M48 38 Q54 40 50 46 Q44 44 48 38 Z" fill="#d6d3d1" ${TRAZO_P} stroke-width="2"/>${HOJA(32, 42, -1, "#d6d3d1")}`,
 };
 
+// Los estados en los mundos que no son de plantas (docs/ESTILO.md): un huevo que se
+// agrieta y un dinosaurio dormido; una roca, una luna y un planeta apagado; algas, una
+// concha y un pez escondido tras una piedra; un nido, un pollito y una gallina con hambre.
+const DIBUJO_MUNDO = {
+    dinos: {
+        nuevo: (c) => HUEVO(5, 6.5, 42, c),
+        practica: (c) => HUEVO(10, 13, 35, c),
+        casi: (c) => `${HUEVO(12, 15, 33, c)}<path d="M21 29 L26 33 L30 28 L34 33 L38 28 L43 32" fill="none" ${TRAZO_P} stroke-width="2"/>`,
+        marchita: () => `${CASCARON}<circle cx="32" cy="22" r="9" fill="${GRIS}" ${TRAZO_P}/>${OJOS_CERRADOS(29, 35, 21)}${ZETA}`,
+    },
+    espacio: {
+        nuevo: () => `<circle cx="32" cy="41" r="3" fill="#e2e8f0" ${TRAZO_P} stroke-width="1.8"/>`,
+        practica: () => `<circle cx="32" cy="34" r="9" fill="#cbd5e1" ${TRAZO_P}/><circle cx="29" cy="31" r="2.2" fill="#94a3b8"/><circle cx="36" cy="37" r="1.6" fill="#94a3b8"/>`,
+        casi: (c) => `<path d="M38 10 A15 15 0 1 0 46 33 A12 12 0 1 1 38 10 Z" fill="${c}" ${TRAZO_P}/>`,
+        marchita: () => PLANETA(GRIS, "#a8a29e") + OJOS_CERRADOS(28, 36, 26),
+    },
+    mar: {
+        nuevo: () => `<circle cx="29" cy="40" r="3.4" fill="none" stroke="#38bdf8" stroke-width="2"/><circle cx="37" cy="33" r="2.2" fill="none" stroke="#38bdf8" stroke-width="1.8"/>`,
+        practica: () => `<path d="M27 48 Q21 40 27 34 Q31 28 26 22 M37 48 Q43 42 38 36 Q35 31 39 27" stroke="#16a34a" stroke-width="3.4" fill="none" stroke-linecap="round"/>`,
+        casi: (c) => `<path d="M32 46 L15 31 Q19 15 32 15 Q45 15 49 31 Z" fill="${c}" ${TRAZO_P}/><path d="M32 46 L23 19 M32 46 L32 15 M32 46 L41 19" stroke="var(--contorno)" stroke-width="1.6" stroke-linecap="round" opacity=".5"/>`,
+        marchita: () => `<path d="M42 33 L54 25 L54 41 Z" fill="${GRIS}" ${TRAZO_P}/><path d="M11 49 Q12 26 29 24 Q46 26 46 49 Z" fill="#a8a29e" ${TRAZO_P}/><path d="M19 38 Q23 34 27 37" fill="none" stroke="#78716c" stroke-width="2" stroke-linecap="round"/>`,
+    },
+    granja: {
+        nuevo: () => NIDO,
+        practica: () => `<ellipse cx="32" cy="38" rx="7" ry="9" fill="#fffbeb" ${TRAZO_P}/>${NIDO}`,
+        casi: () => `<circle cx="32" cy="28" r="10" fill="#fde047" ${TRAZO_P}/>${OJOS(28.5, 35.5, 26)}<path d="M30 30 L32 33 L34 30 Z" fill="#f97316" ${TRAZO_P} stroke-width="1.4"/><path d="M19 37 L24 33 L28 38 L32 33 L36 38 L40 33 L45 37 Q45 50 32 50 Q19 50 19 37 Z" fill="#fffbeb" ${TRAZO_P}/>`,
+        marchita: () => `${GALLINA(GRIS)}${OJOS_CERRADOS(34, 34, 20)}<path d="M45 43 Q51 53 57 43 Z" fill="#fff" ${TRAZO_P} stroke-width="2"/>`,
+    },
+};
+
 /** Una planta del jardín: estado, mundo, tabla (para su color) y variedad (qué flor o cosecha, donde hay varias). */
 function svgPlanta(estado, clave = "flores", tabla = 1, variedad = tabla) {
     const tono = TONOS_TABLA[(tabla - 1) % TONOS_TABLA.length];
@@ -227,8 +270,8 @@ function svgPlanta(estado, clave = "flores", tabla = 1, variedad = tabla) {
     const [nombre, pintar] = opciones ? opciones[((Math.trunc(variedad) % opciones.length) + opciones.length) % opciones.length] : ["", null];
     const dibujo = estado === "florecida"
         ? BRILLO_P + (pintar || FLORECIDA[mundoDibujo])(tono)
-        : (DIBUJO_ESTADO[estado] || DIBUJO_ESTADO.nuevo)(tono);
-    return `<svg class="arte planta-arte" data-estado="${estado}" data-mundo="${mundoDibujo}" data-tabla="${tabla}"${nombre ? ` data-variedad="${nombre}"` : ""} viewBox="0 0 64 60" aria-hidden="true" focusable="false">${TIERRA}${dibujo}</svg>`;
+        : (DIBUJO_MUNDO[clave]?.[estado] || DIBUJO_ESTADO[estado] || DIBUJO_ESTADO.nuevo)(tono);
+    return `<svg class="arte planta-arte" data-estado="${estado}" data-mundo="${mundoDibujo}" data-tabla="${tabla}"${nombre ? ` data-variedad="${nombre}"` : ""} viewBox="0 0 64 60" aria-hidden="true" focusable="false">${SUELO(mundoDibujo)}${dibujo}</svg>`;
 }
 
 // --- ARTE DE LA AVENTURA (docs/ESTILO.md) ---

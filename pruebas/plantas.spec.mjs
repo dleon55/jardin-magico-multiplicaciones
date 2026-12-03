@@ -24,6 +24,31 @@ test("cada estado tiene su forma: por sembrar, brote, casi y marchita son dibujo
   expect(r).toBe(5);
 });
 
+test("en la selva, el cielo, el mar y la granja los estados tienen dibujos propios, no los de las plantas", async ({ page }) => {
+  await alMenu(page);
+  const r = await page.evaluate(() => {
+    const sinColor = (s) => s.replace(/fill="[^"]*"/g, "").replace(/stroke="#[^"]*"/g, "").replace(/data-(estado|mundo)="[^"]*"/g, "");
+    const E = ["nuevo", "practica", "casi", "marchita", "florecida"];
+    const de = (m) => E.map((e) => sinColor(svgPlanta(e, m, 1)));
+    const plantas = de("flores");
+    return Object.fromEntries(Object.keys(MUNDOS).map((m) => [m, { distintos: new Set(de(m)).size,
+      propios: de(m).slice(0, 4).filter((d, i) => d !== plantas[i]).length, suelo: svgPlanta("nuevo", m, 1).match(/<path d="M8 50[^>]*fill="([^"]*)"/)[1] }]));
+  });
+  // Por la forma, no por el color: cada mundo distingue sus cinco estados aunque se quiten los colores.
+  for (const m of Object.keys(r)) expect(r[m].distintos, m).toBe(5);
+  for (const m of ["dinos", "espacio", "mar", "granja"]) expect(r[m].propios, m).toBe(4);
+  for (const m of ["huerto", "bosque", "desierto", "flores"]) expect(r[m].propios, m).toBe(0);
+  expect(Object.fromEntries(Object.entries(r).map(([m, v]) => [m, v.suelo]))).toMatchObject({ flores: "#a16207", dinos: "#a16207", espacio: "#94a3b8", mar: "#fcd34d", granja: "#65a30d" });
+});
+
+test("la marca de lo que se olvida es de cada mundo: en la selva duerme, en el cielo se apaga", async ({ page }) => {
+  await alMenu(page);
+  const marca = (m) => page.evaluate((c) => { perfilEnUso().mundo = c; aplicarMundo(); actualizarCuentaFlores(); return [document.querySelector(".dice-marca").textContent, simboloEstado("marchita")]; }, m);
+  expect(await marca("dinos")).toEqual(["💤", "💤"]);
+  expect(await marca("espacio")).toEqual(["🌑", "🌑"]);
+  expect(await marca("flores")).toEqual(["🥀", "🥀"]);
+});
+
 test("lo florecido es propio de cada mundo y cambia de color con la tabla", async ({ page }) => {
   await alMenu(page);
   const r = await page.evaluate((ms) => ({

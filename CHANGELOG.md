@@ -9,6 +9,14 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-03
 
+- **Los dibujos de los estados son de cada mundo.** En la selva, un huevo que
+  crece y se agrieta, y un dinosaurio dormido; en el cielo, una roca, una luna
+  y un planeta apagado (lo que florece ya es un planeta con anillo, no una
+  estrella con tallo); en el mar, burbujas, algas, una concha y un pez
+  escondido tras una piedra; en la granja, un nido, un huevo, un pollito y una
+  gallina con hambre. El suelo también cambia: roca de luna, arena y pasto.
+  El tope de peso de la primera descarga sube de 270 a 275 KB comprimidos
+  para darles lugar (pesan 1,3 KB).
 - **Cada mundo habla con sus verbos.** En la selva los dinosaurios se duermen y
   se despiertan repasando; en el cielo los planetas se apagan y se encienden;
   en el mar los peces se esconden; en la granja los animales tienen hambre.

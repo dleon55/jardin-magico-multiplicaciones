@@ -62,6 +62,18 @@ para adultos) se dice siempre «de memoria» y «flores».
 Donde una sola frase sirve para todos, se habla de la multiplicación y no del
 mundo: «Te la sabes de memoria», «Se te está olvidando: repásala».
 
+Los dibujos de los estados siguen las mismas palabras (`DIBUJO_MUNDO`, en
+`js/arte.js`); en los mundos de plantas son semilla, brote, capullo y planta caída:
+
+| Mundo | Sin jugar | Practicando | Casi | Al olvidarla |
+| --- | --- | --- | --- | --- |
+| Selva de dinosaurios | huevito | huevo | huevo agrietado | dinosaurio dormido, con «z» |
+| Espacio | piedrita | roca con cráteres | luna | planeta gris, con los ojos cerrados |
+| Fondo del mar | burbujas | algas | concha | piedra con una cola que asoma |
+| Granja | nido | huevo en el nido | pollito en su cascarón | gallina gris junto a un plato vacío |
+
+El estado se sigue distinguiendo por la forma, no solo por el color.
+
 ## La idea
 
 **Un mundo hecho a mano:** formas redondas y gorditas, contorno oscuro

@@ -103,7 +103,7 @@ test("cada mundo dice con sus palabras qué pasa al saber, olvidar y repasar", a
 test("todos los mundos traen todas sus palabras, y solo los de plantas riegan, siembran o se marchitan", async ({ page }) => {
   await page.goto("./");
   const mundos = await page.evaluate(() => Object.fromEntries(Object.entries(MUNDOS).map(([k, m]) => [k, m.dice])));
-  const campos = ["un", "ya", "yaPl", "sera", "seran", "olvida", "olvidan", "vuelve", "vuelven", "olvidado", "cuidalo", "cuidar", "cuidaste", "nuevo"];
+  const campos = ["un", "ya", "yaPl", "sera", "seran", "olvida", "olvidan", "vuelve", "vuelven", "olvidado", "cuidalo", "cuidar", "cuidaste", "nuevo", "marca"];
   for (const [clave, dice] of Object.entries(mundos)) {
     expect(Object.keys(dice).sort(), clave).toEqual([...campos].sort());
     for (const c of campos) expect(dice[c], `${clave}.${c}`).toMatch(/\S/);
