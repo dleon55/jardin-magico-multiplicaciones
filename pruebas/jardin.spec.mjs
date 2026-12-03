@@ -82,7 +82,7 @@ test.describe("Mi jardín", () => {
     await abrirJardin(page);
     await expect(page.locator("#screen-jardin [data-foco]")).toBeFocused();
     await expect(page.locator("[data-planta]")).toHaveCount(54);
-    const porBancal = await page.$$eval("#jardin-bancales section", (ss) => ss.map((s) => s.querySelectorAll("li").length));
+    const porBancal = await page.$$eval("#jardin-bancales section", (ss) => ss.map((s) => s.querySelectorAll("li[data-planta]").length));
     expect(porBancal).toEqual([10, 9, 8, 7, 6, 5, 4, 3, 2]);
     await expect(page.locator("#jardin-resumen")).toHaveText("0 de 54 cosechas");
     await expect(page.locator("#jardin-consejo")).toContainText("Juega una tabla");

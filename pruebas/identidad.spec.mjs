@@ -165,3 +165,38 @@ test("el diploma dibuja lo que crece en el mundo de quien lo recibe, no siempre 
   expect(new Set(mundos[0])).toEqual(new Set(["dinos"]));
   expect(new Set(mundos[1])).toEqual(new Set(["flores"]));
 });
+
+// El método, a la vista: descubrir, practicar, recordar.
+test("cada tabla enseña en cuál de sus tres pasos va, y el informe lo explica en las palabras del mundo", async ({ page }) => {
+  await page.goto("./");
+  await page.fill("#player-name", "Ana");
+  await page.click("#screen-welcome button:has-text('A jugar')");
+  const r = await page.evaluate(() => {
+    descubiertas = [];
+    const paso = (estatus, vista) => { descubiertas = vista ? [9] : []; return pasosHechos(9, estatus); };
+    const sueltos = [paso("", false), paso("", true), paso("semilla", true), paso("arbolito", true), paso("arbol", true), paso("frutos", true)];
+    sembrarJardinDeEjemplo(); cargarPerfilActual(); perfilEnUso().mundo = "espacio"; aplicarMundo(); mostrarJardin();
+    const bancales = [...document.querySelectorAll("#jardin-bancales section")].map((s) => {
+      const ol = s.querySelector(".pasos-tabla");
+      return { estatus: s.dataset.estatus, hechos: Number(ol.dataset.hechos), marcas: [...ol.children].map((li) => li.className || "-").join(" "), nombre: ol.getAttribute("aria-label"), texto: ol.textContent };
+    });
+    return { sueltos, bancales, explica: document.getElementById("metodo-explica").textContent };
+  });
+  expect(r.sueltos).toEqual([0, 1, 1, 2, 3, 3]);
+  expect(r.explica).toContain("Descubrir (ves cómo se arma), Practicar (la juegas hasta sabértela) y Recordar");
+  expect(r.bancales).toHaveLength(9);
+  for (const b of r.bancales) {
+    expect(b.hechos, b.nombre).toBe({ arbol: 3, frutos: 3, arbolito: 2 }[b.estatus] ?? b.hechos);
+    expect(b.marcas).toBe(["ahora - -", "hecho ahora -", "hecho hecho ahora", "hecho hecho hecho"][b.hechos]);
+    expect(b.texto.replace(/✓ /g, "")).toBe("DescubrirPracticarRecordar");
+  }
+  // El jardín de ejemplo trae tablas en pasos distintos: si todas dijeran lo mismo, la marca no enseñaría nada.
+  expect(new Set(r.bancales.map((b) => b.hechos)).size).toBeGreaterThan(1);
+  expect(r.bancales.find((b) => b.hechos === 2)?.nombre ?? "ahora toca recordar").toContain("ahora toca recordar");
+
+  // El informe, para quien acompaña.
+  const nota = (mundo) => page.evaluate((m) => { const p = { ...perfilEnUso(), mundo: m };
+    return armarInforme(p).map((x) => x.textContent).join(" ").match(/Cada tabla, en tres pasos: descubrirla[^.]*\.( En su mundo[^.]*\.)?/)?.[0] ?? ""; }, mundo);
+  expect(await nota("espacio")).toBe("Cada tabla, en tres pasos: descubrirla (semilla), practicarla (arbolito) y recordarla en días distintos (árbol). En su mundo (Espacio) las ve como chispa, estrella, sol y sol con planetas.");
+  expect(await nota("huerto")).toBe("Cada tabla, en tres pasos: descubrirla (semilla), practicarla (arbolito) y recordarla en días distintos (árbol).");
+});

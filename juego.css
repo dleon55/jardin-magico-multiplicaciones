@@ -199,6 +199,11 @@ td.celda-mapa { display: table-cell; vertical-align: middle; }
 .leyenda-planta { display: inline-block; vertical-align: middle; }
 .leyenda-planta svg { display: block; width: 1.9rem; height: 1.8rem; overflow: visible; }
 /* Estatus de cada tabla: una forma por estatus, no solo un color. */
+/* Los tres pasos de cada tabla: hecho (verde, con ✓), el de ahora (recuadro) y pendiente (gris). */
+.pasos-tabla { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0 0 0.35rem; padding: 0; list-style: none; font-size: 0.72rem; font-weight: 700; }
+.pasos-tabla li { padding: 0.05rem 0.5rem; border-radius: 999px; background: #f3f4f6; color: #4b5563; }
+.pasos-tabla .hecho { background: #bbf7d0; color: #14532d; }
+.pasos-tabla .ahora { background: #fff; color: #1e3a8a; box-shadow: inset 0 0 0 2px #1d4ed8; }
 .estatus-dibujo { display: inline-block; vertical-align: middle; flex: none; }
 .estatus-dibujo svg { display: block; width: 1.75rem; height: 1.75rem; }
 .mapa-fila .estatus-dibujo svg { width: 1.1rem; height: 1.1rem; }

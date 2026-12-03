@@ -289,6 +289,23 @@ function svgEstatus(estatus, clave = perfilEnUso().mundo) {
     return `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" data-estatus="${estatus}">${propio || dibujos[estatus]}</svg>`;
 }
 
+// EL MÉTODO, A LA VISTA. Cada tabla se aprende en tres pasos, y quien juega ve en cuál va:
+// descubrirla (ver cómo se arma), practicarla (hasta sabérsela) y recordarla (escribirla
+// rápido en días distintos). Sale de lo que el juego ya sabe: si la vio o la jugó, y su estatus.
+const PASOS_TABLA = ["Descubrir", "Practicar", "Recordar"];
+/** Cuántos de los tres pasos lleva hechos una tabla. */
+function pasosHechos(n, estatus = estatusTabla(n)) {
+    if (estatus === "arbol" || estatus === "frutos") return 3;
+    if (estatus === "arbolito") return 2;
+    return descubiertas.includes(n) || tablaYaJugada(n) ? 1 : 0;
+}
+function pasosDeTabla(n, estatus) {
+    const hechos = pasosHechos(n, estatus);
+    const ahora = hechos < 3 ? `ahora toca ${PASOS_TABLA[hechos].toLowerCase()}` : "los tres pasos, hechos";
+    return `<ol class="pasos-tabla" data-hechos="${hechos}" aria-label="Tabla del ${n}: ${ahora}">` +
+        PASOS_TABLA.map((p, i) => `<li class="${i < hechos ? "hecho" : i === hechos ? "ahora" : ""}">${i < hechos ? "✓ " : ""}${p}</li>`).join("") + "</ol>";
+}
+
 function dibujoEstatus(estatus, clave) {
     return `<span class="estatus-dibujo">${svgEstatus(estatus, clave)}</span>`;
 }
@@ -511,6 +528,7 @@ function mostrarJardin() {
             fila.appendChild(li);
         }
         bancal.append(titulo, fila);
+        titulo.insertAdjacentHTML("afterend", pasosDeTabla(a, estatus));
         contenedor.appendChild(bancal);
     }
 
