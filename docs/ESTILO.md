@@ -15,7 +15,8 @@ Cada regla es medible, para poder revisar un dibujo nuevo contra ella.
   ella y despierta un lugar de tu mundo. El jardín, el espacio, el mar o los
   dinosaurios son escenarios de esa misma idea; ninguno es «el» juego.
 - **Método:** descubrir (ver por qué 3 × 4 es 12), practicar (a tu paso, con
-  pistas) y recordar (el repaso vuelve antes de que se olvide).
+  pistas) y recordar (el repaso vuelve antes de que se olvide). Cada tabla
+  muestra en cuál de los tres pasos va (`pasosDeTabla`, en `js/juego-jardin.js`).
 - **Colores de la marca:** verde mar `#0f766e` (nombre, barra del navegador,
   fondo del icono), naranja `#c2410c` (el botón de entrar y el lema), sol
   `#facc15` y papel `#fef3c7`. Sin rosa ni pastel como base: es para niñas y

@@ -9,6 +9,11 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-03
 
+- **El método se ve.** Cada tabla enseña en cuál de sus tres pasos va:
+  Descubrir, Practicar y Recordar (hecho con ✓, el de ahora con recuadro). La
+  pantalla del lugar lo explica en una línea. El informe para personas adultas
+  dice los tres pasos y, si el mundo no es de plantas, cómo los ve quien juega
+  («chispa, estrella, sol y sol con planetas»).
 - **La entrada es corta.** «¡A jugar!» va justo después del nombre y se ve sin
   desplazarse en un teléfono; elegir mundo, personaje y modo queda debajo, como
   algo opcional que también se cambia después.

@@ -838,6 +838,7 @@
             </ul>
             <section aria-labelledby="estatus-titulo" class="bg-lime-50 border-2 border-lime-200 rounded-2xl px-3 py-2 text-center space-y-1">
                 <h3 id="estatus-titulo" class="text-sm font-bold text-green-900">Cómo crece cada tabla</h3>
+                <p id="metodo-explica" class="text-xs text-gray-800 max-w-md mx-auto">Cada tabla, en tres pasos: <strong>Descubrir</strong> (ves cómo se arma), <strong>Practicar</strong> (la juegas hasta sabértela) y <strong>Recordar</strong> (la escribes rápido otro día, para que no se te olvide).</p>
                 <ul id="estatus-leyenda" class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-gray-700"></ul>
                 <p id="estatus-explica" class="text-xs text-gray-700 max-w-md mx-auto"></p>
             </section>
@@ -2350,7 +2351,11 @@
                 el("p", dominadas.length
                     ? `Tablas dominadas (enteras de memoria): ${dominadas.length === 1 ? dominadas[0] : `${dominadas.slice(0, -1).join(", ")} y ${dominadas.at(-1)}`}.`
                     : "Todavía no domina ninguna tabla entera de memoria."),
-                tabla);
+                tabla,
+                // El método, dicho a quien acompaña, y cómo lo ve el niño o la niña en su mundo.
+                el("p", "Cada tabla, en tres pasos: descubrirla (semilla), practicarla (arbolito) y recordarla en días distintos (árbol)." +
+                    (MUNDOS[perfil.mundo]?.crece && MUNDOS[perfil.mundo].crece !== PLANTA_CRECE
+                        ? ` En su mundo (${MUNDOS[perfil.mundo].nombre}) las ve como ${enumerar(MUNDOS[perfil.mundo].crece.map((c) => c.replace(/^una? /, "")))}.` : ""), "informe-nota"));
 
             // Lo que le cuesta y las confusiones.
             const confusiones = confusionesFrecuentes(h);
