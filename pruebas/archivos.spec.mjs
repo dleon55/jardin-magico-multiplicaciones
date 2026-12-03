@@ -98,7 +98,10 @@ test("cada archivo se queda en un tamaño razonable", async () => {
 // de un 20 %: si una prueba de aquí falla, hay que decidir si lo nuevo vale
 // lo que pesa, no subir el tope sin más.
 // Al partir index.html (Hito 7.7) su parte bajó de 140 a 99 KB comprimidos, y con la segunda parte, a 57; su tope baja con ella.
-const TOPES_KB = { "index.html": 75, total: 270, fuentes: 50, iconos: 35 };
+// Diciembre de 2026: el total sube de 270 a 275. Los dibujos de los estados de cuatro mundos
+// (selva, cielo, mar y granja) pesan 1,3 KB comprimidos y se decidió que lo valen; la otra salida
+// era quitar comentarios que explican el código.
+const TOPES_KB = { "index.html": 75, total: 275, fuentes: 50, iconos: 35 };
 
 test("lo que se descarga la primera vez cabe en su presupuesto, comprimido como lo sirve el sitio", async () => {
   const { gzipSync } = await import("node:zlib");

@@ -372,7 +372,7 @@ function fraseDeLoAprendido() {
 }
 
 const NOMBRES_ESTADO = { florecida: "ya te la sabes", marchita: "se te está olvidando, toca repasarla", casi: "casi", practica: "practicando", nuevo: "sin jugar" };
-const simboloEstado = (estado) => ({ florecida: mundo().flor, marchita: "🥀", casi: mundo().capullo, practica: "🌱", nuevo: "" })[estado];
+const simboloEstado = (estado) => ({ florecida: mundo().flor, marchita: mundo().dice.marca, casi: mundo().capullo, practica: "🌱", nuevo: "" })[estado];
 
 // --- MI JARDÍN ---
 //
@@ -384,7 +384,7 @@ const PLANTA = {
     nuevo: { emoji: "🟫", get nombre() { return mundo().dice.nuevo; } },
     practica: { emoji: "🌱", nombre: "practicando" },
     casi: { emoji: "🌷", nombre: "capullo, casi" },
-    marchita: { emoji: "🥀", get nombre() { return `${mundo().dice.olvidado}, ${mundo().dice.cuidalo}`; } },
+    marchita: { get emoji() { return mundo().dice.marca; }, get nombre() { return `${mundo().dice.olvidado}, ${mundo().dice.cuidalo}`; } },
 };
 
 function plantaDe(a, b) {
@@ -403,6 +403,7 @@ function actualizarCuentaFlores() {
     // El lugar donde crecen las 54 se llama como el mundo de cada quien: «Mi huerto», «Mi selva»…
     document.querySelectorAll(".nombre-lugar").forEach((e) => { e.textContent = mundo().lugar; });
     // La leyenda, con las palabras del mundo: «Por encontrar», «Dormido: despiértalo repasándolo».
+    document.querySelectorAll(".dice-marca").forEach((e) => { e.textContent = mundo().dice.marca; });
     document.querySelectorAll(".dice-nuevo").forEach((e) => { e.textContent = mayuscula(mundo().dice.nuevo); });
     document.querySelectorAll(".dice-olvidado").forEach((e) => { e.textContent = `${mayuscula(mundo().dice.olvidado)}: ${mundo().dice.cuidalo}`; });
 }
