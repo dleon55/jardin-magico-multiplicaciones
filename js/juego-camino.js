@@ -172,6 +172,10 @@ function pintarExpedicion() {
     const dias = leerExpediciones();
     const hecha = dias.includes(hoy());
     document.getElementById("expedicion-parada-1").textContent = p.que;
+    // Si la parada es una tabla, sus tres pasos al lado: así se ve qué se va a hacer con ella.
+    const pasos = document.getElementById("expedicion-pasos");
+    const hechos = p.tipo === "tabla" ? pasosHechos(p.tabla) : null;
+    pasos.innerHTML = hechos === null ? "" : `${puntosDePasos(hechos)}<span class="sr-only">, ${pasoQueToca(hechos)}</span>`;
     document.getElementById("expedicion-estado").textContent = hecha ? `¡Hecha hoy! Llevas ${cuentaBanderines(dias.length)}. Puedes repetirla.`
         : dias.length ? `Llevas ${cuentaBanderines(dias.length)}. ¡Planta el de hoy!`
         : "Dos paradas cortas y plantas un banderín en tu mundo.";

@@ -63,6 +63,7 @@ function mostrarPantalla(id) {
         actualizarResumenMenuAventura();
         actualizarBotonesFalta();
         actualizarCuentaFlores();
+        pintarPasosMenu();
         anunciarLumi(crecerLumi());
         pintarMundoVivo();
         actualizarEstrellas();

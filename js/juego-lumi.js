@@ -140,8 +140,11 @@ function abrirLugar(id) {
             b.type = "button";
             b.className = `tabla-lugar${tablaSabida(n) ? " tabla-sabida" : ""}`;
             b.dataset.tabla = String(n);
-            b.innerHTML = `<span class="bubble-font text-2xl">${n}</span><span class="text-xs font-bold">${tablaSabida(n) ? "la sabes" : "practicar"}</span>`;
-            b.setAttribute("aria-label", `Tabla del ${n}${tablaSabida(n) ? ", ya la sabes" : ""}`);
+            // El paso que toca, en una palabra, y los tres puntos debajo (docs/ESTILO.md, «Método»).
+            const hechos = pasosHechos(n);
+            b.dataset.hechos = String(hechos);
+            b.innerHTML = `<span class="bubble-font text-2xl">${n}</span><span class="text-xs font-bold">${hechos < 3 ? PASOS_TABLA[hechos].toLowerCase() : "✓ la sabes"}</span>${puntosDePasos(hechos)}`;
+            b.setAttribute("aria-label", `Tabla del ${n}, ${hechos < 3 ? pasoQueToca(hechos) : "ya la sabes de memoria"}`);
             b.onclick = () => { cerrarLugar(false); elegirTabla(n); };
             tablas.appendChild(b);
         }

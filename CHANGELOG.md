@@ -9,6 +9,10 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-03
 
+- **Los pasos también en el menú.** En el lugar de las tablas, cada botón dice
+  el paso que toca («descubrir», «practicar», «recordar» o «✓ la sabes») con
+  tres puntos debajo; la Expedición de hoy pone los puntos junto a su tabla; y
+  en el menú en lista, cada tabla lleva sus tres puntos y una leyenda.
 - **El método se ve.** Cada tabla enseña en cuál de sus tres pasos va:
   Descubrir, Practicar y Recordar (hecho con ✓, el de ahora con recuadro). La
   pantalla del lugar lo explica en una línea. El informe para personas adultas
