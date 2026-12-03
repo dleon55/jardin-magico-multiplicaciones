@@ -200,3 +200,45 @@ test("cada tabla enseña en cuál de sus tres pasos va, y el informe lo explica 
   expect(await nota("espacio")).toBe("Cada tabla, en tres pasos: descubrirla (semilla), practicarla (arbolito) y recordarla en días distintos (árbol). En su mundo (Espacio) las ve como chispa, estrella, sol y sol con planetas.");
   expect(await nota("huerto")).toBe("Cada tabla, en tres pasos: descubrirla (semilla), practicarla (arbolito) y recordarla en días distintos (árbol).");
 });
+
+test("en el menú, cada tabla trae sus pasos en tres puntos: en el lugar de las tablas, en la Expedición y en el menú en lista", async ({ page }) => {
+  await page.goto("./");
+  await page.fill("#player-name", "Ana");
+  await page.click("#screen-welcome button:has-text('A jugar')");
+  const puntos = (raiz) => page.evaluate((r) => [...document.querySelectorAll(`${r} .pasos-menu`)].map((c) => ({ hechos: Number(c.dataset.hechos),
+    puntos: [...c.querySelectorAll(".punto-paso")].map((p) => p.className.replace("punto-paso", "").trim() || "-").join(" ") })), raiz);
+  const MARCAS = ["ahora - -", "hecho ahora -", "hecho hecho ahora", "hecho hecho hecho"];
+
+  // En el menú de serie (el mundo), las tablas se eligen en su lugar: antes de jugar, todas piden descubrir.
+  await page.evaluate(() => abrirLugar("huerto"));
+  const nuevas = page.locator("#lugar-tablas .tabla-lugar");
+  await expect(nuevas).toHaveCount(9);
+  await expect(nuevas.first()).toHaveAccessibleName("Tabla del 1, ahora toca descubrir");
+  await expect(nuevas.first()).toContainText("descubrir");
+  expect((await puntos("#lugar-tablas"))[0]).toEqual({ hechos: 0, puntos: "ahora - -" });
+
+  // Con lo jugado, cada una dice su paso; sale de la misma cuenta que los bancales.
+  await page.evaluate(() => { cerrarLugar(false); sembrarJardinDeEjemplo(); cargarPerfilActual(); mostrarPantalla("screen-selector"); abrirLugar("huerto"); });
+  const esperado = await page.evaluate(() => [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => pasosHechos(n)));
+  expect(new Set(esperado).size).toBeGreaterThan(1);
+  const enLugar = await puntos("#lugar-tablas");
+  expect(enLugar.map((d) => d.hechos)).toEqual(esperado);
+  for (const d of enLugar) expect(d.puntos).toBe(MARCAS[d.hechos]);
+  const textos = await nuevas.evaluateAll((bs) => bs.map((b) => b.querySelectorAll("span")[1].textContent));
+  expect(textos).toEqual(esperado.map((h) => ["descubrir", "practicar", "recordar", "✓ la sabes"][h]));
+
+  // La Expedición: si su primera parada es una tabla, lleva sus puntos; si no, nada.
+  await page.evaluate(() => { cerrarLugar(false); ajustes.lista = false; aplicarAjustes(); pintarExpedicion(); });   // las pruebas arrancan con el menú en lista
+  const parada = await page.evaluate(() => paradaUno());
+  const exp = await puntos("#expedicion-pasos");
+  if (parada.tipo === "tabla") expect(exp).toEqual([{ hechos: esperado[parada.tabla - 1], puntos: MARCAS[esperado[parada.tabla - 1]] }]);
+  else expect(exp).toEqual([]);
+  expect(await page.evaluate(() => { const real = siguientePaso; siguientePaso = () => ({ tipo: "logica", que: "Un reto de lógica", cara: "contenta" }); pintarExpedicion(); const vacio = document.getElementById("expedicion-pasos").innerHTML; siguientePaso = real; pintarExpedicion(); return vacio; })).toBe("");
+
+  // El menú en lista (un ajuste) tiene la cuadrícula de tablas: también con sus puntos, repintados al volver.
+  await page.evaluate(() => { ajustes.lista = true; aplicarAjustes(); mostrarPantalla("screen-selector"); });
+  const enLista = await puntos("#grid-tablas-container");
+  expect(enLista.map((d) => d.hechos)).toEqual(esperado);
+  await expect(page.locator("#pasos-menu-leyenda")).toBeVisible();
+  await expect(page.locator("#grid-tablas-container button").first()).toHaveAccessibleName(/^Tabla del 1 , (ahora toca \w+|los tres pasos, hechos)( 1)?$/);
+});

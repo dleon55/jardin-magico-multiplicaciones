@@ -397,7 +397,7 @@
                     <div class="flex-1 min-w-0 space-y-1">
                             <h3 id="expedicion-titulo" class="bubble-font text-xl text-teal-900"><svg class="icono banderin-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 22V3" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M6 4l13 4.5L6 13z" fill="#fb7185" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> Expedición de hoy</h3>
                             <ol class="expedicion-paradas text-gray-800 font-bold">
-                                <li><span class="parada-num" aria-hidden="true">1</span><span class="sr-only">Parada 1: </span><span id="expedicion-parada-1"></span></li>
+                                <li><span class="parada-num" aria-hidden="true">1</span><span class="sr-only">Parada 1: </span><span id="expedicion-parada-1"></span><span id="expedicion-pasos"></span></li>
                                 <li><span class="parada-num" aria-hidden="true">2</span><span class="sr-only">Parada 2: </span>Enséñale a Lumi</li>
                             </ol>
                     </div>
@@ -457,6 +457,10 @@
             <div id="grid-tablas-container" class="escalonar grid grid-cols-3 gap-3 md:gap-4 max-w-lg mx-auto">
                 <!-- Los botones se insertarán dinámicamente aquí -->
             </div>
+            <!-- Los tres puntos de cada tabla son sus pasos (ver pasosDeTabla): la leyenda, en una línea. -->
+            <p id="pasos-menu-leyenda" class="text-xs text-gray-700 text-center" aria-hidden="true">
+                <span class="punto-paso hecho"></span> hecho · <span class="punto-paso ahora"></span> lo que toca · Descubrir, Practicar, Recordar
+            </p>
 
             <h3 class="seccion-menu bubble-font text-xl text-indigo-800 text-center pt-2">Juegos y retos</h3>
             <!-- La Aventura: un animalito con su varita contra enemigos que traen
@@ -2130,6 +2134,7 @@
                 btn.innerHTML = `
                     <span aria-hidden="true" class="text-3xl group-hover:scale-125 transition-transform duration-200">${emojisTablas[i-1]}</span>
                     <span class="bubble-font text-xl mt-1">Tabla del ${i}</span>
+                    <span class="pasos-de-tabla" data-tabla="${i}"></span>
                     <span class="solo-teclado absolute top-1 left-2 text-xs font-bold">${i}</span>
                 `;
                 container.appendChild(btn);

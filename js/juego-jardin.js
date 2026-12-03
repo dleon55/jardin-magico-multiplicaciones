@@ -306,6 +306,20 @@ function pasosDeTabla(n, estatus) {
         PASOS_TABLA.map((p, i) => `<li class="${i < hechos ? "hecho" : i === hechos ? "ahora" : ""}">${i < hechos ? "✓ " : ""}${p}</li>`).join("") + "</ol>";
 }
 
+/** Lo que toca en una tabla, en palabras: «ahora toca practicar» o «los tres pasos, hechos». */
+const pasoQueToca = (hechos) => hechos < 3 ? `ahora toca ${PASOS_TABLA[hechos].toLowerCase()}` : "los tres pasos, hechos";
+/** En el menú no caben las palabras: tres puntos (lleno = hecho, aro = el que toca). Solo se ven; el paso se dice aparte. */
+const puntosDePasos = (hechos) => `<span class="pasos-menu" data-hechos="${hechos}" aria-hidden="true">` +
+    PASOS_TABLA.map((_, i) => `<span class="punto-paso${i < hechos ? " hecho" : i === hechos ? " ahora" : ""}"></span>`).join("") + "</span>";
+
+/** Repinta los puntos de las tablas del menú en lista (el menú se arma una sola vez, al cargar). */
+function pintarPasosMenu() {
+    document.querySelectorAll("#grid-tablas-container [data-tabla]").forEach((caja) => {
+        const hechos = pasosHechos(Number(caja.dataset.tabla));
+        caja.innerHTML = puntosDePasos(hechos) + `<span class="sr-only">, ${pasoQueToca(hechos)}</span>`;
+    });
+}
+
 function dibujoEstatus(estatus, clave) {
     return `<span class="estatus-dibujo">${svgEstatus(estatus, clave)}</span>`;
 }
