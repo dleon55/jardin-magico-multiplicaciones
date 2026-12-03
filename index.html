@@ -1402,7 +1402,7 @@
             <div class="text-center space-y-1">
                 <h2 data-foco class="bubble-font text-2xl text-green-700">Tu camino</h2>
                 <p id="camino-resumen" class="text-gray-700 font-bold"></p>
-                <p class="text-gray-600 text-sm max-w-md mx-auto">Aprende las tablas y se abren los mundos de la Aventura. Una tabla está lista cuando te la sabes (arbolito o más).</p>
+                <p class="text-gray-600 text-sm max-w-md mx-auto">Aprende las tablas y se abren los mundos de la Aventura. Una tabla está lista cuando te la sabes (<span class="dice-estatus2">arbolito</span> o más).</p>
             </div>
             <ol id="camino-tramos" aria-label="Los tramos del camino"></ol>
         </div>
@@ -2333,7 +2333,7 @@
                 fila.insertCell().textContent = `Del ${f.n}`;
                 const como = fila.insertCell();
                 if (f.estatus) {
-                    como.innerHTML = dibujoEstatus(f.estatus);
+                    como.innerHTML = dibujoEstatus(f.estatus, "huerto");   // el informe es para personas adultas: siempre con plantas
                     como.append(EXPLICA_ESTATUS[f.estatus]);
                 } else como.textContent = "Sin jugar";
                 fila.insertCell().textContent = `${f.flores} de ${MULTIPLICADORES}`;

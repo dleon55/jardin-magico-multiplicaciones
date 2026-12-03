@@ -74,6 +74,20 @@ Los dibujos de los estados siguen las mismas palabras (`DIBUJO_MUNDO`, en
 
 El estado se sigue distinguiendo por la forma, no solo por el color.
 
+### Cómo crece una tabla entera
+
+Cada tabla sube cuatro pasos (`ESCALERAS`, en `js/datos.js`; los dibujos, en
+`ESTATUS_MUNDO`, en `js/juego-jardin.js`). En el informe y la vista para
+personas adultas se usan siempre los de plantas.
+
+| Mundo | La empezaste | Te la sabes | Toda de memoria | Y no la olvidas |
+| --- | --- | --- | --- | --- |
+| Huerto, bosque, desierto y jardín | semilla | arbolito | árbol | árbol con frutos |
+| Selva de dinosaurios | huella | cría | dinosaurio grande | dinosaurio con corona |
+| Espacio | chispa | estrella | sol | sol con planetas |
+| Fondo del mar | burbuja | pececito | delfín | ballena |
+| Granja | huevo | pollito | gallina | gallina con pollitos |
+
 ## La idea
 
 **Un mundo hecho a mano:** formas redondas y gorditas, contorno oscuro

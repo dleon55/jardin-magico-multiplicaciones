@@ -209,7 +209,6 @@ function estaMarchita(a, b) {
 // cuenta el tiempo: basta con escribir bien. (Se llama «arbolito», no
 // «brote», porque en el jardín «brote» es la planta que se practica.)
 const ESTATUS = ["semilla", "arbolito", "arbol", "frutos"];
-const NOMBRE_ESTATUS = { semilla: "semilla", arbolito: "arbolito", arbol: "árbol", frutos: "árbol con frutos" };
 const DIAS_ESTATUS = { arbol: 2, frutos: 3 };
 
 function sinPrisaActiva() {
@@ -236,8 +235,46 @@ function estatusTabla(n, sinPrisa = sinPrisaActiva()) {
     return bs.every(sabe) ? "arbolito" : "semilla";
 }
 
-/** Dibujo de cada estatus: semilla en la tierra, arbolito, árbol y árbol con frutos. */
-function svgEstatus(estatus) {
+/** El nombre del estatus en el mundo de quien juega: «un arbolito», «una estrella», «un pollito». */
+const unEstatus = (estatus, clave = perfilEnUso().mundo) => (MUNDOS[clave] || MUNDOS[MUNDO_INICIAL]).crece[ESTATUS.indexOf(estatus)];
+const nombreEstatus = (estatus, clave) => unEstatus(estatus, clave).replace(/^una? /, "");
+
+// Los dibujos del estatus en los mundos que no son de plantas: huella, cría y dinosaurio;
+// chispa, estrella y sol; burbuja, pececito, delfín y ballena; huevo, pollito y gallina.
+const SUELO_E = (c) => `<path d="M3 29 Q16 23 29 29 Z" fill="${c}"/>`;
+const DINO_E = `<ellipse cx="13" cy="21" rx="8" ry="5.5" fill="#16a34a"/><path d="M6 21 L1 25 L7 24 Z" fill="#16a34a"/><path d="M18 19 Q21 13 24 10" stroke="#16a34a" stroke-width="4.4" stroke-linecap="round" fill="none"/><circle cx="25" cy="9" r="3.4" fill="#16a34a"/><circle cx="26" cy="8.4" r=".9" fill="#1f2937"/><path d="M9 25 V28 M17 25 V28" stroke="#15803d" stroke-width="2.6" stroke-linecap="round"/>`;
+const SOL_E = (r) => `<circle cx="16" cy="16" r="${r}" fill="#facc15"/><circle cx="${16 - r / 3}" cy="${16 - r / 3}" r="${r / 3.5}" fill="#fef08a"/>`;
+const GALLINA_E = `<ellipse cx="14" cy="21" rx="8" ry="6.5" fill="#fff7ed" stroke="#9a3412" stroke-width="1"/><circle cx="20" cy="13" r="4.4" fill="#fff7ed" stroke="#9a3412" stroke-width="1"/><path d="M24 13 L27.5 14.2 L24 15.4 Z" fill="#f97316"/><path d="M18 9 Q19.5 6 21 9 Q22.5 6.5 23 10 Z" fill="#dc2626"/><circle cx="21" cy="12.4" r=".9" fill="#1f2937"/>`;
+const POLLITO_E = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fde047"/><circle cx="${x + r * 0.7}" cy="${y - r * 0.9}" r="${r * 0.62}" fill="#fde047"/><path d="M${x + r * 1.25} ${y - r} l${r * 0.5} ${r * 0.18} l-${r * 0.5} ${r * 0.2} Z" fill="#f97316"/><circle cx="${x + r * 0.85}" cy="${y - r}" r="${Math.max(0.6, r * 0.12)}" fill="#1f2937"/>`;
+const ESTATUS_MUNDO = {
+    dinos: [
+        `${SUELO_E("#92400e")}<path d="M16 26 V20 M16 20 L10.5 14 M16 20 V12 M16 20 L21.5 14" stroke="#451a03" stroke-width="3.2" stroke-linecap="round" fill="none"/>`,
+        `${SUELO_E("#92400e")}<ellipse cx="14" cy="22" rx="6" ry="4.4" fill="#22c55e"/><circle cx="20" cy="16.5" r="4" fill="#22c55e"/><circle cx="21.4" cy="15.6" r="1" fill="#1f2937"/><path d="M9 22 L4 25.5 L9.5 25 Z" fill="#22c55e"/>`,
+        `${SUELO_E("#92400e")}${DINO_E}`,
+        `${SUELO_E("#92400e")}${DINO_E}<path d="M21.6 6 L22.4 2.4 L24 4.6 L25.4 1.8 L26.6 4.6 L28.4 2.6 L28.4 6.4 Z" fill="#facc15" stroke="#a16207" stroke-width=".6"/>`,
+    ],
+    espacio: [
+        `<path d="M16 9 L17.8 14.2 L23 16 L17.8 17.8 L16 23 L14.2 17.8 L9 16 L14.2 14.2 Z" fill="#fde047"/>`,
+        `<path d="M16.0 5.0 L18.7 12.3 L26.5 12.6 L20.4 17.4 L22.5 24.9 L16.0 20.6 L9.5 24.9 L11.6 17.4 L5.5 12.6 L13.3 12.3 Z" fill="#facc15" stroke="#a16207" stroke-width=".8" stroke-linejoin="round"/>`,
+        `<path d="M16.0 6.0 L16.0 2.5 M23.1 8.9 L25.5 6.5 M26.0 16.0 L29.5 16.0 M23.1 23.1 L25.5 25.5 M16.0 26.0 L16.0 29.5 M8.9 23.1 L6.5 25.5 M6.0 16.0 L2.5 16.0 M8.9 8.9 L6.5 6.5" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round"/>${SOL_E(8)}`,
+        `<ellipse cx="16" cy="16" rx="14" ry="6.5" fill="none" stroke="#94a3b8" stroke-width="1.2"/>${SOL_E(6)}<circle cx="4" cy="19" r="2.6" fill="#38bdf8"/><circle cx="26.5" cy="11.6" r="2" fill="#f43f5e"/><circle cx="22" cy="22" r="1.6" fill="#22c55e"/>`,
+    ],
+    mar: [
+        `${SUELO_E("#fcd34d")}<circle cx="13" cy="19" r="4" fill="none" stroke="#0ea5e9" stroke-width="1.8"/><circle cx="20" cy="11" r="2.6" fill="none" stroke="#0ea5e9" stroke-width="1.6"/>`,
+        `${SUELO_E("#fcd34d")}<path d="M8 16 Q15 9 22 16 Q15 23 8 16 Z" fill="#fb923c"/><path d="M21 16 L27 11.5 L27 20.5 Z" fill="#fb923c"/><circle cx="12.4" cy="15" r="1.1" fill="#1f2937"/>`,
+        `${SUELO_E("#fcd34d")}<path d="M3 18 Q9 6 20 9 Q25 10.5 27 15 L31 12 L30 19 L26 18 Q20 22 12 20 Q7 19.6 3 18 Z" fill="#38bdf8"/><path d="M14 9 L18 3.4 L20 9.4 Z" fill="#0ea5e9"/><circle cx="8" cy="15.4" r="1" fill="#1f2937"/>`,
+        `${SUELO_E("#fcd34d")}<path d="M3 17 Q4 8 14 8 Q24 8 25 17 L30 12 L30 23 L25 19 Q22 25 13 25 Q4 25 3 17 Z" fill="#3b82f6"/><path d="M5 19 Q12 23 20 20" stroke="#dbeafe" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="8" cy="15" r="1.1" fill="#1f2937"/><path d="M13 7 V3.4 M13 3.4 Q11 1.6 9.6 3 M13 3.4 Q15 1.6 16.4 3" stroke="#0ea5e9" stroke-width="1.4" fill="none" stroke-linecap="round"/>`,
+    ],
+    granja: [
+        `${SUELO_E("#65a30d")}<ellipse cx="16" cy="20" rx="5.4" ry="7" fill="#fffbeb" stroke="#a16207" stroke-width="1"/>`,
+        `${SUELO_E("#65a30d")}${POLLITO_E(14, 21, 6)}`,
+        `${SUELO_E("#65a30d")}${GALLINA_E}`,
+        `${SUELO_E("#65a30d")}<g transform="translate(-4 -2)">${GALLINA_E}</g>${POLLITO_E(22, 25, 2.6)}${POLLITO_E(27, 22, 2.2)}`,
+    ],
+};
+
+/** Dibujo de cada estatus: semilla en la tierra, arbolito, árbol y árbol con frutos; o los del mundo de quien juega. */
+function svgEstatus(estatus, clave = perfilEnUso().mundo) {
     const tierra = '<path d="M3 29 Q16 21 29 29 Z" fill="#92400e"/>';
     const tronco = '<path d="M14.5 29 L15 17 L17 17 L17.5 29 Z" fill="#78350f"/>';
     const copa = '<circle cx="16" cy="12" r="9" fill="#15803d"/><circle cx="12" cy="10" r="3" fill="#22c55e" opacity=".7"/>';
@@ -248,11 +285,12 @@ function svgEstatus(estatus) {
         arbol: `${tierra}${tronco}${copa}`,
         frutos: `${tierra}${tronco}${copa}<circle cx="11" cy="15" r="2.3" fill="#dc2626"/><circle cx="20" cy="9" r="2.3" fill="#dc2626"/><circle cx="19" cy="16" r="2.3" fill="#dc2626"/>`,
     };
-    return `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" data-estatus="${estatus}">${dibujos[estatus]}</svg>`;
+    const propio = ESTATUS_MUNDO[clave]?.[ESTATUS.indexOf(estatus)];
+    return `<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" data-estatus="${estatus}">${propio || dibujos[estatus]}</svg>`;
 }
 
-function dibujoEstatus(estatus) {
-    return `<span class="estatus-dibujo">${svgEstatus(estatus)}</span>`;
+function dibujoEstatus(estatus, clave) {
+    return `<span class="estatus-dibujo">${svgEstatus(estatus, clave)}</span>`;
 }
 
 /**
@@ -299,7 +337,7 @@ function anotarEstatus() {
 
 /** «¡Tu tabla del 7 ya es un árbol!» o «¡Crecieron tus tablas: la del 2 ya es un arbolito y la del 5 ya es un árbol!». */
 function textoSubidas(subidas) {
-    const un = (estatus) => `un ${NOMBRE_ESTATUS[estatus]}`;
+    const un = (estatus) => unEstatus(estatus);
     if (subidas.length === 1) return `¡Tu tabla del ${subidas[0].tabla} ya es ${un(subidas[0].estatus)}!`;
     const partes = subidas.map(({ tabla, estatus }) => `la del ${tabla} ya es ${un(estatus)}`);
     return `¡Crecieron tus tablas: ${partes.slice(0, -1).join(", ")} y ${partes.at(-1)}!`;
@@ -403,6 +441,7 @@ function actualizarCuentaFlores() {
     // El lugar donde crecen las 54 se llama como el mundo de cada quien: «Mi huerto», «Mi selva»…
     document.querySelectorAll(".nombre-lugar").forEach((e) => { e.textContent = mundo().lugar; });
     // La leyenda, con las palabras del mundo: «Por encontrar», «Dormido: despiértalo repasándolo».
+    document.querySelectorAll(".dice-estatus2").forEach((e) => { e.textContent = nombreEstatus("arbolito"); });
     document.querySelectorAll(".dice-marca").forEach((e) => { e.textContent = mundo().dice.marca; });
     document.querySelectorAll(".dice-nuevo").forEach((e) => { e.textContent = mayuscula(mundo().dice.nuevo); });
     document.querySelectorAll(".dice-olvidado").forEach((e) => { e.textContent = `${mayuscula(mundo().dice.olvidado)}: ${mundo().dice.cuidalo}`; });
@@ -448,7 +487,7 @@ function mostrarJardin() {
         const estatus = estatusTabla(a);
         bancal.dataset.estatus = estatus || "";
         titulo.innerHTML = `<span class="flex items-center gap-1">${estatus ? dibujoEstatus(estatus) : ""}<button type="button" class="enlace-tactil hover:underline whitespace-nowrap">Tabla del ${a}</button>` +
-            (estatus ? `<span class="estatus-nombre text-xs font-semibold text-green-800 whitespace-nowrap">${NOMBRE_ESTATUS[estatus][0].toUpperCase()}${NOMBRE_ESTATUS[estatus].slice(1)}</span>` : "") + "</span>" +
+            (estatus ? `<span class="estatus-nombre text-xs font-semibold text-green-800 whitespace-nowrap">${mayuscula(nombreEstatus(estatus))}</span>` : "") + "</span>" +
             `<button type="button" class="descubrir-bancal enlace-tactil text-sm font-semibold text-indigo-800 hover:underline whitespace-nowrap ml-auto"><span aria-hidden="true">🔍</span> Ver la tabla del ${a}</button>`;
         const [practicar, ver] = titulo.querySelectorAll("button");
         practicar.onclick = () => startTable(a);
@@ -496,12 +535,13 @@ function mostrarJardin() {
 
 /** La leyenda de los estatus, con lo que pide cada uno (sin tiempo, con «Sin prisa»). */
 function pintarLeyendaEstatus() {
-    const nombres = { semilla: "Semilla: la empezaste", arbolito: "Arbolito: te la sabes", arbol: "Árbol: te la sabes toda", frutos: "Árbol con frutos" };
+    const N = ESTATUS.map((e) => nombreEstatus(e));
+    const nombres = { semilla: `${mayuscula(N[0])}: la empezaste`, arbolito: `${mayuscula(N[1])}: te la sabes`, arbol: `${mayuscula(N[2])}: te la sabes toda`, frutos: `${mayuscula(N[3])}: y no la olvidas` };
     document.getElementById("estatus-leyenda").innerHTML = ESTATUS
         .map((e) => `<li class="flex items-center gap-1">${dibujoEstatus(e)} ${nombres[e]}</li>`).join("");
     document.getElementById("estatus-explica").innerText = sinPrisaActiva()
-        ? "Juegas «Sin prisa»: no cuenta el tiempo. La tabla es árbol cuando escribes bien todas sus multiplicaciones en dos días distintos, y da frutos cuando lo logras en tres días distintos, si no dejas de repasarla."
-        : "La tabla es árbol cuando escribes rápido todas sus multiplicaciones en dos días distintos, y da frutos cuando lo logras en tres días distintos, si no dejas de repasarla. Con «Sin prisa», en la Aventura, no cuenta el tiempo.";
+        ? `Juegas «Sin prisa»: no cuenta el tiempo. La tabla es ${unEstatus("arbol")} cuando escribes bien todas sus multiplicaciones en dos días distintos, y ${unEstatus("frutos")} cuando lo logras en tres días distintos, si no dejas de repasarla.`
+        : `La tabla es ${unEstatus("arbol")} cuando escribes rápido todas sus multiplicaciones en dos días distintos, y ${unEstatus("frutos")} cuando lo logras en tres días distintos, si no dejas de repasarla. Con «Sin prisa», en la Aventura, no cuenta el tiempo.`;
 }
 
 // --- DESCUBRIR UNA TABLA ---
