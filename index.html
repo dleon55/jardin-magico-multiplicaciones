@@ -300,6 +300,14 @@
                 <input type="text" id="player-name" placeholder="Escríbelo aquí…" maxlength="20" autocomplete="off"
                        class="w-full max-w-xs mx-auto block px-5 py-3 rounded-2xl border-2 border-sky-500 text-center text-xl font-bold text-sky-900 focus:border-sky-700 focus:ring-4 focus:ring-sky-200 shadow-inner placeholder-gray-500">
                 
+                <button onclick="saveNameAndGo()" 
+                        class="w-full max-w-xs mx-auto block bubble-font bg-orange-700 hover:bg-orange-800 text-white text-2xl px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 active:translate-y-0 transition-all duration-200 animate-pulse-soft">
+                    ¡A jugar! <span aria-hidden="true">🌱</span>
+                </button>
+
+                <!-- El botón va antes que las elecciones: en un teléfono quedaba fuera de la pantalla.
+                     Quien no elige empieza en el huerto y puede cambiarlo después en el menú. -->
+                <p id="elige-si-quieres" class="text-sm text-gray-700 pt-2">Si quieres, antes elige tu mundo, tu personaje y cómo jugar. También se puede cambiar después.</p>
                 <fieldset class="text-left">
                     <legend class="block text-gray-700 font-bold text-center w-full mb-1">Elige tu mundo</legend>
                     <div class="elegir-mundo grid grid-cols-4 gap-2" data-nombre="mundo"></div>
@@ -313,10 +321,6 @@
                     <div class="elegir-tono grid grid-cols-3 gap-2" data-nombre="tono"></div>
                 </fieldset>
 
-                <button onclick="saveNameAndGo()" 
-                        class="w-full max-w-xs mx-auto block bubble-font bg-orange-700 hover:bg-orange-800 text-white text-2xl px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 active:translate-y-0 transition-all duration-200 animate-pulse-soft">
-                    ¡A jugar! <span aria-hidden="true">🌱</span>
-                </button>
             </div>
             <button type="button" id="btn-adultos-bienvenida" class="entrada-adultos enlace-tactil text-sm font-bold text-gray-700 underline hover:text-green-800">
                 <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-adultos"/></svg> Para las personas adultas
@@ -913,7 +917,7 @@
             </div>
             <div class="text-center space-y-1">
                 <h2 data-foco class="bubble-font text-3xl text-indigo-800"><span aria-hidden="true">🐾</span> La Aventura</h2>
-                <p class="text-gray-700 text-sm max-w-md mx-auto">Los enemigos traen operaciones. Escribe o elige la respuesta y tu varita los vence. Supera cada nivel y al jefe para pasar al siguiente mundo.</p>
+                <p class="text-gray-700 text-sm max-w-md mx-auto">Lumi sale de viaje por seis tierras. En cada una, los enemigos traen operaciones: escribe o elige la respuesta y tu varita los vence. Supera cada nivel y al jefe para pasar al siguiente mundo.</p>
                 <p id="aventura-resumen" class="font-bold text-indigo-900"></p>
             </div>
             <fieldset class="max-w-md mx-auto">
@@ -2199,7 +2203,7 @@
             }));
         }
 
-        const NOMBRES_PERSONAJE = { "🧑‍🌾": "jardinero", "🦊": "zorro", "🐸": "rana", "🦖": "dinosaurio", "🐢": "tortuga", "🦉": "búho", "🐝": "abeja", "🚀": "cohete", "🦁": "león", "🐼": "panda", "🐙": "pulpo", "🦄": "unicornio", "🐱": "gato" };
+        const NOMBRES_PERSONAJE = { "🧑‍🌾": "sombrero de paja", "🦊": "zorro", "🐸": "rana", "🦖": "dinosaurio", "🐢": "tortuga", "🦉": "búho", "🐝": "abeja", "🚀": "cohete", "🦁": "león", "🐼": "panda", "🐙": "pulpo", "🦄": "unicornio", "🐱": "gato" };
 
         /** El tono de quien juega (Brote, Explora o Pro). */
         const tonoActual = () => perfilEnUso()?.tono || TONO_INICIAL;
