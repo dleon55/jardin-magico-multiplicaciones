@@ -163,7 +163,7 @@ test.describe("mapa de lo que ya se sabe", () => {
     // Escritas rápido, pero el mismo día: florecer exige otro día.
     for (let b = 1; b <= 10; b++) await expect(celda(page, 2, b)).toHaveAttribute("data-estado", "casi");
     // Se cuentan plantas: 2 × 1 y 1 × 2 son una sola. 54 en total.
-    await expect(page.locator("#mapa-resumen")).toHaveText("Florecidas: 0 de 54. Casi: 10. Practicando: 0.");
+    await expect(page.locator("#mapa-resumen")).toHaveText("De memoria: 0 de 54. Casi: 10. Practicando: 0.");
   });
 
   test("florece al escribirla rápido en dos días distintos, y solo así", async ({ page }) => {
@@ -195,12 +195,12 @@ test.describe("mapa de lo que ya se sabe", () => {
     await page.evaluate(() => registrarIntento(6, 7, false));
     await page.click("text=Mi mapa de tablas");
     await expect(celda(page, 3, 4)).toContainText("🍅");   // quien no elige mundo, empieza en el huerto
-    await expect(celda(page, 3, 4)).toContainText("3 por 4: florecida, ya te la sabes");
+    await expect(celda(page, 3, 4)).toContainText("3 por 4: ya te la sabes");
     await expect(celda(page, 5, 6)).toContainText("🌿");
     await expect(celda(page, 5, 6)).toContainText("5 por 6: casi");
     await expect(celda(page, 6, 7)).toContainText("🌱");
     await expect(celda(page, 6, 7)).toContainText("6 por 7: practicando");
-    await expect(page.locator("#mapa-resumen")).toHaveText("Florecidas: 1 de 54. Casi: 1. Practicando: 1.");
+    await expect(page.locator("#mapa-resumen")).toHaveText("De memoria: 1 de 54. Casi: 1. Practicando: 1.");
   });
 
   test("se conserva al recargar y se borra al borrar el jardín", async ({ page }) => {
@@ -357,12 +357,12 @@ test.describe("la victoria dice lo aprendido", () => {
     await page.click("#screen-welcome button");
     await partidaLimpia(page, 2);
     await expect(page.locator("#victoria-aprendido")).toHaveText(
-      "Llevas 10 multiplicaciones en camino. Sigue practicando y florecerán.");
+      "Llevas 10 multiplicaciones en camino. Sigue practicando y darán cosecha.");
     await page.click("text=Sigue Cultivando");
     await partidaLimpia(page, 2);
     // Escritas el mismo día: casi. Que florezcan es cosa de otro día.
     await expect(page.locator("#victoria-aprendido")).toHaveText(
-      "10 multiplicaciones están casi. Otro día, escríbelas rápido y florecerán.");
+      "10 multiplicaciones están casi. Otro día, escríbelas rápido y darán cosecha.");
   });
 
   test("lo que florece en la partida se nombra, y la voz lo dice con palabras", async ({ page }) => {
@@ -374,9 +374,9 @@ test.describe("la victoria dice lo aprendido", () => {
     await page.click("#screen-welcome button");
     await page.click("#screen-selector .btn-falta");
     for (let i = 0; i < 10; i++) { await responder(page, true); await siguiente(page); }
-    await expect(page.locator("#victoria-aprendido")).toHaveText(/^¡Florecieron 7 × [89] y 7 × [89]! Ya te las sabes de memoria\.$/);
+    await expect(page.locator("#victoria-aprendido")).toHaveText(/^¡7 × [89] y 7 × [89] ya dieron cosecha! Ya te las sabes de memoria\.$/);
     const dicho = (await page.evaluate(() => window.__dicho)).at(-1).texto;
-    expect(dicho).toMatch(/Repasaste lo que te faltaba\. ¡Florecieron 7 por [89] y 7 por [89]!/);
+    expect(dicho).toMatch(/Repasaste lo que te faltaba\. ¡7 por [89] y 7 por [89] ya dieron cosecha!/);
   });
 
   test("desde la victoria se llega al mapa", async ({ page }) => {

@@ -80,3 +80,33 @@ test("ya no se dice «Vivero» ni «Cambiar de jardín», y «jardín» solo que
   const sobran = frases.filter((f) => !permitidas.some((p) => p.test(f)));
   expect(sobran).toEqual([]);
 });
+
+// Los verbos de cada mundo (docs/ESTILO.md).
+test("cada mundo dice con sus palabras qué pasa al saber, olvidar y repasar", async ({ page }) => {
+  await page.goto("./");
+  await page.fill("#player-name", "Ana");
+  await page.click("#screen-welcome button:has-text('A jugar')");
+  const en = (clave) => page.evaluate((c) => {
+    perfilEnUso().mundo = c; aplicarMundo(); actualizarCuentaFlores();
+    return { nuevo: document.querySelector(".dice-nuevo").textContent, olvidado: document.querySelector(".dice-olvidado").textContent,
+      una: consejoDelJardin({ casi: 0, practica: 0, nuevo: 0 }, 1), dos: consejoDelJardin({ casi: 0, practica: 0, nuevo: 0 }, 2), casi: consejoDelJardin({ casi: 1 }, 0) };
+  }, clave);
+  expect(await en("dinos")).toEqual({ nuevo: "Por encontrar", olvidado: "Dormido: despiértalo repasándolo",
+    una: "Un dinosaurio se duerme: repasa su multiplicación en «Practicar lo que me falta» y despertará.",
+    dos: "2 dinosaurios se duermen: repasa sus multiplicaciones en «Practicar lo que me falta» y despertarán.",
+    casi: "Lo que está casi será un dinosaurio cuando lo escribas rápido otro día." });
+  expect(await en("espacio")).toMatchObject({ nuevo: "Por descubrir", olvidado: "Apagado: enciéndelo repasándolo", una: expect.stringContaining("Un planeta se apaga") });
+  expect(await en("flores")).toMatchObject({ nuevo: "Por sembrar", olvidado: "Marchita: riégala repasándola", una: expect.stringContaining("Una flor se marchita"), casi: expect.stringContaining("florecerá") });
+  expect(await en("huerto")).toMatchObject({ olvidado: "Seca: riégala repasándola", una: expect.stringContaining("Una cosecha se seca") });
+});
+
+test("todos los mundos traen todas sus palabras, y solo los de plantas riegan, siembran o se marchitan", async ({ page }) => {
+  await page.goto("./");
+  const mundos = await page.evaluate(() => Object.fromEntries(Object.entries(MUNDOS).map(([k, m]) => [k, m.dice])));
+  const campos = ["un", "ya", "yaPl", "sera", "seran", "olvida", "olvidan", "vuelve", "vuelven", "olvidado", "cuidalo", "cuidar", "cuidaste", "nuevo"];
+  for (const [clave, dice] of Object.entries(mundos)) {
+    expect(Object.keys(dice).sort(), clave).toEqual([...campos].sort());
+    for (const c of campos) expect(dice[c], `${clave}.${c}`).toMatch(/\S/);
+    if (!["huerto", "bosque", "desierto", "flores"].includes(clave)) expect(Object.values(dice).join(" "), clave).not.toMatch(/rieg|riég|regar|regaste|sembr|marchit|florec/i);
+  }
+});

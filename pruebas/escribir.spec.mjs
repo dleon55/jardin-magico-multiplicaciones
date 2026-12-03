@@ -85,7 +85,7 @@ test("escrita pero lenta: es un acierto y dice, sin regañar, qué falta para fl
   const { a, b, producto } = await preguntaActual(page);
   await page.evaluate(() => { inicioPregunta -= 20000; });
   await escribir(page, producto);
-  await expect(page.locator("#game-feedback")).toContainText("Cuando te salga sin pensar, florecerá.");
+  await expect(page.locator("#game-feedback")).toContainText("Cuando te salga sin pensar, dará cosecha.");
   expect((await ultimoIntento(page, a, b)).ok).toBe(1);
   await expect(page.locator("#current-stars")).toHaveText("1");
 });
@@ -99,7 +99,7 @@ test("al florecer, se celebra con su nombre", async ({ page }) => {
     const { a, b } = await preguntaActual(page);
     await responder(page, true);
     if (a * b === 56) {   // 7 × 8 u 8 × 7: es la misma planta
-      await expect(page.locator("#game-feedback")).toContainText(`🍅 ¡${a} × ${b} floreció!`)   // el mundo inicial es el huerto;
+      await expect(page.locator("#game-feedback")).toContainText(`🍅 ¡${a} × ${b} ya dio cosecha!`)   // el mundo inicial es el huerto;
       return;
     }
     await siguiente(page);

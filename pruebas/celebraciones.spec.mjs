@@ -69,7 +69,7 @@ test("el globo se va solo y no se lo lee al lector de pantalla (lo dice el aviso
 test("al florecer: el bono sale de las estrellas y la flor del bancal brilla", async ({ page }) => {
   await tablaQueFlorece(page);
   await responder(page, true);
-  await expect(feedback(page)).toContainText("floreció");
+  await expect(feedback(page)).toContainText("ya dio cosecha");
   await expect(page.locator("#pastilla-estrellas .bono-flota")).toHaveText(/^\+\d+ ⭐$/);
   await expect(page.locator("#pastilla-estrellas .bono-flota")).toHaveAttribute("aria-hidden", "true");
   await expect(page.locator("#garden-plot .flor-florecida")).toHaveCount(1);

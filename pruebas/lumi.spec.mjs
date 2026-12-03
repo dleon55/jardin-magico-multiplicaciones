@@ -82,7 +82,7 @@ test("al florecer una multiplicación, Lumi se sorprende", async ({ page }) => {
   await page.waitForSelector("#screen-game:not(.hidden), #screen-descubrir:not(.hidden)");
   if (await page.locator("#screen-descubrir:not(.hidden)").count()) await page.click("#descubrir-practicar");
   await responder(page, true);
-  const florecio = await page.evaluate(() => document.getElementById("game-feedback").innerText.includes("floreció"));
+  const florecio = await page.evaluate(() => document.getElementById("game-feedback").innerText.includes("ya dio cosecha"));
   expect(florecio, "la respuesta debía hacer florecer la planta").toBe(true);
   expect(await cara(page, "lumi-partida")).toBe("sorprendida");
 });
