@@ -110,3 +110,29 @@ test("todos los mundos traen todas sus palabras, y solo los de plantas riegan, s
     if (!["huerto", "bosque", "desierto", "flores"].includes(clave)) expect(Object.values(dice).join(" "), clave).not.toMatch(/rieg|riég|regar|regaste|sembr|marchit|florec/i);
   }
 });
+
+// Cómo crece una tabla entera en cada mundo (docs/ESTILO.md).
+test("la tabla crece como su mundo: arbolito en el huerto, estrella en el cielo, pollito en la granja", async ({ page }) => {
+  await page.goto("./");
+  await page.fill("#player-name", "Ana");
+  await page.click("#screen-welcome button:has-text('A jugar')");
+  const en = (clave) => page.evaluate((c) => {
+    perfilEnUso().mundo = c; aplicarMundo(); actualizarCuentaFlores(); pintarLeyendaEstatus();
+    const forma = (e, m) => svgEstatus(e, m).replace(/fill="[^"]*"|stroke="[^"]*"/g, "");
+    return { nombres: ESTATUS.map((e) => unEstatus(e)), leyenda: [...document.querySelectorAll("#estatus-leyenda li")].map((li) => li.textContent.trim()),
+      sube: textoSubidas([{ tabla: 7, estatus: "arbol" }]), aventura: document.querySelector(".dice-estatus2").textContent,
+      distintos: new Set(ESTATUS.map((e) => forma(e))).size, comoPlantas: ESTATUS.filter((e) => forma(e) === forma(e, "huerto")).length };
+  }, clave);
+  expect(await en("huerto")).toEqual({ nombres: ["una semilla", "un arbolito", "un árbol", "un árbol con frutos"],
+    leyenda: ["Semilla: la empezaste", "Arbolito: te la sabes", "Árbol: te la sabes toda", "Árbol con frutos: y no la olvidas"],
+    sube: "¡Tu tabla del 7 ya es un árbol!", aventura: "arbolito", distintos: 4, comoPlantas: 4 });
+  expect(await en("espacio")).toEqual({ nombres: ["una chispa", "una estrella", "un sol", "un sol con planetas"],
+    leyenda: ["Chispa: la empezaste", "Estrella: te la sabes", "Sol: te la sabes toda", "Sol con planetas: y no la olvidas"],
+    sube: "¡Tu tabla del 7 ya es un sol!", aventura: "estrella", distintos: 4, comoPlantas: 0 });
+  for (const [m, tercero] of [["dinos", "un dinosaurio grande"], ["mar", "un delfín"], ["granja", "una gallina"]]) {
+    const r = await en(m);
+    expect(r.nombres[2], m).toBe(tercero);
+    expect([r.distintos, r.comoPlantas], m).toEqual([4, 0]);
+  }
+  expect(await page.evaluate(() => ["bosque", "desierto", "flores"].map((m) => MUNDOS[m].crece === MUNDOS.huerto.crece))).toEqual([true, true, true]);
+});

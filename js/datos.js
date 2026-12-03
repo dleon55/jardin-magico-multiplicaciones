@@ -36,6 +36,16 @@ const PALABRAS_MUNDO = {
 };
 const mayuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 
+// Cómo crece una TABLA entera en cada mundo, en cuatro pasos: empezada, te la sabes,
+// toda de memoria, y de memoria y repasada. Cada nombre va con su artículo.
+const PLANTA_CRECE = ["una semilla", "un arbolito", "un árbol", "un árbol con frutos"];
+const ESCALERAS = {
+    dinos: ["una huella", "una cría", "un dinosaurio grande", "un dinosaurio con corona"],
+    espacio: ["una chispa", "una estrella", "un sol", "un sol con planetas"],
+    mar: ["una burbuja", "un pececito", "un delfín", "una ballena"],
+    granja: ["un huevo", "un pollito", "una gallina", "una gallina con pollitos"],
+};
+
 // --- MUNDOS Y PERSONAJES ---
 //
 // El juego empezó como un jardín de flores rosa, y a muchos niños eso
@@ -50,42 +60,42 @@ const mayuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
 // nombreFlores: lo que se cuenta en el jardín de ese mundo («3 de 54 dinosaurios»).
 const MUNDOS = {
     huerto: {
-        nombre: "Huerto", dice: PALABRAS_MUNDO.huerto, lugar: "huerto", emoji: "🥕", flor: "🍅", nombreFlor: "cosecha", nombreFlores: "cosechas", capullo: "🌿", nombreCapullo: "mata, casi",
+        nombre: "Huerto", dice: PALABRAS_MUNDO.huerto, crece: PLANTA_CRECE, lugar: "huerto", emoji: "🥕", flor: "🍅", nombreFlor: "cosecha", nombreFlores: "cosechas", capullo: "🌿", nombreCapullo: "mata, casi",
         flora: ["🥕", "🍅", "🌽", "🥦", "🍆", "🥔", "🥬", "🍓", "🎃"],
         crecen: ["🥕", "🍅", "🌽", "🥦", "🍆", "🥔", "🥬", "🍓", "🎃", "🌱"],
     },
     bosque: {
-        nombre: "Bosque", dice: PALABRAS_MUNDO.bosque, lugar: "bosque", emoji: "🌲", flor: "🌳", nombreFlor: "árbol", nombreFlores: "árboles", capullo: "🌿", nombreCapullo: "arbolito, casi",
+        nombre: "Bosque", dice: PALABRAS_MUNDO.bosque, crece: PLANTA_CRECE, lugar: "bosque", emoji: "🌲", flor: "🌳", nombreFlor: "árbol", nombreFlores: "árboles", capullo: "🌿", nombreCapullo: "arbolito, casi",
         flora: ["🌲", "🌳", "🍄", "🌰", "🍁", "🍂", "🦔", "🦉", "🦌"],
         crecen: ["🌲", "🌳", "🍄", "🌰", "🍁", "🍂", "🦔", "🦉", "🦌", "🐿️"],
     },
     dinos: {
-        nombre: "Selva de dinosaurios", dice: PALABRAS_MUNDO.dinos, lugar: "selva", emoji: "🦖", flor: "🦕", nombreFlor: "dinosaurio", nombreFlores: "dinosaurios", capullo: "🥚", nombreCapullo: "huevo, casi",
+        nombre: "Selva de dinosaurios", dice: PALABRAS_MUNDO.dinos, crece: ESCALERAS.dinos, lugar: "selva", emoji: "🦖", flor: "🦕", nombreFlor: "dinosaurio", nombreFlores: "dinosaurios", capullo: "🥚", nombreCapullo: "huevo, casi",
         flora: ["🦕", "🦖", "🐊", "🦎", "🐢", "🌴", "🌋", "🐉", "🦕"],
         crecen: ["🦕", "🦖", "🌴", "🐊", "🦎", "🐢", "🌋", "🥚", "🌿", "🐉"],
     },
     espacio: {
-        nombre: "Espacio", dice: PALABRAS_MUNDO.espacio, lugar: "cielo", emoji: "🚀", flor: "🌍", nombreFlor: "planeta", nombreFlores: "planetas", capullo: "🌙", nombreCapullo: "luna, casi",
+        nombre: "Espacio", dice: PALABRAS_MUNDO.espacio, crece: ESCALERAS.espacio, lugar: "cielo", emoji: "🚀", flor: "🌍", nombreFlor: "planeta", nombreFlores: "planetas", capullo: "🌙", nombreCapullo: "luna, casi",
         flora: ["🌍", "🌙", "⭐", "☄️", "🛸", "🌌", "🛰️", "🌠", "🚀"],
         crecen: ["⭐", "🌟", "🌙", "☄️", "🛸", "🛰️", "🌠", "🌍", "🌌", "✨"],
     },
     mar: {
-        nombre: "Fondo del mar", dice: PALABRAS_MUNDO.mar, lugar: "mar", emoji: "🐠", flor: "🐠", nombreFlor: "pez", nombreFlores: "peces", capullo: "🐚", nombreCapullo: "concha, casi",
+        nombre: "Fondo del mar", dice: PALABRAS_MUNDO.mar, crece: ESCALERAS.mar, lugar: "mar", emoji: "🐠", flor: "🐠", nombreFlor: "pez", nombreFlores: "peces", capullo: "🐚", nombreCapullo: "concha, casi",
         flora: ["🐟", "🐠", "🐡", "🐙", "🦀", "🐢", "🐬", "🐳", "🦈"],
         crecen: ["🐟", "🐠", "🐡", "🐙", "🦀", "🐢", "🐬", "🐳", "🐚", "🦐"],
     },
     granja: {
-        nombre: "Granja", dice: PALABRAS_MUNDO.granja, lugar: "granja", emoji: "🐄", flor: "🐔", nombreFlor: "animal de la granja", nombreFlores: "animales", capullo: "🐣", nombreCapullo: "pollito, casi",
+        nombre: "Granja", dice: PALABRAS_MUNDO.granja, crece: ESCALERAS.granja, lugar: "granja", emoji: "🐄", flor: "🐔", nombreFlor: "animal de la granja", nombreFlores: "animales", capullo: "🐣", nombreCapullo: "pollito, casi",
         flora: ["🐔", "🐄", "🐖", "🐑", "🐐", "🐴", "🦆", "🐇", "🐓"],
         crecen: ["🐔", "🐄", "🐖", "🐑", "🐐", "🐴", "🦆", "🐇", "🌾", "🚜"],
     },
     desierto: {
-        nombre: "Desierto", dice: PALABRAS_MUNDO.desierto, lugar: "desierto", emoji: "🌵", flor: "🌵", nombreFlor: "cactus", nombreFlores: "cactus", capullo: "🌾", nombreCapullo: "brote de cactus, casi",
+        nombre: "Desierto", dice: PALABRAS_MUNDO.desierto, crece: PLANTA_CRECE, lugar: "desierto", emoji: "🌵", flor: "🌵", nombreFlor: "cactus", nombreFlores: "cactus", capullo: "🌾", nombreCapullo: "brote de cactus, casi",
         flora: ["🌵", "🌴", "🦎", "🦂", "🐪", "🌞", "🏜️", "🐫", "🦅"],
         crecen: ["🌵", "🌴", "🦎", "🦂", "🐪", "🌞", "🏜️", "🐫", "🦅", "🌾"],
     },
     flores: {
-        nombre: "Jardín de flores", dice: PALABRAS_MUNDO.flores, lugar: "jardín", emoji: "🌸", flor: "🌸", nombreFlor: "flor", nombreFlores: "flores", capullo: "🌷", nombreCapullo: "capullo, casi",
+        nombre: "Jardín de flores", dice: PALABRAS_MUNDO.flores, crece: PLANTA_CRECE, lugar: "jardín", emoji: "🌸", flor: "🌸", nombreFlor: "flor", nombreFlores: "flores", capullo: "🌷", nombreCapullo: "capullo, casi",
         flora: ["🌼", "🌸", "🌺", "🌻", "🌹", "💐", "🏵️", "💮", "🌼"],
         crecen: ["🌸", "🌹", "🌺", "🌻", "🌼", "🌷", "🌱", "🍀", "🏵️", "💮"],
     },

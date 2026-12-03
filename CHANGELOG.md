@@ -9,6 +9,12 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-03
 
+- **Cada tabla crece como su mundo.** En la selva una tabla es huella, cría,
+  dinosaurio grande y dinosaurio con corona; en el cielo, chispa, estrella, sol
+  y sol con planetas; en el mar, burbuja, pececito, delfín y ballena; en la
+  granja, huevo, pollito, gallina y gallina con pollitos. Con sus dibujos. Los
+  mundos de plantas siguen con semilla, arbolito, árbol y árbol con frutos, y
+  el informe para personas adultas usa siempre esos.
 - **Los dibujos de los estados son de cada mundo.** En la selva, un huevo que
   crece y se agrieta, y un dinosaurio dormido; en el cielo, una roca, una luna
   y un planeta apagado (lo que florece ya es un planeta con anillo, no una

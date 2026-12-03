@@ -302,7 +302,7 @@ function mostrarMapa() {
         th.dataset.estatus = estatus || "";
         th.innerHTML = `<button type="button" class="mapa-fila inline-flex flex-col items-center justify-center leading-none text-sm font-bold text-green-800 bg-green-50 border border-green-200 rounded-lg hover:underline px-1 whitespace-nowrap">` +
             `<span><span class="sr-only sm:not-sr-only">Tabla del </span>${a}</span>` +
-            (estatus ? `${dibujoEstatus(estatus)}<span class="sr-only">, ${NOMBRE_ESTATUS[estatus]}</span>` : "") + "</button>";
+            (estatus ? `${dibujoEstatus(estatus)}<span class="sr-only">, ${nombreEstatus(estatus)}</span>` : "") + "</button>";
         th.querySelector("button").onclick = () => startTable(a);
         fila.appendChild(th);
         for (let b = 1; b <= MULTIPLICADORES; b++) {
