@@ -39,7 +39,7 @@ function siguientePaso(sinAventura = false) {
     const clase = tablaDeClase();
     if (clase) return { tipo: "tabla", tabla: clase, que: `Tabla del ${clase}`, detalle: "La tabla de la clase.", cara: "contenta" };
     const marchitas = plantas().filter(({ a, b }) => estaMarchita(a, b)).length;
-    if (marchitas > 0) return { tipo: "falta", que: `Regar tu ${mundo().lugar}`, detalle: marchitas === 1 ? "Una flor se marchita: repásala y revivirá." : `${marchitas} flores se marchitan: repásalas y revivirán.`, cara: "animando" };
+    if (marchitas > 0) return { tipo: "falta", que: `${mundo().dice.cuidar} tu ${mundo().lugar}`, detalle: marchitas === 1 ? `${mayuscula(mundo().dice.un)} ${mundo().nombreFlor} ${mundo().dice.olvida}: repasa su multiplicación y ${mundo().dice.vuelve}.` : `${marchitas} ${mundo().nombreFlores} ${mundo().dice.olvidan}: repasa sus multiplicaciones y ${mundo().dice.vuelven}.`, cara: "animando" };
     // El camino: si lo aprendido acaba de abrir un mundo de la Aventura,
     // va primero (antes que la tabla empezada: con las plantas
     // compartidas, la siguiente tabla ya cuenta como empezada). Un mundo se propone hasta que
@@ -63,12 +63,12 @@ function siguientePaso(sinAventura = false) {
     const nueva = ORDEN_TABLAS.find((n) => !tablaYaJugada(n));
     if (nueva) return { tipo: "tabla", tabla: nueva, que: `Tabla del ${nueva}`, detalle: "Nueva: vamos a descubrirla.", cara: "sorprendida" };
     const casi = hechosQueFaltan().length;
-    if (casi > 0) return { tipo: "falta", que: "Que florezca lo que falta", detalle: casi === 1 ? "Una está casi: escríbela rápido y florecerá." : `${casi} están casi: escríbelas rápido y florecerán.`, cara: "contenta" };
+    if (casi > 0) return { tipo: "falta", que: "Terminar lo que está casi", detalle: casi === 1 ? `Una está casi: escríbela rápido y ${mundo().dice.sera}.` : `${casi} están casi: escríbelas rápido y ${mundo().dice.seran}.`, cara: "contenta" };
     // Con todas las tablas sabidas, una vez por semana toca repasarlas todas (Hito 6.6).
     if (repasoPendiente()) return { tipo: "repaso", que: "Repaso de la semana", detalle: "Diez de todas las tablas, para que nada se olvide.", cara: "contenta" };
     const ultimoNivel = AVENTURA_MUNDOS.length * NIVELES_POR_MUNDO - 1;
-    if (!sinAventura && (aventuraGuardada.alcanzado ?? 0) < ultimoNivel) return { tipo: "aventura", que: "La Aventura", detalle: "¡Todo tu mundo floreció! Ve por el siguiente nivel.", cara: "celebrando" };
-    return { tipo: "logica", que: "Un reto de lógica", detalle: "¡Todo tu mundo floreció! Pon a prueba tu cabeza.", cara: "celebrando" };
+    if (!sinAventura && (aventuraGuardada.alcanzado ?? 0) < ultimoNivel) return { tipo: "aventura", que: "La Aventura", detalle: "¡Tu mundo está completo! Ve por el siguiente nivel.", cara: "celebrando" };
+    return { tipo: "logica", que: "Un reto de lógica", detalle: "¡Tu mundo está completo! Pon a prueba tu cabeza.", cara: "celebrando" };
 }
 
 /** Pinta el botón «Seguir» con lo que toca. */
@@ -313,7 +313,7 @@ function mostrarResultadoDiagnostico() {
         ? `¡Ya sabes ${listaTablas(sabidas)}!`
         : "¡Empezamos desde el principio!";
     const detalle = sabidas.length
-        ? "Las sembré en tu mundo como «casi»: florecerán cuando las escribas rápido otro día. Ahora vamos por lo que falta."
+        ? `Las puse en tu mundo como «casi»: ${mundo().dice.seran} cuando las escribas rápido otro día. Ahora vamos por lo que falta.`
         : "Así cada tabla es nueva: vamos a descubrir la del 2.";
     document.getElementById("diag-resumen").textContent = resumen;
     document.getElementById("diag-detalle").textContent = detalle;

@@ -320,7 +320,7 @@ function mostrarMapa() {
     const total = plantas().length;
     document.getElementById("mapa-resumen").innerText = cuenta.nuevo === total
         ? "Juega una tabla y aquí verás lo que vas aprendiendo."
-        : `Florecidas: ${cuenta.florecida} de ${total}. Casi: ${cuenta.casi}. Practicando: ${cuenta.practica}.`;
+        : `De memoria: ${cuenta.florecida} de ${total}. Casi: ${cuenta.casi}. Practicando: ${cuenta.practica}.`;
     mostrarPantalla("screen-mapa");
 }
 

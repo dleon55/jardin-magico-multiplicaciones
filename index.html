@@ -22,11 +22,7 @@
     <link rel="icon" type="image/svg+xml" href="iconos/icono.svg">
     <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
 
-    <!-- Estilos y fuentes SERVIDOS DESDE EL PROPIO SITIO.
-         Antes venían del CDN de Tailwind (un compilador de 407 KB que se
-         ejecutaba en el navegador en cada visita) y de Google Fonts. Sin
-         internet, el juego no se podía usar. Ahora la hoja está compilada
-         (27 KB) y se regenera con `npm run construir`. -->
+    <!-- Estilos y fuentes servidos desde el propio sitio (`npm run construir`). -->
     <link rel="preload" href="fuentes/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fuentes/fredoka-one-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="estilos.css">
@@ -219,11 +215,7 @@
             </div>
         </details>
         
-        <!-- ================= BIENVENIDA GUIADA (la primera vez) =================
-             Lumi lleva al niño paso a paso: se presenta, pide su nombre, el
-             mundo y el personaje (uno por pantalla), le enseña a responder con
-             una pregunta fácil y lo lleva a su primera tabla. Se puede saltar,
-             y no vuelve a salir en este aparato. -->
+        <!-- ================= BIENVENIDA GUIADA (la primera vez) ================= -->
         <!-- Al abrir el código de la clase (Hito 9.1): confirma lo que quedó puesto. -->
         <p id="aviso-clase" role="status" aria-live="polite" class="hidden max-w-md mx-auto mb-3 text-center font-bold text-green-900 bg-green-50 border-2 border-green-300 rounded-2xl px-3 py-2"></p>
         <div id="screen-guia" class="hidden text-center space-y-4 py-2">
@@ -435,9 +427,7 @@
                 <ol id="mision-semana" class="flex justify-between gap-1 text-xs" aria-label="Metas de los últimos 7 días"></ol>
             </section>
 
-            <!-- EL MUNDO VIVO (Hito 4): en lugar de la lista de botones, un mundo
-                 que se recorre. Cada lugar reúne unos temas y despierta con las
-                 tablas que se van sabiendo. La lista sigue, en la pantalla de adultos. -->
+            <!-- EL MUNDO VIVO (Hito 4) -->
             <section id="mundo-vivo" aria-labelledby="mundo-titulo" class="hidden max-w-md mx-auto w-full space-y-2">
                 <h2 id="mundo-titulo" data-foco class="bubble-font text-2xl text-green-700 text-center">Tu mundo</h2>
                 <p class="text-gray-700 text-sm text-center">Toca un lugar para jugar. Los que duermen despiertan con las tablas que aprendas.</p>
@@ -532,7 +522,7 @@
                 </button>
                 <button type="button" id="btn-equipo" onclick="mostrarEquipo()" class="col-span-2 bubble-font bg-gradient-to-r from-rose-200 to-pink-200 hover:from-rose-300 hover:to-pink-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
                     <span><span aria-hidden="true">👫</span> En equipo</span>
-                    <span class="text-xs subtitulo font-semibold">Se turnan en este aparato, y entre todos riegan 10 plantas</span>
+                    <span class="text-xs subtitulo font-semibold">Se turnan en este aparato, y entre todos cuidan 10 de sus mundos</span>
                 </button>
                 <button type="button" id="btn-ensenar" onclick="mostrarEnsenar()" class="col-span-2 bubble-font bg-gradient-to-r from-yellow-100 to-amber-200 hover:from-yellow-200 hover:to-amber-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
                     <span>Enséñale a Lumi</span>
@@ -834,13 +824,13 @@
                     <span aria-hidden="true">🎯</span> Practicar lo que me falta (<span class="cuenta-falta">0</span>)
                 </button>
             </div>
-            <ul class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-gray-700" aria-label="Cómo crece cada planta">
+            <ul class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-gray-700" aria-label="Cómo crece cada una">
                 <!-- La leyenda usa los mismos dibujos que las plantas (ver mostrarJardin). -->
-                <li><span class="leyenda-planta" data-leyenda="nuevo"></span> Por sembrar</li>
-                <li><span class="leyenda-planta" data-leyenda="practica"></span> Brote: practicando</li>
+                <li><span class="leyenda-planta" data-leyenda="nuevo"></span> <span class="dice-nuevo">Por sembrar</span></li>
+                <li><span class="leyenda-planta" data-leyenda="practica"></span> Practicando</li>
                 <li><span class="leyenda-planta" data-leyenda="casi"></span> Casi</li>
                 <li><span class="leyenda-planta" data-leyenda="florecida"></span> Te la sabes</li>
-                <li><span class="leyenda-planta" data-leyenda="marchita"></span> Marchita: riégala repasándola</li>
+                <li><span class="leyenda-planta" data-leyenda="marchita"></span> <span class="dice-olvidado">Seca: riégala repasándola</span></li>
             </ul>
             <section aria-labelledby="estatus-titulo" class="bg-lime-50 border-2 border-lime-200 rounded-2xl px-3 py-2 text-center space-y-1">
                 <h3 id="estatus-titulo" class="text-sm font-bold text-green-900">Cómo crece cada tabla</h3>
@@ -871,18 +861,14 @@
             <div class="text-center space-y-1">
                 <h2 data-foco class="bubble-font text-2xl text-amber-800">Tienda de Lumi</h2>
                 <p class="text-gray-800 font-bold text-lg">Tienes <span class="cuenta-estrellas bubble-font">0</span> <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-estrella"/></svg><span class="sr-only">estrellas</span></p>
-                <p class="text-gray-700 text-sm max-w-md mx-auto">Ganas 1 estrella por cada acierto, 5 cuando una multiplicación florece y 10 al cumplir la meta de hoy. Lo que consigas vive para siempre en tu mundo.</p>
+                <p class="text-gray-700 text-sm max-w-md mx-auto">Ganas 1 estrella por cada acierto, 5 cuando te sabes de memoria una multiplicación y 10 al cumplir la meta de hoy. Lo que consigas vive para siempre en tu mundo.</p>
             </div>
             <ul id="vivero-lista" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></ul>
             <p id="vivero-aviso" role="status" aria-live="polite" class="min-h-6 text-center font-bold text-green-800"></p>
         </div>
 
         <!-- ================= PANTALLA 8: DESCUBRIR UNA TABLA ================= -->
-        <!-- Antes de practicar una tabla nueva, se ve de dónde sale: se arma
-             fila a fila (N, 2N, 3N…), contando de N en N, y al final se dice
-             su truco y cuáles de sus multiplicaciones ya se vieron en tablas
-             de antes. Practicar sin haber visto la tabla es memorizar números
-             sueltos; verla crecer es entender qué son. -->
+        <!-- Antes de practicar una tabla nueva, se ve de dónde sale. -->
         <div id="screen-descubrir" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
@@ -1337,7 +1323,7 @@
             </div>
             <div class="text-center space-y-1">
                 <h2 data-foco class="bubble-font text-2xl text-rose-800">Jugar en equipo</h2>
-                <p class="text-gray-700 text-sm max-w-md mx-auto">Se turnan en este aparato. Cada respuesta crece en el mundo de quien la contesta, y entre todos riegan 10 plantas.</p>
+                <p class="text-gray-700 text-sm max-w-md mx-auto">Se turnan en este aparato. Cada respuesta crece en el mundo de quien la contesta, y entre todos cuidan 10 de sus mundos.</p>
             </div>
             <fieldset class="max-w-md mx-auto space-y-2">
                 <legend class="block text-gray-800 font-bold text-center w-full mb-1">¿Quiénes juegan? (dos o tres)</legend>
@@ -1437,8 +1423,8 @@
                 </button>
             </div>
             <ul class="flex flex-wrap justify-center gap-3 text-sm text-gray-700" aria-label="Leyenda">
-                <li class="flex items-center gap-1"><span class="celda-mapa celda-florecida sim-flor" aria-hidden="true">🌸</span> Florecida: te la sabes de memoria</li>
-                <li class="flex items-center gap-1"><span class="celda-mapa celda-marchita" aria-hidden="true">🥀</span> Marchita: repásala</li>
+                <li class="flex items-center gap-1"><span class="celda-mapa celda-florecida sim-flor" aria-hidden="true">🌸</span> Te la sabes de memoria</li>
+                <li class="flex items-center gap-1"><span class="celda-mapa celda-marchita" aria-hidden="true">🥀</span> Se te está olvidando: repásala</li>
                 <li class="flex items-center gap-1"><span class="celda-mapa celda-casi sim-capullo" aria-hidden="true">🌷</span> Casi</li>
                 <li class="flex items-center gap-1"><span class="celda-mapa celda-practica" aria-hidden="true">🌱</span> Practicando</li>
                 <li class="flex items-center gap-1"><span class="celda-mapa celda-nuevo" aria-hidden="true"></span> Sin jugar</li>
@@ -3039,12 +3025,12 @@
 
                 const felicitaciones = tonoActual() === "pro" ? FELICITACIONES_PRO : ["¡Espectacular! 🎉", "¡Excelente trabajo! 👏", "¡Correcto! ⭐", "¡Súper bien hecho! 🌟", "¡Tu mundo va creciendo! 🌱"];
                 const rFrase = florecio
-                    ? `${mundo().flor} ¡${numA} × ${numB} floreció!`
+                    ? `${mundo().flor} ¡${numA} × ${numB} ${mundo().dice.ya}!`
                     : felicitaciones[Math.floor(Math.random() * felicitaciones.length)];
                 // Escrita pero lenta: cuenta como acierto y no reinicia nada,
                 // pero así no florece. Se dice, sin regañar, qué falta.
                 const consejo = multiplica && modoEscrito && ms !== null && ms > RAPIDO_MS
-                    ? " Cuando te salga sin pensar, florecerá."
+                    ? ` Cuando te salga sin pensar, ${mundo().dice.sera}.`
                     : "";
                 // Florecer vale más que acertar: es lo que de verdad se aprendió.
                 const bono = florecio ? ` +${BONO_FLOR} ⭐` : "";
@@ -3062,7 +3048,7 @@
                 // entero —"siete por ocho, cincuenta y seis"— es de las formas
                 // más eficaces de fijarlo, y en el acierto refuerza lo correcto.
                 speak(florecio
-                    ? `¡${numA} por ${numB} floreció! ${numA} por ${numB}, ${correctAnswer}.`
+                    ? `¡${numA} por ${numB} ${mundo().dice.ya}! ${numA} por ${numB}, ${correctAnswer}.`
                     : multiplica
                         ? `${rFrase} ${numA} por ${numB}, ${correctAnswer}.`
                         : `${rFrase} ${textoParaVoz(pregunta.explicacion)}`);

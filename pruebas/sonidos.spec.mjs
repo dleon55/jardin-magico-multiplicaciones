@@ -37,7 +37,7 @@ test("al florecer suena «florecer», no el acierto de siempre", async ({ page }
   if (await page.locator("#screen-descubrir:not(.hidden)").count()) await page.click("#descubrir-practicar");
   await espiar(page);
   await responder(page, true);
-  await expect(page.locator("#game-feedback")).toContainText("floreció");
+  await expect(page.locator("#game-feedback")).toContainText("ya dio cosecha");
   const s = await pedidos(page);
   expect(s).toContain("florecer");
   expect(s).not.toContain("acierto");

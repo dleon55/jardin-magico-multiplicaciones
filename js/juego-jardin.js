@@ -347,31 +347,31 @@ function fraseDeLoAprendido() {
         const [a, b] = k.split("x").map(Number);
         return marchitasAlEmpezar.has(k) && !estaMarchita(a, b);
     });
-    if (nuevas.length >= 5) return `¡Florecieron ${nuevas.length} multiplicaciones! Ya te las sabes de memoria.`;
+    if (nuevas.length >= 5) return `¡${nuevas.length} multiplicaciones ${mundo().dice.yaPl}! Ya te las sabes de memoria.`;
     if (nuevas.length > 0) {
         const lista = enumerar(nuevas.map((k) => k.replace("x", " × ")));
         return nuevas.length === 1
-            ? `¡Floreció ${lista}! Ya te la sabes de memoria.`
-            : `¡Florecieron ${lista}! Ya te las sabes de memoria.`;
+            ? `¡${lista} ${mundo().dice.ya}! Ya te la sabes de memoria.`
+            : `¡${lista} ${mundo().dice.yaPl}! Ya te las sabes de memoria.`;
     }
     if (regadas.length > 0) {
         return regadas.length === 1
-            ? "¡Regaste 1 flor que se estaba marchitando! Sigue fresca en tu mundo."
-            : `¡Regaste ${regadas.length} flores que se estaban marchitando! Siguen frescas en tu mundo.`;
+            ? `¡${mundo().dice.cuidaste} 1 ${mundo().nombreFlor}! Sigue en tu mundo.`
+            : `¡${mundo().dice.cuidaste} ${regadas.length} ${mundo().nombreFlores}! Siguen en tu mundo.`;
     }
     const casi = jugadas("casi").length;
     if (casi > 0) {
         return casi === 1
-            ? "1 multiplicación está casi. Otro día, escríbela rápido y florecerá."
-            : `${casi} multiplicaciones están casi. Otro día, escríbelas rápido y florecerán.`;
+            ? `1 multiplicación está casi. Otro día, escríbela rápido y ${mundo().dice.sera}.`
+            : `${casi} multiplicaciones están casi. Otro día, escríbelas rápido y ${mundo().dice.seran}.`;
     }
     const enCamino = jugadas("practica").length;
     return enCamino === 1
-        ? "Llevas 1 multiplicación en camino. Sigue practicando y florecerá."
-        : `Llevas ${enCamino} multiplicaciones en camino. Sigue practicando y florecerán.`;
+        ? `Llevas 1 multiplicación en camino. Sigue practicando y ${mundo().dice.sera}.`
+        : `Llevas ${enCamino} multiplicaciones en camino. Sigue practicando y ${mundo().dice.seran}.`;
 }
 
-const NOMBRES_ESTADO = { florecida: "florecida, ya te la sabes", marchita: "marchita, toca repasarla", casi: "casi", practica: "practicando", nuevo: "sin jugar" };
+const NOMBRES_ESTADO = { florecida: "ya te la sabes", marchita: "se te está olvidando, toca repasarla", casi: "casi", practica: "practicando", nuevo: "sin jugar" };
 const simboloEstado = (estado) => ({ florecida: mundo().flor, marchita: "🥀", casi: mundo().capullo, practica: "🌱", nuevo: "" })[estado];
 
 // --- MI JARDÍN ---
@@ -381,10 +381,10 @@ const simboloEstado = (estado) => ({ florecida: mundo().flor, marchita: "🥀", 
 // Ahora hay un jardín permanente con una planta por multiplicación:
 // verlo es ver lo que se sabe, y repasar es regarlo.
 const PLANTA = {
-    nuevo: { emoji: "🟫", nombre: "por sembrar" },
-    practica: { emoji: "🌱", nombre: "brote, practicando" },
+    nuevo: { emoji: "🟫", get nombre() { return mundo().dice.nuevo; } },
+    practica: { emoji: "🌱", nombre: "practicando" },
     casi: { emoji: "🌷", nombre: "capullo, casi" },
-    marchita: { emoji: "🥀", nombre: "marchita, riégala repasándola" },
+    marchita: { emoji: "🥀", get nombre() { return `${mundo().dice.olvidado}, ${mundo().dice.cuidalo}`; } },
 };
 
 function plantaDe(a, b) {
@@ -402,16 +402,19 @@ function actualizarCuentaFlores() {
     document.querySelectorAll(".nombre-flores").forEach((e) => { e.textContent = mundo().nombreFlores; });
     // El lugar donde crecen las 54 se llama como el mundo de cada quien: «Mi huerto», «Mi selva»…
     document.querySelectorAll(".nombre-lugar").forEach((e) => { e.textContent = mundo().lugar; });
+    // La leyenda, con las palabras del mundo: «Por encontrar», «Dormido: despiértalo repasándolo».
+    document.querySelectorAll(".dice-nuevo").forEach((e) => { e.textContent = mayuscula(mundo().dice.nuevo); });
+    document.querySelectorAll(".dice-olvidado").forEach((e) => { e.textContent = `${mayuscula(mundo().dice.olvidado)}: ${mundo().dice.cuidalo}`; });
 }
 
 function consejoDelJardin(cuenta, marchitas) {
     if (marchitas > 0) return marchitas === 1
-        ? "Una flor se está marchitando: repásala en «Practicar lo que me falta» y revivirá."
-        : `${marchitas} flores se están marchitando: repásalas en «Practicar lo que me falta» y revivirán.`;
-    if (cuenta.casi > 0) return "Lo que está casi florece cuando lo escribes rápido otro día.";
-    if (cuenta.practica > 0) return "Los brotes crecen cuando aciertas: sigue practicando.";
-    if (cuenta.nuevo === plantas().length) return "Juega una tabla y verás crecer tus primeras plantas.";
-    return "¡Qué mundo! Repásalo de vez en cuando para que no se marchite.";
+        ? `${mayuscula(mundo().dice.un)} ${mundo().nombreFlor} ${mundo().dice.olvida}: repasa su multiplicación en «Practicar lo que me falta» y ${mundo().dice.vuelve}.`
+        : `${marchitas} ${mundo().nombreFlores} ${mundo().dice.olvidan}: repasa sus multiplicaciones en «Practicar lo que me falta» y ${mundo().dice.vuelven}.`;
+    if (cuenta.casi > 0) return `Lo que está casi ${mundo().dice.sera} cuando lo escribas rápido otro día.`;
+    if (cuenta.practica > 0) return "Lo que practicas crece cuando aciertas: sigue practicando.";
+    if (cuenta.nuevo === plantas().length) return `Juega una tabla y verás crecer tu ${mundo().lugar}.`;
+    return "¡Qué mundo! Repásalo de vez en cuando para que nada se te olvide.";
 }
 
 const ORDEN_PLANTA = { nuevo: 0, practica: 1, casi: 2, florecida: 3 };
@@ -492,7 +495,7 @@ function mostrarJardin() {
 
 /** La leyenda de los estatus, con lo que pide cada uno (sin tiempo, con «Sin prisa»). */
 function pintarLeyendaEstatus() {
-    const nombres = { semilla: "Semilla: la empezaste", arbolito: "Arbolito: te la sabes", arbol: "Árbol: toda florecida", frutos: "Árbol con frutos" };
+    const nombres = { semilla: "Semilla: la empezaste", arbolito: "Arbolito: te la sabes", arbol: "Árbol: te la sabes toda", frutos: "Árbol con frutos" };
     document.getElementById("estatus-leyenda").innerHTML = ESTATUS
         .map((e) => `<li class="flex items-center gap-1">${dibujoEstatus(e)} ${nombres[e]}</li>`).join("");
     document.getElementById("estatus-explica").innerText = sinPrisaActiva()

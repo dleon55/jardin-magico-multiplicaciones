@@ -75,7 +75,7 @@ test("si algo se marchita, primero se riega", async ({ page }) => {
   await page.evaluate(() => { hechos[claveHecho(2, 2)] = [{ d: "2020-01-01", t: 1, m: "e", ok: 1, ms: 2000 }, { d: "2020-01-02", t: 1, m: "e", ok: 1, ms: 2000 }]; guardarHechos(); });
   await refrescar(page);
   expect(await que(page)).toBe("Regar tu huerto");
-  expect(await detalle(page)).toBe("Una flor se marchita: repásala y revivirá.");
+  expect(await detalle(page)).toBe("Una cosecha se seca: repasa su multiplicación y revivirá.");
   await page.click("#btn-seguir");
   await expect(page.locator("#screen-game")).toBeVisible();
   expect(await page.evaluate(() => currentTable)).toBe("falta");
@@ -85,7 +85,7 @@ test("con todas las tablas empezadas, repasa lo que está casi para que florezca
   await alMenu(page);
   for (const n of ORDEN) await ponerTabla(page, n, "bien");
   await refrescar(page);
-  expect(await que(page)).toBe("Que florezca lo que falta");
+  expect(await que(page)).toBe("Terminar lo que está casi");
   await page.click("#btn-seguir");
   expect(await page.evaluate(() => currentTable)).toBe("falta");
 });

@@ -157,7 +157,7 @@ test.describe("regar: lo que no se repasa se marchita", () => {
     await page.click('#screen-selector button[onclick="mostrarJardin()"]');
     await expect(page.locator('[data-planta="3x3"]')).toHaveAttribute("data-estado", "marchita");
     await expect(page.locator('[data-planta="3x3"] svg.planta-arte')).toHaveAttribute("data-estado", "marchita");
-    await expect(page.locator("#jardin-consejo")).toContainText("Una flor se está marchitando");
+    await expect(page.locator("#jardin-consejo")).toContainText("Una cosecha se seca");
     await page.click("#screen-jardin button:has-text('Menú')");
     await page.click("text=Mi mapa de tablas");
     await expect(page.locator('[data-hecho="3x3"]')).toHaveAttribute("data-estado", "marchita");
@@ -170,7 +170,7 @@ test.describe("regar: lo que no se repasa se marchita", () => {
     await page.click("#screen-selector .btn-falta");
     const { escribir: _e, responder, siguiente } = await import("./ayudas.mjs");
     for (let i = 0; i < 10; i++) { await responder(page, true); await siguiente(page); }
-    await expect(page.locator("#victoria-aprendido")).toHaveText("¡Regaste 1 flor que se estaba marchitando! Sigue fresca en tu mundo.");
+    await expect(page.locator("#victoria-aprendido")).toHaveText("¡Regaste 1 cosecha! Sigue en tu mundo.");
     expect(await page.evaluate(() => [estaMarchita(3, 3), estadoHecho(3, 3)])).toEqual([false, "florecida"]);
   });
 });

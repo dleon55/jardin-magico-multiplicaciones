@@ -55,7 +55,7 @@ test("la leyenda del jardín usa los mismos dibujos, sin emojis", async ({ page 
   const leyenda = page.locator("#screen-jardin [data-leyenda] svg.planta-arte");
   await expect(leyenda).toHaveCount(5);
   expect(await leyenda.evaluateAll((s) => s.map((x) => x.dataset.estado))).toEqual(["nuevo", "practica", "casi", "florecida", "marchita"]);
-  const texto = await page.locator('#screen-jardin ul[aria-label="Cómo crece cada planta"]').textContent();
+  const texto = await page.locator('#screen-jardin ul[aria-label="Cómo crece cada una"]').textContent();
   expect(EMOJI.test(texto)).toBe(false);
 });
 

@@ -20,13 +20,29 @@ const coloresTablas = [
     "from-rose-300 to-amber-300 hover:from-rose-400 hover:to-amber-400"
 ];
 
+// --- LAS PALABRAS DE CADA MUNDO ---
+// Qué se dice, en cada mundo, al saber una multiplicación (ya, sera), al olvidarla
+// (olvida, vuelve, olvidado), al repasarla (cuidar, cuidalo) y sin jugar (nuevo).
+// La tabla completa está en docs/ESTILO.md.
+const PALABRAS_MUNDO = {
+    huerto: { un: "una", ya: "ya dio cosecha", yaPl: "ya dieron cosecha", sera: "dará cosecha", seran: "darán cosecha", olvida: "se seca", olvidan: "se secan", vuelve: "revivirá", vuelven: "revivirán", olvidado: "seca", cuidalo: "riégala repasándola", cuidar: "Regar", cuidaste: "Regaste", nuevo: "por sembrar" },
+    bosque: { un: "un", ya: "ya es un árbol", yaPl: "ya son árboles", sera: "será un árbol", seran: "serán árboles", olvida: "se seca", olvidan: "se secan", vuelve: "revivirá", vuelven: "revivirán", olvidado: "seco", cuidalo: "riégalo repasándolo", cuidar: "Regar", cuidaste: "Regaste", nuevo: "por sembrar" },
+    dinos: { un: "un", ya: "ya es un dinosaurio", yaPl: "ya son dinosaurios", sera: "será un dinosaurio", seran: "serán dinosaurios", olvida: "se duerme", olvidan: "se duermen", vuelve: "despertará", vuelven: "despertarán", olvidado: "dormido", cuidalo: "despiértalo repasándolo", cuidar: "Despertar", cuidaste: "Despertaste", nuevo: "por encontrar" },
+    espacio: { un: "un", ya: "ya es un planeta", yaPl: "ya son planetas", sera: "será un planeta", seran: "serán planetas", olvida: "se apaga", olvidan: "se apagan", vuelve: "volverá a brillar", vuelven: "volverán a brillar", olvidado: "apagado", cuidalo: "enciéndelo repasándolo", cuidar: "Encender", cuidaste: "Encendiste", nuevo: "por descubrir" },
+    mar: { un: "un", ya: "ya es un pez", yaPl: "ya son peces", sera: "será un pez", seran: "serán peces", olvida: "se esconde", olvidan: "se esconden", vuelve: "saldrá", vuelven: "saldrán", olvidado: "escondido", cuidalo: "búscalo repasándolo", cuidar: "Explorar", cuidaste: "Encontraste", nuevo: "por encontrar" },
+    granja: { un: "un", ya: "ya llegó a la granja", yaPl: "ya llegaron a la granja", sera: "llegará a la granja", seran: "llegarán a la granja", olvida: "tiene hambre", olvidan: "tienen hambre", vuelve: "comerá", vuelven: "comerán", olvidado: "con hambre", cuidalo: "aliméntalo repasándolo", cuidar: "Alimentar", cuidaste: "Alimentaste", nuevo: "por llegar" },
+    desierto: { un: "un", ya: "ya es un cactus", yaPl: "ya son cactus", sera: "será un cactus", seran: "serán cactus", olvida: "se seca", olvidan: "se secan", vuelve: "revivirá", vuelven: "revivirán", olvidado: "seco", cuidalo: "riégalo repasándolo", cuidar: "Regar", cuidaste: "Regaste", nuevo: "por sembrar" },
+    flores: { un: "una", ya: "floreció", yaPl: "florecieron", sera: "florecerá", seran: "florecerán", olvida: "se marchita", olvidan: "se marchitan", vuelve: "revivirá", vuelven: "revivirán", olvidado: "marchita", cuidalo: "riégala repasándola", cuidar: "Regar", cuidaste: "Regaste", nuevo: "por sembrar" },
+};
+const mayuscula = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
 // --- MUNDOS Y PERSONAJES ---
 //
 // El juego empezó como un jardín de flores rosa, y a muchos niños eso
 // les dice «no es para ti». Ahora cada quien elige su mundo y su
 // personaje. La mecánica es la misma en todos: lo que se aprende
-// crece. Solo cambia qué crece y el ambiente. «Florecer» sigue siendo
-// el nombre de saberla de memoria, en todos los mundos.
+// crece. Cambia qué crece, el ambiente y las palabras (PALABRAS_MUNDO).
+// En el código, «florecida» sigue siendo el estado de saberla de memoria.
 //   flora: lo que crece al florecer, una por tabla (del 1 al 9)
 //   capullo: lo «casi»; crecen: lo que brota en cada partida
 // Solo emojis de Unicode 13 o anteriores: en tabletas viejas, los más
@@ -34,42 +50,42 @@ const coloresTablas = [
 // nombreFlores: lo que se cuenta en el jardín de ese mundo («3 de 54 dinosaurios»).
 const MUNDOS = {
     huerto: {
-        nombre: "Huerto", lugar: "huerto", emoji: "🥕", flor: "🍅", nombreFlor: "cosecha", nombreFlores: "cosechas", capullo: "🌿", nombreCapullo: "mata, casi",
+        nombre: "Huerto", dice: PALABRAS_MUNDO.huerto, lugar: "huerto", emoji: "🥕", flor: "🍅", nombreFlor: "cosecha", nombreFlores: "cosechas", capullo: "🌿", nombreCapullo: "mata, casi",
         flora: ["🥕", "🍅", "🌽", "🥦", "🍆", "🥔", "🥬", "🍓", "🎃"],
         crecen: ["🥕", "🍅", "🌽", "🥦", "🍆", "🥔", "🥬", "🍓", "🎃", "🌱"],
     },
     bosque: {
-        nombre: "Bosque", lugar: "bosque", emoji: "🌲", flor: "🌳", nombreFlor: "árbol", nombreFlores: "árboles", capullo: "🌿", nombreCapullo: "arbolito, casi",
+        nombre: "Bosque", dice: PALABRAS_MUNDO.bosque, lugar: "bosque", emoji: "🌲", flor: "🌳", nombreFlor: "árbol", nombreFlores: "árboles", capullo: "🌿", nombreCapullo: "arbolito, casi",
         flora: ["🌲", "🌳", "🍄", "🌰", "🍁", "🍂", "🦔", "🦉", "🦌"],
         crecen: ["🌲", "🌳", "🍄", "🌰", "🍁", "🍂", "🦔", "🦉", "🦌", "🐿️"],
     },
     dinos: {
-        nombre: "Selva de dinosaurios", lugar: "selva", emoji: "🦖", flor: "🦕", nombreFlor: "dinosaurio", nombreFlores: "dinosaurios", capullo: "🥚", nombreCapullo: "huevo, casi",
+        nombre: "Selva de dinosaurios", dice: PALABRAS_MUNDO.dinos, lugar: "selva", emoji: "🦖", flor: "🦕", nombreFlor: "dinosaurio", nombreFlores: "dinosaurios", capullo: "🥚", nombreCapullo: "huevo, casi",
         flora: ["🦕", "🦖", "🐊", "🦎", "🐢", "🌴", "🌋", "🐉", "🦕"],
         crecen: ["🦕", "🦖", "🌴", "🐊", "🦎", "🐢", "🌋", "🥚", "🌿", "🐉"],
     },
     espacio: {
-        nombre: "Espacio", lugar: "cielo", emoji: "🚀", flor: "🌍", nombreFlor: "planeta", nombreFlores: "planetas", capullo: "🌙", nombreCapullo: "luna, casi",
+        nombre: "Espacio", dice: PALABRAS_MUNDO.espacio, lugar: "cielo", emoji: "🚀", flor: "🌍", nombreFlor: "planeta", nombreFlores: "planetas", capullo: "🌙", nombreCapullo: "luna, casi",
         flora: ["🌍", "🌙", "⭐", "☄️", "🛸", "🌌", "🛰️", "🌠", "🚀"],
         crecen: ["⭐", "🌟", "🌙", "☄️", "🛸", "🛰️", "🌠", "🌍", "🌌", "✨"],
     },
     mar: {
-        nombre: "Fondo del mar", lugar: "mar", emoji: "🐠", flor: "🐠", nombreFlor: "pez", nombreFlores: "peces", capullo: "🐚", nombreCapullo: "concha, casi",
+        nombre: "Fondo del mar", dice: PALABRAS_MUNDO.mar, lugar: "mar", emoji: "🐠", flor: "🐠", nombreFlor: "pez", nombreFlores: "peces", capullo: "🐚", nombreCapullo: "concha, casi",
         flora: ["🐟", "🐠", "🐡", "🐙", "🦀", "🐢", "🐬", "🐳", "🦈"],
         crecen: ["🐟", "🐠", "🐡", "🐙", "🦀", "🐢", "🐬", "🐳", "🐚", "🦐"],
     },
     granja: {
-        nombre: "Granja", lugar: "granja", emoji: "🐄", flor: "🐔", nombreFlor: "animal de la granja", nombreFlores: "animales", capullo: "🐣", nombreCapullo: "pollito, casi",
+        nombre: "Granja", dice: PALABRAS_MUNDO.granja, lugar: "granja", emoji: "🐄", flor: "🐔", nombreFlor: "animal de la granja", nombreFlores: "animales", capullo: "🐣", nombreCapullo: "pollito, casi",
         flora: ["🐔", "🐄", "🐖", "🐑", "🐐", "🐴", "🦆", "🐇", "🐓"],
         crecen: ["🐔", "🐄", "🐖", "🐑", "🐐", "🐴", "🦆", "🐇", "🌾", "🚜"],
     },
     desierto: {
-        nombre: "Desierto", lugar: "desierto", emoji: "🌵", flor: "🌵", nombreFlor: "cactus", nombreFlores: "cactus", capullo: "🌾", nombreCapullo: "brote de cactus, casi",
+        nombre: "Desierto", dice: PALABRAS_MUNDO.desierto, lugar: "desierto", emoji: "🌵", flor: "🌵", nombreFlor: "cactus", nombreFlores: "cactus", capullo: "🌾", nombreCapullo: "brote de cactus, casi",
         flora: ["🌵", "🌴", "🦎", "🦂", "🐪", "🌞", "🏜️", "🐫", "🦅"],
         crecen: ["🌵", "🌴", "🦎", "🦂", "🐪", "🌞", "🏜️", "🐫", "🦅", "🌾"],
     },
     flores: {
-        nombre: "Jardín de flores", lugar: "jardín", emoji: "🌸", flor: "🌸", nombreFlor: "flor", nombreFlores: "flores", capullo: "🌷", nombreCapullo: "capullo, casi",
+        nombre: "Jardín de flores", dice: PALABRAS_MUNDO.flores, lugar: "jardín", emoji: "🌸", flor: "🌸", nombreFlor: "flor", nombreFlores: "flores", capullo: "🌷", nombreCapullo: "capullo, casi",
         flora: ["🌼", "🌸", "🌺", "🌻", "🌹", "💐", "🏵️", "💮", "🌼"],
         crecen: ["🌸", "🌹", "🌺", "🌻", "🌼", "🌷", "🌱", "🍀", "🏵️", "💮"],
     },

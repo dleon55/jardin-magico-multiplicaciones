@@ -9,6 +9,12 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-03
 
+- **Cada mundo habla con sus verbos.** En la selva los dinosaurios se duermen y
+  se despiertan repasando; en el cielo los planetas se apagan y se encienden;
+  en el mar los peces se esconden; en la granja los animales tienen hambre.
+  Sembrar, regar y marchitarse quedan para los mundos de plantas. Donde una
+  frase sirve para todos, habla de la multiplicación («Te la sabes de
+  memoria», «Se te está olvidando: repásala»).
 - La carta para colegios ya no ofrece una demostración en persona o por
   videollamada: ofrece una guía por escrito, y las preguntas del final del
   piloto también van por escrito. Dice en una frase quién es Lion Systems.

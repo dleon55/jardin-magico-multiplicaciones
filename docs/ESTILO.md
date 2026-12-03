@@ -40,8 +40,27 @@ Una sola palabra para cada cosa, en todo lo que lee quien juega o enseña:
 | **tabla**, **multiplicación** | El contenido. | «operación», «cuenta» |
 
 Los nombres propios no cambian: el mundo «Jardín de flores», el lugar «Jardín
-de las partes» y los problemas que ocurren en un jardín. Regar, sembrar,
-florecer y marchitarse siguen siendo los verbos de lo que crece.
+de las partes» y los problemas que ocurren en un jardín.
+
+### Los verbos de cada mundo
+
+Lo que le pasa a una multiplicación se dice con las palabras del mundo de quien
+juega (`PALABRAS_MUNDO`, en `js/datos.js`). Con personas adultas (informe, vista
+para adultos) se dice siempre «de memoria» y «flores».
+
+| Mundo | Al saberla | Al olvidarla | Repasar es | Sin jugar |
+| --- | --- | --- | --- | --- |
+| Huerto | ya dio cosecha | se seca | regar | por sembrar |
+| Bosque | ya es un árbol | se seca | regar | por sembrar |
+| Selva de dinosaurios | ya es un dinosaurio | se duerme | despertar | por encontrar |
+| Espacio | ya es un planeta | se apaga | encender | por descubrir |
+| Fondo del mar | ya es un pez | se esconde | explorar | por encontrar |
+| Granja | ya llegó a la granja | tiene hambre | alimentar | por llegar |
+| Desierto | ya es un cactus | se seca | regar | por sembrar |
+| Jardín de flores | floreció | se marchita | regar | por sembrar |
+
+Donde una sola frase sirve para todos, se habla de la multiplicación y no del
+mundo: «Te la sabes de memoria», «Se te está olvidando: repásala».
 
 ## La idea
 

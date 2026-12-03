@@ -55,7 +55,7 @@ test("quien sabe todas: 16 preguntas, todo sembrado como «casi», y sigue con l
   // la Aventura; jugado una vez, sigue con lo que falta.
   await expect(page.locator("#seguir-que")).toHaveText("La Aventura: El huerto de los brócolis");
   await page.evaluate(() => { aventuraGuardada.estrellas["0-0"] = 1; guardarAventura(); pintarSeguir(); });
-  await expect(page.locator("#seguir-que")).toHaveText("Que florezca lo que falta");
+  await expect(page.locator("#seguir-que")).toHaveText("Terminar lo que está casi");
 });
 
 test("quien no sabe ninguna: se para tras dos tablas, no siembra nada y empieza por la del 2", async ({ page }) => {
