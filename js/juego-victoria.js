@@ -169,8 +169,8 @@ function endGameSuccess() {
 
     const tableName = currentTable === "mix" ? "El Desafío del Arcoíris"
         : currentTable === "falta" ? "Lo que te faltaba"
-        : currentTable === "div" ? "La división del jardín"
-        : currentTable === "problemas" ? "Los problemas del jardín"
+        : currentTable === "div" ? "La división de Lumi"
+        : currentTable === "problemas" ? "Los problemas de Lumi"
         : currentTable === "logica" ? "Los retos de lógica"
         : currentTable === "residuo" ? "Dividir con lo que sobra"
         : currentTable === "multiplos" ? "Múltiplos y divisores"
@@ -180,7 +180,7 @@ function endGameSuccess() {
         : currentTable === "decimales" ? "Fracciones decimales"
         : currentTable === "tiempo" ? "Medidas de tiempo"
         : currentTable === "calendario" ? "El calendario"
-        : currentTable === "fracciones" ? (claseFracciones === "mezcla" ? "Las fracciones del jardín" : `Fracciones: ${NOMBRE_CLASE_FRACCION[claseFracciones]}`)
+        : currentTable === "fracciones" ? (claseFracciones === "mezcla" ? "Las fracciones de Lumi" : `Fracciones: ${NOMBRE_CLASE_FRACCION[claseFracciones]}`)
         : `La tabla del ${currentTable}`;
     document.getElementById("victory-table-name").innerText = tableName;
 
@@ -216,7 +216,7 @@ function endGameSuccess() {
     const ganadas = globalStars - estrellasAlEmpezar;
     const antojo = siguienteAntojo();
     const meta = !antojo ? ""
-        : globalStars >= antojo.precio ? ` ¡Ya te alcanza para ${articulo(antojo)} en el Vivero!`
+        : globalStars >= antojo.precio ? ` ¡Ya te alcanza para ${articulo(antojo)} en la Tienda!`
         : ` Te faltan ${antojo.precio - globalStars} para ${articulo(antojo)}.`;
     const textoEstrellas = `Ganaste ${ganadas} ${ganadas === 1 ? "estrella" : "estrellas"} en esta partida.${meta}`;
     document.getElementById("victoria-estrellas").innerText = `⭐ ${textoEstrellas}`;
@@ -225,8 +225,8 @@ function endGameSuccess() {
         // Lo del equipo: la meta común, sin contar quién acertó más.
         document.getElementById("victory-player-name").innerText = `, ${nombresEquipo()}`;
         document.getElementById("victoria-aprendido").innerText =
-            `Entre todos acertaron ${score}. Cada respuesta creció en el jardín de quien la contestó.`;
-        document.getElementById("victoria-estrellas").innerText = "⭐ Cada quien se lleva las estrellas de sus aciertos a su jardín.";
+            `Entre todos acertaron ${score}. Cada respuesta creció en el mundo de quien la contestó.`;
+        document.getElementById("victoria-estrellas").innerText = "⭐ Cada quien se lleva las estrellas de sus aciertos a su mundo.";
         avisoMision.classList.add("hidden");
     }
     // En expedición, la victoria ofrece la segunda parada (entrar a «En equipo» ya la canceló).

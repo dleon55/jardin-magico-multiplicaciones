@@ -133,7 +133,7 @@ test("en equipo: la elección de jugadores y la partida con la banda del turno",
   await page.goto("./");
   await page.fill("#player-name", "Leo");
   await page.click("#screen-welcome button");
-  await page.click("#screen-selector >> text=Cambiar de jardín");
+  await page.click("#screen-selector >> text=¿Quién juega?");
   await page.fill("#player-name", "Ana");
   await page.click("#screen-welcome button");
   await page.click("#btn-equipo");
@@ -261,7 +261,7 @@ test("mi jardín, con plantas en todos los estados", async ({ page }) => {
     registrarIntento(6, 7, true);                       // brote
   });
   await page.click("#screen-welcome button");
-  await page.click("#screen-selector >> text=Mi jardín");
+  await page.click('#screen-selector button[onclick="mostrarJardin()"]');
   await auditar(page, "el jardín");
 });
 
@@ -287,7 +287,7 @@ test("«¿Quién juega?» y la vista para las personas adultas", async ({ page }
   await page.fill("#player-name", "Ana");
   await page.click("#screen-welcome button");
   await page.evaluate(() => { registrarIntento(7, 8, false); registrarIntento(5, 5, true); });
-  await page.click("#screen-selector >> text=Cambiar de jardín");
+  await page.click("#screen-selector >> text=¿Quién juega?");
   await auditar(page, "la bienvenida con un jardín");
   await page.click("#screen-welcome >> text=Para las personas adultas");
   await page.click(".btn-borrar");
@@ -311,7 +311,7 @@ for (const mundo of ["huerto", "bosque", "dinos", "espacio", "mar", "granja", "d
     await page.click("#screen-welcome button:has-text('A jugar')");
     await page.evaluate(() => { registrarIntento(7, 8, false); registrarIntento(5, 5, true); });
     await auditar(page, `el menú en ${mundo}`);
-    await page.click("#screen-selector >> text=Mi jardín");
+    await page.click('#screen-selector button[onclick="mostrarJardin()"]');
     await auditar(page, `el jardín en ${mundo}`);
   });
 }

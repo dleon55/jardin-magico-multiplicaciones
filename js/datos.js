@@ -34,42 +34,42 @@ const coloresTablas = [
 // nombreFlores: lo que se cuenta en el jardín de ese mundo («3 de 54 dinosaurios»).
 const MUNDOS = {
     huerto: {
-        nombre: "Huerto", emoji: "🥕", flor: "🍅", nombreFlor: "cosecha", nombreFlores: "cosechas", capullo: "🌿", nombreCapullo: "mata, casi",
+        nombre: "Huerto", lugar: "huerto", emoji: "🥕", flor: "🍅", nombreFlor: "cosecha", nombreFlores: "cosechas", capullo: "🌿", nombreCapullo: "mata, casi",
         flora: ["🥕", "🍅", "🌽", "🥦", "🍆", "🥔", "🥬", "🍓", "🎃"],
         crecen: ["🥕", "🍅", "🌽", "🥦", "🍆", "🥔", "🥬", "🍓", "🎃", "🌱"],
     },
     bosque: {
-        nombre: "Bosque", emoji: "🌲", flor: "🌳", nombreFlor: "árbol", nombreFlores: "árboles", capullo: "🌿", nombreCapullo: "arbolito, casi",
+        nombre: "Bosque", lugar: "bosque", emoji: "🌲", flor: "🌳", nombreFlor: "árbol", nombreFlores: "árboles", capullo: "🌿", nombreCapullo: "arbolito, casi",
         flora: ["🌲", "🌳", "🍄", "🌰", "🍁", "🍂", "🦔", "🦉", "🦌"],
         crecen: ["🌲", "🌳", "🍄", "🌰", "🍁", "🍂", "🦔", "🦉", "🦌", "🐿️"],
     },
     dinos: {
-        nombre: "Selva de dinosaurios", emoji: "🦖", flor: "🦕", nombreFlor: "dinosaurio", nombreFlores: "dinosaurios", capullo: "🥚", nombreCapullo: "huevo, casi",
+        nombre: "Selva de dinosaurios", lugar: "selva", emoji: "🦖", flor: "🦕", nombreFlor: "dinosaurio", nombreFlores: "dinosaurios", capullo: "🥚", nombreCapullo: "huevo, casi",
         flora: ["🦕", "🦖", "🐊", "🦎", "🐢", "🌴", "🌋", "🐉", "🦕"],
         crecen: ["🦕", "🦖", "🌴", "🐊", "🦎", "🐢", "🌋", "🥚", "🌿", "🐉"],
     },
     espacio: {
-        nombre: "Espacio", emoji: "🚀", flor: "🌟", nombreFlor: "estrella", nombreFlores: "estrellas", capullo: "🌙", nombreCapullo: "luna, casi",
+        nombre: "Espacio", lugar: "cielo", emoji: "🚀", flor: "🌟", nombreFlor: "estrella", nombreFlores: "estrellas", capullo: "🌙", nombreCapullo: "luna, casi",
         flora: ["🌍", "🌙", "⭐", "☄️", "🛸", "🌌", "🛰️", "🌠", "🚀"],
         crecen: ["⭐", "🌟", "🌙", "☄️", "🛸", "🛰️", "🌠", "🌍", "🌌", "✨"],
     },
     mar: {
-        nombre: "Fondo del mar", emoji: "🐠", flor: "🐠", nombreFlor: "pez", nombreFlores: "peces", capullo: "🐚", nombreCapullo: "concha, casi",
+        nombre: "Fondo del mar", lugar: "mar", emoji: "🐠", flor: "🐠", nombreFlor: "pez", nombreFlores: "peces", capullo: "🐚", nombreCapullo: "concha, casi",
         flora: ["🐟", "🐠", "🐡", "🐙", "🦀", "🐢", "🐬", "🐳", "🦈"],
         crecen: ["🐟", "🐠", "🐡", "🐙", "🦀", "🐢", "🐬", "🐳", "🐚", "🦐"],
     },
     granja: {
-        nombre: "Granja", emoji: "🐄", flor: "🐔", nombreFlor: "animal de la granja", nombreFlores: "animales", capullo: "🐣", nombreCapullo: "pollito, casi",
+        nombre: "Granja", lugar: "granja", emoji: "🐄", flor: "🐔", nombreFlor: "animal de la granja", nombreFlores: "animales", capullo: "🐣", nombreCapullo: "pollito, casi",
         flora: ["🐔", "🐄", "🐖", "🐑", "🐐", "🐴", "🦆", "🐇", "🐓"],
         crecen: ["🐔", "🐄", "🐖", "🐑", "🐐", "🐴", "🦆", "🐇", "🌾", "🚜"],
     },
     desierto: {
-        nombre: "Desierto", emoji: "🌵", flor: "🌵", nombreFlor: "cactus", nombreFlores: "cactus", capullo: "🌾", nombreCapullo: "brote de cactus, casi",
+        nombre: "Desierto", lugar: "desierto", emoji: "🌵", flor: "🌵", nombreFlor: "cactus", nombreFlores: "cactus", capullo: "🌾", nombreCapullo: "brote de cactus, casi",
         flora: ["🌵", "🌴", "🦎", "🦂", "🐪", "🌞", "🏜️", "🐫", "🦅"],
         crecen: ["🌵", "🌴", "🦎", "🦂", "🐪", "🌞", "🏜️", "🐫", "🦅", "🌾"],
     },
     flores: {
-        nombre: "Jardín de flores", emoji: "🌸", flor: "🌸", nombreFlor: "flor", nombreFlores: "flores", capullo: "🌷", nombreCapullo: "capullo, casi",
+        nombre: "Jardín de flores", lugar: "jardín", emoji: "🌸", flor: "🌸", nombreFlor: "flor", nombreFlores: "flores", capullo: "🌷", nombreCapullo: "capullo, casi",
         flora: ["🌼", "🌸", "🌺", "🌻", "🌹", "💐", "🏵️", "💮", "🌼"],
         crecen: ["🌸", "🌹", "🌺", "🌻", "🌼", "🌷", "🌱", "🍀", "🏵️", "💮"],
     },

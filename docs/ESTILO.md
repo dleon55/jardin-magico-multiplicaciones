@@ -25,6 +25,24 @@ Cada regla es medible, para poder revisar un dibujo nuevo contra ella.
 - La dirección del sitio y el nombre del repositorio conservan
   «jardin-magico-multiplicaciones» para no romper los enlaces ya repartidos.
 
+## Las palabras
+
+Una sola palabra para cada cosa, en todo lo que lee quien juega o enseña:
+
+| Se dice | Para | No se dice |
+| --- | --- | --- |
+| **mundo** | Todo lo de quien juega: su mapa, sus lugares y lo que ha crecido («El mundo de Sofía», «¡Tu mundo va creciendo!»). También el escenario que se elige al entrar (huerto, espacio, mar…). | «jardín» para hablar del perfil o del juego entero |
+| **Mi huerto / Mi bosque / Mi selva / Mi cielo / Mi mar / Mi granja / Mi desierto / Mi jardín** | El lugar donde crecen las 54 multiplicaciones; se llama según el mundo elegido (`MUNDOS[…].lugar`). | «Mi jardín» en un mundo que no es de flores |
+| **¿Quién juega?** | Cambiar de persona en un mismo aparato. | «Cambiar de jardín», «Cambiar de jugador» |
+| **avance** | Lo guardado de cada quien, al hablar con personas adultas (copia, borrar, informe). | «jardín» |
+| **Tienda de Lumi** | Donde las estrellas se cambian por amigos. | «Vivero mágico» |
+| **Expedición de hoy**, con **paradas** y **banderines** | La práctica corta del día. | — |
+| **tabla**, **multiplicación** | El contenido. | «operación», «cuenta» |
+
+Los nombres propios no cambian: el mundo «Jardín de flores», el lugar «Jardín
+de las partes» y los problemas que ocurren en un jardín. Regar, sembrar,
+florecer y marchitarse siguen siendo los verbos de lo que crece.
+
 ## La idea
 
 **Un mundo hecho a mano:** formas redondas y gorditas, contorno oscuro

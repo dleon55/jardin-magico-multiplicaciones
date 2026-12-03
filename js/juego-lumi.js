@@ -289,7 +289,7 @@ function trucoDeTabla(n) {
  * del otro lado (3 × 7): el jardín lo cuenta como la misma planta.
  */
 function nuevasDeTabla(n) {
-    if (n === 1) return "Todas sus multiplicaciones son nuevas: es la primera tabla de tu jardín.";
+    if (n === 1) return "Todas sus multiplicaciones son nuevas: es la primera tabla de tu mundo.";
     const nuevas = [];
     for (let b = n; b <= MULTIPLICADORES; b++) nuevas.push(`${n} × ${b}`);
     const lista = nuevas.length === 1 ? nuevas[0] : `${nuevas.slice(0, -1).join(", ")} y ${nuevas.at(-1)}`;

@@ -7,13 +7,25 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-03
+
+- **Una sola palabra para cada cosa.** Todo lo de quien juega es su «mundo»
+  («El mundo de Sofía», «¡Tu mundo va creciendo!»); ya no se llama «jardín» al
+  perfil. El lugar de las 54 multiplicaciones toma el nombre del mundo
+  elegido: «Mi huerto», «Mi bosque», «Mi selva», «Mi cielo», «Mi mar», «Mi
+  granja», «Mi desierto» o «Mi jardín» (antes era «Mi jardín» aunque crecieran
+  dinosaurios). «Cambiar de jardín» es ahora «¿Quién juega?»; el «Vivero
+  mágico», la «Tienda de Lumi». Con personas adultas se habla de «avance»
+  (copia, borrar). El aviso de privacidad y las guías usan las mismas palabras.
+  La tabla de palabras está en `docs/ESTILO.md`.
+
 ## 2026-12-02
 
 - **El juego tiene identidad: ahora se llama «Lumi y las tablas».** Lema:
   «Aprende las tablas, crece tu mundo». Al entrar se dice qué se va a lograr
   («Sábete las tablas del 1 al 9. Diez minutos al día.») y el botón es
   «¡A jugar!», en el naranja de la marca. El icono es Lumi sobre verde mar; el
-  aparato lo instala como «Lumi». El nombre cambia en el juego, las hojas que
+  aparato lo instala como «Lumi» (#164). El nombre cambia en el juego, las hojas que
   se imprimen, los retos, la página de presentación, el aviso de privacidad, la
   carta y las guías para docentes; los tres videos se grabaron de nuevo. La
   imagen que sale al compartir el enlace se rehízo: la anterior mostraba a Lumi

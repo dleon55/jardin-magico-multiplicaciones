@@ -356,8 +356,8 @@ function fraseDeLoAprendido() {
     }
     if (regadas.length > 0) {
         return regadas.length === 1
-            ? "¡Regaste 1 flor que se estaba marchitando! Sigue fresca en tu jardín."
-            : `¡Regaste ${regadas.length} flores que se estaban marchitando! Siguen frescas en tu jardín.`;
+            ? "¡Regaste 1 flor que se estaba marchitando! Sigue fresca en tu mundo."
+            : `¡Regaste ${regadas.length} flores que se estaban marchitando! Siguen frescas en tu mundo.`;
     }
     const casi = jugadas("casi").length;
     if (casi > 0) {
@@ -400,6 +400,8 @@ function actualizarCuentaFlores() {
     document.querySelectorAll(".cuenta-flores").forEach((e) => { e.textContent = String(n); });
     // Lo que se cuenta depende del mundo: «flores», «dinosaurios», «estrellas»…
     document.querySelectorAll(".nombre-flores").forEach((e) => { e.textContent = mundo().nombreFlores; });
+    // El lugar donde crecen las 54 se llama como el mundo de cada quien: «Mi huerto», «Mi selva»…
+    document.querySelectorAll(".nombre-lugar").forEach((e) => { e.textContent = mundo().lugar; });
 }
 
 function consejoDelJardin(cuenta, marchitas) {
@@ -409,7 +411,7 @@ function consejoDelJardin(cuenta, marchitas) {
     if (cuenta.casi > 0) return "Lo que está casi florece cuando lo escribes rápido otro día.";
     if (cuenta.practica > 0) return "Los brotes crecen cuando aciertas: sigue practicando.";
     if (cuenta.nuevo === plantas().length) return "Juega una tabla y verás crecer tus primeras plantas.";
-    return "¡Qué jardín! Repásalo de vez en cuando para que no se marchite.";
+    return "¡Qué mundo! Repásalo de vez en cuando para que no se marchite.";
 }
 
 const ORDEN_PLANTA = { nuevo: 0, practica: 1, casi: 2, florecida: 3 };

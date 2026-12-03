@@ -345,7 +345,7 @@ test("al vencer al jefe sin saber las tablas del mundo siguiente, no se promete 
   await aLaAventura(page);
   await vencerNivel(page, 0, 3);
   await expect(page.locator("#fin-titulo")).toHaveText("¡Venciste al jefe!");
-  await expect(page.locator("#fin-texto")).toHaveText("185 puntos. ¡Nuevo récord en este nivel! Ganaste 3 estrellas para el vivero. El mundo 2 se abre cuando sepas la del 3, la del 4 y la del 6 en el jardín.");
+  await expect(page.locator("#fin-texto")).toHaveText("185 puntos. ¡Nuevo récord en este nivel! Ganaste 3 estrellas para la tienda. El mundo 2 se abre cuando sepas la del 3, la del 4 y la del 6.");
   const boton = page.locator("#btn-fin-siguiente");
   await expect(boton).toBeVisible();
   await expect(boton).toHaveText(/^Aprender la tabla del 3/);
@@ -371,7 +371,7 @@ test("si falta una sola tabla, se dice esa, y de varias se empieza por la primer
   await aLaAventura(page);
   for (const n of [3, 6]) await saberLaTabla(page, n);
   await vencerNivel(page, 0, 3);
-  await expect(page.locator("#fin-texto")).toContainText("El mundo 2 se abre cuando sepas la del 4 en el jardín.");
+  await expect(page.locator("#fin-texto")).toContainText("El mundo 2 se abre cuando sepas la del 4.");
   await expect(page.locator("#btn-fin-siguiente")).toHaveText(/^Aprender la tabla del 4/);
   expect(await page.evaluate(() => [primeraTablaQueFalta([6, 4, 3]), primeraTablaQueFalta([9, 6]), primeraTablaQueFalta([8, 7])])).toEqual([3, 9, 7]);
 });
@@ -389,7 +389,7 @@ test("en el mapa, el mundo que espera sus tablas lo dice arriba y trae un botón
   await aLaAventura(page);
   await vencerNivel(page, 0, 3);
   await page.evaluate(() => salirDeNivel());
-  await expect(page.locator("#aventura-resumen")).toContainText("El mundo 2 se abre cuando sepas la del 3, la del 4 y la del 6 en el jardín.");
+  await expect(page.locator("#aventura-resumen")).toContainText("El mundo 2 se abre cuando sepas la del 3, la del 4 y la del 6.");
   await expect(page.locator("#aventura-resumen")).not.toContainText("Vas en el mundo 2");
   const ir = page.locator(".btn-aprender-mundo");
   await expect(ir).toHaveCount(1);                        // solo en el mundo al que ya se llegó, no en los de más adelante

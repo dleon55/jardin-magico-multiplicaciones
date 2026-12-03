@@ -167,7 +167,7 @@ test("lo que se cuenta en el jardín es de cada mundo: dinosaurios, estrellas…
   await page.click('#screen-welcome .elegir-mundo label:has(input[value="dinos"])');
   await page.fill("#player-name", "Ana");
   await page.click("#screen-welcome button:has-text('A jugar')");
-  await expect(page.locator("#screen-selector")).toContainText("Mi jardín (0 de 54 dinosaurios)");
+  await expect(page.locator("#screen-selector")).toContainText("Mi selva (0 de 54 dinosaurios)");
   await page.evaluate(() => mostrarJardin());
   await expect(page.locator("#jardin-resumen")).toHaveText("0 de 54 dinosaurios");
   const plurales = await page.evaluate(() => Object.values(MUNDOS).map((m) => m.nombreFlores));

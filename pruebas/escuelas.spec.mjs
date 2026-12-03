@@ -79,7 +79,7 @@ test("el jardín de ejemplo: se crea avanzado, no toca el de quien juega y no se
   await page.evaluate(() => mostrarAdultos());
   await page.click("#btn-ejemplo");
   await expect(page.locator("#screen-selector")).toBeVisible();
-  await expect(page.locator("#display-name")).toHaveText("El jardín de Ejemplo");
+  await expect(page.locator("#display-name")).toHaveText("El mundo de Ejemplo");
   const e = await page.evaluate(() => ({
     id: perfilActual, estrellas: globalStars, sabidas: [1, 2, 3, 4, 5, 6].filter((n) => tablaSabida(n)),
     cuatro: [1, 5, 6].map((b) => (hechos[claveHecho(4, b)] ?? []).length), flores: cuentaPorEstado().florecida,
@@ -95,7 +95,7 @@ test("el jardín de ejemplo: se crea avanzado, no toca el de quien juega y no se
   expect(e.cuesta).toEqual(["6x8"]);
   expect(e.nombres).toEqual(["Ana", "Ejemplo"]);
   expect(e.diagnostico).toBe("saltado");
-  // El jardín de Ana, intacto.
+  // El mundo de Ana, intacto.
   const ana = await page.evaluate((id) => ({ hechos: almacen.leerDe(id, "hechos") ?? almacen.leerDe(id, "intentos"), estrellas: almacen.leerDe(id, "estrellas") }), antes.id);
   expect(ana).toEqual({ hechos: antes.hechos, estrellas: antes.estrellas });
   expect(antes.estrellas).toBe("3");

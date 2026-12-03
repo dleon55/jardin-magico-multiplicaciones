@@ -127,16 +127,16 @@ test("el primer mundo de la Aventura es de las tablas del 2 y del 5: ya no pregu
   expect(r).toEqual({ tablas: [2, 5], rotulo: "Tablas del 2 y del 5", deLaTabla: true, diezPorDiez: false, delDiez: false });
 });
 
-test("el botón para pasar de un jardín a otro se llama «Cambiar de jardín», y la ayuda lo cita igual", async ({ page }) => {
+test("el botón para pasar de un jardín a otro se llama «¿Quién juega?», y la ayuda lo cita igual", async ({ page }) => {
   await page.goto("./");
   await page.fill("#player-name", "Ana");
   await page.click("#screen-welcome button:has-text('A jugar')");
-  await expect(page.locator("#screen-selector button", { hasText: "Cambiar de jardín" })).toBeVisible();
+  await expect(page.locator("#screen-selector button", { hasText: "¿Quién juega?" })).toBeVisible();
   expect(await page.evaluate(() => document.body.innerHTML.includes("Cambiar de jugador"))).toBe(false);
   await page.evaluate(() => mostrarAdultos());
-  await expect(page.locator("#ayuda-adultos")).toContainText("«Cambiar de jardín»");
+  await expect(page.locator("#ayuda-adultos")).toContainText("«¿Quién juega?»");
   await page.evaluate(() => volverDeAdultos());
-  await page.click("#screen-selector button:has-text('Cambiar de jardín')");
+  await page.click("#screen-selector button:has-text('¿Quién juega?')");
   await expect(page.locator("#screen-welcome")).toBeVisible();
 });
 

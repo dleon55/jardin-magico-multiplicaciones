@@ -81,7 +81,7 @@ test("ningún texto, mostrado o dicho, tiene género", async ({ page }) => {
 test("sin nombre, el juego habla del jardín", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await expect(page.locator("#display-name")).toHaveText("Tu jardín");
+  await expect(page.locator("#display-name")).toHaveText("Tu mundo");
 });
 
 test("las estrellas de la versión anterior se conservan al actualizar", async ({ page }) => {

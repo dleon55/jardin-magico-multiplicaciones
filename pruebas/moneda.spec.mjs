@@ -29,7 +29,7 @@ test("la estrella es solo la moneda: los aciertos de la partida y los puntos de 
 test("las estrellas de un nivel de la Aventura van a la misma moneda del vivero", async ({ page }) => {
   await alMenu(page);
   await page.click("#screen-selector >> text=La Aventura");
-  await expect(page.locator("#aventura-resumen")).toContainText("Cada estrella que ganas va a tus estrellas del vivero.");
+  await expect(page.locator("#aventura-resumen")).toContainText("Cada estrella que ganas va a tus estrellas de la tienda.");
   await page.evaluate(() => { aventura.manual = true; });
   await page.click('.btn-nivel[data-nivel="0-0"]');
   const antes = await page.evaluate(() => globalStars);
@@ -43,7 +43,7 @@ test("las estrellas de un nivel de la Aventura van a la misma moneda del vivero"
   // Las del nivel, más lo que dé la meta de hoy si se cumplió venciendo.
   const meta = await page.evaluate(() => (misiones.hoy.cumplida ? BONO_MISION : 0));
   expect(await page.evaluate(() => globalStars)).toBe(antes + ganadas + meta);
-  await expect(page.locator("#fin-texto")).toContainText("para el vivero");
+  await expect(page.locator("#fin-texto")).toContainText("para la tienda");
 });
 
 test("al cumplir la meta en una partida, Lumi lo dice y el aviso lo repite", async ({ page }) => {
@@ -73,6 +73,6 @@ test("la vista para adultos explica la moneda y la meta, con las metas cumplidas
   const p = page.locator(".tarjeta-adulto").filter({ hasText: "Ana" }).locator(".adulto-estrellas");
   await expect(p).toContainText("Estrellas: 12.");
   await expect(p).toContainText("10 por la meta de hoy (acertar 10 en un día)");
-  await expect(p).toContainText("se gastan en el vivero");
+  await expect(p).toContainText("se gastan en la tienda");
   await expect(p).toContainText("Metas cumplidas: 2 días.");
 });

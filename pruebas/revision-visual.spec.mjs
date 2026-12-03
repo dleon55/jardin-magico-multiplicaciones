@@ -45,7 +45,7 @@ test("menú acostado: «La Aventura», el Desafío y «Tu progreso» ocupan su f
   await page.setViewportSize(ACOSTADO);
   await alMenu(page);
   const tablas = await caja(page, "#grid-tablas-container");
-  for (const texto of ["La Aventura", "Desafío del Arcoíris", "Mi jardín"]) {
+  for (const texto of ["La Aventura", "Desafío del Arcoíris", "Mi huerto"]) {
     const boton = await page.locator("#screen-selector button", { hasText: texto }).first().evaluate((b) => b.getBoundingClientRect().width);
     expect(boton, texto).toBeGreaterThan(tablas.width * 0.6);
   }

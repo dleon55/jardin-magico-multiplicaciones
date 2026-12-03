@@ -63,7 +63,7 @@ function armarCopia() {
 
 function guardarCopia() {
     if (!perfiles.some((p) => p.iniciado)) {
-        document.getElementById("aviso-copia").textContent = "Aún no hay ningún jardín que guardar.";
+        document.getElementById("aviso-copia").textContent = "Aún no hay ningún avance que guardar.";
         return;
     }
     const texto = JSON.stringify(armarCopia());
@@ -87,16 +87,16 @@ function guardarCopia() {
  * hay dentro lo vuelven a validar los cargadores de siempre.
  */
 function revisarCopia(texto) {
-    if (texto.length > 2_000_000) return "El archivo es demasiado grande para ser una copia del jardín.";
+    if (texto.length > 2_000_000) return "El archivo es demasiado grande para ser una copia del juego.";
     let c;
-    try { c = JSON.parse(texto); } catch (e) { return "El archivo no es una copia del jardín."; }
+    try { c = JSON.parse(texto); } catch (e) { return "El archivo no es una copia del juego."; }
     if (!c || c.app !== APP_COPIA || !Array.isArray(c.perfiles) || typeof c.datos !== "object" || c.datos === null) {
-        return "El archivo no es una copia del jardín.";
+        return "El archivo no es una copia del juego.";
     }
     if (c.version > VERSION_COPIA) return "La copia es de una versión más nueva del juego: actualízalo y vuelve a intentarlo.";
     const lista = limpiarPerfiles(c.perfiles).slice(0, 50);
     // Recuperar una copia sin jardines empezados solo borraría todo.
-    if (!lista.some((p) => p.iniciado)) return "La copia no tiene ningún jardín.";
+    if (!lista.some((p) => p.iniciado)) return "La copia no tiene a nadie.";
     const datos = {};
     for (const p of lista) {
         datos[p.id] = {};
@@ -129,9 +129,9 @@ function mostrarCopia(texto) {
     const nombres = r.perfiles.filter((p) => p.iniciado).map(nombreDe);
     const deCuando = r.creada ? ` del ${fechaLarga(r.creada)}` : "";
     document.getElementById("confirmar-copia-texto").textContent =
-        `La copia${deCuando} tiene ${nombres.length === 1 ? "1 jardín" : `${nombres.length} jardines`}` +
+        `La copia${deCuando} tiene ${nombres.length === 1 ? "a 1 persona" : `a ${nombres.length} personas`}` +
         (nombres.length ? `: ${nombres.join(", ")}` : "") +
-        ". Reemplaza todos los jardines de este aparato. No se puede deshacer.";
+        ". Reemplaza todo el avance guardado en este aparato. No se puede deshacer.";
     document.getElementById("confirmar-copia").classList.remove("hidden");
     document.getElementById("btn-copia-no").focus();
 }
@@ -368,7 +368,7 @@ function pintarAdultos() {
         const monedaP = parrafo("adulto-estrellas text-gray-800",
             `Estrellas: ${Math.max(0, estrellasP)}. Se consiguen 1 por acierto, 5 cuando una multiplicación florece, ` +
             `${BONO_MISION} por la meta de hoy (acertar ${META_DIARIA} en un día) y de 1 a 3 por nivel de la Aventura; ` +
-            `se gastan en el vivero. Metas cumplidas: ${metas} ${metas === 1 ? "día" : "días"}.`);
+            `se gastan en la tienda. Metas cumplidas: ${metas} ${metas === 1 ? "día" : "días"}.`);
         const piezas = [titulo, resumen, cuestaP, diasP, semana, monedaP];
         if (confusiones.length) {
             piezas.splice(3, 0, parrafo("adulto-confusiones text-gray-800",
@@ -471,7 +471,7 @@ function pintarAdultos() {
         const pedir = document.createElement("button");
         pedir.type = "button";
         pedir.className = "btn-borrar enlace-tactil text-sm font-bold text-red-800 underline";
-        pedir.textContent = "Borrar este jardín";
+        pedir.textContent = "Borrar este avance";
         const confirmar = document.createElement("div");
         confirmar.className = "confirmar-borrar hidden bg-red-50 border border-red-200 rounded-xl p-2 space-y-2";
         confirmar.appendChild(parrafo("text-sm text-red-900",

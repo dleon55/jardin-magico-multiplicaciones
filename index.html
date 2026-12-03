@@ -363,8 +363,8 @@
             <div id="cabecera-menu" class="bg-sky-50 rounded-2xl p-4 border border-sky-100 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                        <h2 class="text-xl font-bold text-sky-900"><span id="display-name" class="bubble-font">Tu jardín</span> <span id="display-personaje" aria-hidden="true">🧑‍🌾</span></h2>
-                        <p id="cabecera-lema" class="text-sm text-gray-600">¡Haz crecer tu jardín ganando estrellas doradas!</p>
+                        <h2 class="text-xl font-bold text-sky-900"><span id="display-name" class="bubble-font">Tu mundo</span> <span id="display-personaje" aria-hidden="true">🧑‍🌾</span></h2>
+                        <p id="cabecera-lema" class="text-sm text-gray-600">¡Haz crecer tu mundo con cada tabla!</p>
                     </div>
                     <div class="flex items-center gap-2 bg-yellow-100 text-yellow-900 px-4 py-2 rounded-full font-bold whitespace-nowrap">
                         <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-estrella"/></svg> Tus estrellas:</span>
@@ -372,7 +372,7 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" onclick="cambiarDeJugador()" class="chip-cabecera min-h-11 bg-white hover:bg-sky-100 border-2 border-sky-200 rounded-full px-3 py-1 text-sm font-bold text-sky-900 shadow-sm"><span aria-hidden="true">👥</span> Cambiar de jardín</button>
+                    <button type="button" onclick="cambiarDeJugador()" class="chip-cabecera min-h-11 bg-white hover:bg-sky-100 border-2 border-sky-200 rounded-full px-3 py-1 text-sm font-bold text-sky-900 shadow-sm"><span aria-hidden="true">👥</span> ¿Quién juega?</button>
                     <button type="button" onclick="mostrarMiMundo()" class="chip-cabecera min-h-11 bg-white hover:bg-sky-100 border-2 border-sky-200 rounded-full px-3 py-1 text-sm font-bold text-sky-900 shadow-sm"><span aria-hidden="true">🎨</span> Mi mundo y mi personaje</button>
                 </div>
             </div>
@@ -572,10 +572,10 @@
                     <span id="camino-menu-resumen" class="text-xs subtitulo font-semibold"></span>
                 </button>
                 <button onclick="mostrarJardin()" class="w-full bubble-font bg-gradient-to-r from-green-100 to-emerald-100 hover:from-green-200 hover:to-emerald-200 border-2 border-green-400 text-green-900 py-3 rounded-2xl shadow-sm transition text-lg mb-3">
-                    <span class="sim-mundo" aria-hidden="true">🌱</span> Mi jardín (<span class="cuenta-flores">0</span> de 54 <span class="nombre-flores">flores</span>)
+                    <span class="sim-mundo" aria-hidden="true">🌱</span> Mi <span class="nombre-lugar">huerto</span> (<span class="cuenta-flores">0</span> de 54 <span class="nombre-flores">flores</span>)
                 </button>
                 <button onclick="mostrarVivero()" class="w-full bubble-font bg-gradient-to-r from-yellow-100 to-amber-100 hover:from-yellow-200 hover:to-amber-200 border-2 border-amber-400 text-amber-900 py-3 rounded-2xl shadow-sm transition text-lg mb-3 flex flex-col items-center gap-1">
-                    <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vivero"/></svg> Vivero mágico</span>
+                    <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vivero"/></svg> Tienda de Lumi</span>
                     <span id="vivero-antojo" class="text-xs subtitulo font-semibold"></span>
                 </button>
                 <button onclick="mostrarMapa()" class="w-full bubble-font bg-white hover:bg-green-50 border-2 border-green-300 text-green-800 py-3 rounded-2xl shadow-sm transition text-lg">
@@ -606,7 +606,7 @@
                 </span>
                 <!-- Estrellas de este nivel -->
                 <!-- Los aciertos de la partida, con el icono de «listo»: la estrella
-                     es solo para las estrellas que se gastan en el vivero. -->
+                     es solo para las estrellas que se gastan en la tienda. -->
                 <div id="pastilla-estrellas" class="relative flex items-center gap-1 bg-emerald-100 text-emerald-900 px-3 py-1 rounded-full text-sm font-bold">
                     <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-listo"/></svg>
                     <span class="sr-only">Aciertos:</span>
@@ -748,7 +748,7 @@
             <!-- El jardín en la base del juego -->
             <div class="border-t-4 border-dashed border-green-200 pt-4">
                 <div class="flex justify-between items-center px-1 mb-2">
-                    <span class="text-sm font-bold text-green-700">Tu jardín de esta partida:</span>
+                    <span class="text-sm font-bold text-green-700">Lo que creció en esta partida:</span>
                     <span id="watering-can" class="text-2xl transition-all duration-500 inline-block" aria-hidden="true">💧🧑‍🌾</span>
                 </div>
                 <div id="garden-plot" class="w-full h-20 bg-gradient-to-t from-emerald-800 to-emerald-600 rounded-2xl p-2 relative flex items-end justify-around overflow-hidden shadow-inner border-b-8 border-amber-950">
@@ -799,12 +799,12 @@
                 </button>
                 <button onclick="cambiarDeJugador()" 
                         class="bubble-font bg-gray-300 hover:bg-gray-200 text-gray-800 text-lg px-6 py-3 rounded-2xl shadow-md transition w-full">
-                    Cambiar de jardín <span aria-hidden="true">👥</span>
+                    ¿Quién juega? <span aria-hidden="true">👥</span>
                 </button>
             </div>
             <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
                 <button type="button" onclick="mostrarJardin()" class="enlace-tactil text-green-800 font-bold underline hover:text-green-900">
-                    <span class="sim-mundo" aria-hidden="true">🌱</span> Ver mi jardín
+                    <span class="sim-mundo" aria-hidden="true">🌱</span> Ver mi <span class="nombre-lugar">huerto</span>
                 </button>
                 <button type="button" onclick="mostrarMapa()" class="enlace-tactil text-green-800 font-bold underline hover:text-green-900">
                     <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mapa"/></svg> Ver mi mapa de tablas
@@ -823,9 +823,9 @@
                 </button>
             </div>
             <div class="text-center space-y-1">
-                <h2 data-foco class="bubble-font text-2xl text-green-700">Mi jardín</h2>
+                <h2 data-foco class="bubble-font text-2xl text-green-700">Mi <span class="nombre-lugar">huerto</span></h2>
                 <p id="jardin-resumen" class="text-gray-800 font-bold text-lg"></p>
-                <div id="jardin-progreso" role="progressbar" aria-label="Flores del jardín" aria-valuemin="0" aria-valuemax="54" aria-valuenow="0"
+                <div id="jardin-progreso" role="progressbar" aria-label="Lo que ya floreció" aria-valuemin="0" aria-valuemax="54" aria-valuenow="0"
                      class="w-full max-w-sm mx-auto h-3 bg-gray-100 rounded-full overflow-hidden">
                     <div id="jardin-barra" class="h-full bg-gradient-to-r from-lime-300 to-green-500 rounded-full transition-all duration-500" style="width: 0%"></div>
                 </div>
@@ -848,9 +848,9 @@
                 <p id="estatus-explica" class="text-xs text-gray-700 max-w-md mx-auto"></p>
             </section>
             <section aria-labelledby="amigos-titulo" class="bg-sky-50 border-2 border-sky-200 rounded-2xl px-3 py-2 text-center">
-                <h3 id="amigos-titulo" class="text-sm font-bold text-sky-900">Tus amigos del jardín</h3>
+                <h3 id="amigos-titulo" class="text-sm font-bold text-sky-900">Tus amigos</h3>
                 <ul id="jardin-amigos" class="flex flex-wrap justify-center gap-2 text-3xl"></ul>
-                <p id="jardin-amigos-vacio" class="text-sm text-gray-700">Aún no tienes amigos en tu jardín. Consíguelos con tus estrellas en el Vivero mágico.</p>
+                <p id="jardin-amigos-vacio" class="text-sm text-gray-700">Aún no tienes amigos en tu mundo. Consíguelos con tus estrellas en la Tienda de Lumi.</p>
             </section>
             <div id="jardin-bancales" class="space-y-2"></div>
             <p class="text-gray-600 text-xs text-center max-w-md mx-auto">
@@ -869,9 +869,9 @@
                 </button>
             </div>
             <div class="text-center space-y-1">
-                <h2 data-foco class="bubble-font text-2xl text-amber-800">Vivero mágico</h2>
+                <h2 data-foco class="bubble-font text-2xl text-amber-800">Tienda de Lumi</h2>
                 <p class="text-gray-800 font-bold text-lg">Tienes <span class="cuenta-estrellas bubble-font">0</span> <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-estrella"/></svg><span class="sr-only">estrellas</span></p>
-                <p class="text-gray-700 text-sm max-w-md mx-auto">Ganas 1 estrella por cada acierto, 5 cuando una multiplicación florece y 10 al cumplir la meta de hoy. Lo que compres vive para siempre en tu jardín.</p>
+                <p class="text-gray-700 text-sm max-w-md mx-auto">Ganas 1 estrella por cada acierto, 5 cuando una multiplicación florece y 10 al cumplir la meta de hoy. Lo que consigas vive para siempre en tu mundo.</p>
             </div>
             <ul id="vivero-lista" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></ul>
             <p id="vivero-aviso" role="status" aria-live="polite" class="min-h-6 text-center font-bold text-green-800"></p>
@@ -1097,7 +1097,7 @@
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Cuándo florece una multiplicación?</summary>
-                    <p>Cuando se escribe bien y rápido (6 segundos o menos) en dos días distintos. Por eso un jardín no florece en una tarde: el juego espera a ver que se recuerda al día siguiente. Lo que se olvida se marchita y pide riego.</p>
+                    <p>Cuando se escribe bien y rápido (6 segundos o menos) en dos días distintos. Por eso un mundo no florece en una tarde: el juego espera a ver que se recuerda al día siguiente. Lo que se olvida se marchita y pide riego.</p>
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Cómo se usa con un grupo?</summary>
@@ -1105,21 +1105,21 @@
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Varias personas en un mismo aparato?</summary>
-                    <p>Cada quien tiene su jardín. Se cambia con «Cambiar de jardín» y se agrega uno nuevo escribiendo otro nombre. Aquí arriba se ve el avance de cada jardín y se imprime su informe.</p>
+                    <p>Cada quien tiene su mundo y su avance. Se cambia con «¿Quién juega?» y se agrega alguien nuevo escribiendo otro nombre. Aquí arriba se ve el avance de cada quien y se imprime su informe.</p>
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Qué se guarda y dónde?</summary>
                     <p>Solo en este aparato; nada se envía a ningún lado ni se piden cuentas. El avance no pasa solo de un aparato a otro: para llevarlo o protegerlo, usa «Guardar una copia», más abajo.</p>
                 </details>
                 <p class="text-sm text-gray-800"><a href="privacidad.html" target="_blank" rel="noopener" class="font-bold text-sky-800 underline">Aviso de privacidad</a>: qué guarda el juego, dónde y cómo se borra. <a href="presentacion.html" target="_blank" rel="noopener" class="font-bold text-sky-800 underline">Presentación del juego</a>, con video, para compartirla.</p>
-                <p id="ejemplo-detalle" class="text-sm text-gray-800">Para ver el juego ya avanzado sin tocar el jardín de nadie, crea uno de ejemplo: trae tablas sabidas, otras a medias y varios días de práctica. Se borra desde aquí cuando quieras.</p>
-                <button type="button" id="btn-ejemplo" onclick="abrirJardinDeEjemplo()" aria-describedby="ejemplo-detalle" class="w-full bg-white hover:bg-green-50 border-2 border-green-300 text-green-900 font-bold px-3 py-2 min-h-11 rounded-xl">Ver un jardín de ejemplo</button>
+                <p id="ejemplo-detalle" class="text-sm text-gray-800">Para ver el juego ya avanzado sin tocar el avance de nadie, crea uno de ejemplo: trae tablas sabidas, otras a medias y varios días de práctica. Se borra desde aquí cuando quieras.</p>
+                <button type="button" id="btn-ejemplo" onclick="abrirJardinDeEjemplo()" aria-describedby="ejemplo-detalle" class="w-full bg-white hover:bg-green-50 border-2 border-green-300 text-green-900 font-bold px-3 py-2 min-h-11 rounded-xl">Ver un ejemplo ya avanzado</button>
             </section>
 
             <!-- En clase (Hito 8): la tabla que toca y cuánto dura la sesión, en este aparato. -->
             <section id="clase-adultos" aria-labelledby="clase-adultos-titulo" class="bg-white border-2 border-gray-200 rounded-2xl p-3 space-y-2">
                 <h3 id="clase-adultos-titulo" class="bubble-font text-xl text-gray-900">En clase</h3>
-                <p id="tabla-clase-detalle" class="text-sm text-gray-800">La tabla de la clase: si eliges una, «Seguir» y la Expedición de hoy empiezan por ella para todos los jardines de este aparato, hasta que cada quien la aprenda o la quites.</p>
+                <p id="tabla-clase-detalle" class="text-sm text-gray-800">La tabla de la clase: si eliges una, «Seguir» y la Expedición de hoy empiezan por ella para todas las personas que juegan en este aparato, hasta que cada quien la aprenda o la quites.</p>
                 <div id="tabla-clase" role="group" aria-labelledby="tabla-clase-detalle" class="flex flex-wrap gap-2"><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="0" aria-pressed="false" onclick="elegirTablaDeClase(0)">Ninguna</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="2" aria-pressed="false" onclick="elegirTablaDeClase(2)">2</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="3" aria-pressed="false" onclick="elegirTablaDeClase(3)">3</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="4" aria-pressed="false" onclick="elegirTablaDeClase(4)">4</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="5" aria-pressed="false" onclick="elegirTablaDeClase(5)">5</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="6" aria-pressed="false" onclick="elegirTablaDeClase(6)">6</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="7" aria-pressed="false" onclick="elegirTablaDeClase(7)">7</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="8" aria-pressed="false" onclick="elegirTablaDeClase(8)">8</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="9" aria-pressed="false" onclick="elegirTablaDeClase(9)">9</button></div>
                 <p id="sesion-detalle" class="text-sm text-gray-800">Sesión con tiempo: al cumplirse, el juego deja terminar la partida en curso y después se despide con un resumen.</p>
                 <div id="sesion-minutos" role="group" aria-labelledby="sesion-detalle" class="flex flex-wrap gap-2"><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="0" aria-pressed="false" onclick="empezarSesion(0)">Sin límite</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="10" aria-pressed="false" onclick="empezarSesion(10)">10 min</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="15" aria-pressed="false" onclick="empezarSesion(15)">15 min</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="20" aria-pressed="false" onclick="empezarSesion(20)">20 min</button></div>
@@ -1337,7 +1337,7 @@
             </div>
             <div class="text-center space-y-1">
                 <h2 data-foco class="bubble-font text-2xl text-rose-800">Jugar en equipo</h2>
-                <p class="text-gray-700 text-sm max-w-md mx-auto">Se turnan en este aparato. Cada respuesta crece en el jardín de quien la contesta, y entre todos riegan 10 plantas.</p>
+                <p class="text-gray-700 text-sm max-w-md mx-auto">Se turnan en este aparato. Cada respuesta crece en el mundo de quien la contesta, y entre todos riegan 10 plantas.</p>
             </div>
             <fieldset class="max-w-md mx-auto space-y-2">
                 <legend class="block text-gray-800 font-bold text-center w-full mb-1">¿Quiénes juegan? (dos o tres)</legend>
@@ -1383,7 +1383,7 @@
                     <span class="progreso-barra" aria-hidden="true"><span id="progreso-camino-barra" class="tramo-barra"></span></span>
                 </button>
                 <button type="button" id="progreso-jardin" onclick="mostrarJardin()" class="tarjeta-progreso border-green-400 bg-gradient-to-r from-green-100 to-emerald-100 hover:from-green-200 hover:to-emerald-200 text-green-900">
-                    <span class="bubble-font text-xl"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-jardin"/></svg> Mi jardín</span>
+                    <span class="bubble-font text-xl"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-jardin"/></svg> Mi <span class="nombre-lugar">huerto</span></span>
                     <span id="progreso-jardin-texto" class="font-bold text-sm text-gray-800"></span>
                     <span id="progreso-jardin-barra" class="progreso-barra" aria-hidden="true"></span>
                     <span id="progreso-jardin-detalle" class="text-xs font-semibold text-gray-700"></span>
@@ -1395,7 +1395,7 @@
                     <span class="text-xs font-semibold text-gray-700" aria-hidden="true"><span class="ficha-tabla ficha-sabida ficha-muestra">✓</span> la sabes <span class="ficha-tabla ficha-empezada ficha-muestra">•</span> empezada <span class="ficha-tabla ficha-nueva ficha-muestra"></span> nueva</span>
                 </button>
                 <button type="button" id="progreso-vivero" onclick="mostrarVivero()" class="tarjeta-progreso border-amber-400 bg-gradient-to-r from-yellow-100 to-amber-100 hover:from-yellow-200 hover:to-amber-200 text-amber-900">
-                    <span class="bubble-font text-xl"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vivero"/></svg> Vivero mágico</span>
+                    <span class="bubble-font text-xl"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vivero"/></svg> Tienda de Lumi</span>
                     <span id="progreso-vivero-texto" class="font-bold text-sm text-gray-800"></span>
                     <span id="progreso-vivero-detalle" class="text-xs font-semibold text-gray-700"></span>
                 </button>
@@ -1416,7 +1416,7 @@
             <div class="text-center space-y-1">
                 <h2 data-foco class="bubble-font text-2xl text-green-700">Tu camino</h2>
                 <p id="camino-resumen" class="text-gray-700 font-bold"></p>
-                <p class="text-gray-600 text-sm max-w-md mx-auto">Aprende las tablas en el jardín y se abren los mundos de la Aventura. Una tabla está lista cuando te la sabes (arbolito o más).</p>
+                <p class="text-gray-600 text-sm max-w-md mx-auto">Aprende las tablas y se abren los mundos de la Aventura. Una tabla está lista cuando te la sabes (arbolito o más).</p>
             </div>
             <ol id="camino-tramos" aria-label="Los tramos del camino"></ol>
         </div>
@@ -1791,7 +1791,7 @@
             if (Date.now() > ajustes.sesionFin + SESION_GRACIA_MS) { empezarSesion(0); return false; }
             const flores = cuentaPorEstado().florecida;
             document.getElementById("fin-sesion-resumen").textContent =
-                `${playerName ? `${playerName}, tienes` : "Tienes"} ${globalStars === 1 ? "1 estrella" : `${globalStars} estrellas`} y ${flores === 1 ? "1 flor" : `${flores} flores`} en tu jardín.`;
+                `${playerName ? `${playerName}, tienes` : "Tienes"} ${globalStars === 1 ? "1 estrella" : `${globalStars} estrellas`} y ${flores === 1 ? "1 flor" : `${flores} flores`} en tu mundo.`;
             cerrarLugar(false);
             mostrarPantalla("screen-fin-sesion");
             lumi("lumi-fin-sesion", "celebrando");
@@ -2116,7 +2116,7 @@
             mostrarPantalla("screen-selector");
 
             document.getElementById("display-name").innerText =
-                playerName ? `El jardín de ${playerName}` : "Tu jardín";
+                playerName ? `El mundo de ${playerName}` : "Tu mundo";
 
             speak(`${playerName ? `¡Hola, ${playerName}! Vamos a jugar con las matemáticas.`
                              : "¡Hola! Vamos a jugar con las matemáticas."} ${fraseDeHoyBrote()}`.trim());
@@ -2664,10 +2664,10 @@
             const nombre = document.getElementById("guia-nombre").value.trim();
             const tu = nombre ? `${nombre}, ` : "";
             return {
-                hola: { titulo: "¡Hola! Soy Lumi", texto: "Soy una semilla mágica. ¿Me ayudas a hacer crecer un jardín con las multiplicaciones?", boton: "¡Sí, vamos!", cara: "contenta" },
-                nombre: { titulo: "¿Cómo te llamas?", texto: "Así sabré de quién es el jardín. Si no quieres, sigue sin escribirlo.", boton: "Seguir", cara: "contenta" },
-                mundo: { titulo: `${nombre ? `${nombre}, elige` : "Elige"} tu mundo`, texto: "Es donde crecerá tu jardín. Puedes cambiarlo cuando quieras.", boton: "Seguir", cara: "sorprendida" },
-                personaje: { titulo: "Elige tu personaje", texto: "Te acompañará en el jardín.", boton: "Seguir", cara: "contenta" },
+                hola: { titulo: "¡Hola! Soy Lumi", texto: "Soy una semilla mágica. ¿Me ayudas a hacer crecer un mundo con las tablas de multiplicar?", boton: "¡Sí, vamos!", cara: "contenta" },
+                nombre: { titulo: "¿Cómo te llamas?", texto: "Así sabré de quién es este mundo. Si no quieres, sigue sin escribirlo.", boton: "Seguir", cara: "contenta" },
+                mundo: { titulo: `${nombre ? `${nombre}, elige` : "Elige"} tu mundo`, texto: "Es el lugar donde vas a crecer conmigo. Puedes cambiarlo cuando quieras.", boton: "Seguir", cara: "sorprendida" },
+                personaje: { titulo: "Elige tu personaje", texto: "Te acompañará en tu mundo.", boton: "Seguir", cara: "contenta" },
                 tono: { titulo: "¿Cómo quieres jugar?", texto: "Elige el que más te guste. Puedes cambiarlo cuando quieras.", boton: "Seguir", cara: "contenta" },
                 practica: { titulo: "Vamos a practicar", texto: `${tu}2 × 3 son 2 filas de 3 puntos. ¿Cuántos puntos hay? Toca la respuesta.`, boton: "Seguir", cara: "pensando" },
                 lugares: { titulo: "Así es tu mundo", texto: "Cada lugar tiene juegos. Los que duermen despiertan con las tablas que aprendas.", boton: "¡A mi primera tabla!", cara: "sorprendida" },
@@ -3037,7 +3037,7 @@
                     setTimeout(() => sonar("racha"), 320);   // tras el del acierto, no encima
                 }
 
-                const felicitaciones = tonoActual() === "pro" ? FELICITACIONES_PRO : ["¡Espectacular! 🎉", "¡Excelente trabajo! 👏", "¡Correcto! ⭐", "¡Súper bien hecho! 🌟", "¡Tu jardín va creciendo! 🌱"];
+                const felicitaciones = tonoActual() === "pro" ? FELICITACIONES_PRO : ["¡Espectacular! 🎉", "¡Excelente trabajo! 👏", "¡Correcto! ⭐", "¡Súper bien hecho! 🌟", "¡Tu mundo va creciendo! 🌱"];
                 const rFrase = florecio
                     ? `${mundo().flor} ¡${numA} × ${numB} floreció!`
                     : felicitaciones[Math.floor(Math.random() * felicitaciones.length)];

@@ -20,7 +20,7 @@ test("la primera vez solo se pide el nombre; al volver, «¿Quién juega?»", as
   await page.goto("./");
   await expect(page.locator("#perfiles")).toBeHidden();
   await entrarComo(page, "Ana");
-  await expect(page.locator("#display-name")).toHaveText("El jardín de Ana");
+  await expect(page.locator("#display-name")).toHaveText("El mundo de Ana");
   await page.reload();
   await expect(page.locator("#perfiles")).toBeVisible();
   await expect(page.locator("#bienvenida-texto")).toHaveText("¡Hola de nuevo! Toca tu nombre y sigue haciendo crecer tu mundo.");
@@ -37,18 +37,18 @@ test("cada quien tiene su jardín, y cambiar de jugador no borra nada", async ({
   await ponerIntentos(page, "7x8", [rapida("2026-11-10"), rapida("2026-11-11")]);
   await page.evaluate(() => ganarEstrellas(30));
 
-  await page.click("text=Cambiar de jardín");
+  await page.click('#screen-selector button:has-text("¿Quién juega?")');
   await expect(page.locator("#screen-welcome")).toBeVisible();
   await entrarComo(page, "Luis");
-  await expect(page.locator("#display-name")).toHaveText("El jardín de Luis");
+  await expect(page.locator("#display-name")).toHaveText("El mundo de Luis");
   expect(await page.evaluate(() => [estadoHecho(7, 8), globalStars])).toEqual(["nuevo", 0]);
   await page.evaluate(() => registrarIntento(3, 4, true));
 
-  await page.click("text=Cambiar de jardín");
+  await page.click('#screen-selector button:has-text("¿Quién juega?")');
   await expect(page.locator(".btn-perfil")).toHaveCount(2);
   await expect(page.locator(".btn-perfil", { hasText: "Ana" })).toContainText("1 de 54 cosechas");
   await page.click(".btn-perfil:has-text('Ana')");
-  await expect(page.locator("#display-name")).toHaveText("El jardín de Ana");
+  await expect(page.locator("#display-name")).toHaveText("El mundo de Ana");
   expect(await page.evaluate(() => [estadoHecho(7, 8), estadoHecho(3, 4), globalStars])).toEqual(["florecida", "nuevo", 30]);
 
   await page.reload();   // también tras recargar: sigue el último que jugó
@@ -59,7 +59,7 @@ test("escribir un nombre que ya tiene jardín sigue con el suyo, sin duplicarlo"
   await page.goto("./");
   await entrarComo(page, "Ana");
   await page.evaluate(() => ganarEstrellas(12));
-  await page.click("text=Cambiar de jardín");
+  await page.click('#screen-selector button:has-text("¿Quién juega?")');
   await entrarComo(page, "  ana ");
   expect(await page.evaluate(() => [perfiles.length, globalStars])).toEqual([1, 12]);
 });
@@ -68,14 +68,14 @@ test("desde la victoria también se cambia de jugador", async ({ page }) => {
   await page.goto("./");
   await entrarComo(page, "Ana");
   await page.evaluate(() => { currentTable = 2; endGameSuccess(); });
-  await page.click("#screen-victory >> text=Cambiar de jardín");
+  await page.click("#screen-victory >> text=¿Quién juega?");
   await expect(page.locator(".btn-perfil")).toContainText("Ana");
 });
 
 test("los nombres se muestran como texto, nunca como HTML", async ({ page }) => {
   await page.goto("./");
   await entrarComo(page, "<b>Eva</b>");
-  await page.click("text=Cambiar de jardín");
+  await page.click('#screen-selector button:has-text("¿Quién juega?")');
   await expect(page.locator(".btn-perfil")).toContainText("<b>Eva</b>");
   await expect(page.locator(".btn-perfil b")).toHaveCount(0);
 });
@@ -84,12 +84,12 @@ test("con teclado, Enter sobre un jardín lo abre", async ({ page }, testInfo) =
   test.skip(testInfo.project.name !== "escritorio", "solo donde hay teclado");
   await page.goto("./");
   await entrarComo(page, "Ana");
-  await page.click("text=Cambiar de jardín");
+  await page.click('#screen-selector button:has-text("¿Quién juega?")');
   await entrarComo(page, "Luis");
-  await page.click("text=Cambiar de jardín");
+  await page.click('#screen-selector button:has-text("¿Quién juega?")');
   await page.locator(".btn-perfil:has-text('Ana')").focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#display-name")).toHaveText("El jardín de Ana");
+  await expect(page.locator("#display-name")).toHaveText("El mundo de Ana");
 });
 
 test.describe("para las personas adultas", () => {
@@ -100,7 +100,7 @@ test.describe("para las personas adultas", () => {
     await ponerIntentos(page, "6x9", [fallo("2026-11-12")]);
     await ponerIntentos(page, "2x3", [rapida("2026-10-01"), rapida("2026-10-02")]);   // flor marchita
     await ponerIntentos(page, "5x5", [rapida("2026-11-11"), rapida("2026-11-12")]);   // flor
-    await page.click("text=Cambiar de jardín");
+    await page.click('#screen-selector button:has-text("¿Quién juega?")');
     await entrarComo(page, "Luis");
   }
 
@@ -198,10 +198,10 @@ test("dos niños sin nombre son dos jardines, no uno", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => ganarEstrellas(50));
-  await page.click("text=Cambiar de jardín");
+  await page.click('#screen-selector button:has-text("¿Quién juega?")');
   await page.click("#screen-welcome button:has-text('A jugar')");
   expect(await page.evaluate(() => [perfiles.length, globalStars])).toEqual([2, 0]);
-  await page.click("text=Cambiar de jardín");
+  await page.click('#screen-selector button:has-text("¿Quién juega?")');
   await expect(page.locator(".btn-perfil")).toHaveCount(2);
 });
 
@@ -210,7 +210,7 @@ test("en la victoria, Enter sobre un botón lo activa (no siempre lleva al menú
   await page.goto("./");
   await entrarComo(page, "Ana");
   await page.evaluate(() => { currentTable = 2; endGameSuccess(); });
-  await page.locator("#screen-victory button:has-text('Ver mi jardín')").focus();
+  await page.locator("#screen-victory button:has-text('Ver mi huerto')").focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#screen-jardin")).toBeVisible();
   await page.evaluate(() => { currentTable = 2; endGameSuccess(); });

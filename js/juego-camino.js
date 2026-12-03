@@ -39,7 +39,7 @@ function siguientePaso(sinAventura = false) {
     const clase = tablaDeClase();
     if (clase) return { tipo: "tabla", tabla: clase, que: `Tabla del ${clase}`, detalle: "La tabla de la clase.", cara: "contenta" };
     const marchitas = plantas().filter(({ a, b }) => estaMarchita(a, b)).length;
-    if (marchitas > 0) return { tipo: "falta", que: "Regar tu jardín", detalle: marchitas === 1 ? "Una flor se marchita: repásala y revivirá." : `${marchitas} flores se marchitan: repásalas y revivirán.`, cara: "animando" };
+    if (marchitas > 0) return { tipo: "falta", que: `Regar tu ${mundo().lugar}`, detalle: marchitas === 1 ? "Una flor se marchita: repásala y revivirá." : `${marchitas} flores se marchitan: repásalas y revivirán.`, cara: "animando" };
     // El camino: si lo aprendido acaba de abrir un mundo de la Aventura,
     // va primero (antes que la tabla empezada: con las plantas
     // compartidas, la siguiente tabla ya cuenta como empezada). Un mundo se propone hasta que
@@ -67,8 +67,8 @@ function siguientePaso(sinAventura = false) {
     // Con todas las tablas sabidas, una vez por semana toca repasarlas todas (Hito 6.6).
     if (repasoPendiente()) return { tipo: "repaso", que: "Repaso de la semana", detalle: "Diez de todas las tablas, para que nada se olvide.", cara: "contenta" };
     const ultimoNivel = AVENTURA_MUNDOS.length * NIVELES_POR_MUNDO - 1;
-    if (!sinAventura && (aventuraGuardada.alcanzado ?? 0) < ultimoNivel) return { tipo: "aventura", que: "La Aventura", detalle: "¡Todo tu jardín floreció! Ve por el siguiente nivel.", cara: "celebrando" };
-    return { tipo: "logica", que: "Un reto de lógica", detalle: "¡Todo tu jardín floreció! Pon a prueba tu cabeza.", cara: "celebrando" };
+    if (!sinAventura && (aventuraGuardada.alcanzado ?? 0) < ultimoNivel) return { tipo: "aventura", que: "La Aventura", detalle: "¡Todo tu mundo floreció! Ve por el siguiente nivel.", cara: "celebrando" };
+    return { tipo: "logica", que: "Un reto de lógica", detalle: "¡Todo tu mundo floreció! Pon a prueba tu cabeza.", cara: "celebrando" };
 }
 
 /** Pinta el botón «Seguir» con lo que toca. */
@@ -313,7 +313,7 @@ function mostrarResultadoDiagnostico() {
         ? `¡Ya sabes ${listaTablas(sabidas)}!`
         : "¡Empezamos desde el principio!";
     const detalle = sabidas.length
-        ? "Las sembré en tu jardín como «casi»: florecerán cuando las escribas rápido otro día. Ahora vamos por lo que falta."
+        ? "Las sembré en tu mundo como «casi»: florecerán cuando las escribas rápido otro día. Ahora vamos por lo que falta."
         : "Así cada tabla es nueva: vamos a descubrir la del 2.";
     document.getElementById("diag-resumen").textContent = resumen;
     document.getElementById("diag-detalle").textContent = detalle;
@@ -401,7 +401,7 @@ function pintarProgreso() {
         return ficha;
     }));
     // El vivero.
-    pon("vivero-texto", `${tantos(globalStars, "estrella", "estrellas")} · Tienes ${r.amigos} de ${VIVERO.length} del vivero`);
+    pon("vivero-texto", `${tantos(globalStars, "estrella", "estrellas")} · Tienes ${r.amigos} de ${VIVERO.length} de la tienda`);
     pon("vivero-detalle", document.getElementById("vivero-antojo").textContent);
     // Lo demás que se ha ganado, si hay.
     pon("datos", [r.banderines ? `${cuentaBanderines(r.banderines)} de expedición` : "", r.racha >= 2 ? `${r.racha} días seguidos con la meta` : ""].filter(Boolean).join(" · "));
