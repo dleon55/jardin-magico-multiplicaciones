@@ -203,8 +203,9 @@ td.celda-mapa { display: table-cell; vertical-align: middle; }
 .pasos-menu { display: flex; gap: 0.3rem; margin-top: 0.3rem; }
 .tabla-lugar .pasos-menu { margin-top: 0.15rem; }
 #expedicion-pasos .pasos-menu { display: inline-flex; margin: 0 0 0 0.5rem; vertical-align: middle; }
-.punto-paso { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: rgba(255, 255, 255, 0.85); border: 2px solid #9ca3af; vertical-align: middle; }
-.punto-paso.hecho { background: #15803d; border-color: #15803d; }
+/* Contraste ≥ 3:1 (prueba en identidad.spec). */
+.punto-paso { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: rgba(255, 255, 255, 0.85); border: 2px solid #4b5563; vertical-align: middle; }
+.punto-paso.hecho { background: #14532d; border-color: #14532d; }
 .punto-paso.ahora { background: #fff; border-color: #1d4ed8; box-shadow: 0 0 0 2px #bfdbfe; }
 /* Los tres pasos de cada tabla: hecho (verde, con ✓), el de ahora (recuadro) y pendiente (gris). */
 .pasos-tabla { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0 0 0.35rem; padding: 0; list-style: none; font-size: 0.72rem; font-weight: 700; }
