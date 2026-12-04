@@ -190,6 +190,7 @@ function endGameSuccess() {
         : fraseDeLoAprendido();
     document.getElementById("victoria-aprendido").innerText = aprendido;
     marcarTiempo();
+    const atrapo = pintarRecuerdosVictoria();
 
     // Si una tabla subió de estatus en esta partida, se celebra aparte.
     // En equipo no: cada quien lo verá en su próxima partida.
@@ -234,6 +235,7 @@ function endGameSuccess() {
     document.getElementById("victoria-expedicion").classList.toggle("hidden", expedicion?.paso !== 1);
     mostrarPantalla("screen-victory");
     celebrar(document.getElementById("estrellas-victoria"), "aparecen");
+    if (atrapo) celebrar(document.getElementById("victoria-rebelde"), "aparecen");
     if (subidas.length) {
         celebrar(avisoEstatus, "aparecen");
         setTimeout(() => sonar("nivel"), 700);

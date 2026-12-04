@@ -73,7 +73,11 @@ test("ya no se dice «Vivero» ni «Cambiar de jardín», y «jardín» solo que
     // Solo lo que va entre comillas o entre etiquetas: lo que alguien puede llegar a leer.
     const visibles = fuentes.join("\n").split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*|<!--)/.test(l))
       .flatMap((l) => l.match(/[>"`][^<>"`]*(?:[Jj]ardín|[Jj]ardines|[Vv]ivero)[^<>"`]*[<"`]/g) || []);
-    return [...new Set(visibles)];
+    // Y el texto suelto de la página (una frase sola en su renglón no va entre comillas ni junto a una etiqueta).
+    const pagina = new DOMParser().parseFromString(fuentes[0], "text/html");
+    pagina.querySelectorAll("script, style").forEach((n) => n.remove());
+    const sueltas = (pagina.body.textContent.match(/[^.!?\n]*(?:[Jj]ardín|[Jj]ardines|[Vv]ivero)[^.!?\n]*/g) || []).map((t) => `>${t.trim()}<`);
+    return [...new Set([...visibles, ...sueltas])];
   });
   const permitidas = [/Jardín de flores/, /Jardín de las partes/, /un jardín/, /En el jardín hay \$\{a\} macetas/, /lugar: "jardín"/,
     /^"[\w#-]*(jardin|vivero)[\w-]*(\(\))?"$/i, /^"jardín"$/, /vivero-texto/];   // identificadores y el nombre del lugar del mundo de flores
