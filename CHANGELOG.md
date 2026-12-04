@@ -9,6 +9,11 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-04
 
+- La guía de pruebas con niños trae una **sesión corta de 10 minutos** para
+  comprobar los cambios de identidad (entrada, puntos de los pasos, palabras y
+  dibujos de cada mundo), con su hoja de registro; sus tareas largas usan el
+  nombre y las palabras de hoy. El tope de peso de la primera descarga sube de
+  275 a 285 KB comprimidos, para dejar margen a lo que pidan esas pruebas.
 - **Revisión de coherencia.** La portada del video en la página de presentación
   era de antes del cambio de nombre (decía «Cambiar de jugador»): se rehízo con
   el video actual. La presentación, la guía docente y la hoja del programa de la
