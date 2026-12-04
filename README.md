@@ -10,6 +10,11 @@ issues) y la [guía de estilo visual](docs/ESTILO.md) que sigue el arte nuevo.
 
 ## Cómo se juega
 
+**Lo que Lumi recuerda** (`js/juego-recuerdos.js`): al ganar, Lumi dice una
+frase sobre lo que pasó (lo que antes se resistía, los días seguidos); si se
+respondió más rápido que la primera vez, «Tú contra ti» lo dice; y las 10
+multiplicaciones más difíciles, «las rebeldes», se atrapan en un álbum.
+
 Se elige una tabla y se responden preguntas hasta juntar 10 aciertos.
 
 **El mundo vivo.** El inicio no es una lista de botones: es un mundo que se
@@ -961,6 +966,7 @@ módulos), para que lo que declaran siga siendo global:
 | `js/juego-victoria.js` | Parte del juego: la victoria, las celebraciones, las esperas y compartir el puntaje |
 | `js/juego-niveles.js` | Parte del juego: la Aventura por dentro y el fin de cada nivel |
 | `js/juego-perfiles.js` | Parte del juego: los jardines de un aparato y el jardín de ejemplo |
+| `js/juego-recuerdos.js` | Parte del juego: el diario de Lumi, «tú contra ti» y las 10 rebeldes |
 | `juego.css` | Estilos propios (los de Tailwind están en `estilos.css`) |
 
 Los `js/juego-*.js` salieron de `index.html` tal cual (Hito 7.7). También solo

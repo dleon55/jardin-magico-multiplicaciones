@@ -548,6 +548,7 @@ function mostrarJardin() {
 
     almacen.guardar("vistos", JSON.stringify(ahora));
     pintarLeyendaEstatus();
+    pintarAlbumRebeldes();
     // La leyenda, con los dibujos del mundo de quien juega.
     document.querySelectorAll("#screen-jardin [data-leyenda]").forEach((l) => {
         l.innerHTML = svgPlanta(l.dataset.leyenda, perfilEnUso().mundo, 1);

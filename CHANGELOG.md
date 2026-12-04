@@ -9,6 +9,19 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-04
 
+- **Lumi recuerda.** Al ganar una partida de multiplicar, Lumi dice una frase
+  sobre lo que pasó de verdad: algo que antes se resistía y hoy salió, los días
+  seguidos jugando, lo que costó pero se terminó, o lo que le falta para crecer.
+- **Tú contra ti.** Si las multiplicaciones de la partida salieron más rápido
+  que la primera vez que se escribieron bien (otro día), la victoria lo dice:
+  «en la tabla del 6 tardabas 7 segundos por respuesta la primera vez; hoy, 4».
+  Si fue más lento, no dice nada.
+- **Las 10 rebeldes.** Las multiplicaciones más difíciles (6 × 7, 7 × 8, 8 × 9…)
+  se atrapan al sabérselas de memoria. La pantalla del lugar tiene su álbum,
+  con lo que crece en el mundo de cada quien, en dorado; la victoria celebra
+  cada una.
+- La victoria decía todavía «tu jardín sigue creciendo»: ahora, «tu mundo». La
+  prueba de vocabulario lee también el texto suelto de la página.
 - La guía de pruebas con niños trae una **sesión corta de 10 minutos** para
   comprobar los cambios de identidad (entrada, puntos de los pasos, palabras y
   dibujos de cada mundo), con su hoja de registro; sus tareas largas usan el

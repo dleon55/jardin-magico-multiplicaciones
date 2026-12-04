@@ -763,7 +763,7 @@
             <h2 data-foco class="bubble-font text-4xl text-amber-700 animate-pulse-soft">¡Lo lograste<span id="victory-player-name" class="text-green-800"></span>!</h2>
             
             <p class="text-gray-600 text-lg md:text-xl max-w-md mx-auto">
-                Respondiste todas las operaciones y tu jardín sigue creciendo. ¡Buen trabajo!
+                Respondiste todas las operaciones y tu mundo sigue creciendo. ¡Buen trabajo!
             </p>
 
             <div class="bg-yellow-50 border-4 border-dashed border-yellow-300 rounded-3xl p-6 max-w-sm mx-auto shadow-inner space-y-3 relative">
@@ -777,6 +777,10 @@
 
             <p id="victoria-aprendido" class="text-green-800 font-bold text-lg max-w-md mx-auto"></p>
             <p id="victoria-tiempo" class="hidden text-indigo-900 font-bold max-w-md mx-auto"></p>
+            <!-- Lo que Lumi recuerda (js/juego-recuerdos.js): su frase, tú contra ti y las rebeldes. -->
+            <p id="victoria-lumi" class="hidden flex items-center justify-center gap-2 text-gray-800 font-bold max-w-md mx-auto"><span class="lumi-caja lumi-diario" data-lumi="contenta" aria-hidden="true"></span><span></span></p>
+            <p id="victoria-contigo" class="hidden bg-indigo-50 border-2 border-indigo-200 text-indigo-900 font-bold rounded-2xl px-4 py-2 max-w-md mx-auto"></p>
+            <p id="victoria-rebelde" class="hidden bg-amber-50 border-2 border-amber-400 text-amber-900 font-bold rounded-2xl px-4 py-2 max-w-md mx-auto"></p>
             <p id="victoria-estatus" class="victoria-estatus hidden flex items-center justify-center gap-3 bg-lime-50 border-2 border-lime-300 text-green-900 font-bold rounded-2xl px-4 py-2 max-w-md mx-auto"></p>
             <p id="victoria-estrellas" class="text-amber-900 font-bold max-w-md mx-auto"></p>
             <p id="victoria-mision" class="hidden bg-sky-50 border-2 border-sky-200 text-sky-900 font-bold rounded-2xl px-4 py-2 max-w-md mx-auto"></p>
@@ -845,6 +849,11 @@
                 <p id="metodo-explica" class="text-xs text-gray-800 max-w-md mx-auto">Cada tabla, en tres pasos: <strong>Descubrir</strong> (ves cómo se arma), <strong>Practicar</strong> (la juegas hasta sabértela) y <strong>Recordar</strong> (la escribes rápido otro día, para que no se te olvide).</p>
                 <ul id="estatus-leyenda" class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-gray-700"></ul>
                 <p id="estatus-explica" class="text-xs text-gray-700 max-w-md mx-auto"></p>
+            </section>
+            <section aria-labelledby="rebeldes-titulo" class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-3 py-2 text-center space-y-1">
+                <h3 id="rebeldes-titulo" class="text-sm font-bold text-amber-900">Las 10 rebeldes</h3>
+                <p class="text-xs text-gray-800">Las multiplicaciones más difíciles. Se atrapan cuando te las sabes de memoria. <span id="rebeldes-cuenta" class="font-bold"></span></p>
+                <ul id="rebeldes-album" class="grid grid-cols-5 gap-1" aria-label="Álbum de las rebeldes"></ul>
             </section>
             <section aria-labelledby="amigos-titulo" class="bg-sky-50 border-2 border-sky-200 rounded-2xl px-3 py-2 text-center">
                 <h3 id="amigos-titulo" class="text-sm font-bold text-sky-900">Tus amigos</h3>
@@ -1514,6 +1523,7 @@
     <script src="js/juego-victoria.js"></script>
     <script src="js/juego-niveles.js"></script>
     <script src="js/juego-perfiles.js"></script>
+    <script src="js/juego-recuerdos.js"></script>
     <!-- Script del Juego -->
     <script>
         // --- ALMACENAMIENTO ---
