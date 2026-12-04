@@ -101,7 +101,10 @@ test("cada archivo se queda en un tamaño razonable", async () => {
 // Diciembre de 2026: el total sube de 270 a 275. Los dibujos de los estados de cuatro mundos
 // (selva, cielo, mar y granja) pesan 1,3 KB comprimidos y se decidió que lo valen; la otra salida
 // era quitar comentarios que explican el código.
-const TOPES_KB = { "index.html": 75, total: 275, fuentes: 50, iconos: 35 };
+// 4 de diciembre de 2026: el total sube a 285. Tras los cambios de identidad el juego quedó justo
+// en 275, sin margen para lo que pidan las primeras pruebas con niños. Lighthouse en el sitio
+// publicado: rendimiento 92 con 275 KB.
+const TOPES_KB = { "index.html": 75, total: 285, fuentes: 50, iconos: 35 };
 
 test("lo que se descarga la primera vez cabe en su presupuesto, comprimido como lo sirve el sitio", async () => {
   const { gzipSync } = await import("node:zlib");

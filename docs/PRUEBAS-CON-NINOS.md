@@ -50,6 +50,46 @@ iguales casi no añaden nada: es mejor arreglar y volver a probar con otros
 - Volumen medio y brillo alto. Si es un teléfono, que esté cargado y en
   vertical (el niño puede girarlo si quiere).
 
+## Sesión corta de 10 minutos (diciembre de 2026)
+
+Entre el 2 y el 4 de diciembre el juego cambió de nombre y de presentación sin
+que nadie de 8 a 12 años lo viera: ahora se llama **Lumi y las tablas**, la
+entrada es más corta, cada mundo usa sus propias palabras y dibujos (en la selva
+los dinosaurios «se duermen», en el cielo los planetas «se apagan») y cada tabla
+muestra sus tres pasos (Descubrir, Practicar, Recordar) con tres puntos. Esta
+sesión comprueba solo eso. Sirve en casa, con una sola niña o un solo niño.
+
+**Preparación:** un aparato donde no se haya jugado nunca (o una ventana de
+incógnito), para ver la primera vez de verdad. No explicar nada del juego.
+
+| # | Se le pide | Qué observar, sin ayudar | Qué nos dice |
+|---|------------|--------------------------|--------------|
+| 1 | «Entra al juego» (nada más) | ¿Toca «¡A jugar!» directo o baja a elegir mundo y personaje? Si elige, ¿qué mundo y por qué? | Si la entrada corta hace que casi nadie elija mundo |
+| 2 | «¿De qué se trata este juego?» | ¿Repite algo del lema o del objetivo («las tablas del 1 al 9», «crece tu mundo»)? | Si la pantalla de entrada se entiende sola |
+| 3 | Jugar una tabla, unos 3 minutos | ¿Se queda o se distrae? ¿Lee lo que le dice el juego al acertar o fallar? | Si el juego se sostiene sin adulto |
+| 4 | Señalar los tres puntos de una tabla: «¿Qué crees que significan estos puntitos?» | Sus palabras exactas. ¿Relaciona el punto lleno con algo que ya hizo? | Si los pasos se entienden sin explicación |
+| 5 | Cambiarle el mundo a uno que no sea de plantas (selva, espacio, mar o granja) y abrir su lugar: «¿Qué ves aquí?» | ¿Entiende «dormido», «apagado», «escondido» o «con hambre»? ¿Reconoce el pez escondido y la gallina con hambre? | Si las palabras y los dibujos propios de cada mundo funcionan |
+| 6 | «¿Cuál te gusta más, este mundo o el primero?» | Qué elige y qué dice | Si los mundos nuevos atraen o distraen |
+
+```
+Quién: ____ (apodo)   Edad: __   Aparato: teléfono / tableta   Fecha: ____
+
+1. ¿Eligió mundo antes de jugar?   Sí (¿cuál?: ______)  /  No, tocó «¡A jugar!»
+2. ¿De qué dice que se trata?   ________________________________
+3. ¿Jugó 3 minutos sin distraerse?   Sí / No   Lo que leyó o ignoró: ______
+4. ¿Qué dijo de los puntos?   ________________________________
+5. Mundo probado: ______   ¿Entendió lo dormido/apagado?   Sí / A medias / No
+   ¿Reconoció el pez escondido / la gallina con hambre?   Sí / No / No aplica
+6. Mundo preferido y por qué: ______________________________
+
+Dónde se atoró o preguntó algo:
+Carita:  😀 🙂 😐 🙁
+```
+
+Lo útil son las palabras exactas y lo que hace, no si «le gustó». Con dos o
+tres sesiones así ya se puede decidir si algo se cambia; con una sola, anotar y
+esperar a otra antes de mover nada.
+
 ## Durante la sesión
 
 Reglas para quien guía:
@@ -63,20 +103,20 @@ Reglas para quien guía:
 
 ### Tareas, en este orden
 
-Puestas al día el 27 de noviembre de 2026, con el inicio como un mundo, la
+Puestas al día el 27 de noviembre de 2026 (y el 4 de diciembre, con el nombre nuevo, la Tienda de Lumi y los pasos de cada tabla), con el inicio como un mundo, la
 Expedición de hoy, «Enséñale a Lumi», los retos con código y «Antes de
 multiplicar». Las diez no caben en una sesión de 20 minutos: de la 1 a la 6
 son las que importan; de la 7 a la 10, si hay tiempo o en una segunda sesión.
 
 | # | Se le pide | Qué observar | Funciona si… |
 |---|------------|--------------|--------------|
-| 1 | «Empieza a jugar» (nada más) | ¿Sigue los siete pasos de la bienvenida de Lumi o toca «Saltar»? ¿Escribe su nombre? ¿Qué elige entre Brote, Explora y Pro, y por qué? | Llega al mundo sin ayuda, en menos de 2 minutos |
+| 1 | «Empieza a jugar» (nada más) | ¿Sigue los pasos de la bienvenida de Lumi o toca «Saltar»? ¿Escribe su nombre? ¿Toca «¡A jugar!» directo o elige antes mundo, personaje y modo (Brote, Explora o Pro)? | Llega al mundo sin ayuda, en menos de 2 minutos |
 | 2 | «¿Qué harías ahora?» | ¿Ve la tarjeta «Expedición de hoy»? ¿Entiende «Empezar la expedición»? ¿O toca un lugar del mundo? ¿Toca un lugar dormido y entiende por qué duerme? | Empieza algo con intención, no al azar |
 | 3 | «Termina la expedición» | ¿Entiende que son dos paradas? ¿Sabe seguir tras un error? ¿Nota el banderín al terminar? | Completa las dos paradas sin ayuda |
 | 4 | (Dentro de la expedición) «Enséñale a Lumi» | ¿Entiende que Lumi puede equivocarse? ¿Lee lo que Lumi dice? ¿Le divierte corregir o le confunde? | Corrige al menos un error de Lumi y dice con sus palabras qué pasó |
 | 5 | «Si una no te sale, ¿cómo pedirías ayuda?» | ¿Encuentra «¿Necesitas ayuda mágica?»? ¿Toca el rectángulo, pone filas o lo parte? | Abre la ayuda y la usa para contestar |
-| 6 | «Enséñame cómo vas» | ¿Encuentra «Mi progreso»? ¿Entiende las plantas, el mapa de tablas y qué le falta a Lumi para crecer? | Explica con sus palabras qué significa una planta o qué tabla sabe |
-| 7 | «¿Para qué sirven las estrellas?» | ¿Descubre el Vivero? ¿Entiende la meta de hoy? | Dice que se compran cosas, o compra algo |
+| 6 | «Enséñame cómo vas» | ¿Encuentra «Mi progreso»? ¿Entiende lo que crece en su lugar, el mapa de tablas, los tres puntos de cada tabla y qué le falta a Lumi para crecer? | Explica con sus palabras qué significa un dibujo, qué tabla sabe o qué paso le toca |
+| 7 | «¿Para qué sirven las estrellas?» | ¿Descubre la Tienda de Lumi? ¿Entiende la meta de hoy? | Dice que se compran cosas, o compra algo |
 | 8 | «Juega un nivel de la Aventura» | ¿Elige héroe? ¿Entiende que hay que contestar para vencer? ¿Le estresa el tiempo? ¿Prueba «Sin prisa»? | Vence o pierde entendiendo por qué |
 | 9 | Solo en Brote, o si aún no llega a las tablas: «Juega Antes de multiplicar» | ¿Cuenta los puntos del dibujo o adivina? ¿Lee la explicación cuando falla? | Termina la ronda y acierta más al final que al principio |
 | 10 | (Con un adulto, o entre dos niños) «Mándale un reto» | ¿Encuentran «Retos con código»? ¿Entienden el código, el QR o el enlace? ¿Quien lo recibe sabe qué hacer? | La segunda persona juega las mismas diez preguntas |
