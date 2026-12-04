@@ -242,3 +242,24 @@ test("en el menú, cada tabla trae sus pasos en tres puntos: en el lugar de las 
   await expect(page.locator("#pasos-menu-leyenda")).toBeVisible();
   await expect(page.locator("#grid-tablas-container button").first()).toHaveAccessibleName(/^Tabla del 1 , (ahora toca \w+|los tres pasos, hechos)( 1)?$/);
 });
+
+test("los puntos de los pasos se distinguen (3:1) sobre todos los botones de colores y sobre blanco", async ({ page }) => {
+  await page.goto("./");
+  const r = await page.evaluate(() => {
+    const rgb = (t) => t.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+    const lum = ([r, g, b]) => [r, g, b].map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }).reduce((s, x, i) => s + x * [0.2126, 0.7152, 0.0722][i], 0);
+    const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+    // Los fondos reales: los dos colores del degradado de cada botón de tabla, y el blanco del lugar de las tablas.
+    const fondos = [...document.querySelectorAll("#grid-tablas-container button")]
+      .flatMap((b) => (getComputedStyle(b).backgroundImage.match(/rgba?\([^)]*\)/g) || []).map(rgb))
+      .concat([[255, 255, 255]]);
+    if (fondos.length < 19) return { error: `solo ${fondos.length} colores de fondo leídos` };
+    return Object.fromEntries(["", "hecho", "ahora"].map((clase) => {
+      const p = document.createElement("span"); p.className = `punto-paso ${clase}`; document.body.append(p);
+      const borde = rgb(getComputedStyle(p).borderTopColor); p.remove();
+      return [clase || "pendiente", Math.min(...fondos.map((f) => contraste(borde, f)))];
+    }));
+  });
+  expect(r.error).toBeUndefined();
+  for (const [estado, peor] of Object.entries(r)) expect(peor, estado).toBeGreaterThanOrEqual(3);
+});

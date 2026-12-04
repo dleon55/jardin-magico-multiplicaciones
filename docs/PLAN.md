@@ -3,7 +3,7 @@
 El Jardín Mágico de las Multiplicaciones: de un buen juego de tablas a uno de
 calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
-**Actualizado: 3 de diciembre de 2026.**
+**Actualizado: 4 de diciembre de 2026.**
 - El estado del día a día está en el
   [issue de estado #20](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/20).
 - El detalle de cada cambio, con su PR, está en el [CHANGELOG](../CHANGELOG.md).
@@ -189,6 +189,7 @@ del Hito 8; lo demás conviene decidirlo después de la primera clase.
 | 9.16 Entrada corta y material al día | **Hecho** | Que el primer contacto sea rápido y coherente | «¡A jugar!» visible sin desplazarse; diploma con el mundo de cada quien; la Aventura como viaje de Lumi; capturas y videos rehechos. Los nombres de las tierras de la Aventura no cambian. |
 | 9.17 El método a la vista | **Hecho** | Que se vea cómo enseña el juego | Cada tabla marca su paso (Descubrir, Practicar, Recordar); la pantalla lo explica; el informe lo dice a quien acompaña y traduce las palabras del mundo. |
 | 9.18 Los pasos en el menú | **Hecho** | Que se vean sin entrar al lugar | En el lugar de las tablas (menú de serie), en la Expedición y en el menú en lista. |
+| 9.19 Revisión de coherencia | **Hecho** | Que el primer contacto no muestre nada viejo | Portada del video rehecha; textos de la presentación y las guías al día; contraste de los puntos de los pasos a 3:1 o más. |
 | 9.9 Coherencia | **Hecho** (#161) | Que el juego diga una sola cosa | El primer mundo de la Aventura es de las tablas del 2 y del 5 (ya no pregunta por 10); el botón «Cambiar de jugador» pasa a «Cambiar de jardín» | Ningún texto habla de la tabla del 10 ni de «jugador» |
 | 9.4 Varios grupos y avance entre fechas | **Hecho** (#161) | Reportar el cambio, por grupo | Cada avance se suma al «grupo en uso» (3.º A, 3.º B…); al volver otro día, la lista dice cuántas aprendió desde el avance anterior | «+7 desde el 20 de noviembre», por grupo |
 | 9.5 Problemas con texto | **Ya existía** | Reconocer cuándo se multiplica | «Problemas cortos», en el Bosque de dividir, desde el Hito 3: enunciados breves en los que hay que decidir si se multiplica o se divide. Lo propuse sin revisar que ya estaba | — |

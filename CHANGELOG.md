@@ -7,6 +7,15 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-04
+
+- **Revisión de coherencia.** La portada del video en la página de presentación
+  era de antes del cambio de nombre (decía «Cambiar de jugador»): se rehízo con
+  el video actual. La presentación, la guía docente y la hoja del programa de la
+  SEP ya no hablan de flores que se marchitan, sino de lo que se olvida en cada
+  mundo. Los puntos de los pasos no tenían contraste suficiente (el pendiente,
+  1,3:1 sobre algunos botones): ahora pasan de 3:1 sobre todos.
+
 ## 2026-12-03
 
 - **Los pasos también en el menú.** En el lugar de las tablas, cada botón dice
