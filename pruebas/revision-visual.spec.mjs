@@ -44,11 +44,13 @@ test("teléfono vertical, respuesta escrita: el teclado entero, con «Listo», a
 test("menú acostado: «La Aventura», el Desafío y «Tu progreso» ocupan su fila, no el ancho de su texto", async ({ page }) => {
   await page.setViewportSize(ACOSTADO);
   await alMenu(page);
-  const tablas = await caja(page, "#grid-tablas-container");
-  for (const texto of ["La Aventura", "Desafío del Arcoíris", "Mi huerto"]) {
+  const modulos = await caja(page, "#modulos-lista");
+  for (const texto of ["La Aventura", "Mi huerto"]) {
     const boton = await page.locator("#screen-selector button", { hasText: texto }).first().evaluate((b) => b.getBoundingClientRect().width);
-    expect(boton, texto).toBeGreaterThan(tablas.width * 0.6);
+    expect(boton, texto).toBeGreaterThan(modulos.width * 0.6);
   }
+  // Las puertas de los módulos ocupan su fila.
+  for (const w of await page.locator("#modulos-lista button").evaluateAll((bs) => bs.map((b) => b.getBoundingClientRect().width))) expect(w).toBeGreaterThan(modulos.width * 0.9);
 });
 
 test("el gusanito de la barra de avance no se sale por la izquierda ni por la derecha", async ({ page }) => {
@@ -143,10 +145,14 @@ test("Ajustes: el botón no se mueve al abrirlo, y el panel cabe (o se desplaza 
   }
 });
 
-test("«Juegos y retos» sin tarjetas sueltas a media anchura", async ({ page }) => {
+test("en cada módulo, las actividades van de dos en dos y la que queda sola ocupa la fila", async ({ page }) => {
   await alMenu(page);
-  for (const id of ["#btn-residuo", "#btn-fracciones"]) {
-    const [boton, rejilla] = await page.locator(id).evaluate((b) => [b.getBoundingClientRect().width, b.parentElement.getBoundingClientRect().width]);
-    expect(boton, id).toBeGreaterThan(rejilla * 0.9);
+  for (const id of ["huerto", "bosque", "rio", "partes", "mercado"]) {
+    await page.evaluate((m) => abrirModulo(m), id);
+    const r = await page.locator("#lugar-juegos").evaluate((g) => ({ ancho: g.getBoundingClientRect().width, botones: [...g.children].filter((b) => !b.classList.contains("hidden")).map((b) => b.getBoundingClientRect().width) }));
+    r.botones.forEach((w, i) => {
+      const sola = r.botones.length % 2 === 1 && i === r.botones.length - 1;
+      expect(w, `${id} ${i}`).toBeGreaterThan(r.ancho * (sola ? 0.9 : 0.4));
+    });
   }
 });

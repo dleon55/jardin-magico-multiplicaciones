@@ -7,6 +7,19 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-07
+
+- **La plataforma, organizada.** Un solo inicio, igual con el mundo y con la
+  lista: Hoy, Aprender, Jugar, Mi avance y, al final, las personas adultas.
+  Aprender son cinco módulos (Tablas, Dividir, Números, Fracciones y Medir),
+  siempre abiertos, cada uno con su pantalla: dónde se está («Inicio ›
+  Fracciones»), qué se aprende, sus actividades y, si aún duerme en el mundo,
+  qué tablas ayudan. Cada actividad vive en un solo módulo: las nueve tablas,
+  «Antes de multiplicar», «Practicar lo que me falta», el Desafío y «Enséñale
+  a Lumi» están en Tablas; ya no hay doce temas sueltos en el inicio. Al
+  terminar una actividad se vuelve a su módulo, y el botón de volver lo dice.
+  Nada se quitó. La victoria dice «Sigue jugando» (antes, «Sigue cultivando»).
+
 ## 2026-12-04
 
 - **Lumi recuerda.** Al ganar una partida de multiplicar, Lumi dice una frase

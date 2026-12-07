@@ -13,23 +13,37 @@
 // `pide`: las tablas que hay que saberse. `rastro`: si ya hay respuestas
 // guardadas de esos temas, el lugar no se vuelve a dormir aunque una tabla
 // se marchite (quien ya jugaba a los porcentajes los conserva).
+// LOS CINCO MÓDULOS (diciembre de 2026). Cada lugar del mundo es un módulo de aprendizaje y
+// tiene todas sus actividades: cada actividad vive en un solo módulo. Están siempre abiertos;
+// «pide» son las tablas que conviene saber antes (se sugiere, no se exige) y con ellas el
+// lugar despierta en el mundo. Cada actividad: [icono, nombre, detalle, destino, id del botón,
+// prefijo de lo guardado] (sin prefijo, el juego no guarda registro propio de ella).
 const LUGARES = [
-    { id: "huerto", nombre: "Huerto de las tablas", corto: "Las tablas", pide: [], rastro: [], cx: 115, cy: 190, borde: "#34d399", tinta: "#065f46",
-        sub: "Descubre cada tabla, practícala y mézclalas.",
-        juegos: [["desafio", "Desafío del Arcoíris", "Todas las tablas, mezcladas", "mix"]] },
-    { id: "bosque", nombre: "Bosque de dividir", corto: "Dividir", pide: [2, 5], rastro: ["residuo:"], cx: 255, cy: 410, borde: "#38bdf8", tinta: "#075985",
+    { id: "huerto", nombre: "Huerto de las tablas", corto: "Tablas", emoji: "✖️", pide: [], rastro: [], cx: 115, cy: 190, borde: "#34d399", tinta: "#065f46",
+        sub: "El centro del juego: las tablas del 1 al 9. Descúbrelas, practícalas y recuérdalas.",
+        juegos: [["semillero", "Antes de multiplicar", "Contar de 2 en 2, grupos iguales y dobles", "semillero", "btn-semillero"],
+            ["falta", "Practicar lo que me falta", "Lo que se te olvida o te cuesta", "falta", "btn-falta-modulo"],
+            ["desafio", "Desafío del Arcoíris", "Todas las tablas, mezcladas", "mix", "btn-desafio"],
+            ["ensenar", "Enséñale a Lumi", "Lumi se equivoca: dile cuál es la buena", "ensenar", "btn-ensenar"]] },
+    { id: "bosque", nombre: "Bosque de dividir", corto: "Dividir", emoji: "➗", pide: [2, 5], rastro: ["residuo:"], cx: 255, cy: 410, borde: "#38bdf8", tinta: "#075985",
         sub: "Repartir en partes iguales, lo que sobra y problemas cortos.",
-        juegos: [["dividir", "Dividir", "Repartir en partes iguales", "div"], ["residuo", "Dividir con lo que sobra", "17 entre 5: 3, y sobran 2", "residuo"], ["problemas", "Problemas cortos", "¿Se multiplica o se divide?", "problemas"]] },
-    { id: "rio", nombre: "Río de los números", corto: "Números", pide: [2, 5, 3, 4], rastro: ["multiplos:", "logica:"], cx: 120, cy: 635, borde: "#f59e0b", tinta: "#92400e",
+        juegos: [["dividir", "Dividir", "Repartir en partes iguales", "div", "btn-dividir"], ["residuo", "Dividir con lo que sobra", "17 entre 5: 3, y sobran 2", "residuo", "btn-residuo", "residuo:"],
+            ["problemas", "Problemas cortos", "¿Se multiplica o se divide?", "problemas", "btn-problemas"]] },
+    { id: "rio", nombre: "Río de los números", corto: "Números", emoji: "🔢", pide: [2, 5, 3, 4], rastro: ["multiplos:", "logica:"], cx: 120, cy: 635, borde: "#f59e0b", tinta: "#92400e",
         sub: "Múltiplos, divisores y retos para pensar con las tablas.",
-        juegos: [["multiplos", "Múltiplos y divisores", "¿Está en la tabla del 6?", "multiplos"], ["logica", "Retos de lógica", "Pensar con las tablas", "logica"]] },
-    { id: "partes", nombre: "Jardín de las partes", corto: "Partes", pide: [2, 5, 3, 4, 9, 6], rastro: ["fraccion:", "decimales:", "porcentaje:"], cx: 250, cy: 860, borde: "#fb7185", tinta: "#9f1239",
+        juegos: [["multiplos", "Múltiplos y divisores", "¿Está en la tabla del 6?", "multiplos", "btn-multiplos", "multiplos:"], ["logica", "Retos de lógica", "Pensar con las tablas", "logica", "btn-logica", "logica:"]] },
+    { id: "partes", nombre: "Jardín de las partes", corto: "Fracciones", emoji: "🍕", pide: [2, 5, 3, 4, 9, 6], rastro: ["fraccion:", "decimales:", "porcentaje:"], cx: 250, cy: 860, borde: "#fb7185", tinta: "#9f1239",
         sub: "Fracciones, decimales y porcentajes: el entero en partes.",
-        juegos: [["fracciones", "Fracciones", "De un número, iguales, comparar y sumar", "fracciones"], ["decimales", "Fracciones decimales", "Décimos, centésimos y el punto", "decimales"], ["porcentajes", "Porcentajes", "La mitad, la cuarta parte y los descuentos", "porcentajes"]] },
-    { id: "mercado", nombre: "Mercado y reloj", corto: "Medir", pide: [2, 5, 3, 4, 9, 6, 7], rastro: ["dinero:", "tiempo:", "calendario:", "area:"], cx: 125, cy: 1080, borde: "#a78bfa", tinta: "#5b21b6",
+        juegos: [["fracciones", "Fracciones", "De un número, iguales, comparar y sumar", "fracciones", "btn-fracciones", "fraccion:"], ["decimales", "Fracciones decimales", "Décimos, centésimos y el punto", "decimales", "btn-decimales", "decimales:"],
+            ["porcentajes", "Porcentajes", "La mitad, la cuarta parte y los descuentos", "porcentajes", "btn-porcentajes", "porcentaje:"]] },
+    { id: "mercado", nombre: "Mercado y reloj", corto: "Medir", emoji: "📏", pide: [2, 5, 3, 4, 9, 6, 7], rastro: ["dinero:", "tiempo:", "calendario:", "area:"], cx: 125, cy: 1080, borde: "#a78bfa", tinta: "#5b21b6",
         sub: "Medir: el dinero, el tiempo, el calendario y el área.",
-        juegos: [["dinero", "Decimales y dinero", "Pesos, centavos y el cambio", "dinero"], ["tiempo", "Medidas de tiempo", "El reloj y cuánto dura", "tiempo"], ["calendario", "El calendario", "Días, semanas y meses", "calendario"], ["area", "Perímetro y área", "La orilla y los cuadritos de adentro", "area"]] },
+        juegos: [["dinero", "Decimales y dinero", "Pesos, centavos y el cambio", "dinero", "btn-dinero", "dinero:"], ["tiempo", "Medidas de tiempo", "El reloj, cuánto dura y horas a minutos", "tiempo", "btn-tiempo", "tiempo:"],
+            ["calendario", "El calendario", "Días, semanas y meses", "calendario", "btn-calendario", "calendario:"], ["area", "Perímetro y área", "La orilla y los cuadritos de adentro", "area", "btn-area", "area:"]] },
 ];
+
+/** El módulo donde vive una actividad, por el id de su botón (o null). */
+const moduloDeActividad = (idBoton) => LUGARES.find((l) => l.juegos.some((j) => j[4] === idBoton))?.id ?? (idBoton === "grid-tablas-container" ? "huerto" : null);
 const MUNDO_ANCHO = 370;
 const MUNDO_ALTO = 1240;
 // Dónde brotan las flores del camino, en orden: se ven tantas como lo florecido.
@@ -44,6 +58,9 @@ const TRAZO_MUNDO = 'stroke="var(--contorno)" stroke-width="3" stroke-linejoin="
 // Los dibujos de los temas que Lumi no lleva en la mano (los demás están en
 // ACCESORIOS_LUMI), en el mismo espacio y con el mismo contorno.
 const ICONOS_TEMA = {
+    semillero: `<g fill="#16a34a" ${CONTORNO_ACCESORIO}><circle cx="76" cy="72" r="3.6"/><circle cx="84" cy="72" r="3.6"/><circle cx="76" cy="82" r="3.6"/><circle cx="84" cy="82" r="3.6"/><circle cx="94" cy="77" r="3.6" fill="#facc15"/></g>`,
+    falta: `<circle cx="85" cy="77" r="12" fill="#fff" ${CONTORNO_ACCESORIO}/><circle cx="85" cy="77" r="7.5" fill="#fca5a5" ${CONTORNO_ACCESORIO}/><circle cx="85" cy="77" r="3" fill="#dc2626"/>`,
+    ensenar: `<path d="M71 68h28v16H82l-6 6v-6h-5z" fill="#fef9c3" ${CONTORNO_ACCESORIO}/><path d="M78 76l4 4 8-8" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
     descubrir: `<circle cx="82" cy="74" r="9" fill="#e0f2fe" ${CONTORNO_ACCESORIO}/><path d="M89 81l8 8" ${CONTORNO_ACCESORIO}/>
         <g fill="#0369a1"><circle cx="79" cy="72" r="1.6"/><circle cx="84" cy="72" r="1.6"/><circle cx="79" cy="77" r="1.6"/><circle cx="84" cy="77" r="1.6"/></g>`,
     desafio: `<path d="M71 88a15 15 0 0 1 30 0" fill="none" stroke="var(--contorno)" stroke-width="9" stroke-linecap="round"/><path d="M71 88a15 15 0 0 1 30 0" fill="none" stroke="#f472b6" stroke-width="5"/>

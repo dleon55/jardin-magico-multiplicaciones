@@ -2,6 +2,7 @@
 // presenta con una frase al empezar y, si se fallan dos seguidas, da un
 // truco corto. Lo que dice va también escrito, para el lector de pantalla.
 import { test, expect } from "@playwright/test";
+import { tocarActividad } from "./ayudas.mjs";
 
 const TEMAS = ["residuo", "multiplos", "area", "dinero", "porcentajes", "decimales", "tiempo", "calendario"];
 
@@ -27,7 +28,7 @@ test("cada tema nuevo: Lumi lleva su objeto en la partida y en la victoria, y lo
   expect(Object.keys(frases).sort()).toEqual([...TEMAS].sort());
   for (const tema of TEMAS) {
     if (await page.locator("#screen-selector").isHidden()) await page.evaluate(() => backToSelector());
-    await page.click(`#btn-${tema}`);
+    await tocarActividad(page, `#btn-${tema}`);
     await expect(page.locator("#lumi-partida .accesorio-lumi")).toHaveAttribute("data-tema", tema);
     await expect(page.locator("#lumi-partida .accesorio-lumi")).toHaveCount(1);
     await expect(page.locator("#lumi-victoria .accesorio-lumi")).toHaveAttribute("data-tema", tema);

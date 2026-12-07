@@ -3,7 +3,7 @@
 // se ofrece en el tono Brote.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { instalarDobles } from "./ayudas.mjs";
+import { instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 const MUNDO = { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }] }] };
 
@@ -104,24 +104,24 @@ test.describe("las preguntas", () => {
 test.describe("con el mundo a la vista", () => {
   test.use({ storageState: MUNDO });
 
-  test("en Brote está bajo el mundo (en el sitio de los retos con código); en Explora, no", async ({ page }) => {
+  test("está en el módulo de Tablas: se entra desde su puerta del mundo, y al salir se vuelve ahí", async ({ page }) => {
     await entrar(page, "brote");
-    await expect(page.locator("#btn-semillero-mundo")).toBeVisible();
-    expect(await page.locator("#mundo-extras button").allTextContents()).toEqual(["La Aventura", "En equipo", "Enséñale a Lumi", "Antes de multiplicar"]);
-    await page.click("#btn-semillero-mundo");
+    await page.click('.lugar-mundo[data-lugar="huerto"]');
+    await expect(page.locator("#btn-semillero")).toBeVisible();
+    await page.click("#btn-semillero");
     await expect(page.locator("#screen-semillero")).toBeVisible();
-    await page.evaluate(() => { backToSelector(); perfilEnUso().tono = "explora"; mostrarPantalla("screen-selector"); });
-    await expect(page.locator("#btn-semillero-mundo")).toHaveCount(0);
-    await expect(page.locator("#btn-reto-mundo")).toBeVisible();
+    await page.evaluate(() => backToSelector());
+    await expect(page.locator("#modulo-ruta")).toHaveText("Inicio › Tablas");
   });
 });
 
-test("en la lista, el botón solo se ve en Brote", async ({ page }) => {
+test("«Antes de multiplicar» está en el módulo de Tablas, en todos los tonos", async ({ page }) => {
   await entrar(page, "explora");
-  await expect(page.locator("#btn-semillero")).toBeHidden();
+  await page.evaluate(() => abrirModulo("huerto"));
+  await expect(page.locator("#btn-semillero")).toBeVisible();
   await page.evaluate(() => { perfilEnUso().tono = "brote"; document.body.dataset.tono = "brote"; });
   await expect(page.locator("#btn-semillero")).toBeVisible();
-  await page.click("#btn-semillero");
+  await tocarActividad(page, "#btn-semillero");
   await expect(page.locator("#screen-semillero")).toBeVisible();
 });
 

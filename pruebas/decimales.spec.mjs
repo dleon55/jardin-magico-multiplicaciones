@@ -3,7 +3,7 @@
 // típicos como opciones falsas (cada uno explicado), ayuda con tiras y 100
 // cuadritos, y registro en la vista para adultos y el informe.
 import { test, expect } from "@playwright/test";
-import { instalarDobles } from "./ayudas.mjs";
+import { instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 async function alMenu(page) {
   await page.goto("./");
@@ -13,7 +13,7 @@ async function alMenu(page) {
 
 /** Abre la partida y pone en pantalla el reto dado. */
 async function pregunta(page, reto) {
-  if (await page.locator("#btn-decimales").isVisible()) await page.click("#btn-decimales");
+  if (await page.locator("#btn-decimales").isVisible()) await tocarActividad(page, "#btn-decimales");
   else await page.evaluate(() => startTable("decimales"));
   await page.evaluate((reto) => {
     cancelarEspera();
@@ -31,7 +31,7 @@ const elegir = async (page, etiqueta) => {
 
 test("el menú abre la partida: diez retos distintos de las cuatro clases", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-decimales");
+  await tocarActividad(page, "#btn-decimales");
   await expect(page.locator("#screen-game")).toBeVisible();
   const clases = await page.evaluate(() => Array.from({ length: 40 }, () => bolsaDeDecimales()).map((b) => {
     const cuenta = {};
@@ -208,7 +208,7 @@ test("no cuenta para el mapa ni el jardín, y queda en la vista para adultos y e
 
 test("diez aciertos: la victoria lo dice con la idea que hay que llevarse", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-decimales");
+  await tocarActividad(page, "#btn-decimales");
   for (let i = 0; i < 10; i++) {
     await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   }

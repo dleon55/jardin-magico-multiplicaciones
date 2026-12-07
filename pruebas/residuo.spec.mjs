@@ -2,7 +2,7 @@
 // errores típicos como opciones falsas (cada uno explicado), repaso de lo
 // fallado y registro en la vista para adultos y el informe.
 import { test, expect } from "@playwright/test";
-import { instalarDobles } from "./ayudas.mjs";
+import { instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 async function alMenu(page) {
   await page.goto("./");
@@ -12,7 +12,7 @@ async function alMenu(page) {
 
 /** Abre la partida y pone en pantalla D ÷ d (con cociente q y residuo r). */
 async function pregunta(page, D, d) {
-  if (await page.locator("#btn-residuo").isVisible()) await page.click("#btn-residuo");
+  if (await page.locator("#btn-residuo").isVisible()) await tocarActividad(page, "#btn-residuo");
   else await page.evaluate(() => startTable("residuo"));
   await page.evaluate(([D, d]) => {
     cancelarEspera();
@@ -26,7 +26,7 @@ const etiquetas = (page) => page.locator("#opciones .btn-option").evaluateAll((b
 
 test("el menú abre la partida: 10 divisiones distintas, todas con residuo menor que el divisor", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-residuo");
+  await tocarActividad(page, "#btn-residuo");
   await expect(page.locator("#screen-game")).toBeVisible();
   const bolsa = await page.evaluate(() => [...bolsa, { reto: pregunta.reto }].map((h) => h.reto));
   expect(bolsa.length).toBeGreaterThanOrEqual(10);
@@ -144,7 +144,7 @@ test("no cuenta para el mapa ni el jardín, y queda en la vista para adultos y e
 
 test("diez aciertos: la victoria lo dice con la idea que hay que llevarse", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-residuo");
+  await tocarActividad(page, "#btn-residuo");
   for (let i = 0; i < 10; i++) {
     await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   }

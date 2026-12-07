@@ -1,7 +1,7 @@
 // Pistas desde lo que ya se sabe: si quien juega domina una vecina (7 × 7),
 // la ayuda parte de ahí para llegar a la que le cuesta (7 × 8).
 import { test, expect } from "@playwright/test";
-import { ponerIntentos, rapida, fallo, preguntaActual, responder, instalarDobles } from "./ayudas.mjs";
+import { ponerIntentos, rapida, fallo, preguntaActual, responder, instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 // Reloj fijo: con el real, las flores de estos días se marchitarían y
 // entrarían en «lo que me falta».
@@ -53,7 +53,7 @@ test("la ayuda lo dice antes que el truco, sin dar la respuesta, y la voz lo lee
   await ponerIntentos(page, "7x7", flor);
   await ponerIntentos(page, "7x8", [fallo("2026-11-02")]);
   await page.click("#screen-welcome button");
-  await page.click("#screen-selector .btn-falta");   // lo único pendiente: 7 × 8
+  await tocarActividad(page, "#btn-falta-modulo");   // lo único pendiente: 7 × 8
   const { a, b } = await preguntaActual(page);
   expect(a * b).toBe(56);
   await page.click("#btn-help");
@@ -70,7 +70,7 @@ test("al fallar, el puente con el resultado, para recordarla", async ({ page }) 
   await ponerIntentos(page, "7x7", flor);
   await ponerIntentos(page, "7x8", [fallo("2026-11-02")]);
   await page.click("#screen-welcome button");
-  await page.click("#screen-selector .btn-falta");
+  await tocarActividad(page, "#btn-falta-modulo");
   const { a, b } = await preguntaActual(page);
   await responder(page, false);
   await expect(page.locator("#game-feedback")).toContainText(

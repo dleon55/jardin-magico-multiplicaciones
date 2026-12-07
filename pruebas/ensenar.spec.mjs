@@ -2,7 +2,7 @@
 // que el juego ya conoce, y quien juega dice si está bien y le enseña la buena.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { instalarDobles } from "./ayudas.mjs";
+import { instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 async function alMenu(page) {
   await page.goto("./");
@@ -23,7 +23,7 @@ const estrellas = (page) => page.evaluate(() => globalStars);
 
 test("se abre desde la lista y la ronda tiene cinco dudas", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-ensenar");
+  await tocarActividad(page, "#btn-ensenar");
   await expect(page.locator("#screen-ensenar")).toBeVisible();
   await expect(page.locator("#ensenar-cuenta")).toHaveText("Duda 1 de 5");
   await expect(page.locator("#ensenar-botones button")).toHaveCount(2);
@@ -208,7 +208,7 @@ test.describe("en el mundo vivo", () => {
   test("está bajo el mundo, a un toque; cabe en el teléfono y es accesible", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 640 });
     await alMenu(page);
-    await page.click("#btn-ensenar-mundo");
+    await tocarActividad(page, "#btn-ensenar");
     await expect(page.locator("#screen-ensenar")).toBeVisible();
     await page.evaluate(() => { const o = nuevaDuda; window.nuevaDuda = () => o(armarTiempo({ clase: "sumar", h: 3, m: 50, d: 20 }), 0.9); ensenar.n = 0; siguienteDuda(); });
     const auditar = async (contexto) => {

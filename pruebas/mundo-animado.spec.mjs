@@ -65,14 +65,12 @@ test("con movimiento reducido en el sistema, tampoco se mueve", async ({ page })
   for (const [selector] of PIEZAS) expect((await animacion(page, selector))[0], selector).toBe("none");
 });
 
-test("abrir un lugar suena; uno dormido, no", async ({ page }) => {
+test("abrir un módulo suena, también uno dormido (todos están abiertos)", async ({ page }) => {
   await alMundo(page);
   await page.evaluate(() => { const original = sonar; window.__sonados = []; window.sonar = (n) => { window.__sonados.push(n); original(n); }; });
-  await page.evaluate(() => avisarLugarDormido(LUGARES[1], faltanParaLugar(LUGARES[1])));
-  await page.evaluate(() => abrirLugar("bosque"));   // dormido: no se abre
-  expect(await page.evaluate(() => window.__sonados.filter((n) => n === "lugar"))).toEqual([]);
-  await page.evaluate(() => abrirLugar("huerto"));
-  expect(await page.evaluate(() => window.__sonados.filter((n) => n === "lugar"))).toEqual(["lugar"]);
+  await page.evaluate(() => abrirModulo("bosque"));
+  await page.evaluate(() => abrirModulo("huerto"));
+  expect(await page.evaluate(() => window.__sonados.filter((n) => n === "lugar"))).toEqual(["lugar", "lugar"]);
   // El sonido existe, es corto y tiene su ajuste de volumen como los demás.
   const s = await page.evaluate(() => ({ notas: SONIDOS.lugar, ajuste: AJUSTE_SONIDO.lugar, fin: Math.max(...SONIDOS.lugar.map(([t, , d]) => t + d)), conocidas: SONIDOS.lugar.every(([, nota]) => nota in DO) }));
   expect(s.notas.length).toBeGreaterThanOrEqual(2);

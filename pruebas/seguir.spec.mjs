@@ -112,10 +112,10 @@ test("el botón dice lo que hará al lector de pantalla, y el resto del menú si
   await alMenu(page);
   await expect(page.locator("#btn-seguir")).toHaveAccessibleName(/^Seguir: Tabla del 2/);
   await expect(page.locator("#btn-seguir")).toHaveAccessibleDescription("Nueva: vamos a descubrirla.");
-  await expect(page.locator("#juego-libre")).toHaveText("Juego libre: elige tú");
-  await expect(page.locator("#grid-tablas-container button").first()).toBeVisible();
-  // «Seguir» va antes que la misión y que el juego libre.
-  const orden = await page.evaluate(() => ["btn-seguir", "mision", "juego-libre"].map((id) => document.getElementById(id).getBoundingClientRect().top));
+  await expect(page.locator("#modulos-titulo")).toHaveText("Aprender");
+  await expect(page.locator("#modulos-lista [data-modulo]").first()).toBeVisible();
+  // «Seguir» va antes que la meta, y la meta antes que los módulos.
+  const orden = await page.evaluate(() => ["btn-seguir", "mision", "modulos-titulo"].map((id) => document.getElementById(id).getBoundingClientRect().top));
   expect(orden[0]).toBeLessThan(orden[1]);
   expect(orden[1]).toBeLessThan(orden[2]);
 });

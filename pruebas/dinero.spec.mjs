@@ -2,7 +2,7 @@
 // cambio (pidiendo prestado), varias cosas iguales y comparar decimales.
 // Errores típicos como falsas, cada uno explicado; todo en centavos enteros.
 import { test, expect } from "@playwright/test";
-import { instalarDobles } from "./ayudas.mjs";
+import { instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 async function alMenu(page) {
   await page.goto("./");
@@ -16,7 +16,7 @@ const POR = { clase: "por", n: 3, precio: 1250, cosa: 0 };
 const DECIMAL = { clase: "decimal", a: 50, b: 45 };
 
 async function pregunta(page, reto) {
-  if (await page.locator("#btn-dinero").isVisible()) await page.click("#btn-dinero");
+  if (await page.locator("#btn-dinero").isVisible()) await tocarActividad(page, "#btn-dinero");
   else await page.evaluate(() => startTable("dinero"));
   await page.evaluate((r) => { cancelarEspera(); colaRepaso = []; bolsa = [{ a: numerosDeDinero(r)[0], b: 1, reto: r }]; nextQuestion(); }, reto);
 }
@@ -29,7 +29,7 @@ const elegir = async (page, valor) => {
 
 test("el menú abre la partida: diez preguntas de las cuatro clases, sin repetir", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-dinero");
+  await tocarActividad(page, "#btn-dinero");
   await expect(page.locator("#screen-game")).toBeVisible();
   const r = await page.evaluate(() => Array.from({ length: 40 }, () => bolsaDeDinero()).map((b) => {
     const c = { sumar: 0, cambio: 0, por: 0, decimal: 0 };
@@ -172,7 +172,7 @@ test("queda en la vista para adultos y en el informe, por clase", async ({ page 
 
 test("diez aciertos: la victoria deja la idea clave", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-dinero");
+  await tocarActividad(page, "#btn-dinero");
   for (let i = 0; i < 10; i++) await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   await page.evaluate(() => endGameSuccess());
   await expect(page.locator("#victory-table-name")).toHaveText("Decimales y dinero");

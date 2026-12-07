@@ -79,6 +79,8 @@ function backToSelector() {
     callarVoz();
     if (desdeProgreso && PANTALLAS_PROGRESO.includes(pantallaActual)) { mostrarProgreso(); return; }
     terminarEquipo();
+    // Lo que se empezó en un módulo vuelve a su módulo.
+    if (moduloOrigen && pantallaActual !== "screen-modulo") { const m = moduloOrigen; moduloOrigen = null; abrirModulo(m); return; }
     mostrarPantalla("screen-selector");
     document.getElementById("global-stars").innerText = globalStars;
     decirEnBrote(fraseDeHoyBrote());

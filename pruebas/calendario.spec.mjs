@@ -2,7 +2,7 @@
 // los días entre dos fechas. Nada cuenta de 10 en 10: la semana tiene 7
 // días y los meses 28, 30 o 31. Los errores típicos son las falsas.
 import { test, expect } from "@playwright/test";
-import { instalarDobles } from "./ayudas.mjs";
+import { instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 async function alMenu(page) {
   await page.goto("./");
@@ -12,7 +12,7 @@ async function alMenu(page) {
 
 /** Abre la partida y pone en pantalla el reto dado. */
 async function pregunta(page, reto) {
-  if (await page.locator("#btn-calendario").isVisible()) await page.click("#btn-calendario");
+  if (await page.locator("#btn-calendario").isVisible()) await tocarActividad(page, "#btn-calendario");
   else await page.evaluate(() => startTable("calendario"));
   await page.evaluate((reto) => {
     cancelarEspera();
@@ -39,7 +39,7 @@ const ENTRE = { clase: "cuantosDias", mes: 4, a: 25, b: 3 };            // del 2
 
 test("el menú abre la partida: diez retos distintos de las cuatro clases", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-calendario");
+  await tocarActividad(page, "#btn-calendario");
   await expect(page.locator("#screen-game")).toBeVisible();
   const bolsas = await page.evaluate(() => Array.from({ length: 40 }, () => bolsaDeCalendario()).map((b) => {
     const cuenta = {};
@@ -263,7 +263,7 @@ test("no cuenta para el mapa ni el jardín, y queda en la vista para adultos y e
 
 test("diez aciertos: la victoria lo dice con la idea que hay que llevarse", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-calendario");
+  await tocarActividad(page, "#btn-calendario");
   for (let i = 0; i < 10; i++) {
     await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   }

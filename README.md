@@ -17,28 +17,37 @@ multiplicaciones más difíciles, «las rebeldes», se atrapan en un álbum.
 
 Se elige una tabla y se responden preguntas hasta juntar 10 aciertos.
 
-**El mundo vivo.** El inicio no es una lista de botones: es un mundo que se
-recorre, con cinco lugares ordenados de lo más fácil a lo más avanzado.
+**Cómo está organizada.** Una sola pantalla de inicio, igual con el mundo y
+con la lista, en este orden:
 
-| Lugar | Qué hay | Despierta con |
-|-------|---------|---------------|
-| Huerto de las tablas | Las tablas del 1 al 9 y el Desafío del Arcoíris | Desde el principio |
-| Bosque de dividir | Dividir, dividir con lo que sobra, problemas cortos | La del 2 y la del 5 |
-| Río de los números | Múltiplos y divisores, retos de lógica | Además, la del 3 y la del 4 |
-| Jardín de las partes | Fracciones, fracciones decimales, porcentajes | Además, la del 9 y la del 6 |
-| Mercado y reloj | Dinero, tiempo, calendario, perímetro y área | Además, la del 7 |
+1. **Hoy:** la Expedición de hoy (lo que el juego recomienda) y la meta del día.
+2. **Aprender:** cinco módulos, uno por tema, siempre abiertos. Con el mundo a
+   la vista son sus cinco lugares; con la lista, cinco tarjetas en el mismo orden.
+3. **Jugar:** la Aventura, En equipo y Retos con código.
+4. **Mi avance:** Mi progreso, mi camino, mi lugar (las 54), el mapa de tablas
+   y la Tienda de Lumi.
+5. **Para las personas adultas**, al final.
 
-- Tocar un lugar despierto abre sus juegos, cada uno con su dibujo.
-- Un lugar dormido se ve bajo la niebla y, al tocarlo, dice qué tablas
-  faltan. «Saberse» una tabla es tenerla en arbolito o más.
-- Quien ya jugaba un tema no lo pierde: su lugar sigue despierto.
-- El camino florece con lo aprendido, y Lumi está junto al último lugar
-  despierto.
+| Módulo | Lugar en el mundo | Actividades | Te ayuda saber antes |
+|--------|-------------------|-------------|----------------------|
+| Tablas | Huerto de las tablas | Las 9 tablas, Antes de multiplicar, Practicar lo que me falta, Desafío del Arcoíris, Enséñale a Lumi | — |
+| Dividir | Bosque de dividir | Dividir, dividir con lo que sobra, problemas cortos | La del 2 y la del 5 |
+| Números | Río de los números | Múltiplos y divisores, retos de lógica | Además, la del 3 y la del 4 |
+| Fracciones | Jardín de las partes | Fracciones, fracciones decimales, porcentajes | Además, la del 9 y la del 6 |
+| Medir | Mercado y reloj | Dinero, tiempo, calendario, perímetro y área | Además, la del 7 |
+
+- Cada módulo abre su propia pantalla: dice dónde se está («Inicio ›
+  Fracciones»), qué se aprende, sus actividades (las ya jugadas, marcadas) y,
+  si aún duerme, qué tablas ayudan a hacerlo, como sugerencia, no como candado.
+- Cada actividad vive en un solo módulo. Al terminarla se vuelve a su módulo, y
+  el botón de volver lo dice («‹ Fracciones»); desde un módulo, «Inicio» o Esc.
+- En el mundo, un lugar duerme bajo la niebla hasta saberse sus tablas («saberse»
+  una tabla es tenerla en arbolito o más), o hasta haber jugado uno de sus temas.
+  El camino florece con lo aprendido, y Lumi está junto al último lugar despierto.
 - **Lumi crece contigo:** es semilla al empezar, y con 2, 4, 6 y 8 tablas
   sabidas (del 2 al 9) pasa a brote, plantita, arbolito y árbol en flor.
   Cada etapa le suma hojas, frutos o una flor, y lo anuncia al volver al
   inicio. Nunca encoge, aunque una tabla se marchite.
-- La Aventura y «En equipo» quedan a un toque, bajo el mundo.
 - El mundo se mueve despacio (el sol, la niebla, las flores, los
   banderines), abrir un lugar suena, y con tres días seguidos de meta sale
   un arcoíris. «Menos movimiento» lo deja quieto.

@@ -71,10 +71,10 @@ test.describe("con movimiento", () => {
     await page.goto("./");
     await entrar(page);
     const r = await page.evaluate(() => {
-      mostrarPantalla("screen-selector");
-      const pantalla = document.getElementById("screen-selector");
+      abrirModulo("huerto");   // las nueve tablas, en su módulo
+      const pantalla = document.getElementById("screen-modulo");
       const nombres = (el) => el.getAnimations().map((a) => a.animationName);
-      const tablas = [...document.querySelectorAll("#screen-selector .escalonar > button")];
+      const tablas = [...document.querySelectorAll("#screen-modulo .escalonar > button")];
       return {
         clase: pantalla.classList.contains("entrando"),
         pantalla: nombres(pantalla),
@@ -85,7 +85,7 @@ test.describe("con movimiento", () => {
     expect(r.pantalla).toContain("entrar");
     expect(r.retrasos).toEqual(["0s", "0.04s", "0.08s"]);
     // Al terminar, se quita la clase: no queda nada animándose.
-    await expect(page.locator("#screen-selector")).not.toHaveClass(/entrando/);
+    await expect(page.locator("#screen-modulo")).not.toHaveClass(/entrando/);
   });
 
   test("tocar un botón deja una onda que se va sola", async ({ page }) => {

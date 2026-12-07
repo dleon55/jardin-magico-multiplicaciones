@@ -28,6 +28,23 @@ Cada regla es medible, para poder revisar un dibujo nuevo contra ella.
 - La dirección del sitio y el nombre del repositorio conservan
   «jardin-magico-multiplicaciones» para no romper los enlaces ya repartidos.
 
+## La organización
+
+Una sola pantalla de inicio, con las mismas secciones en el mismo orden en el
+mundo y en la lista: **Hoy** (Expedición y meta del día), **Aprender** (los cinco
+módulos), **Jugar** (Aventura, En equipo, Retos con código), **Mi avance** y, al
+final, **Para las personas adultas**. Reglas:
+
+- Cada actividad vive en un solo módulo (`LUGARES[…].juegos`, en `js/mundo.js`);
+  la prueba `plataforma.spec` lo vigila y recorre las dieciséis.
+- Los módulos están siempre abiertos; lo que conviene saber antes se sugiere.
+- Cada pantalla dice dónde se está: «Inicio › Fracciones» en el módulo, y el
+  botón de volver dice a dónde vuelve («‹ Fracciones» o «‹ Inicio»).
+- Lo que se empieza en un módulo vuelve a su módulo; lo que se empieza en el
+  inicio vuelve al inicio.
+- En el mapa, cada lugar se rotula con el nombre de su módulo; el nombre del
+  lugar («Jardín de las partes») va dentro, como «En tu mundo: …».
+
 ## Las palabras
 
 Una sola palabra para cada cosa, en todo lo que lee quien juega o enseña:

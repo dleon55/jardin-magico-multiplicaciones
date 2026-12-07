@@ -20,6 +20,7 @@ async function tablaQueFlorece(page) {
   await page.fill("#player-name", "Ana");
   await page.click("#screen-welcome button");
   for (let b = 1; b <= 10; b++) await ponerIntentos(page, `2x${b}`, [rapida("2026-10-01")]);
+  await page.evaluate(() => abrirModulo("huerto"));
   await page.locator("#grid-tablas-container button").nth(1).click();
   await page.waitForSelector("#screen-game:not(.hidden), #screen-descubrir:not(.hidden)");
   if (await page.locator("#screen-descubrir:not(.hidden)").count()) await page.click("#descubrir-practicar");

@@ -317,6 +317,7 @@ function pintarPasosMenu() {
     document.querySelectorAll("#grid-tablas-container [data-tabla]").forEach((caja) => {
         const hechos = pasosHechos(Number(caja.dataset.tabla));
         caja.innerHTML = puntosDePasos(hechos) + `<span class="sr-only">, ${pasoQueToca(hechos)}</span>`;
+        caja.closest("button")?.classList.toggle("tabla-sabida", tablaSabida(Number(caja.dataset.tabla)));
     });
 }
 

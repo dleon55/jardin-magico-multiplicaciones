@@ -3,7 +3,7 @@
 // qué operación hace falta. Ninguno de los dos toca el mapa ni el jardín.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { escribir, ponerIntentos, rapida, elegida, siguiente, instalarDobles } from "./ayudas.mjs";
+import { escribir, ponerIntentos, rapida, elegida, siguiente, instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 const HOY = "2026-11-08";
 const AYER = "2026-11-07";
@@ -25,7 +25,7 @@ async function alSelector(page) {
 }
 
 async function abrir(page, modo) {
-  await page.click(`[onclick="startTable('${modo}')"]`);
+  await tocarActividad(page, modo === "div" ? "#btn-dividir" : "#btn-problemas");
   await page.waitForSelector("#screen-game:not(.hidden)");
 }
 
@@ -267,7 +267,7 @@ test.describe("accesibilidad de lo nuevo", () => {
     await abrir(page, "div");
     await page.click("#btn-help");
     await auditar(page, "la división");
-    await page.locator("#screen-game").getByRole("button", { name: /Menú/ }).click();
+    await page.locator("#screen-game .btn-volver").click();
     await abrir(page, "problemas");
     await auditar(page, "el problema");
     await contestar(page, false);

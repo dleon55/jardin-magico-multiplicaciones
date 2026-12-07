@@ -1,5 +1,6 @@
 // Fracciones y retos de lógica en la vista para las personas adultas.
 import { test, expect } from "@playwright/test";
+import { tocarActividad } from "./ayudas.mjs";
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-11-14T12:00:00"));
@@ -14,11 +15,11 @@ async function entrar(page, nombre) {
 test("contestar fracciones y retos queda registrado por clase, con el día", async ({ page }) => {
   await page.goto("./");
   await entrar(page, "Ana");
-  await page.click("#btn-fracciones");
+  await tocarActividad(page, "#btn-fracciones");
   await page.click('#clases-fracciones button[data-clase="equivalente"]');
   await page.click(`.btn-option[data-valor="${await page.evaluate(() => correctAnswer)}"]`);
-  await page.click("#screen-game button:has-text('Menú')");
-  await page.click("#screen-selector >> text=Retos de lógica");
+  await page.click("#screen-game .btn-volver");
+  await tocarActividad(page, "#btn-logica");
   const mala = await page.evaluate(() => [...document.querySelectorAll(".btn-option")].find((b) => Number(b.dataset.valor) !== correctAnswer).id);
   const clase = await page.evaluate(() => pregunta.clase);
   await page.click(`#${mala}`);

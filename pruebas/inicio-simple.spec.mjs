@@ -84,13 +84,14 @@ test.describe("con el mundo a la vista", () => {
     await expect(page.locator("#mision-racha")).toContainText("3 días seguidos");
   });
 
-  test("el mundo queda más arriba: en el teléfono, su título se ve sin desplazarse", async ({ page }) => {
+  test("en el teléfono, lo de hoy se ve sin desplazarse y «Aprender» empieza justo después", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await entrar(page);
-    const titulo = await page.locator("#mundo-titulo").evaluate((e) => e.getBoundingClientRect().bottom);
-    expect(titulo).toBeLessThan(844);
-    const mapa = await page.locator("#mundo-mapa").evaluate((e) => e.getBoundingClientRect().top);
-    expect(mapa).toBeLessThan(844);   // y asoma el mapa
+    // Primero lo de hoy (la Expedición, entera); después, los módulos (diciembre de 2026).
+    const boton = await page.locator("#btn-expedicion").evaluate((e) => e.getBoundingClientRect().bottom);
+    expect(boton).toBeLessThan(844);
+    const titulo = await page.locator("#mundo-titulo").evaluate((e) => e.getBoundingClientRect().top);
+    expect(titulo).toBeLessThan(844 * 1.25);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   });
 
@@ -124,7 +125,8 @@ test.describe("con el mundo a la vista", () => {
     await expect(page.locator("#seguir")).toBeHidden();
     await expect(page.locator("#expedicion")).toBeVisible();
     await expect(page.locator("#mision-semana")).toBeHidden();
-    expect(await page.evaluate(() => document.getElementById("mision").compareDocumentPosition(document.getElementById("mundo-vivo")) & Node.DOCUMENT_POSITION_PRECEDING)).toBeTruthy();
+    // La meta del día va con lo de hoy, antes de los módulos, en las dos vistas.
+    expect(await page.evaluate(() => document.getElementById("mision").compareDocumentPosition(document.getElementById("mundo-vivo")) & Node.DOCUMENT_POSITION_FOLLOWING)).toBeTruthy();
     expect(await page.evaluate(() => document.querySelectorAll("#mision").length)).toBe(1);
   });
 

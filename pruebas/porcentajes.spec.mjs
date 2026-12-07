@@ -2,7 +2,7 @@
 // descuentos y fracción ↔ porcentaje, con 10, 20, 25, 50 y 75 %. Errores
 // típicos como falsas, cada uno explicado; la ayuda pinta 100 cuadritos.
 import { test, expect } from "@playwright/test";
-import { instalarDobles } from "./ayudas.mjs";
+import { instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 async function alMenu(page) {
   await page.goto("./");
@@ -15,7 +15,7 @@ const DESCUENTO = { clase: "descuento", p: 25, n: 80, cosa: 0 };
 const FRACCION = { clase: "fraccion", p: 25 };
 
 async function pregunta(page, reto) {
-  if (await page.locator("#btn-porcentajes").isVisible()) await page.click("#btn-porcentajes");
+  if (await page.locator("#btn-porcentajes").isVisible()) await tocarActividad(page, "#btn-porcentajes");
   else await page.evaluate(() => startTable("porcentajes"));
   await page.evaluate((r) => { cancelarEspera(); colaRepaso = []; bolsa = [{ a: numerosDePorcentaje(r)[0], b: 1, reto: r }]; nextQuestion(); }, reto);
 }
@@ -28,7 +28,7 @@ const elegir = async (page, valor) => {
 
 test("el menú abre la partida: diez preguntas de las tres clases, sin repetir", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-porcentajes");
+  await tocarActividad(page, "#btn-porcentajes");
   await expect(page.locator("#screen-game")).toBeVisible();
   const r = await page.evaluate(() => Array.from({ length: 40 }, () => bolsaDePorcentajes()).map((b) => {
     const c = { de: 0, descuento: 0, fraccion: 0 };
@@ -172,7 +172,7 @@ test("queda en la vista para adultos y en el informe, por clase", async ({ page 
 
 test("diez aciertos: la victoria deja la idea clave", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-porcentajes");
+  await tocarActividad(page, "#btn-porcentajes");
   for (let i = 0; i < 10; i++) await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   await page.evaluate(() => endGameSuccess());
   await expect(page.locator("#victory-table-name")).toHaveText("Porcentajes");

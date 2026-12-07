@@ -56,6 +56,10 @@ function mostrarPantalla(id) {
     if (!PANTALLAS_EXPEDICION.includes(id)) expedicion = null;
     cerrarQRDeReto(false);   // el QR en grande no sobrevive a un cambio de pantalla
     if (id !== "screen-progreso" && !PANTALLAS_PROGRESO.includes(id)) desdeProgreso = false;
+    // Lo que se empieza desde un módulo recuerda su módulo; volver al inicio lo olvida.
+    if (pantallaActual === "screen-modulo" && id !== "screen-modulo" && id !== "screen-selector") moduloOrigen = moduloActual;
+    if (id === "screen-selector") moduloOrigen = null;
+    document.querySelectorAll(".volver-a").forEach((e) => { e.textContent = moduloOrigen && id !== "screen-modulo" ? LUGARES.find((l) => l.id === moduloOrigen).corto : "Inicio"; });
     PANTALLAS.forEach((p) => document.getElementById(p).classList.toggle("hidden", p !== id));
     if (id === "screen-welcome") pintarBienvenida();
     if (id === "screen-selector") {
@@ -75,7 +79,7 @@ function mostrarPantalla(id) {
     // El aviso de «clase lista» se ve al llegar; al ponerse a jugar ya no hace falta.
     if (!["screen-welcome", "screen-guia", "screen-selector"].includes(id)) document.getElementById("aviso-clase").classList.add("hidden");
     // Con el tiempo de la sesión cumplido, la despedida sale al volver al inicio.
-    if (id === "screen-selector" && sesionVencida()) setTimeout(despedirSiToca, 0);
+    if ((id === "screen-selector" || id === "screen-modulo") && sesionVencida()) setTimeout(despedirSiToca, 0);
     if (id === "screen-welcome") despertarLumi();
     if (id === "screen-victory") lumi("lumi-victoria", "celebrando");
     aplicarMundo();

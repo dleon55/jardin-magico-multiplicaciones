@@ -118,6 +118,7 @@ test("el lienzo de partículas no gasta batería en reposo", async ({ browser })
   const page = await contexto.newPage();
   await page.goto("http://localhost:4173/jardin-magico-multiplicaciones/");
   await page.evaluate(() => saveNameAndGo());   // el botón de inicio late: se entra sin él
+  await page.evaluate(() => abrirModulo("huerto"));
   await page.locator("#grid-tablas-container button").nth(4).click();
   await pasarDescubrir(page);
   await responder(page, true);
@@ -184,6 +185,7 @@ test.describe("menos movimiento", () => {
     await page.goto("./");
     await page.evaluate(() => { ajustes.calma = true; aplicarAjustes(); });
     await page.click("#screen-welcome button");
+    await page.evaluate(() => abrirModulo("huerto"));
     await page.locator("#grid-tablas-container button").nth(1).click();
     await pasarDescubrir(page);
     await responder(page, true);
@@ -194,7 +196,8 @@ test.describe("menos movimiento", () => {
 test("los atajos de teclado solo se anuncian donde hay teclado", async ({ page }, testInfo) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  const atajo = page.locator("#screen-selector .solo-teclado").first();
+  await page.evaluate(() => abrirModulo("huerto"));   // «pulsa del 1 al 9», junto a las tablas
+  const atajo = page.locator("#screen-modulo .solo-teclado").first();
   if (conTeclado(testInfo)) {
     await expect(atajo).toBeVisible();
   } else {

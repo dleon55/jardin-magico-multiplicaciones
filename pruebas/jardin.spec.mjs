@@ -1,7 +1,7 @@
 // Fase 2: el jardín que crece con lo aprendido. 7 × 8 y 8 × 7 son la misma
 // planta; cada planta crece según se domina; y lo que no se repasa se marchita.
 import { test, expect } from "@playwright/test";
-import { ponerIntentos, rapida, elegida, pareja } from "./ayudas.mjs";
+import { ponerIntentos, rapida, elegida, pareja, tocarActividad } from "./ayudas.mjs";
 
 test.describe("7 × 8 y 8 × 7 son la misma planta", () => {
   test("lo que se responde en un orden cuenta para el otro", async ({ page }) => {
@@ -153,12 +153,14 @@ test.describe("regar: lo que no se repasa se marchita", () => {
     await page.goto("./");
     await ponerIntentos(page, "3x3", [rapida(await haceDias(page, 30)), rapida(await haceDias(page, 20))]);
     await page.click("#screen-welcome button");
-    await expect(page.locator("#screen-selector .btn-falta")).toContainText("(1)");
+    await page.evaluate(() => abrirModulo("huerto"));
+    await expect(page.locator("#btn-falta-modulo")).toContainText("(1)");
+    await page.evaluate(() => irAlInicio());
     await page.click('#screen-selector button[onclick="mostrarJardin()"]');
     await expect(page.locator('[data-planta="3x3"]')).toHaveAttribute("data-estado", "marchita");
     await expect(page.locator('[data-planta="3x3"] svg.planta-arte')).toHaveAttribute("data-estado", "marchita");
     await expect(page.locator("#jardin-consejo")).toContainText("Una cosecha se seca");
-    await page.click("#screen-jardin button:has-text('Menú')");
+    await page.click("#screen-jardin .btn-volver");
     await page.click("text=Mi mapa de tablas");
     await expect(page.locator('[data-hecho="3x3"]')).toHaveAttribute("data-estado", "marchita");
   });
@@ -167,7 +169,7 @@ test.describe("regar: lo que no se repasa se marchita", () => {
     await page.goto("./");
     await ponerIntentos(page, "3x3", [rapida(await haceDias(page, 30)), rapida(await haceDias(page, 20))]);
     await page.click("#screen-welcome button");
-    await page.click("#screen-selector .btn-falta");
+    await tocarActividad(page, "#btn-falta-modulo");
     const { escribir: _e, responder, siguiente } = await import("./ayudas.mjs");
     for (let i = 0; i < 10; i++) { await responder(page, true); await siguiente(page); }
     await expect(page.locator("#victoria-aprendido")).toHaveText("¡Regaste 1 cosecha! Sigue en tu mundo.");

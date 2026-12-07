@@ -92,13 +92,13 @@ test("la primera vez nada se anima; después, lo que creció desde la última vi
   await abrirJardin(page);
   await expect(page.locator("[class*='cambia-']")).toHaveCount(0);
   // Ahora 3 × 4 pasa de brote a florecida.
-  await page.click("#screen-jardin button:has-text('Menú')");
+  await page.click("#screen-jardin .btn-volver");
   await ponerIntentos(page, "3x4", [rapida(ayer), rapida(hoyMismo)]);
   await abrirJardin(page);
   await expect(page.locator('[data-planta="3x4"]')).toHaveClass(/cambia-crece/);
   await expect(page.locator("[class*='cambia-']")).toHaveCount(1);
   // Volver sin cambios: ya no se anima.
-  await page.click("#screen-jardin button:has-text('Menú')");
+  await page.click("#screen-jardin .btn-volver");
   await abrirJardin(page);
   await expect(page.locator("[class*='cambia-']")).toHaveCount(0);
 });

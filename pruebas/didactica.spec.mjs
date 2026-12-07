@@ -3,8 +3,7 @@
 import { test, expect } from "@playwright/test";
 import {
   entrarATabla, preguntaActual, responder, siguiente, instalarDobles, seEscribe,
-  ponerIntentos, rapida, lenta, elegida, conAyuda, fallo, pareja, pasarDescubrir,
-} from "./ayudas.mjs";
+  ponerIntentos, rapida, lenta, elegida, conAyuda, fallo, pareja, pasarDescubrir, tocarActividad } from "./ayudas.mjs";
 
 const conTeclado = (testInfo) => testInfo.project.name === "escritorio";
 
@@ -148,17 +147,20 @@ test.describe("mapa de lo que ya se sabe", () => {
       expect(await seEscribe(page), "lo nuevo se elige").toBe(false);
       await responder(page, true); await siguiente(page);
     }
-    await page.click("text=Sigue Cultivando");
+    await page.click("text=Sigue jugando");
+    await page.evaluate(() => { if (pantallaActual === "screen-modulo") irAlInicio(); });   // de su módulo, al inicio
     await page.click("text=Mi mapa de tablas");
     for (let b = 1; b <= 10; b++) await expect(celda(page, 2, b)).toHaveAttribute("data-estado", "practica");
 
-    await page.click("#screen-mapa button:has-text('Menú')");
+    await page.click("#screen-mapa .btn-volver");
+    await page.evaluate(() => abrirModulo("huerto"));
     await page.locator("#grid-tablas-container button").nth(1).click();
     for (let i = 0; i < 10; i++) {
       expect(await seEscribe(page), "lo que ya salió bien se escribe").toBe(true);
       await responder(page, true); await siguiente(page);
     }
-    await page.click("text=Sigue Cultivando");
+    await page.click("text=Sigue jugando");
+    await page.evaluate(() => { if (pantallaActual === "screen-modulo") irAlInicio(); });   // de su módulo, al inicio
     await page.click("text=Mi mapa de tablas");
     // Escritas rápido, pero el mismo día: florecer exige otro día.
     for (let b = 1; b <= 10; b++) await expect(celda(page, 2, b)).toHaveAttribute("data-estado", "casi");
@@ -252,7 +254,7 @@ test.describe("mapa de lo que ya se sabe", () => {
   test("las respuestas de la mezcla también cuentan en el mapa", async ({ page }) => {
     await page.goto("./");
     await page.click("#screen-welcome button");
-    await page.click("text=Desafío del Arcoíris");
+    await tocarActividad(page, "#btn-desafio");
     const { a, b } = await preguntaActual(page);
     await responder(page, true);
     expect(await estado(page, a, b)).toBe("practica");
@@ -260,11 +262,13 @@ test.describe("mapa de lo que ya se sabe", () => {
 });
 
 test.describe("practicar lo que falta", () => {
-  const botonFalta = (page) => page.locator("#screen-selector .btn-falta");
+  // «Practicar lo que me falta» vive en el módulo de Tablas.
+  const botonFalta = (page) => page.locator("#btn-falta-modulo");
 
   test("sin nada pendiente, el botón no aparece", async ({ page }) => {
     await page.goto("./");
     await page.click("#screen-welcome button");
+    await page.evaluate(() => abrirModulo("huerto"));
     await expect(botonFalta(page)).toBeHidden();
   });
 
@@ -274,8 +278,10 @@ test.describe("practicar lo que falta", () => {
     await page.evaluate(() => { registrarIntento(7, 8, false); registrarIntento(6, 9, true); registrarIntento(3, 4, true); registrarIntento(3, 4, true); });
     await ponerIntentos(page, "2x5", [rapida("2026-11-01"), rapida("2026-11-02")]);   // florecida
     await page.click("#screen-welcome button");
+    await page.evaluate(() => abrirModulo("huerto"));
     await expect(botonFalta(page)).toBeVisible();
     await expect(botonFalta(page)).toContainText("Practicar lo que me falta (3)");
+    await page.keyboard.press("Escape");
     await page.click("text=Mi mapa de tablas");
     await expect(page.locator("#screen-mapa .btn-falta")).toContainText("(3)");
   });
@@ -311,7 +317,7 @@ test.describe("practicar lo que falta", () => {
       registrarIntento(8, 3, false);                                  // falló la última
     });
     await page.click("#screen-welcome button");
-    await botonFalta(page).click();
+    await tocarActividad(page, "#btn-falta-modulo");
     const primeras = [];
     for (let i = 0; i < 3; i++) {
       const { a, b } = await preguntaActual(page);
@@ -327,7 +333,7 @@ test.describe("practicar lo que falta", () => {
     await page.goto("./");
     await page.evaluate(() => { registrarIntento(7, 8, true); registrarIntento(7, 8, false); });
     await page.click("#screen-welcome button");
-    await botonFalta(page).click();
+    await tocarActividad(page, "#btn-falta-modulo");
     const vistas = [];
     for (let i = 0; i < 10; i++) {
       const { a, b } = await preguntaActual(page);
@@ -346,6 +352,7 @@ test.describe("practicar lo que falta", () => {
 
 test.describe("la victoria dice lo aprendido", () => {
   async function partidaLimpia(page, tabla) {
+    await page.evaluate(() => abrirModulo("huerto"));
     await page.locator("#grid-tablas-container button").nth(tabla - 1).click();
     await pasarDescubrir(page);
     for (let i = 0; i < 10; i++) { await responder(page, true); await siguiente(page); }
@@ -358,7 +365,7 @@ test.describe("la victoria dice lo aprendido", () => {
     await partidaLimpia(page, 2);
     await expect(page.locator("#victoria-aprendido")).toHaveText(
       "Llevas 10 multiplicaciones en camino. Sigue practicando y darán cosecha.");
-    await page.click("text=Sigue Cultivando");
+    await page.click("text=Sigue jugando");
     await partidaLimpia(page, 2);
     // Escritas el mismo día: casi. Que florezcan es cosa de otro día.
     await expect(page.locator("#victoria-aprendido")).toHaveText(
@@ -372,7 +379,7 @@ test.describe("la victoria dice lo aprendido", () => {
     await ponerIntentos(page, "7x8", [rapida("2020-01-01")]);
     await ponerIntentos(page, "7x9", [rapida("2020-01-01")]);
     await page.click("#screen-welcome button");
-    await page.click("#screen-selector .btn-falta");
+    await tocarActividad(page, "#btn-falta-modulo");
     for (let i = 0; i < 10; i++) { await responder(page, true); await siguiente(page); }
     await expect(page.locator("#victoria-aprendido")).toHaveText(/^¡7 × [89] y 7 × [89] ya dieron cosecha! Ya te las sabes de memoria\.$/);
     const dicho = (await page.evaluate(() => window.__dicho)).at(-1).texto;

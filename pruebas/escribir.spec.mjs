@@ -3,8 +3,7 @@
 import { test, expect } from "@playwright/test";
 import {
   entrarATabla, preguntaActual, responder, siguiente, seEscribe, escribir,
-  ponerIntentos, elegida, rapida,
-} from "./ayudas.mjs";
+  ponerIntentos, elegida, rapida, tocarActividad } from "./ayudas.mjs";
 
 const conTeclado = (testInfo) => testInfo.project.name === "escritorio";
 
@@ -94,7 +93,7 @@ test("al florecer, se celebra con su nombre", async ({ page }) => {
   await page.goto("./");
   await ponerIntentos(page, "7x8", [rapida("2020-01-01")]);
   await page.click("#screen-welcome button");
-  await page.click("#screen-selector .btn-falta");
+  await tocarActividad(page, "#btn-falta-modulo");
   for (let i = 0; i < 4; i++) {
     const { a, b } = await preguntaActual(page);
     await responder(page, true);
