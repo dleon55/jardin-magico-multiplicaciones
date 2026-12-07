@@ -14,6 +14,7 @@ const usaIcono = (loc, nombre) => loc.locator(`svg.icono use[href="#i-${nombre}"
 test("la estrella es solo la moneda: los aciertos de la partida y los puntos de la Aventura llevan otro icono", async ({ page }) => {
   await alMenu(page);
   expect(await usaIcono(page.locator("#cabecera-menu"), "estrella")).toBe(1);   // «Tus estrellas»
+  await page.evaluate(() => abrirModulo("huerto"));
   await page.locator("#grid-tablas-container button").nth(1).click();
   if (await page.locator("#screen-descubrir:not(.hidden)").count()) await page.click("#descubrir-practicar");
   const aciertos = page.locator("#pastilla-estrellas");

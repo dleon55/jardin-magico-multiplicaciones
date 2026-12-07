@@ -124,7 +124,7 @@ for (const [mundo, nombre] of [["espacio", "Espacio", "⭐", "🌙"], ["mar", "F
     await expect(page.locator('[data-planta="3x4"] svg.planta-arte')).toHaveAttribute("data-mundo", mundo);
     await expect(page.locator('[data-planta="3x4"] svg.planta-arte')).toHaveAttribute("data-estado", "florecida");
     await expect(page.locator('[data-planta="5x6"] svg.planta-arte')).toHaveAttribute("data-estado", "casi");
-    await page.click("#screen-jardin button:has-text('Menú')");
+    await page.click("#screen-jardin .btn-volver");
     await page.click("#screen-selector >> text=¿Quién juega?");
     await expect(page.locator(".btn-perfil")).toContainText(nombre);
   });

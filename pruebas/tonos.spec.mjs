@@ -35,23 +35,23 @@ test("quien no elige juega en Explora, como siempre", async ({ page }) => {
   await entrar(page, null);
   expect(await tonoDelCuerpo(page)).toBe("explora");
   expect(await page.evaluate(() => perfilEnUso().tono)).toBe("explora");
-  await expect(page.locator('.lugar-mundo[data-lugar="huerto"] .rotulo-lugar b')).toHaveText("Huerto de las tablas");
+  await expect(page.locator('.lugar-mundo[data-lugar="huerto"] .rotulo-lugar b')).toHaveText("Tablas");   // en el mapa, el nombre del módulo, en todos los tonos
   await expect(page.locator("#mundo-datos")).toBeHidden();
 });
 
 test("Brote: rótulos de una palabra, más grandes y sin letra chica", async ({ page }) => {
   await entrar(page, "brote");
   expect(await tonoDelCuerpo(page)).toBe("brote");
-  expect(await page.locator(".rotulo-lugar b").allTextContents()).toEqual(["Las tablas", "Dividir", "Números", "Partes", "Medir"]);
+  expect(await page.locator(".rotulo-lugar b").allTextContents()).toEqual(["Tablas", "Dividir", "Números", "Fracciones", "Medir"]);
   await expect(page.locator('.lugar-mundo[data-lugar="huerto"] .rotulo-lugar span')).toBeHidden();
   const tam = await page.locator(".rotulo-lugar b").first().evaluate((b) => parseFloat(getComputedStyle(b).fontSize));
   expect(tam).toBeGreaterThanOrEqual(20);
   // El lector de pantalla sigue oyendo el nombre entero y qué falta.
-  await expect(page.locator('.lugar-mundo[data-lugar="bosque"]')).toHaveAttribute("aria-label", "Bosque de dividir, dormido: despierta cuando sepas la del 2 y la del 5");
+  await expect(page.locator('.lugar-mundo[data-lugar="bosque"]')).toHaveAttribute("aria-label", "Dividir: Bosque de dividir. 3 actividades. Despierta cuando sepas la del 2 y la del 5");
   // En los juegos de un lugar, solo el nombre.
   await page.click('.lugar-mundo[data-lugar="huerto"]');
-  await expect(page.locator("#lugar-juegos .juego-lugar b")).toBeVisible();
-  await expect(page.locator("#lugar-juegos .juego-lugar span > span")).toBeHidden();
+  await expect(page.locator("#lugar-juegos .juego-lugar b").first()).toBeVisible();
+  await expect(page.locator("#lugar-juegos .juego-lugar span > span").first()).toBeHidden();
 });
 
 test("Brote y Pro cambian el tamaño de Lumi en el mundo", async ({ page }) => {
@@ -128,7 +128,7 @@ test("el tono se cambia en «Mi mundo y mi personaje», se recuerda y es de cada
   await page.click('#screen-mundo .elegir-tono label:has(input[value="pro"])');
   await page.click("#screen-mundo >> text=Listo");
   expect(await tonoDelCuerpo(page)).toBe("pro");
-  await expect(page.locator('.lugar-mundo[data-lugar="huerto"] .rotulo-lugar b')).toHaveText("Huerto de las tablas");
+  await expect(page.locator('.lugar-mundo[data-lugar="huerto"] .rotulo-lugar b')).toHaveText("Tablas");   // en el mapa, el nombre del módulo, en todos los tonos
   await page.reload();
   await page.locator(".btn-perfil", { hasText: "Ana" }).click();
   expect(await tonoDelCuerpo(page)).toBe("pro");

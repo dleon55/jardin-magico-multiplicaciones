@@ -179,7 +179,7 @@ test("la vista para adultos dice cómo va en la aventura; la copia la incluye; l
   await page.click('.btn-nivel[data-nivel="0-0"]');
   await ganarNivel(page);
   await page.click("#arena-fin >> text=Mapa");
-  await page.click("#screen-aventura button:has-text('Menú')");
+  await page.click("#screen-aventura .btn-volver");
   await page.click("#screen-selector >> text=Para las personas adultas");
   await expect(page.locator(".adulto-aventura")).toContainText("La Aventura:");
   await expect(page.locator(".adulto-aventura")).toContainText("3 estrellas; va en el mundo 1 (tablas del 2 y del 5).");
@@ -295,7 +295,7 @@ test("la vista para adultos dice si juega sin prisa", async ({ page }) => {
   await page.click('.btn-nivel[data-nivel="0-0"]');
   await ganarNivel(page);
   await page.click("#arena-fin >> text=Mapa");
-  await page.click("#screen-aventura button:has-text('Menú')");
+  await page.click("#screen-aventura .btn-volver");
   await page.click("#screen-selector >> text=Para las personas adultas");
   await expect(page.locator(".adulto-aventura")).toContainText("Juega con «Sin prisa»: los enemigos esperan su respuesta.");
 });

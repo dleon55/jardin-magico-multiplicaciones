@@ -3,7 +3,7 @@
 // Errores típicos como opciones falsas, cada uno explicado; la ayuda muestra
 // las tablas; queda en la vista para adultos y el informe.
 import { test, expect } from "@playwright/test";
-import { instalarDobles } from "./ayudas.mjs";
+import { instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 async function alMenu(page) {
   await page.goto("./");
@@ -13,7 +13,7 @@ async function alMenu(page) {
 
 /** Pone en pantalla un reto dado. */
 async function pregunta(page, reto) {
-  if (await page.locator("#btn-multiplos").isVisible()) await page.click("#btn-multiplos");
+  if (await page.locator("#btn-multiplos").isVisible()) await tocarActividad(page, "#btn-multiplos");
   else await page.evaluate(() => startTable("multiplos"));
   await page.evaluate((r) => {
     cancelarEspera();
@@ -32,7 +32,7 @@ const elegir = async (page, valor) => {
 
 test("el menú abre la partida: diez preguntas de las tres clases, sin repetir", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-multiplos");
+  await tocarActividad(page, "#btn-multiplos");
   await expect(page.locator("#screen-game")).toBeVisible();
   const clases = await page.evaluate(() => Array.from({ length: 40 }, () => bolsaDeMultiplos()).map((b) => {
     const cuenta = { multiplo: 0, divisor: 0, comun: 0 };
@@ -165,7 +165,7 @@ test("queda en la vista para adultos y en el informe, por clase", async ({ page 
 
 test("diez aciertos: la victoria deja la idea clave", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-multiplos");
+  await tocarActividad(page, "#btn-multiplos");
   for (let i = 0; i < 10; i++) await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   await page.evaluate(() => endGameSuccess());
   await expect(page.locator("#victory-table-name")).toHaveText("Múltiplos y divisores");

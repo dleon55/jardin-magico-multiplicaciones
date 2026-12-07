@@ -49,22 +49,10 @@ function textoEtapaLumi() {
 
 function pintarMundoVivo() {
     const mapa = document.getElementById("mundo-mapa");
-    const extras = document.getElementById("mundo-extras");
     pintarExpedicion();
-    // Con la lista a la vista, el mundo no se dibuja (ni duplica sus botones).
-    if (ajustes.lista === true) { mapa.replaceChildren(); extras.replaceChildren(); return; }
-    extras.replaceChildren(...[["btn-aventura-mundo", "La Aventura", mostrarAventura, "bg-gradient-to-r from-indigo-600 to-fuchsia-600 hover:from-indigo-700 hover:to-fuchsia-700 text-white"],
-        ["btn-equipo-mundo", "En equipo", mostrarEquipo, "bg-gradient-to-r from-rose-200 to-pink-200 hover:from-rose-300 hover:to-pink-300 text-gray-900"],
-        ["btn-ensenar-mundo", "Enséñale a Lumi", mostrarEnsenar, "col-span-2 bg-gradient-to-r from-yellow-100 to-amber-200 hover:from-yellow-200 hover:to-amber-300 text-gray-900"],
-        ...(esBrote() ? [["btn-semillero-mundo", "Antes de multiplicar", mostrarSemillero, "col-span-2 bg-gradient-to-r from-lime-100 to-green-200 hover:from-lime-200 hover:to-green-300 text-gray-900"]] : [["btn-reto-mundo", "Retos con código", () => mostrarRetos(), "col-span-2 bg-gradient-to-r from-indigo-100 to-violet-200 hover:from-indigo-200 hover:to-violet-300 text-gray-900"]])].map(([id, texto, accion, color]) => {
-        const boton = document.createElement("button");
-        boton.type = "button";
-        boton.id = id;
-        boton.className = `bubble-font ${color} py-3 px-2 rounded-2xl shadow-md transition text-lg min-h-11`;
-        boton.textContent = texto;
-        boton.onclick = accion;
-        return boton;
-    }));
+    pintarModulos();
+    // Con la lista a la vista, el mundo no se dibuja.
+    if (ajustes.lista === true) { mapa.replaceChildren(); return; }
     const dormidos = new Set(LUGARES.filter((l) => faltanParaLugar(l).length > 0).map((l) => l.id));
     const florecidas = cuentaPorEstado().florecida;
     // Con la primera flor ya se ve una en el camino; con las 54, todas.
@@ -84,16 +72,17 @@ function pintarMundoVivo() {
         const rotulo = document.createElement("span");
         rotulo.className = "rotulo-lugar";
         const nombre = document.createElement("b");
-        nombre.textContent = tonoActual() === "brote" ? lugar.corto : lugar.nombre;
+        nombre.textContent = lugar.corto;   // el nombre del módulo: el mismo en el mundo y en la lista
         const detalle = document.createElement("span");
         // En el rótulo, corto; al tocarlo se dice la lista entera.
         detalle.textContent = faltan.length > 2 ? `Despierta con ${faltan.length} tablas más`
             : faltan.length ? `Despierta con ${listaTablas(faltan)}`
-            : lugar.id === "huerto" ? "Las tablas y el Desafío" : `${lugar.juegos.length} juegos`;
+            : lugar.id === "huerto" ? "Las 9 tablas y más" : `${lugar.juegos.length} actividades`;
         rotulo.append(nombre, detalle);
         b.appendChild(rotulo);
-        b.setAttribute("aria-label", faltan.length ? `${lugar.nombre}, dormido: despierta cuando sepas ${listaTablas(faltan)}` : `${lugar.nombre}: ${detalle.textContent}`);
-        b.onclick = () => (faltan.length ? avisarLugarDormido(lugar, faltan) : abrirLugar(lugar.id));
+        // Todos abren: dormido solo quiere decir que aún no despierta en el mundo.
+        b.setAttribute("aria-label", `${lugar.corto}: ${lugar.nombre}. ${lugar.juegos.length} actividades${faltan.length ? `. Despierta cuando sepas ${listaTablas(faltan)}` : ""}`);
+        b.onclick = () => abrirModulo(lugar.id);
         mapa.appendChild(b);
     }
     // Lumi, junto al último lugar despierto.
@@ -113,72 +102,102 @@ function pintarMundoVivo() {
     document.getElementById("mundo-aviso").textContent = "";
 }
 
-function avisarLugarDormido(lugar, faltan) {
-    const texto = `${lugar.nombre} sigue dormido: despierta cuando sepas ${listaTablas(faltan)}.`;
-    document.getElementById("mundo-aviso").textContent = texto;
-    // Tocar varias veces el mismo lugar no debe poner el aviso en fila, una vez por toque.
-    callarVoz();
-    speak(texto);
-}
-
-function abrirLugar(id) {
-    const lugar = LUGARES.find((l) => l.id === id);
-    if (!lugar || faltanParaLugar(lugar).length > 0) return;
-    lugarAbierto = id;
-    regresoLugar = document.activeElement;
-    const titulo = document.getElementById("lugar-titulo");
-    titulo.textContent = lugar.nombre;
-    titulo.style.color = lugar.tinta;
-    document.getElementById("lugar-panel").style.borderTop = `6px solid ${lugar.borde}`;
-    document.getElementById("lugar-sub").textContent = lugar.sub;
-    const tablas = document.getElementById("lugar-tablas");
-    tablas.classList.toggle("hidden", id !== "huerto");
-    tablas.replaceChildren();
-    if (id === "huerto") {
-        for (let n = 1; n <= TABLAS; n++) {
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = `tabla-lugar${tablaSabida(n) ? " tabla-sabida" : ""}`;
-            b.dataset.tabla = String(n);
-            // El paso que toca, en una palabra, y los tres puntos debajo (docs/ESTILO.md, «Método»).
-            const hechos = pasosHechos(n);
-            b.dataset.hechos = String(hechos);
-            b.innerHTML = `<span class="bubble-font text-2xl">${n}</span><span class="text-xs font-bold">${hechos < 3 ? PASOS_TABLA[hechos].toLowerCase() : "✓ la sabes"}</span>${puntosDePasos(hechos)}`;
-            b.setAttribute("aria-label", `Tabla del ${n}, ${hechos < 3 ? pasoQueToca(hechos) : "ya la sabes de memoria"}`);
-            b.onclick = () => { cerrarLugar(false); elegirTabla(n); };
-            tablas.appendChild(b);
-        }
-    }
-    document.getElementById("lugar-juegos").replaceChildren(...lugar.juegos.map(([icono, nombre, detalle, destino], i) => {
+/** Las cinco puertas en la vista de lista: las mismas que el mundo, en el mismo orden. */
+function pintarModulos() {
+    const caja = document.getElementById("modulos-lista");
+    if (ajustes.lista !== true) { caja.replaceChildren(); return; }
+    caja.replaceChildren(...LUGARES.map((lugar) => {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = `juego-lugar${lugar.juegos.length % 2 && i === lugar.juegos.length - 1 ? " col-span-2" : ""}`;
+        b.className = "modulo-tarjeta";
+        b.dataset.modulo = lugar.id;
+        b.style.setProperty("--borde-lugar", lugar.borde);
+        const faltan = faltanParaLugar(lugar);
+        b.innerHTML = `<span class="modulo-emoji" aria-hidden="true">${lugar.emoji}</span><span class="modulo-texto"><b class="bubble-font"></b><span></span></span><span class="modulo-cuantos"></span>`;
+        b.querySelector("b").textContent = lugar.corto;
+        b.querySelector(".modulo-texto span").textContent = lugar.id === "huerto" ? "Las 9 tablas y más" : lugar.sub;
+        b.querySelector(".modulo-cuantos").textContent = lugar.id === "huerto" ? `${cuentaPorEstado().florecida} de 54` : `${lugar.juegos.length} actividades`;
+        b.setAttribute("aria-label", `${lugar.corto}: ${lugar.sub}${faltan.length ? ` Te ayuda saber antes ${tablasEnCorto(faltan)}.` : ""}`);
+        b.onclick = () => abrirModulo(lugar.id);
+        return b;
+    }));
+}
+
+/** «la del 2 y la del 5», o, si son muchas, «las tablas del 2, 3, 4, 5 y 9». */
+function tablasEnCorto(tablas) {
+    if (tablas.length <= 2) return listaTablas(tablas);
+    const orden = [...tablas].sort((x, y) => x - y);
+    return `las tablas del ${orden.slice(0, -1).join(", ")} y ${orden.at(-1)}`;
+}
+
+/** Empieza una actividad de un módulo. */
+function abrirActividad(destino) {
+    if (destino === "fracciones") mostrarFracciones();
+    else if (destino === "semillero") mostrarSemillero();
+    else if (destino === "ensenar") mostrarEnsenar();
+    else startTable(destino);
+}
+
+/** Si quien juega ya jugó una actividad (solo las que guardan registro propio). */
+const actividadJugada = (prefijo) => Boolean(prefijo) && Object.keys(otros).some((k) => k.startsWith(prefijo) && otros[k].length > 0);
+
+/** La pantalla de un módulo: dónde se está, qué se aprende y sus actividades. */
+function abrirModulo(id) {
+    const lugar = LUGARES.find((l) => l.id === id);
+    if (!lugar) return;
+    moduloActual = id;
+    document.getElementById("modulo-ruta-actual").textContent = lugar.corto;
+    const titulo = document.getElementById("lugar-titulo");
+    titulo.textContent = `${lugar.emoji} ${lugar.corto}`;
+    titulo.style.color = lugar.tinta;
+    document.getElementById("modulo-lugar").textContent = `En tu mundo: ${lugar.nombre}`;
+    document.getElementById("lugar-sub").textContent = lugar.sub;
+    // Abierto siempre; lo que conviene saber antes, como sugerencia.
+    const faltan = faltanParaLugar(lugar);
+    const sugerencia = document.getElementById("modulo-sugerencia");
+    sugerencia.classList.toggle("hidden", faltan.length === 0);
+    sugerencia.textContent = faltan.length ? `Te ayuda saber antes ${tablasEnCorto(faltan)}. Cuando te las sepas, este lugar despierta en tu mundo.` : "";
+    document.getElementById("modulo-tablas").classList.toggle("hidden", id !== "huerto");
+    if (id === "huerto") pintarPasosMenu();
+    document.getElementById("lugar-juegos").replaceChildren(...lugar.juegos.map(([icono, nombre, detalle, destino, idBoton, prefijo], i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.id = idBoton;
+        b.className = `juego-lugar${destino === "falta" ? " btn-falta" : ""}`;
         b.dataset.juego = destino;
         b.innerHTML = iconoTema(icono);
         const texto = document.createElement("span");
         const fuerte = document.createElement("b");
         fuerte.className = "bubble-font block text-lg leading-tight";
         fuerte.textContent = nombre;
+        if (destino === "falta") fuerte.insertAdjacentHTML("beforeend", ' (<span class="cuenta-falta">0</span>)');
         const chico = document.createElement("span");
         chico.className = "block text-xs text-gray-700";
-        chico.textContent = detalle;
+        chico.textContent = actividadJugada(prefijo) ? `✓ Ya la jugaste · ${detalle}` : detalle;
         texto.append(fuerte, chico);
         b.appendChild(texto);
-        b.onclick = () => { cerrarLugar(false); if (destino === "fracciones") mostrarFracciones(); else startTable(destino); };
+        b.onclick = () => abrirActividad(destino);
         return b;
     }));
-    document.getElementById("lugar-fondo").classList.remove("hidden");
+    actualizarBotonesFalta();
+    // De dos en dos; si queda una sola en su fila (contando solo las que se ven), ocupa la fila.
+    const visibles = [...document.querySelectorAll("#lugar-juegos .juego-lugar:not(.hidden)")];
+    visibles.forEach((b, i) => b.classList.toggle("col-span-2", visibles.length % 2 === 1 && i === visibles.length - 1));
+    mostrarPantalla("screen-modulo");
     titulo.focus();
     sonar("lugar");
     callarVoz();   // abrir y cerrar seguido no debe encimar las presentaciones
-    speak(`${lugar.nombre}. ${lugar.sub}`);
+    speak(`${lugar.corto}. ${lugar.sub}`);
 }
 
-function cerrarLugar(devolverFoco = true) {
-    if (!lugarAbierto) return;
-    lugarAbierto = null;
-    document.getElementById("lugar-fondo").classList.add("hidden");
-    if (devolverFoco) { callarVoz(); regresoLugar?.focus?.(); }
+/** Del módulo (o de donde sea) al inicio. */
+function irAlInicio() {
+    callarVoz();
+    const de = moduloActual;
+    moduloOrigen = null;
+    backToSelector();
+    // Con teclado, el foco vuelve a la puerta del módulo de donde se salió.
+    document.querySelector(`.lugar-mundo[data-lugar="${de}"], #modulos-lista [data-modulo="${de}"]`)?.focus();
 }
 
 function saltarDiagnostico() {

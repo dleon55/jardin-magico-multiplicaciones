@@ -26,14 +26,13 @@ const fichas = (page) => page.locator("#progreso-mapa-fichas .ficha-tabla").eval
 const anchos = (page, sel) => page.locator(sel).evaluateAll((ts) => ts.map((t) => `${Math.round(parseFloat(t.style.width) * 100) / 100}%`));
 const pct = (parte, total) => `${Math.round((parte / total) * 10000) / 100}%`;
 
-test("con el mundo, el inicio tiene una sola tarjeta de progreso en lugar de los cuatro botones", async ({ page }) => {
+test("«Mi avance»: la tarjeta «Mi progreso» con su resumen, y debajo cada parte", async ({ page }) => {
   await alMundo(page);
   await expect(page.locator("#btn-progreso")).toBeVisible();
   await expect(page.locator("#btn-progreso")).toContainText("Mi progreso");
   await expect(page.locator("#progreso-resumen")).toHaveText("0 de 15 tramos · 0 cosechas · 0 estrellas");
   await expect(page.locator("#btn-progreso")).toHaveAccessibleDescription("0 de 15 tramos · 0 cosechas · 0 estrellas");
-  await expect(page.locator("#progreso-lista")).toBeHidden();
-  await expect(page.locator("#btn-camino")).toBeHidden();
+  await expect(page.locator("#progreso-lista button")).toHaveCount(4);   // camino, lugar, tienda y mapa, en las dos vistas
   // El resumen sigue lo que pasa: tablas sabidas y estrellas, en singular cuando toca.
   await page.evaluate(() => ganarEstrellas(1));
   await saber(page, [2]);
@@ -247,11 +246,11 @@ test("cabe en el teléfono, con tarjetas de 44 px, y pasa la revisión de accesi
 
 test.describe("con el menú en lista", () => {
   test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }, { name: "jardin:ajustes", value: '{"lista":true}' }] }] } });
-  test("siguen los cuatro botones de siempre y no hay tarjeta; al cambiar a mundo en Ajustes, se intercambian", async ({ page }) => {
+  test("«Mi avance» es igual en la lista y en el mundo", async ({ page }) => {
     await page.goto("./");
     await page.fill("#player-name", "Ana");
     await page.click("#screen-welcome button:has-text('A jugar')");
-    await expect(page.locator("#btn-progreso")).toBeHidden();
+    await expect(page.locator("#btn-progreso")).toBeVisible();
     await expect(page.locator("#btn-camino")).toBeVisible();
     await expect(page.locator("#progreso-lista button")).toHaveCount(4);
     await page.click("#btn-camino");
@@ -259,6 +258,6 @@ test.describe("con el menú en lista", () => {
     await expect(page.locator("#screen-selector")).toBeVisible();
     await page.evaluate(() => { ajustes.lista = false; aplicarAjustes(); mostrarPantalla("screen-selector"); });
     await expect(page.locator("#btn-progreso")).toBeVisible();
-    await expect(page.locator("#btn-camino")).toBeHidden();
+    await expect(page.locator("#btn-camino")).toBeVisible();
   });
 });

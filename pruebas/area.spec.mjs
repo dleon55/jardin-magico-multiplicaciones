@@ -3,7 +3,7 @@
 // dividir el área. Errores típicos como falsas, cada uno explicado; la ayuda
 // dibuja el rectángulo en cuadritos, como el de las tablas.
 import { test, expect } from "@playwright/test";
-import { instalarDobles } from "./ayudas.mjs";
+import { instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 async function alMenu(page) {
   await page.goto("./");
@@ -14,7 +14,7 @@ async function alMenu(page) {
 const HUERTO = (clase) => ({ clase, a: 7, b: 4, lugar: "un huerto" });
 
 async function pregunta(page, reto) {
-  if (await page.locator("#btn-area").isVisible()) await page.click("#btn-area");
+  if (await page.locator("#btn-area").isVisible()) await tocarActividad(page, "#btn-area");
   else await page.evaluate(() => startTable("area"));
   await page.evaluate((r) => { cancelarEspera(); colaRepaso = []; bolsa = [{ a: r.a, b: r.b, reto: r }]; nextQuestion(); }, reto);
 }
@@ -28,7 +28,7 @@ const elegir = async (page, valor) => {
 
 test("el menú abre la partida: diez preguntas de las tres clases, sin repetir ni rectángulos tramposos", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-area");
+  await tocarActividad(page, "#btn-area");
   await expect(page.locator("#screen-game")).toBeVisible();
   const r = await page.evaluate(() => Array.from({ length: 40 }, () => bolsaDeArea()).map((b) => {
     const c = { area: 0, perimetro: 0, lado: 0 };
@@ -152,7 +152,7 @@ test("queda en la vista para adultos y en el informe, por clase", async ({ page 
 
 test("diez aciertos: la victoria deja la idea clave", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-area");
+  await tocarActividad(page, "#btn-area");
   for (let i = 0; i < 10; i++) await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   await page.evaluate(() => endGameSuccess());
   await expect(page.locator("#victory-table-name")).toHaveText("Perímetro y área");

@@ -3,7 +3,7 @@
 // varios textos no llegaban al contraste mínimo.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { entrarATabla, responder, siguiente } from "./ayudas.mjs";
+import { entrarATabla, responder, siguiente, tocarActividad } from "./ayudas.mjs";
 
 async function auditar(page, contexto) {
   // Se congela el avance automático: axe tarda, y con el equipo cargado la
@@ -136,7 +136,7 @@ test("en equipo: la elección de jugadores y la partida con la banda del turno",
   await page.click("#screen-selector >> text=¿Quién juega?");
   await page.fill("#player-name", "Ana");
   await page.click("#screen-welcome button");
-  await page.click("#btn-equipo");
+  await tocarActividad(page, "#btn-equipo");
   await auditar(page, "la elección del equipo");
   await page.locator("#equipo-jugadores input").evaluateAll((cs) => cs.forEach((c) => { c.checked = true; }));
   await page.click('#equipo-tablas [data-tabla="3"]');
@@ -146,7 +146,7 @@ test("en equipo: la elección de jugadores y la partida con la banda del turno",
 test("múltiplos y divisores, con la ayuda abierta", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await page.click("#btn-multiplos");
+  await tocarActividad(page, "#btn-multiplos");
   await page.evaluate(() => { cancelarEspera(); colaRepaso = []; bolsa = [{ a: 4, b: 1, reto: { clase: "divisor", d: 4, q: 6 } }]; nextQuestion(); });
   await page.click("#btn-help");
   await auditar(page, "múltiplos y divisores");
@@ -155,7 +155,7 @@ test("múltiplos y divisores, con la ayuda abierta", async ({ page }) => {
 test("perímetro y área, con la ayuda abierta", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await page.click("#btn-area");
+  await tocarActividad(page, "#btn-area");
   await page.evaluate(() => { cancelarEspera(); colaRepaso = []; bolsa = [{ a: 7, b: 4, reto: { clase: "perimetro", a: 7, b: 4, lugar: "un huerto" } }]; nextQuestion(); });
   await page.click("#btn-help");
   await auditar(page, "perímetro y área");
@@ -164,7 +164,7 @@ test("perímetro y área, con la ayuda abierta", async ({ page }) => {
 test("decimales y dinero, con la ayuda abierta (el cambio y los decimales)", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await page.click("#btn-dinero");
+  await tocarActividad(page, "#btn-dinero");
   for (const reto of [{ clase: "cambio", billete: 50, precio: 3740 }, { clase: "decimal", a: 50, b: 45 }]) {
     await page.evaluate((r) => { cancelarEspera(); colaRepaso = []; bolsa = [{ a: 5, b: 1, reto: r }]; nextQuestion(); }, reto);
     if (await page.locator("#help-panel").isHidden()) await page.click("#btn-help");
@@ -175,7 +175,7 @@ test("decimales y dinero, con la ayuda abierta (el cambio y los decimales)", asy
 test("porcentajes, con la ayuda abierta (de un número y fracción)", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await page.click("#btn-porcentajes");
+  await tocarActividad(page, "#btn-porcentajes");
   for (const reto of [{ clase: "de", p: 25, n: 40 }, { clase: "fraccion", p: 75 }]) {
     await page.evaluate((r) => { cancelarEspera(); colaRepaso = []; bolsa = [{ a: 4, b: 1, reto: r }]; nextQuestion(); }, reto);
     if (await page.locator("#help-panel").isHidden()) await page.click("#btn-help");
@@ -186,7 +186,7 @@ test("porcentajes, con la ayuda abierta (de un número y fracción)", async ({ p
 test("fracciones decimales, con la ayuda abierta (las cuatro clases)", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await page.click("#btn-decimales");
+  await tocarActividad(page, "#btn-decimales");
   for (const reto of [{ clase: "aDecimal", arriba: 3, abajo: 10 }, { clase: "aFraccion", arriba: 25, abajo: 100 }, { clase: "comparar", t: 7, x: 5 }, { clase: "sumar", a: 6, b: 5 }]) {
     await page.evaluate((r) => { cancelarEspera(); colaRepaso = []; bolsa = [{ a: 3, b: 1, reto: r }]; nextQuestion(); }, reto);
     if (await page.locator("#help-panel").isHidden()) await page.click("#btn-help");
@@ -197,7 +197,7 @@ test("fracciones decimales, con la ayuda abierta (las cuatro clases)", async ({ 
 test("medidas de tiempo, con el reloj y la ayuda abierta (las cuatro clases)", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await page.click("#btn-tiempo");
+  await tocarActividad(page, "#btn-tiempo");
   for (const reto of [{ clase: "leer", h: 2, m: 50 }, { clase: "sumar", h: 3, m: 50, d: 20 }, { clase: "duracion", h: 3, m: 40, d: 35 }, { clase: "convertir", H: 2, M: 15 }]) {
     await page.evaluate((r) => { cancelarEspera(); colaRepaso = []; bolsa = [{ a: 2, b: 1, reto: r }]; nextQuestion(); }, reto);
     if (await page.locator("#help-panel").isHidden()) await page.click("#btn-help");
@@ -208,7 +208,7 @@ test("medidas de tiempo, con el reloj y la ayuda abierta (las cuatro clases)", a
 test("el calendario, con el mes dibujado y la ayuda abierta (todas las formas)", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await page.click("#btn-calendario");
+  await tocarActividad(page, "#btn-calendario");
   for (const reto of [{ clase: "semanas", s: 2, d: 3 }, { clase: "diaSemana", forma: "hoy", i: 1, n: 10 }, { clase: "diaSemana", forma: "mes", mes: 2, i: 3, k: 15 },
     { clase: "meses", forma: "dias", mes: 3 }, { clase: "meses", forma: "despues", mes: 8, n: 5 }, { clase: "cuantosDias", mes: 4, a: 25, b: 3 }]) {
     await page.evaluate((r) => { cancelarEspera(); colaRepaso = []; bolsa = [{ a: 2, b: 1, reto: r }]; nextQuestion(); }, reto);
@@ -233,6 +233,7 @@ test("pregunta que se responde escribiendo, con un número a medias", async ({ p
   await page.goto("./");
   await page.evaluate(() => { for (let b = 1; b <= 10; b++) registrarIntento(3, b, true); });
   await page.click("#screen-welcome button");
+  await page.evaluate(() => abrirModulo("huerto"));
   await page.locator("#grid-tablas-container button").nth(2).click();
   await page.click('#escritura [data-digito="1"]');
   await auditar(page, "el teclado de números");
@@ -275,6 +276,7 @@ test("selector con «Practicar lo que me falta»", async ({ page }) => {
 test("descubrir una tabla, a medias y entera", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
+  await page.evaluate(() => abrirModulo("huerto"));
   await page.locator("#grid-tablas-container button").nth(6).click();
   await page.click("#descubrir-otra");
   await auditar(page, "descubrir la tabla, con una fila");
@@ -319,7 +321,7 @@ for (const mundo of ["huerto", "bosque", "dinos", "espacio", "mar", "granja", "d
 test("un reto de lógica, con la ayuda abierta y uno fallado", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await page.click("text=Retos de lógica");
+  await tocarActividad(page, "#btn-logica");
   await page.click("#btn-help");
   await auditar(page, "un reto de lógica con la ayuda");
   const mala = await page.evaluate(() => [...document.querySelectorAll(".btn-option")].find((b) => Number(b.dataset.valor) !== correctAnswer).id);
@@ -330,7 +332,7 @@ test("un reto de lógica, con la ayuda abierta y uno fallado", async ({ page }) 
 test("una fracción con la ayuda abierta", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await page.click("#btn-fracciones");
+  await tocarActividad(page, "#btn-fracciones");
   await page.click('#clases-fracciones button[data-clase="mezcla"]');
   await page.click("#btn-help");
   await auditar(page, "una fracción con el rectángulo repartido");
@@ -363,7 +365,7 @@ test("sumar fracciones con distinto denominador, con las tiras", async ({ page }
 test("elegir qué fracciones practicar", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await page.click("#btn-fracciones");
+  await tocarActividad(page, "#btn-fracciones");
   await auditar(page, "la elección de fracciones");
 });
 

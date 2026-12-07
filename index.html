@@ -376,6 +376,7 @@
             <!-- SEGUIR: el camino principal. Lumi propone lo que toca (regar, seguir
                  una tabla, descubrir otra, repasar o un reto) y el niño solo toca.
                  Todo lo demás queda abajo, en «Juego libre». -->
+            <h3 id="hoy-titulo" class="seccion-menu bubble-font text-xl text-teal-800 text-center">Hoy</h3>
             <section id="seguir" aria-label="Lo que sigue" class="max-w-lg mx-auto w-full">
                 <button type="button" id="btn-seguir" onclick="seguir()" aria-describedby="seguir-detalle"
                         class="w-full flex items-center gap-3 text-left bg-gradient-to-r from-green-700 to-teal-700 hover:from-green-800 hover:to-teal-800 text-white rounded-2xl px-3 py-3 shadow-lg">
@@ -433,134 +434,47 @@
 
             <!-- EL MUNDO VIVO (Hito 4) -->
             <section id="mundo-vivo" aria-labelledby="mundo-titulo" class="hidden max-w-md mx-auto w-full space-y-2">
-                <h2 id="mundo-titulo" data-foco class="bubble-font text-2xl text-green-700 text-center">Tu mundo</h2>
-                <p class="text-gray-700 text-sm text-center">Toca un lugar para jugar. Los que duermen despiertan con las tablas que aprendas.</p>
+                <h2 id="mundo-titulo" data-foco class="bubble-font text-2xl text-green-700 text-center">Aprender</h2>
+                <p class="text-gray-700 text-sm text-center">Tu mundo tiene cinco lugares, uno por tema, y todos están abiertos. Los que duermen despiertan con las tablas que aprendas.</p>
                 <p id="mundo-etapa" class="text-center text-sm font-bold text-green-800"></p>
                 <p id="mundo-datos" class="text-center text-sm font-bold text-indigo-900 empty:hidden"></p>
                 <div id="mundo-mapa" class="mundo-mapa"></div>
                 <p id="mundo-aviso" role="status" aria-live="polite" class="min-h-6 text-center text-sm font-bold text-indigo-900"></p>
-                <!-- La Aventura y En equipo: se crean solo con el mundo a la vista (pintarMundoVivo). -->
-                <div id="mundo-extras" class="grid grid-cols-2 gap-3"></div>
             </section>
 
-            <div id="menu-lista" class="space-y-6">
-            <h2 id="juego-libre" class="text-center text-sm font-bold uppercase tracking-wider text-gray-600 border-t-2 border-dashed border-green-200 pt-3">Juego libre: elige tú</h2>
-            <div class="text-center">
-                <h3 data-foco class="bubble-font text-2xl text-green-700">¿Qué tabla quieres cultivar hoy?</h3>
-                <p class="text-gray-600 text-sm">Cada tabla que te sabes hace crecer tu mundo. <span class="solo-teclado">Pulsa del 1 al 9 para elegir.</span></p>
-            </div>
+            <!-- APRENDER, en lista: las mismas cinco puertas que el mundo, en el mismo orden (pintarModulos). -->
+            <section id="menu-lista" class="space-y-3" aria-labelledby="modulos-titulo">
+                <h2 id="modulos-titulo" data-foco class="bubble-font text-2xl text-green-700 text-center">Aprender</h2>
+                <p class="text-gray-700 text-sm text-center">Cinco módulos, uno por tema. Todos están abiertos.</p>
+                <div id="modulos-lista" class="grid gap-2 max-w-lg mx-auto"></div>
+            </section>
 
-            <!-- Rejilla de selección de tablas del 1 al 9 -->
-            <div class="grid grid-cols-3 gap-4 max-w-md mx-auto">
-            </div>
-            
-            <div id="grid-tablas-container" class="escalonar grid grid-cols-3 gap-3 md:gap-4 max-w-lg mx-auto">
-                <!-- Los botones se insertarán dinámicamente aquí -->
-            </div>
-            <!-- Los tres puntos de cada tabla son sus pasos (ver pasosDeTabla): la leyenda, en una línea. -->
-            <p id="pasos-menu-leyenda" class="text-xs text-gray-700 text-center" aria-hidden="true">
-                <span class="punto-paso hecho"></span> hecho · <span class="punto-paso ahora"></span> lo que toca · Descubrir, Practicar, Recordar
-            </p>
-
-            <h3 class="seccion-menu bubble-font text-xl text-indigo-800 text-center pt-2">Juegos y retos</h3>
-            <!-- La Aventura: un animalito con su varita contra enemigos que traen
-                 operaciones, mundo tras mundo. -->
-            <div class="max-w-lg mx-auto">
-                <button type="button" onclick="mostrarAventura()" class="w-full bubble-font bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:from-indigo-700 hover:via-violet-700 hover:to-fuchsia-700 text-white py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 text-xl flex flex-col items-center gap-1">
+            <!-- JUGAR: lo que se juega con todas las tablas, en las dos vistas. -->
+            <section aria-labelledby="jugar-titulo" class="space-y-3">
+            <h3 id="jugar-titulo" class="seccion-menu bubble-font text-xl text-indigo-800 text-center pt-2">Jugar</h3>
+            <div class="grid grid-cols-2 gap-3 max-w-lg mx-auto">
+                <div class="col-span-2">
+                    <button type="button" id="btn-aventura" onclick="mostrarAventura()" class="w-full bubble-font bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:from-indigo-700 hover:via-violet-700 hover:to-fuchsia-700 text-white py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 text-xl flex flex-col items-center gap-1">
                     <span><span aria-hidden="true">🐾</span> La Aventura</span>
                     <span id="aventura-menu-resumen" class="text-xs subtitulo font-semibold">Vence a los enemigos con tu varita mágica</span>
                 </button>
-            </div>
-
-            <!-- Botón Desafío Mezclado -->
-            <div class="max-w-lg mx-auto pt-2">
-                <button onclick="startTable('mix')" 
-                        class="w-full bubble-font bg-gradient-to-r from-violet-300 via-pink-300 to-yellow-300 text-gray-900 py-4 rounded-2xl shadow-md hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 text-lg flex flex-col items-center justify-center gap-1">
-                    <span class="flex items-center gap-2">🌈 Desafío del Arcoíris</span>
-                    <span class="text-xs opacity-90 subtitulo font-semibold">Todas las tablas, mezcladas</span>
-                </button>
-            </div>
-
-            <!-- Más allá de las tablas: dividir es multiplicar al revés, y los
-                 problemas piden decidir qué operación hace falta. -->
-            <div class="grid grid-cols-2 gap-3 max-w-lg mx-auto">
-                <button type="button" onclick="startTable('div')" class="bubble-font bg-gradient-to-r from-sky-200 to-cyan-200 hover:from-sky-300 hover:to-cyan-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">➗</span> Dividir</span>
-                    <span class="text-xs subtitulo font-semibold">Repartir en partes iguales</span>
-                </button>
-                <button type="button" onclick="startTable('problemas')" class="bubble-font bg-gradient-to-r from-lime-200 to-emerald-200 hover:from-lime-300 hover:to-emerald-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">📖</span> Problemas cortos</span>
-                    <span class="text-xs subtitulo font-semibold">¿Se multiplica o se divide?</span>
-                </button>
-                <button type="button" onclick="startTable('logica')" class="bubble-font bg-gradient-to-r from-violet-200 to-indigo-200 hover:from-violet-300 hover:to-indigo-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">🧩</span> Retos de lógica</span>
-                    <span class="text-xs subtitulo font-semibold">Pensar con las tablas</span>
-                </button>
-                <button type="button" id="btn-multiplos" onclick="startTable('multiplos')" class="bubble-font bg-gradient-to-r from-indigo-200 to-sky-200 hover:from-indigo-300 hover:to-sky-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">🔢</span> Múltiplos y divisores</span>
-                    <span class="text-xs subtitulo font-semibold">¿Está en la tabla del 6?</span>
-                </button>
-                <button type="button" id="btn-residuo" onclick="startTable('residuo')" class="col-span-2 bubble-font bg-gradient-to-r from-cyan-200 to-teal-200 hover:from-cyan-300 hover:to-teal-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">🧺</span> Dividir con lo que sobra</span>
-                    <span class="text-xs subtitulo font-semibold">17 entre 5: 3, y sobran 2</span>
-                </button>
-                <button type="button" id="btn-area" onclick="startTable('area')" class="col-span-2 bubble-font bg-gradient-to-r from-emerald-200 to-lime-200 hover:from-emerald-300 hover:to-lime-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">📐</span> Perímetro y área</span>
-                    <span class="text-xs subtitulo font-semibold">La orilla y los cuadritos de adentro</span>
-                </button>
-                <button type="button" id="btn-dinero" onclick="startTable('dinero')" class="col-span-2 bubble-font bg-gradient-to-r from-amber-100 to-yellow-200 hover:from-amber-200 hover:to-yellow-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">🪙</span> Decimales y dinero</span>
-                    <span class="text-xs subtitulo font-semibold">Pesos, centavos y el cambio</span>
-                </button>
-                <button type="button" id="btn-porcentajes" onclick="startTable('porcentajes')" class="col-span-2 bubble-font bg-gradient-to-r from-fuchsia-200 to-pink-200 hover:from-fuchsia-300 hover:to-pink-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">💯</span> Porcentajes</span>
-                    <span class="text-xs subtitulo font-semibold">La mitad, la cuarta parte y los descuentos</span>
-                </button>
-                <button type="button" id="btn-decimales" onclick="startTable('decimales')" class="col-span-2 bubble-font bg-gradient-to-r from-cyan-200 to-indigo-200 hover:from-cyan-300 hover:to-indigo-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">🔟</span> Fracciones decimales</span>
-                    <span class="text-xs subtitulo font-semibold">Décimos, centésimos y el punto</span>
-                </button>
-                <button type="button" id="btn-tiempo" onclick="startTable('tiempo')" class="col-span-2 bubble-font bg-gradient-to-r from-violet-200 to-sky-200 hover:from-violet-300 hover:to-sky-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">🕒</span> Medidas de tiempo</span>
-                    <span class="text-xs subtitulo font-semibold">El reloj, cuánto dura y horas a minutos</span>
-                </button>
-                <button type="button" id="btn-calendario" onclick="startTable('calendario')" class="col-span-2 bubble-font bg-gradient-to-r from-lime-200 to-emerald-200 hover:from-lime-300 hover:to-emerald-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">📅</span> El calendario</span>
-                    <span class="text-xs subtitulo font-semibold">Días, semanas y meses</span>
-                </button>
-                <button type="button" id="btn-equipo" onclick="mostrarEquipo()" class="col-span-2 bubble-font bg-gradient-to-r from-rose-200 to-pink-200 hover:from-rose-300 hover:to-pink-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
+                </div>
+                <button type="button" id="btn-equipo" onclick="mostrarEquipo()" class="bubble-font bg-gradient-to-r from-rose-200 to-pink-200 hover:from-rose-300 hover:to-pink-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
                     <span><span aria-hidden="true">👫</span> En equipo</span>
                     <span class="text-xs subtitulo font-semibold">Se turnan en este aparato, y entre todos cuidan 10 de sus mundos</span>
                 </button>
-                <button type="button" id="btn-ensenar" onclick="mostrarEnsenar()" class="col-span-2 bubble-font bg-gradient-to-r from-yellow-100 to-amber-200 hover:from-yellow-200 hover:to-amber-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span>Enséñale a Lumi</span>
-                    <span class="text-xs subtitulo font-semibold">Lumi se equivoca: dile cuál es la buena</span>
-                </button>
-                <!-- Solo en Brote (juego.css): lo que prepara las tablas (Hito 6.7). -->
-                <button type="button" id="btn-semillero" onclick="mostrarSemillero()" class="col-span-2 bubble-font bg-gradient-to-r from-lime-100 to-green-200 hover:from-lime-200 hover:to-green-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex-col items-center gap-1">
-                    <span>Antes de multiplicar</span>
-                    <span class="text-xs subtitulo font-semibold">Contar de 2 en 2, grupos iguales y dobles</span>
-                </button>
-                <button type="button" id="btn-reto" onclick="mostrarRetos()" class="col-span-2 bubble-font bg-gradient-to-r from-indigo-100 to-violet-200 hover:from-indigo-200 hover:to-violet-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
+                <button type="button" id="btn-reto" onclick="mostrarRetos()" class="bubble-font bg-gradient-to-r from-indigo-100 to-violet-200 hover:from-indigo-200 hover:to-violet-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
                     <span>Retos con código</span>
                     <span class="text-xs subtitulo font-semibold">Diez multiplicaciones para mandarle a alguien</span>
                 </button>
-                <button type="button" id="btn-fracciones" onclick="mostrarFracciones()" class="col-span-2 bubble-font bg-gradient-to-r from-amber-200 to-orange-200 hover:from-amber-300 hover:to-orange-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">🍕</span> Fracciones</span>
-                    <span class="text-xs subtitulo font-semibold">De un número, iguales, comparar y sumar</span>
-                </button>
             </div>
+            </section>
 
-            </div>
-
-            <h3 class="seccion-menu bubble-font text-xl text-green-800 text-center pt-2">Tu progreso</h3>
+            <h3 class="seccion-menu bubble-font text-xl text-green-800 text-center pt-2">Mi avance</h3>
             <div class="max-w-lg mx-auto">
-                <button type="button" onclick="startTable('falta')" class="btn-falta hidden w-full bubble-font bg-amber-100 hover:bg-amber-200 border-2 border-amber-300 text-amber-900 py-3 rounded-2xl shadow-sm transition text-lg mb-3">
-                    <span aria-hidden="true">🎯</span> Practicar lo que me falta (<span class="cuenta-falta">0</span>)
-                </button>
-                <!-- Con el mundo a la vista, el progreso está en un solo lugar (Hito 4.7). -->
+                <!-- Mi avance: igual en las dos vistas. «Mi progreso» lo junta todo; debajo, cada parte. -->
                 <button type="button" id="btn-progreso" onclick="mostrarProgreso()" aria-describedby="progreso-resumen"
-                        class="hidden w-full bubble-font bg-gradient-to-r from-teal-50 to-green-100 hover:from-teal-100 hover:to-green-200 border-2 border-teal-400 text-teal-900 py-3 px-2 rounded-2xl shadow-sm transition text-lg flex flex-col items-center gap-1 min-h-11">
+                        class="w-full bubble-font bg-gradient-to-r from-teal-50 to-green-100 hover:from-teal-100 hover:to-green-200 border-2 border-teal-400 text-teal-900 py-3 px-2 rounded-2xl shadow-sm transition text-lg flex flex-col items-center gap-1 min-h-11">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mapa"/></svg> Mi progreso</span>
                     <span id="progreso-resumen" class="text-xs subtitulo font-semibold"></span>
                 </button>
@@ -594,7 +508,7 @@
             <!-- Barra superior: Información y controles de audio -->
             <div class="flex justify-between items-center bg-gray-50 rounded-2xl p-3 border border-gray-100">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
                 <!-- Lumi acompaña la partida: celebra, anima tras un fallo y
                      piensa con la ayuda abierta. -->
@@ -797,7 +711,7 @@
             <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-xs sm:max-w-md mx-auto">
                 <button onclick="backToSelector()" 
                         class="bubble-font bg-green-700 hover:bg-green-800 text-white text-lg px-6 py-3 rounded-2xl shadow-md transition w-full">
-                    Sigue cultivando&nbsp;🌱
+                    Sigue jugando&nbsp;🌱
                 </button>
                 <button onclick="cambiarDeJugador()" 
                         class="bubble-font bg-gray-300 hover:bg-gray-200 text-gray-800 text-lg px-6 py-3 rounded-2xl shadow-md transition w-full">
@@ -818,10 +732,47 @@
         <!-- Una planta por multiplicación (7 × 8 y 8 × 7 son la misma), que crece
              según se domina. Es lo que queda de cada partida: el jardín no se
              vacía al terminar. -->
+        <!-- ================= PANTALLA DE UN MÓDULO ================= -->
+        <!-- Cada módulo (un lugar del mundo) con todas sus actividades. Se llega desde el mundo
+             o desde la lista; al terminar una actividad se vuelve aquí (moduloOrigen). -->
+        <div id="screen-modulo" class="hidden space-y-4">
+            <div class="flex justify-between items-center">
+                <button type="button" onclick="irAlInicio()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Inicio <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                </button>
+            </div>
+            <nav id="modulo-ruta" aria-label="Estás en" class="text-sm text-gray-700 text-center"><span>Inicio</span> <span aria-hidden="true">›</span> <b id="modulo-ruta-actual"></b></nav>
+            <div class="text-center space-y-1">
+                <h2 id="lugar-titulo" data-foco tabindex="-1" class="bubble-font text-3xl"></h2>
+                <p id="modulo-lugar" class="text-sm text-gray-700"></p>
+                <p id="lugar-sub" class="text-gray-800 max-w-md mx-auto"></p>
+            </div>
+            <p id="modulo-sugerencia" class="hidden bg-amber-50 border-2 border-amber-300 text-amber-900 text-sm font-bold rounded-2xl px-4 py-2 max-w-md mx-auto text-center"></p>
+            <section id="modulo-tablas" class="hidden space-y-2" aria-labelledby="modulo-tablas-titulo">
+                <h3 id="modulo-tablas-titulo" class="bubble-font text-xl text-green-800 text-center">Las 9 tablas</h3>
+                <p class="text-gray-700 text-sm text-center">Toca una para jugarla. <span class="solo-teclado">O pulsa del 1 al 9.</span></p>
+                <!-- Rejilla de selección de tablas del 1 al 9 -->
+                <div class="grid grid-cols-3 gap-4 max-w-md mx-auto">
+                </div>
+            
+                <div id="grid-tablas-container" class="escalonar grid grid-cols-3 gap-3 md:gap-4 max-w-lg mx-auto">
+                    <!-- Los botones se insertarán dinámicamente aquí -->
+                </div>
+                <!-- Los tres puntos de cada tabla son sus pasos (ver pasosDeTabla): la leyenda, en una línea. -->
+                <p id="pasos-menu-leyenda" class="text-xs text-gray-700 text-center" aria-hidden="true">
+                    <span class="punto-paso hecho"></span> hecho · <span class="punto-paso ahora"></span> lo que toca · Descubrir, Practicar, Recordar
+                </p>
+            </section>
+            <section aria-labelledby="modulo-juegos-titulo" class="space-y-2">
+                <h3 id="modulo-juegos-titulo" class="bubble-font text-xl text-indigo-800 text-center">Actividades</h3>
+                <div id="lugar-juegos" class="grid grid-cols-2 gap-3 max-w-lg mx-auto"></div>
+            </section>
+        </div>
+
         <div id="screen-jardin" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
             </div>
             <div class="text-center space-y-1">
@@ -873,7 +824,7 @@
         <div id="screen-vivero" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
             </div>
             <div class="text-center space-y-1">
@@ -890,7 +841,7 @@
         <div id="screen-descubrir" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
             </div>
             <div class="text-center space-y-1">
@@ -926,7 +877,7 @@
         <div id="screen-aventura" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
             </div>
             <div class="text-center space-y-1">
@@ -1009,7 +960,7 @@
         <div id="screen-fracciones" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
             </div>
             <div class="text-center space-y-1">
@@ -1048,7 +999,7 @@
         <div id="screen-mundo" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
             </div>
             <div class="text-center space-y-1">
@@ -1222,7 +1173,7 @@
         <div id="screen-semillero" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
                 <p id="semillero-cuenta" class="text-sm font-bold text-green-900 bg-lime-50 border-2 border-lime-300 rounded-full px-3 py-1 empty:hidden"></p>
             </div>
@@ -1244,7 +1195,7 @@
         <div id="screen-reto" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
                 <p id="reto-cuenta" class="text-sm font-bold text-indigo-900 bg-indigo-50 border-2 border-indigo-200 rounded-full px-3 py-1 empty:hidden"></p>
             </div>
@@ -1308,7 +1259,7 @@
         <div id="screen-ensenar" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
                 <p id="ensenar-cuenta" class="text-sm font-bold text-amber-900 bg-amber-50 border-2 border-amber-200 rounded-full px-3 py-1"></p>
             </div>
@@ -1336,7 +1287,7 @@
         <div id="screen-equipo" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
             </div>
             <div class="text-center space-y-1">
@@ -1369,7 +1320,7 @@
         <div id="screen-progreso" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
             </div>
             <div class="text-center space-y-1">
@@ -1414,7 +1365,7 @@
         <div id="screen-camino" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
             </div>
             <div class="text-center space-y-1">
@@ -1429,7 +1380,7 @@
         <div id="screen-mapa" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> Menú <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
                 </button>
             </div>
             <div class="text-center space-y-1">
@@ -1472,19 +1423,6 @@
 
         <!-- Los juegos de un lugar del mundo: sube desde abajo, sobre el mapa.
          Fuera de <main>: su desenfoque de fondo atraparía a un elemento fijo. -->
-        <div id="lugar-fondo" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center" style="background: rgba(46, 42, 59, 0.45)">
-            <div id="lugar-panel" role="dialog" aria-modal="true" aria-labelledby="lugar-titulo" class="w-full max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl p-4 pb-6 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <h2 id="lugar-titulo" tabindex="-1" class="bubble-font text-2xl"></h2>
-                    <button type="button" id="lugar-cerrar" onclick="cerrarLugar()" aria-label="Cerrar" class="w-11 h-11 flex-none rounded-full border-2 border-gray-300 bg-white text-xl font-bold text-gray-800">×</button>
-                </div>
-                <p id="lugar-sub" class="text-gray-700 text-sm"></p>
-                <div id="lugar-tablas" class="hidden grid grid-cols-3 gap-2"></div>
-                <div id="lugar-juegos" class="grid grid-cols-2 gap-3"></div>
-            </div>
-        </div>
-
-
     <!-- Informe para imprimir: se llena desde «Para las personas adultas». -->
     <article id="informe" class="informe" aria-hidden="true"></article>
 
@@ -1713,7 +1651,8 @@
         // congelaría "calma" para siempre.
         const ajustes = { voz: true, efectos: true, musica: true, volumenMusica: 5, velocidad: "normal", calma: null, lista: false, candado: true, tablaClase: 0, sesionFin: 0, sesionMin: 0, grande: false, contraste: false, grupo: "" };
         // Los juegos de un lugar del mundo vivo, si están abiertos (ver «EL MUNDO VIVO»).
-        let lugarAbierto = null;
+        let moduloActual = null;   // el módulo a la vista
+        let moduloOrigen = null;   // el módulo desde el que se empezó lo que se juega: al terminar se vuelve ahí
         let qrAbierto = false;   // el QR de un reto, en grande
         let regresoLugar = null;   // a dónde vuelve el foco al cerrar
 
@@ -1792,12 +1731,11 @@
 
         /** Con el tiempo cumplido y en el inicio (nunca a media partida), la despedida. Devuelve si la mostró. */
         function despedirSiToca() {
-            if (!sesionVencida() || pantallaActual !== "screen-selector") return false;
+            if (!sesionVencida() || !(pantallaActual === "screen-selector" || pantallaActual === "screen-modulo")) return false;
             if (Date.now() > ajustes.sesionFin + SESION_GRACIA_MS) { empezarSesion(0); return false; }
             const flores = cuentaPorEstado().florecida;
             document.getElementById("fin-sesion-resumen").textContent =
                 `${playerName ? `${playerName}, tienes` : "Tienes"} ${globalStars === 1 ? "1 estrella" : `${globalStars} estrellas`} y ${flores === 1 ? `1 ${mundo().nombreFlor}` : `${flores} ${mundo().nombreFlores}`} en tu mundo.`;
-            cerrarLugar(false);
             mostrarPantalla("screen-fin-sesion");
             lumi("lumi-fin-sesion", "celebrando");
             speak("¡Terminó el tiempo de hoy! Todo quedó guardado. Mañana seguimos.");
@@ -1836,15 +1774,12 @@
             // El inicio: el mundo vivo, o la lista de siempre.
             document.getElementById("mundo-vivo").classList.toggle("hidden", ajustes.lista === true);
             document.getElementById("menu-lista").classList.toggle("hidden", ajustes.lista !== true);
-            document.getElementById("progreso-lista").classList.toggle("hidden", ajustes.lista !== true);
-            document.getElementById("btn-progreso").classList.toggle("hidden", ajustes.lista === true);
             // Con el mundo, el inicio va ligero: sin lema y con la meta del día compacta.
             document.getElementById("screen-selector").classList.toggle("inicio-mundo", ajustes.lista !== true);
-            // La meta del día va después del mundo (con la lista, antes, como siempre).
+            // La meta del día va con lo de hoy, antes de los módulos, en las dos vistas.
             const mundoVivo = document.getElementById("mundo-vivo");
             const mision = document.getElementById("mision");
-            if (ajustes.lista === true) mundoVivo.before(mision); else mundoVivo.after(mision);
-            if (ajustes.lista === true) cerrarLugar(false);
+            mundoVivo.before(mision);   // en las dos vistas, con lo de hoy, antes de los módulos
             const deslizador = document.getElementById("volumen-musica");
             deslizador.value = String(ajustes.volumenMusica);
             deslizador.setAttribute("aria-valuetext", ajustes.volumenMusica === 0 ? "0 de 10, en silencio" : `${ajustes.volumenMusica} de 10`);
@@ -2621,7 +2556,7 @@
         // mueve el foco al encabezado de la pantalla nueva: sin esto, quien
         // navega con teclado o lector de pantalla se queda con el foco en un
         // botón que acaba de desaparecer, y no sabe dónde está.
-        const PANTALLAS = ["screen-diagnostico", "screen-guia", "screen-welcome", "screen-selector", "screen-game", "screen-victory", "screen-mapa", "screen-camino", "screen-equipo", "screen-ensenar", "screen-reto", "screen-semillero", "screen-progreso", "screen-fin-sesion", "screen-jardin", "screen-vivero", "screen-descubrir", "screen-adultos", "screen-mundo", "screen-fracciones", "screen-aventura", "screen-aventura-juego"];
+        const PANTALLAS = ["screen-diagnostico", "screen-guia", "screen-welcome", "screen-selector", "screen-game", "screen-victory", "screen-mapa", "screen-camino", "screen-equipo", "screen-ensenar", "screen-reto", "screen-semillero", "screen-progreso", "screen-fin-sesion", "screen-jardin", "screen-vivero", "screen-descubrir", "screen-adultos", "screen-mundo", "screen-fracciones", "screen-aventura", "screen-aventura-juego", "screen-modulo"];
         let pantallaActual = "screen-welcome";
         // La Expedición de hoy en curso: { paso: 1 | 2 }. Solo vive en las pantallas
         // de sus paradas: salir a cualquier otra la cancela, sin quitar nada.
@@ -2822,9 +2757,10 @@
                 return;
             }
 
-            // Con los juegos de un lugar abiertos, Escape los cierra y nada más.
-            if (lugarAbierto) {
-                if (evento.key === "Escape") { evento.preventDefault(); cerrarLugar(); }
+            // En un módulo, Escape vuelve al inicio.
+            if (pantallaActual === "screen-modulo" && evento.key === "Escape") {
+                evento.preventDefault();
+                irAlInicio();
                 return;
             }
 
@@ -2846,7 +2782,7 @@
                 return;
             }
 
-            if (pantallaActual === "screen-selector" && /^[1-9]$/.test(evento.key)) {
+            if ((pantallaActual === "screen-selector" || (pantallaActual === "screen-modulo" && moduloActual === "huerto")) && /^[1-9]$/.test(evento.key)) {
                 evento.preventDefault();
                 elegirTabla(Number(evento.key));
                 return;

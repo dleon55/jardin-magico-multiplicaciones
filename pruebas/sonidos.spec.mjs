@@ -33,6 +33,7 @@ test("al florecer suena «florecer», no el acierto de siempre", async ({ page }
   await page.fill("#player-name", "Ana");
   await page.click("#screen-welcome button");
   for (let b = 1; b <= 10; b++) await ponerIntentos(page, `2x${b}`, [rapida("2026-10-01")]);
+  await page.evaluate(() => abrirModulo("huerto"));
   await page.locator("#grid-tablas-container button").nth(1).click();
   if (await page.locator("#screen-descubrir:not(.hidden)").count()) await page.click("#descubrir-practicar");
   await espiar(page);

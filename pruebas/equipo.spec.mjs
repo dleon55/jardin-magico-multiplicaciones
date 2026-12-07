@@ -2,7 +2,7 @@
 // servidor. Cada respuesta crece en el mundo de quien la contesta; la meta
 // es común; no se compara a nadie y no hay mensajes entre niños.
 import { test, expect } from "@playwright/test";
-import { instalarDobles } from "./ayudas.mjs";
+import { instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 async function entrar(page, nombre) {
   await page.fill("#player-name", nombre);
@@ -36,7 +36,7 @@ function contestar(page, bien) {
 
 test("el menú abre el modo; quien juega ya está marcado y se elige a los demás", async ({ page }) => {
   await dosJardines(page);
-  await page.click("#btn-equipo");
+  await tocarActividad(page, "#btn-equipo");
   await expect(page.locator("#screen-equipo")).toBeVisible();
   const jugadores = page.locator("#equipo-jugadores .jugador-equipo");
   await expect(jugadores).toHaveCount(2);
@@ -47,7 +47,7 @@ test("el menú abre el modo; quien juega ya está marcado y se elige a los demá
 
 test("con uno solo no empieza, y con más de tres tampoco: lo dice", async ({ page }) => {
   await dosJardines(page);
-  await page.click("#btn-equipo");
+  await tocarActividad(page, "#btn-equipo");
   await page.click('#equipo-tablas [data-tabla="3"]');
   await expect(page.locator("#equipo-aviso")).toHaveText("Elijan al menos a dos para jugar en equipo.");
   await expect(page.locator("#screen-equipo")).toBeVisible();
@@ -59,7 +59,7 @@ test("con uno solo no empieza, y con más de tres tampoco: lo dice", async ({ pa
 
 test("«¿Falta alguien?» crea su jardín, o marca el que ya tiene, sin repetirlo", async ({ page }) => {
   await dosJardines(page);
-  await page.click("#btn-equipo");
+  await tocarActividad(page, "#btn-equipo");
   await page.fill("#equipo-nombre", "Sol");
   await page.click("#equipo-nuevo button");
   await expect(page.locator("#equipo-aviso")).toHaveText("Sol se une al equipo.");
@@ -74,7 +74,7 @@ test("«¿Falta alguien?» crea su jardín, o marca el que ya tiene, sin repetir
 test("se turnan: cada pregunta dice de quién es, y lo contestado crece en su jardín", async ({ page }) => {
   await instalarDobles(page, [{ lang: "es-MX" }]);
   await dosJardines(page);
-  await page.click("#btn-equipo");
+  await tocarActividad(page, "#btn-equipo");
   await page.locator("#equipo-jugadores .jugador-equipo").filter({ hasText: "Leo" }).locator("input").check();
   await page.click('#equipo-tablas [data-tabla="3"]');
   await expect(page.locator("#screen-game")).toBeVisible();
@@ -149,7 +149,7 @@ test("no hay dónde escribirse mensajes: el único campo es el nombre de quien f
 test("cabe en el teléfono, y la banda del turno no tapa las opciones", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await dosJardines(page);
-  await page.click("#btn-equipo");
+  await tocarActividad(page, "#btn-equipo");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   await page.locator("#equipo-jugadores .jugador-equipo").filter({ hasText: "Leo" }).locator("input").check();
   await page.click('#equipo-tablas [data-tabla="3"]');

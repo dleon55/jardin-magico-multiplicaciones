@@ -44,6 +44,7 @@ test("los controles ya no llevan emojis: volver, ajustes, ayuda y teclado", asyn
   await expect(page.locator("#ajustes summary svg.icono")).toHaveCount(1);
   expect(EMOJI.test(await textoVisible(page.locator("#ajustes")))).toBe(false);
   await page.evaluate(() => { for (let b = 1; b <= 10; b++) registrarIntento(3, b, true); });
+  await page.evaluate(() => abrirModulo("huerto"));
   await page.locator("#grid-tablas-container button").nth(2).click();
   if (await page.locator("#screen-descubrir:not(.hidden)").count()) await page.click("#descubrir-practicar");
   for (const sel of ["#screen-game .btn-volver", "#btn-help", "#tecla-borrar", "#btn-letra", "#pastilla-estrellas"]) {
@@ -55,6 +56,7 @@ test("los controles ya no llevan emojis: volver, ajustes, ayuda y teclado", asyn
 
 test("los botones conservan su nombre para el lector de pantalla", async ({ page }) => {
   await alMenu(page);
+  await page.evaluate(() => abrirModulo("huerto"));
   await page.locator("#grid-tablas-container button").nth(2).click();
   if (await page.locator("#screen-descubrir:not(.hidden)").count()) await page.click("#descubrir-practicar");
   await expect(page.locator("#btn-help")).toHaveAccessibleName("¿Necesitas ayuda mágica?");
@@ -63,7 +65,8 @@ test("los botones conservan su nombre para el lector de pantalla", async ({ page
   await expect(page.locator("#btn-help svg.icono")).toHaveCount(1);   // el icono sigue al cambiar el texto
   await page.click("#btn-help");
   await expect(page.locator("#btn-help")).toHaveAccessibleName("¿Necesitas ayuda mágica?");
-  await expect(page.locator("#screen-game .btn-volver")).toHaveAccessibleName(/Menú/);
+  // Dice a dónde vuelve: a su módulo, o al inicio.
+  await expect(page.locator("#screen-game .btn-volver")).toHaveAccessibleName(/^Tablas/);
 });
 
 test("en la Aventura: corazones, modos, borrar y lanzar con iconos; en el mapa, candado y corona", async ({ page }) => {

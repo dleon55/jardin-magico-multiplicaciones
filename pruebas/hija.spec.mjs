@@ -31,24 +31,20 @@ async function alMundo(page, mundo = null) {
 test.describe("la voz no se repite en fila", () => {
   test.use({ storageState: MUNDO });
 
-  test("tocar diez veces un lugar dormido lo dice una vez a la vez, no diez en fila", async ({ page }) => {
+  test("entrar y salir diez veces de un módulo dormido lo dice una vez a la vez, no diez en fila", async ({ page }) => {
     await vozLenta(page);
     await alMundo(page);
     await page.evaluate(() => { window.__dicho.length = 0; window.speechSynthesis.cancel(); });
-    const dormido = page.locator("#mundo-vivo button.lugar-dormido, #mundo-vivo [data-lugar].dormido").first();
-    const boton = (await dormido.count()) ? dormido : page.locator('#mundo-vivo [data-lugar="bosque"]');
-    for (let i = 0; i < 10; i++) await boton.click({ force: true });
-    const r = await page.evaluate(() => ({ dicho: window.__dicho.map((d) => d.texto), enFila: window.speechSynthesis.pending, aviso: document.getElementById("mundo-aviso").textContent }));
-    expect(r.aviso).toMatch(/sigue dormido: despierta cuando sepas/);
-    expect(new Set(r.dicho).size).toBe(1);
-    expect(r.dicho[0]).toBe(r.aviso);
+    for (let i = 0; i < 10; i++) { await page.click('#mundo-vivo .lugar-mundo[data-lugar="bosque"]'); await page.keyboard.press("Escape"); }
+    const r = await page.evaluate(() => ({ dicho: window.__dicho.map((d) => d.texto), enFila: window.speechSynthesis.pending }));
+    expect(new Set(r.dicho)).toEqual(new Set(["Dividir. Repartir en partes iguales, lo que sobra y problemas cortos."]));
     expect(r.enFila).toBe(false);          // nunca quedan frases esperando turno
   });
 
   test("abrir y cerrar seguido un lugar despierto tampoco encima su presentación", async ({ page }) => {
     await vozLenta(page);
     await alMundo(page);
-    await page.evaluate(() => { window.__dicho.length = 0; window.speechSynthesis.cancel(); for (let i = 0; i < 6; i++) { abrirLugar("huerto"); cerrarLugar(false); } });
+    await page.evaluate(() => { window.__dicho.length = 0; window.speechSynthesis.cancel(); for (let i = 0; i < 6; i++) { abrirModulo("huerto"); irAlInicio(); } });
     expect(await page.evaluate(() => [window.speechSynthesis.pending, new Set(window.__dicho.map((d) => d.texto)).size])).toEqual([false, 1]);
   });
 

@@ -32,18 +32,21 @@ test("«Ajustes» no tapa la cabecera de ninguna pantalla", async ({ page }) => 
     ["screen-game", "#screen-game > div:first-child"],
     ["screen-aventura-juego", "#nivel-cabecera"],
   ];
+  await page.evaluate(() => abrirModulo("huerto"));
   await page.locator("#grid-tablas-container button").nth(0).click();   // tabla del 1: descubrir
   await page.evaluate(() => startTable(2));
   expect(seTocan(await ajustes(), await page.locator(cabeceras[1][1]).boundingBox())).toBe(false);
   await page.evaluate(() => { mostrarAventura(); aventura.manual = true; empezarNivel(0, 0); });
   expect(seTocan(await ajustes(), await page.locator(cabeceras[2][1]).boundingBox())).toBe(false);
-  await page.evaluate(() => backToSelector());
+  await page.evaluate(() => irAlInicio());
   expect(seTocan(await ajustes(), await page.locator(cabeceras[0][1]).boundingBox())).toBe(false);
 });
 
 test("el menú está ordenado por secciones y los subtítulos usan la letra del juego", async ({ page }) => {
   await alMenu(page);
-  await expect(page.locator("#screen-selector .seccion-menu")).toHaveText(["Juegos y retos", "Tu progreso"]);
+  // Las secciones del inicio, en orden: lo de hoy, aprender (los módulos), jugar y mi avance.
+  await expect(page.locator("#screen-selector .seccion-menu")).toHaveText(["Hoy", "Jugar", "Mi avance"]);
+  await expect(page.locator("#modulos-titulo")).toHaveText("Aprender");
   const letra = await page.locator("#aventura-menu-resumen").evaluate((e) => getComputedStyle(e).fontFamily);
   expect(letra).toContain("Quicksand");
   await expect(page.locator("#screen-selector")).not.toContainText("(Tablas Mezcladas)");
@@ -86,6 +89,7 @@ test("con la pregunta escrita arriba (fracciones, retos, problemas) el girasol s
 
 test("una sola regla en todo el juego: a × b son a filas de b, al descubrir y en la ayuda", async ({ page }) => {
   await alMenu(page);
+  await page.evaluate(() => abrirModulo("huerto"));
   await page.locator("#grid-tablas-container button").nth(3).click();
   for (let i = 0; i < 3; i++) await page.click("#descubrir-otra");
   // Descubrir: 3 filas de 4 puntos se escriben 3 × 4.
@@ -162,6 +166,7 @@ test("la semana de la misión se entiende: leyenda, «Hoy» y días vacíos sin 
 test("al pasar el ratón, los botones no se mueven (antes temblaban si el puntero quedaba en el borde)", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "escritorio", "solo con ratón");
   await alMenu(page);
+  await page.evaluate(() => abrirModulo("huerto"));
   const boton = page.locator("#grid-tablas-container button").first();
   await boton.scrollIntoViewIfNeeded();   // con «Seguir» arriba, las tablas quedan más abajo
   const antes = await boton.boundingBox();

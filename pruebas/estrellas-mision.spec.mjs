@@ -111,7 +111,8 @@ test.describe("la meta de hoy: acertar 10", () => {
     await expect(page.locator("#victoria-estrellas")).toContainText("Ganaste 20 estrellas en esta partida");
     await expect(page.locator("#victoria-estrellas")).toContainText("¡Ya te alcanza para la mariposa en la Tienda!");
 
-    await page.click("text=Sigue Cultivando");
+    await page.click("text=Sigue jugando");
+    await page.evaluate(() => { if (pantallaActual === "screen-modulo") irAlInicio(); });   // de su módulo, al inicio
     await expect(page.locator("#mision-texto")).toContainText("✓ ¡Meta de hoy cumplida!");
     await expect(page.locator(`#mision-semana [data-dia="${HOY}"]`)).toHaveAttribute("data-cumplida", "si");
   });

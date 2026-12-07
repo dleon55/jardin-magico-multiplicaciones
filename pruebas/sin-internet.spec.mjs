@@ -28,6 +28,7 @@ test("tras la primera visita, se juega sin conexión", async ({ page, context })
   expect(fuente, "la fuente también está guardada").toBe(true);
 
   await page.click("#screen-welcome button");
+  await page.evaluate(() => abrirModulo("huerto"));
   await page.locator("#grid-tablas-container button").nth(2).click();
   await pasarDescubrir(page);
   await responder(page, true);

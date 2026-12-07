@@ -2,7 +2,7 @@
 // toca hoy y el progreso, acorta las partidas (5 en vez de 10) y las
 // rondas de «Enséñale a Lumi» (3 dudas), y no ofrece los retos con código.
 import { test, expect } from "@playwright/test";
-import { instalarDobles, pasarDescubrir } from "./ayudas.mjs";
+import { instalarDobles, pasarDescubrir, tocarActividad } from "./ayudas.mjs";
 
 const MUNDO = { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }] }] };
 
@@ -81,7 +81,7 @@ test.describe("con el mundo a la vista", () => {
 
   test("«Enséñale a Lumi» trae tres dudas, y así lo cuenta al terminar y para las personas adultas", async ({ page }) => {
     await entrar(page, "brote");
-    await page.click("#btn-ensenar-mundo");
+    await tocarActividad(page, "#btn-ensenar");
     for (let i = 1; i <= 3; i++) {
       await expect(page.locator("#ensenar-cuenta")).toHaveText(`Duda ${i} de 3`);
       await page.evaluate(() => { ensenar.duda = nuevaDuda(dudaDeTabla(), 0.1); });   // Lumi acierta
@@ -100,22 +100,23 @@ test.describe("con el mundo a la vista", () => {
     expect(await page.evaluate(() => ensenar.total)).toBe(5);
   });
 
-  test("no se ofrecen los retos con código: en su lugar va «Antes de multiplicar» (Hito 6.7)", async ({ page }) => {
+  test("en Brote no se ofrecen los retos con código; «Antes de multiplicar» está en el módulo de Tablas (Hito 6.7)", async ({ page }) => {
     await entrar(page, "brote");
-    await expect(page.locator("#mundo-extras button")).toHaveCount(4);
-    await expect(page.locator("#btn-reto-mundo")).toHaveCount(0);
-    expect(await page.locator("#mundo-extras button").allTextContents()).toEqual(["La Aventura", "En equipo", "Enséñale a Lumi", "Antes de multiplicar"]);
-    // En Explora siguen los cuatro.
-    await page.evaluate(() => { perfilEnUso().tono = "explora"; mostrarPantalla("screen-selector"); });
-    await expect(page.locator("#mundo-extras button")).toHaveCount(4);
-    await expect(page.locator("#btn-reto-mundo")).toBeVisible();
+    await expect(page.locator("#btn-aventura")).toBeVisible();
+    await expect(page.locator("#btn-equipo")).toBeVisible();
+    await expect(page.locator("#btn-reto")).toBeHidden();
+    await page.click('.lugar-mundo[data-lugar="huerto"]');
+    expect(await page.locator("#lugar-juegos button b").allTextContents()).toEqual(["Antes de multiplicar", "Practicar lo que me falta (0)", "Desafío del Arcoíris", "Enséñale a Lumi"]);
+    // En Explora, los retos vuelven.
+    await page.evaluate(() => { perfilEnUso().tono = "explora"; document.body.dataset.tono = "explora"; irAlInicio(); });
+    await expect(page.locator("#btn-reto")).toBeVisible();
   });
 
   test("«Mi progreso» se dice en voz (abrir un lugar ya se decía en todos los tonos)", async ({ page }) => {
     await entrar(page, "brote");
     await page.click('.lugar-mundo[data-lugar="huerto"]');
-    expect(await ultimo(page)).toMatch(/^Huerto de las tablas\. /);
-    await page.evaluate(() => { cerrarLugar(false); ganarEstrellas(1); });
+    expect(await ultimo(page)).toMatch(/^Tablas\. /);
+    await page.evaluate(() => { irAlInicio(); ganarEstrellas(1); });
     await page.click("#btn-progreso");
     expect(await ultimo(page)).toBe("Tu progreso. Llevas 0 cosechas. Sabes 0 tablas. Tienes 1 estrella.");
   });
@@ -123,7 +124,6 @@ test.describe("con el mundo a la vista", () => {
 
 test("con el menú en lista: el botón de retos no se ve en Brote, y volver al inicio no habla de la expedición", async ({ page }) => {
   await entrar(page, "brote");
-  await expect(page.locator("#btn-ensenar")).toBeVisible();
   await expect(page.locator("#btn-reto")).toBeHidden();
   expect(await ultimo(page)).toBe("¡Hola, Ana! Vamos a jugar con las matemáticas.");
   await olvidarLoDicho(page);

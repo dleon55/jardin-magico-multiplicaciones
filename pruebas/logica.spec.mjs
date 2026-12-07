@@ -1,6 +1,6 @@
 // Retos de lógica: las mismas tablas, pidiendo pensar y no solo recordar.
 import { test, expect } from "@playwright/test";
-import { ponerIntentos, rapida, instalarDobles } from "./ayudas.mjs";
+import { ponerIntentos, rapida, instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 test.beforeEach(async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-11-03T12:00:00"));
@@ -100,7 +100,7 @@ test("una partida: diez retos, dos de cada clase, y con pocas tablas sabidas sol
 test("se juega desde el menú: el reto se lee encima, siempre se elige, y no toca el jardín", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await page.click("text=Retos de lógica");
+  await tocarActividad(page, "#btn-logica");
   await expect(page.locator("#screen-game")).toBeVisible();
   await expect(page.locator("#problema-texto")).toBeVisible();
   await expect(page.locator("#opciones")).toBeVisible();
@@ -114,7 +114,7 @@ test("se juega desde el menú: el reto se lee encima, siempre se elige, y no toc
 test("un reto fallado vuelve igual (con las opciones en otro orden)", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await page.click("text=Retos de lógica");
+  await tocarActividad(page, "#btn-logica");
   const antes = await page.evaluate(() => JSON.stringify(pregunta.reto));
   const mala = await page.evaluate(() => [...document.querySelectorAll(".btn-option")].find((b) => Number(b.dataset.valor) !== correctAnswer).id);
   await page.click(`#${mala}`);
@@ -166,7 +166,7 @@ test("la ayuda da el camino, no la respuesta; el rectángulo, solo para partir",
 test("diez aciertos: la victoria dice cuántos retos se resolvieron y cuenta para la misión", async ({ page }) => {
   await page.goto("./");
   await page.click("#screen-welcome button");
-  await page.click("text=Retos de lógica");
+  await tocarActividad(page, "#btn-logica");
   for (let i = 0; i < 10; i++) {
     await page.click(`.btn-option[data-valor="${await page.evaluate(() => correctAnswer)}"]`);
     await page.locator("#btn-siguiente:not([disabled])").click();

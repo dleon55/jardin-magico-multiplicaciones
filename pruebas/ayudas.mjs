@@ -17,6 +17,7 @@ export async function entrarATabla(pagina, tabla, nombre = "Ana") {
   await pagina.goto("./");
   await pagina.fill("#player-name", nombre);
   await pagina.click("#screen-welcome button");
+  await pagina.evaluate(() => abrirModulo("huerto"));   // las tablas viven en su módulo
   await pagina.locator("#grid-tablas-container button").nth(tabla - 1).click();
   await pasarDescubrir(pagina);
 }
@@ -130,4 +131,15 @@ export function instalarDobles(page, voces) {
       resume() { this.state = "running"; }
     };
   }, voces);
+}
+
+/**
+ * Toca una actividad como lo haría una persona: si no está a la vista, primero abre su
+ * módulo desde el inicio (Tablas, Dividir, Números, Fracciones o Medir) y luego la toca.
+ */
+export async function tocarActividad(pagina, selector) {
+  if (!(await pagina.locator(selector).isVisible())) {
+    await pagina.evaluate((id) => { const m = moduloDeActividad(id); if (m) abrirModulo(m); }, selector.replace(/^#/, "").split(" ")[0]);
+  }
+  await pagina.click(selector);
 }

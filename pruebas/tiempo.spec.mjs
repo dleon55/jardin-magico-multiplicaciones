@@ -2,7 +2,7 @@
 // será, cuánto dura y horas a minutos. Una hora tiene 60 minutos, no 100:
 // los errores típicos son las opciones falsas, cada uno explicado.
 import { test, expect } from "@playwright/test";
-import { instalarDobles } from "./ayudas.mjs";
+import { instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 async function alMenu(page) {
   await page.goto("./");
@@ -12,7 +12,7 @@ async function alMenu(page) {
 
 /** Abre la partida y pone en pantalla el reto dado. */
 async function pregunta(page, reto) {
-  if (await page.locator("#btn-tiempo").isVisible()) await page.click("#btn-tiempo");
+  if (await page.locator("#btn-tiempo").isVisible()) await tocarActividad(page, "#btn-tiempo");
   else await page.evaluate(() => startTable("tiempo"));
   await page.evaluate((reto) => {
     cancelarEspera();
@@ -33,7 +33,7 @@ const sabeMuchas = (page) => page.evaluate(() => {
 
 test("el menú abre la partida: diez retos distintos de las cuatro clases", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-tiempo");
+  await tocarActividad(page, "#btn-tiempo");
   await expect(page.locator("#screen-game")).toBeVisible();
   const bolsas = await page.evaluate(() => Array.from({ length: 40 }, () => bolsaDeTiempo()).map((b) => {
     const cuenta = {};
@@ -255,7 +255,7 @@ test("no cuenta para el mapa ni el jardín, y queda en la vista para adultos y e
 
 test("diez aciertos: la victoria lo dice con la idea que hay que llevarse", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-tiempo");
+  await tocarActividad(page, "#btn-tiempo");
   for (let i = 0; i < 10; i++) {
     await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); });
   }

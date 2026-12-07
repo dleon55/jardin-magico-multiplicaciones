@@ -836,8 +836,6 @@ body[data-tono="brote"] #btn-reto { display: none; }
 .informe .hoja-preguntas li { break-inside: avoid; }
 
 /* Antes de multiplicar (Hito 6.7): en la lista solo se ofrece en Brote; el dibujo, grande. */
-#btn-semillero { display: none; }
-body[data-tono="brote"] #btn-semillero { display: flex; }
 .dibujo-semillero { width: min(100%, 15rem); height: auto; max-height: 11rem; }
 
 /* Antes de multiplicar con el teléfono acostado: el dibujo a la izquierda y las
@@ -918,3 +916,16 @@ html.contraste :focus-visible { outline: 4px solid #000 !important; outline-offs
 .rebelde-dibujo { width: 2.6rem; height: 2.4rem; display: grid; place-items: center; font: 700 1.2rem "Fredoka One", sans-serif; color: #92400e; }
 .rebelde-dibujo svg { width: 100%; height: 100%; }
 .rebelde-nombre { font-size: 0.7rem; font-weight: 700; color: #78350f; }
+
+/* Las cinco puertas en la vista de lista (pintarModulos): una tarjeta por módulo, con su color. */
+.modulo-tarjeta { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 3.75rem; padding: 0.6rem 0.9rem; text-align: left; background: #fff; border: 3px solid var(--borde-lugar); border-left-width: 10px; border-radius: 1rem; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08); }
+.modulo-tarjeta:active { transform: translateY(2px); }
+.modulo-emoji { font-size: 1.7rem; flex: none; }
+.modulo-texto { flex: 1; min-width: 0; }
+.modulo-texto b { display: block; font-size: 1.25rem; font-weight: 400; color: var(--tinta); }
+.modulo-texto span { display: block; font-size: 0.8rem; color: var(--tinta-suave); }
+.modulo-cuantos { flex: none; font-size: 0.75rem; font-weight: 700; color: var(--tinta-suave); }
+body[data-tono="brote"] .modulo-texto span { display: none; }
+
+/* «Practicar lo que me falta» se oculta sin pendientes: la clase de la tarjeta no debe ganarle a «hidden». */
+.juego-lugar.hidden { display: none; }

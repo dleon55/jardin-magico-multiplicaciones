@@ -3,7 +3,7 @@
 // el código dice las tablas, las preguntas (una semilla) y la marca a vencer.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { instalarDobles } from "./ayudas.mjs";
+import { instalarDobles, tocarActividad } from "./ayudas.mjs";
 
 async function alMenu(page, direccion = "./") {
   await page.goto(direccion);
@@ -162,7 +162,7 @@ test("crear un reto: diez preguntas de las tablas empezadas, una oportunidad cad
   await instalarDobles(page, [{ lang: "es-MX" }]);
   await alMenu(page);
   await page.evaluate(() => { for (const a of [3, 6]) hechos[claveHecho(a, 2)] = [{ d: hoy(), m: "o", ok: 1, ms: 2000 }]; guardarHechos(); });
-  await page.click("#btn-reto");
+  await tocarActividad(page, "#btn-reto");
   await expect(page.locator("#screen-reto")).toBeVisible();
   await expect(page.locator("#reto-crear-detalle")).toHaveText("Diez multiplicaciones de las tablas del 2, del 3 y del 6.");   // 3 × 2 también es de la del 2
   await expect(page.locator("#reto-llego")).toBeHidden();
@@ -226,7 +226,7 @@ test("crear un reto: diez preguntas de las tablas empezadas, una oportunidad cad
 
 test("en un jardín sin nada jugado, el reto nuevo es de la tabla del 2; la semilla sale al azar", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-reto");
+  await tocarActividad(page, "#btn-reto");
   await expect(page.locator("#reto-crear-detalle")).toHaveText("Diez multiplicaciones de la tabla del 2.");
   await expect(page.locator("#btn-reto-crear")).toHaveAccessibleDescription("Diez multiplicaciones de la tabla del 2.");
   const semillas = await page.evaluate(() => {
@@ -242,7 +242,7 @@ test("en un jardín sin nada jugado, el reto nuevo es de la tabla del 2; la semi
 test("jugar un código escrito: las mismas diez preguntas de quien lo creó, y se compara con su marca", async ({ page }) => {
   await alMenu(page);
   const c = await codigo(page, { tablas: [4, 7], semilla: 321, marca: 6 });
-  await page.click("#btn-reto");
+  await tocarActividad(page, "#btn-reto");
   await page.fill("#reto-codigo", c.toLowerCase());
   await page.click("#btn-reto-codigo");
   await expect(page.locator("#reto-juego")).toBeVisible();
@@ -290,7 +290,7 @@ test("«Jugar otra vez»: las mismas diez contra la misma marca", async ({ page 
 
 test("un código que no es de un reto se dice con claridad y deja corregirlo", async ({ page }) => {
   await alMenu(page);
-  await page.click("#btn-reto");
+  await tocarActividad(page, "#btn-reto");
   await page.fill("#reto-codigo", "ABC");
   await page.click("#btn-reto-codigo");
   await expect(page.locator("#reto-error")).toHaveText("Ese código no es de un reto. Revísalo signo por signo: son 6 letras y números.");
@@ -415,7 +415,7 @@ test("Escape vuelve al inicio, y salir a medias no deja nada pendiente", async (
   await expect(page.locator("#reto-juego")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.locator("#screen-selector")).toBeVisible();
-  await page.click("#btn-reto");
+  await tocarActividad(page, "#btn-reto");
   await expect(page.locator("#reto-inicio")).toBeVisible();
   await expect(page.locator("#reto-juego")).toBeHidden();
   await expect(page.locator("#reto-cuenta")).toBeHidden();
@@ -435,7 +435,7 @@ test("cabe en el teléfono, con botones de 44 px, y pasa la revisión de accesib
     const axe = await new AxeBuilder({ page }).include("#screen-reto").analyze();
     expect(axe.violations.map((v) => v.id), `${testInfo.project.name}: ${parte}`).toEqual([]);
   };
-  await page.click("#btn-reto");
+  await tocarActividad(page, "#btn-reto");
   await page.fill("#reto-codigo", "ABC");
   await page.click("#btn-reto-codigo");
   await revisar("inicio con error");
@@ -451,10 +451,10 @@ test("cabe en el teléfono, con botones de 44 px, y pasa la revisión de accesib
 
 test.describe("con el mundo a la vista", () => {
   test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }] }] } });
-  test("se entra desde el botón bajo el mundo, y un reto cancela la expedición en curso", async ({ page }) => {
+  test("se entra desde «Jugar», bajo el mundo, y un reto cancela la expedición en curso", async ({ page }) => {
     await alMenu(page);
-    await expect(page.locator("#btn-reto")).toBeHidden();
-    await page.click("#btn-reto-mundo");
+    await expect(page.locator("#btn-reto")).toBeVisible();
+    await tocarActividad(page, "#btn-reto");
     await expect(page.locator("#screen-reto")).toBeVisible();
     await expect(page.locator("#reto-codigo")).toHaveValue("");   // el clic no se cuela como código
     await expect(page.locator("#reto-error")).toBeHidden();
