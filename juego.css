@@ -208,7 +208,7 @@ td.celda-mapa { display: table-cell; vertical-align: middle; }
 .punto-paso.hecho { background: #14532d; border-color: #14532d; }
 .punto-paso.ahora { background: #fff; border-color: #1d4ed8; box-shadow: 0 0 0 2px #bfdbfe; }
 /* Los tres pasos de cada tabla: hecho (verde, con ✓), el de ahora (recuadro) y pendiente (gris). */
-.pasos-tabla { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0 0 0.35rem; padding: 0; list-style: none; font-size: 0.72rem; font-weight: 700; }
+.pasos-tabla { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0 0 0.35rem; padding: 0; list-style: none; font-size: 0.8rem; font-weight: 700; }
 .pasos-tabla li { padding: 0.05rem 0.5rem; border-radius: 999px; background: #f3f4f6; color: #4b5563; }
 .pasos-tabla .hecho { background: #bbf7d0; color: #14532d; }
 .pasos-tabla .ahora { background: #fff; color: #1e3a8a; box-shadow: inset 0 0 0 2px #1d4ed8; }
@@ -798,7 +798,7 @@ html.calma *, html.calma *::before, html.calma *::after {
 .ficha-sabida { background: #15803d; color: #fff; }
 .ficha-empezada { background: #fde68a; color: #78350f; }
 .ficha-nueva { background: #fff; color: #374151; border-style: dashed; }
-.ficha-muestra { min-width: 1.3rem; height: 1.2rem; font-size: 0.7rem; vertical-align: middle; margin-left: 0.4rem; }
+.ficha-muestra { min-width: 1.4rem; height: 1.3rem; font-size: 0.8rem; vertical-align: middle; margin-left: 0.4rem; }
 
 /* Inicio simple: con el mundo a la vista, menos cosas antes del mapa. */
 .inicio-mundo #mision-leyenda, .inicio-mundo #mision-semana { display: none; }
@@ -915,7 +915,7 @@ html.contraste :focus-visible { outline: 4px solid #000 !important; outline-offs
 .rebelde.atrapada { border-style: solid; border-color: #ca8a04; background: radial-gradient(circle, #fef08a, #fde68a); }
 .rebelde-dibujo { width: 2.6rem; height: 2.4rem; display: grid; place-items: center; font: 700 1.2rem "Fredoka One", sans-serif; color: #92400e; }
 .rebelde-dibujo svg { width: 100%; height: 100%; }
-.rebelde-nombre { font-size: 0.7rem; font-weight: 700; color: #78350f; }
+.rebelde-nombre { font-size: 0.8rem; font-weight: 700; color: #78350f; }
 
 /* Las cinco puertas en la vista de lista (pintarModulos): una tarjeta por módulo, con su color. */
 .modulo-tarjeta { display: flex; align-items: center; gap: 0.75rem; width: 100%; min-height: 3.75rem; padding: 0.6rem 0.9rem; text-align: left; background: #fff; border: 3px solid var(--borde-lugar); border-left-width: 10px; border-radius: 1rem; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.08); }
@@ -932,3 +932,7 @@ body[data-tono="brote"] .modulo-texto span { display: none; }
 
 /* La frase de Lumi en la victoria, como un globo junto a su carita. */
 .globo-victoria { background: #fff; border: 2px solid #fde68a; border-radius: 1.25rem; padding: 0.5rem 0.9rem; }
+/* Barrido de calidad: en teléfono chico las tablas de Equipo quedaban de 43 px; con
+   menos hueco llegan a 45. Los enlaces de la sección de adultos, a 44 px de alto. */
+@media (max-width: 340px) { #equipo-tablas { gap: 0.3rem; } }
+.enlace-adulto { display: inline-block; line-height: 2.75rem; }

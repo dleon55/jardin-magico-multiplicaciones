@@ -9,6 +9,12 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-08
 
+- **Barrido de calidad de todas las pantallas.** Se recorrieron 26 pantallas en
+  teléfono chico, teléfono y tableta acostada: nada se sale de la pantalla y no hay
+  fallas automáticas de accesibilidad. Se corrigió la letra de 11 px (pasos del
+  método, nombres de los rebeldes, muestras de Mi avance) a 12.8 px, las tablas de
+  Equipo a 44 px de ancho en teléfono chico y los enlaces de la sección de adultos
+  a 44 px de alto. Nueva prueba `pruebas/barrido.spec.mjs` para que no regrese.
 - **Lumi tiene carácter.** Al llegar al inicio saluda según la hora y dice una
   sola cosa: lo que recuerda (los días seguidos, «¡Te extrañé!» si pasaron
   días, «¿Otra ronda?» si ya jugaste hoy) o un truco del día. Ese saludo es
