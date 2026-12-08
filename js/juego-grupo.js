@@ -31,7 +31,7 @@ function abrirQRDeAvance(id = perfilActual) {
     if (!perfil) return;
     const codigo = codigoDeAvance(avanceDePerfil(id));
     const dibujo = document.getElementById("qr-dibujo");
-    dibujo.innerHTML = svgQR(enlaceDeAvance(codigo, nombreDe(perfil)));
+    dibujo.innerHTML = svgQR(enlaceDeAvance(codigo, nombreDe(perfil), location.href, medicionParaEnlace(id)));
     dibujo.setAttribute("aria-label", `Código QR con el avance de ${nombreDe(perfil)}`);
     document.getElementById("qr-titulo").textContent = `El avance de ${nombreDe(perfil)}`;
     document.getElementById("qr-detalle").textContent = "Tu docente apunta su cámara a este código y te suma a su grupo. Lleva tu nombre y un resumen de cómo vas; pasa de un aparato a otro, sin internet de por medio.";
@@ -59,7 +59,7 @@ function leerGrupo() {
         if (!Array.isArray(lista)) return [];
         const vistos = new Set();
         return lista.filter((x) => x && typeof x.nombre === "string" && x.nombre.trim() && leerCodigoDeAvance(x.codigo))
-            .map((x) => ({ nombre: x.nombre.slice(0, 20), codigo: String(x.codigo), grupo: grupoLimpio(x.grupo), ...(leerCodigoDeAvance(x.antes) ? { antes: String(x.antes) } : {}) }))
+            .map((x) => ({ nombre: x.nombre.slice(0, 20), codigo: String(x.codigo), grupo: grupoLimpio(x.grupo), ...(leerCodigoDeAvance(x.antes) ? { antes: String(x.antes) } : {}), ...(leerMedicionDeEnlace(x.med) ? { med: String(x.med) } : {}) }))
             .filter((x) => { const clave = `${x.grupo}\n${x.nombre.toLowerCase()}`; return !vistos.has(clave) && vistos.add(clave); })
             .slice(0, GRUPOS_TOTAL);
     } catch (e) { return []; }
@@ -88,7 +88,7 @@ function usarGrupo(nombre) {
  * posterior, el que tenía queda como «antes», para decir cuánto cambió.
  * Devuelve "nuevo", "actualizado", "lleno" o "" si el código o el nombre no sirven.
  */
-function agregarAlGrupo(nombre, codigo) {
+function agregarAlGrupo(nombre, codigo, med = "") {
     const limpio = String(nombre ?? "").replace(/\s+/g, " ").trim().slice(0, 20);
     const avance = leerCodigoDeAvance(codigo);
     if (!limpio || !avance) return "";
@@ -102,7 +102,9 @@ function agregarAlGrupo(nombre, codigo) {
         // De otro día: el de antes pasa a ser la referencia. Del mismo día: se conserva la que hubiera.
         const antes = avance.fecha > anterior.fecha ? todo[i].codigo : todo[i].antes;
         if (antes) entrada.antes = antes;
+        if (todo[i].med) entrada.med = todo[i].med;
     }
+    if (leerMedicionDeEnlace(med)) entrada.med = med;
     if (i < 0) todo.push(entrada); else todo[i] = entrada;
     guardarGrupo(todo);
     return i < 0 ? "nuevo" : "actualizado";
@@ -122,15 +124,15 @@ function cambioDeAvance(ahora, antes) {
 
 /** El grupo, por nombre, con lo que dice cada código en palabras. */
 function filasDeGrupo() {
-    return delGrupo().sort((x, y) => x.nombre.localeCompare(y.nombre, "es")).map(({ nombre, codigo, antes }) => {
+    return delGrupo().sort((x, y) => x.nombre.localeCompare(y.nombre, "es")).map(({ nombre, codigo, antes, med }) => {
         const av = leerCodigoDeAvance(codigo);
         const cuales = (estado) => av.tablas.map((e, i) => (e === estado ? i + 1 : 0)).filter(Boolean).join(", ") || "—";
         return { nombre, sabe: cuales(2), aprende: cuales(1), cuesta: av.cuesta.map(([a, b]) => `${a} × ${b}`).join(", ") || "—",
-            flores: `${av.flores} de 54`, dias: `${av.dias} de 14`, fecha: fechaLarga(av.fecha), cambio: cambioDeAvance(av, leerCodigoDeAvance(antes)) };
+            flores: `${av.flores} de 54`, dias: `${av.dias} de 14`, fecha: fechaLarga(av.fecha), cambio: cambioDeAvance(av, leerCodigoDeAvance(antes)), medicion: medicionEnGrupo(med) };
     });
 }
 
-const COLUMNAS_GRUPO = [["nombre", "Nombre"], ["sabe", "Tablas que sabe"], ["aprende", "A medias"], ["cuesta", "Le cuestan"], ["flores", "Aprendidas"], ["dias", "Días de práctica"], ["fecha", "Al día"], ["cambio", "Cambio en aprendidas"]];
+const COLUMNAS_GRUPO = [["nombre", "Nombre"], ["sabe", "Tablas que sabe"], ["aprende", "A medias"], ["cuesta", "Le cuestan"], ["flores", "Aprendidas"], ["dias", "Días de práctica"], ["fecha", "Al día"], ["cambio", "Cambio en aprendidas"], ["medicion", "Medición: entrada → salida"]];
 
 function tablaDeGrupo(conQuitar) {
     const tabla = document.createElement("table");
@@ -222,9 +224,9 @@ function imprimirGrupo() {
 /** El avance que llegó en el enlace: se suma al grupo y se muestra la pantalla de adultos. */
 function recibirAvancePendiente() {
     if (!avancePendiente) return;
-    const { nombre, codigo } = avancePendiente;
+    const { nombre, codigo, med } = avancePendiente;
     avancePendiente = null;
-    const que = agregarAlGrupo(nombre, codigo);
+    const que = agregarAlGrupo(nombre, codigo, med);
     mostrarAdultos();
     pintarGrupo(que ? AVISOS_GRUPO[que](nombre) : "");
     document.getElementById("grupo-adultos").scrollIntoView({ block: "start" });

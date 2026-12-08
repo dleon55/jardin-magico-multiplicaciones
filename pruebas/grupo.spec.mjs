@@ -227,7 +227,7 @@ test.describe("en el aparato de la docente", () => {
     const hoja = page.locator("#informe");
     expect(await hoja.locator("h1").textContent()).toBe("Mi grupo en Lumi y las tablas");
     expect(await hoja.locator(".informe-quien").textContent()).toMatch(/^2 estudiantes · /);
-    expect(await hoja.locator("thead th").allTextContents()).toEqual(["Nombre", "Tablas que sabe", "A medias", "Le cuestan", "Aprendidas", "Días de práctica", "Al día", "Cambio en aprendidas"]);
+    expect(await hoja.locator("thead th").allTextContents()).toEqual(["Nombre", "Tablas que sabe", "A medias", "Le cuestan", "Aprendidas", "Días de práctica", "Al día", "Cambio en aprendidas", "Medición: entrada → salida"]);
     expect(await hoja.locator("tbody tr").count()).toBe(2);
     expect(await hoja.locator("button").count()).toBe(0);
     expect(await page.evaluate(() => [window.__impresiones, document.body.classList.contains("imprimiendo")])).toEqual([1, true]);

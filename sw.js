@@ -19,7 +19,7 @@
 // olvidara cambiarla, quien ya tuviera el juego instalado se quedaría para
 // siempre en la versión vieja, porque todo se sirve desde la caché.
 
-const VERSION = "82a363d5682c";
+const VERSION = "5b77eb0e1ef7";
 const CACHE = `jardin-${VERSION}`;
 
 const ARCHIVOS = [
@@ -44,6 +44,7 @@ const ARCHIVOS = [
   "js/qr.js",
   "js/semillero.js",
   "js/grupo.js",
+  "js/juego-medicion.js",
   "js/juego-mision.js",
   "js/juego-fracciones.js",
   "js/juego-ayuda.js",

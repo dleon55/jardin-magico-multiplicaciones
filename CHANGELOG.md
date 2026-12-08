@@ -9,6 +9,14 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-08
 
+- **Medición de entrada y de salida, para el piloto.** En «Para las personas
+  adultas», cada tarjeta trae «Hacer la medición de entrada»: 16 multiplicaciones
+  fijas (dos por tabla, del 2 al 9), sin decir si estuvieron bien. Al terminar, la de
+  salida repite los mismos hechos volteados y en otro orden. La tarjeta dice cuántas
+  salieron bien, en cuántos segundos y cuánto cambió. La medición viaja con el
+  código de avance (sin cambiar el código: los de antes siguen sirviendo) y «Mi
+  grupo» suma la columna «Medición: entrada → salida». La guía docente trae un plan
+  de dos semanas, día por día, y el juego la enlaza desde la sección de adultos.
 - **El barrido cubre todo.** La prueba recorre ahora las 37 pantallas y
   actividades (incluidas la guía, el diagnóstico, el fin de sesión y las ocho
   actividades de Dividir, Números, Fracciones y Medir) en los tres tamaños, más la
