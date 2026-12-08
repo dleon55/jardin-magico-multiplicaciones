@@ -8,7 +8,7 @@ const leer = (ruta) => readFile(new URL(`../${ruta}`, import.meta.url), "utf8");
 const ARCHIVOS_JS = ["js/datos.js", "js/arte.js", "js/sonido.js", "js/multiplos.js", "js/area.js", "js/dinero.js", "js/porcentajes.js", "js/decimales.js", "js/tiempo.js", "js/calendario.js", "js/mundo.js", "js/ensenar.js", "js/retos.js", "js/qr.js", "js/semillero.js", "js/grupo.js"];
 // Partes del juego que salieron de index.html (Hito 7.7): también solo declaran,
 // pero sus funciones sí leen y guardan cuando se las llama.
-const ARCHIVOS_JUEGO = ["js/juego-medicion.js", "js/juego-mision.js", "js/juego-fracciones.js", "js/juego-ayuda.js", "js/juego-adultos.js", "js/juego-retos.js", "js/juego-lumi.js", "js/juego-aventura.js", "js/juego-trazos.js", "js/juego-hojas.js", "js/juego-grupo.js", "js/juego-jardin.js", "js/juego-preguntas.js", "js/juego-temas.js", "js/juego-camino.js", "js/juego-modos.js", "js/juego-victoria.js", "js/juego-niveles.js", "js/juego-perfiles.js", "js/juego-recuerdos.js"];
+const ARCHIVOS_JUEGO = ["js/juego-medicion.js", "js/juego-competencia.js", "js/juego-mision.js", "js/juego-fracciones.js", "js/juego-ayuda.js", "js/juego-adultos.js", "js/juego-retos.js", "js/juego-lumi.js", "js/juego-aventura.js", "js/juego-trazos.js", "js/juego-hojas.js", "js/juego-grupo.js", "js/juego-jardin.js", "js/juego-preguntas.js", "js/juego-temas.js", "js/juego-camino.js", "js/juego-modos.js", "js/juego-victoria.js", "js/juego-niveles.js", "js/juego-perfiles.js", "js/juego-recuerdos.js"];
 const TODOS_JS = [...ARCHIVOS_JS, ...ARCHIVOS_JUEGO];
 
 test("todo lo que index.html carga del sitio está en la lista del service worker, y existe", async () => {
@@ -104,7 +104,9 @@ test("cada archivo se queda en un tamaño razonable", async () => {
 // 4 de diciembre de 2026: el total sube a 285. Tras los cambios de identidad el juego quedó justo
 // en 275, sin margen para lo que pidan las primeras pruebas con niños. Lighthouse en el sitio
 // publicado: rendimiento 92 con 275 KB.
-const TOPES_KB = { "index.html": 75, total: 285, fuentes: 50, iconos: 35 };
+// 8 de diciembre de 2026: el total sube a 295. La medición de entrada y salida y la competencia
+// por equipos (pedida por una niña tras probar el juego) suman unos 4 KB comprimidos.
+const TOPES_KB = { "index.html": 75, total: 295, fuentes: 50, iconos: 35 };
 
 test("lo que se descarga la primera vez cabe en su presupuesto, comprimido como lo sirve el sitio", async () => {
   const { gzipSync } = await import("node:zlib");

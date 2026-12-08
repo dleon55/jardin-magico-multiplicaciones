@@ -9,6 +9,13 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-08
 
+- **Competencia por equipos, para el salón.** Una niña que probó el juego contó que
+  su maestra pone juegos para competir por equipos. En «Jugar», «Competencia por
+  equipos»: de 2 a 4 equipos, cada uno con su nombre y su tabla (así compite parejo
+  quien va empezando), 3, 5 u 8 preguntas por equipo. Por turnos, el equipo dice la
+  respuesta en voz alta y quien proyecta la toca; al fallar se ve la correcta. Hay
+  marcador, ganador o empate, y cuántas acertaron entre todos. No toca el avance de
+  ningún jardín. El tope de descarga sube a 295 KB.
 - **Medición de entrada y de salida, para el piloto.** En «Para las personas
   adultas», cada tarjeta trae «Hacer la medición de entrada»: 16 multiplicaciones
   fijas (dos por tabla, del 2 al 9), sin decir si estuvieron bien. Al terminar, la de

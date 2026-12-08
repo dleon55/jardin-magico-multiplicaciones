@@ -12,7 +12,7 @@ const PANTALLAS = [
   ...["huerto","bosque","rio","partes","mercado"].map((m) => [`modulo-${m}`, `s=>abrirModulo('${m}')`]),
   ["partida", "s=>{startTable(6);cancelarEspera()}"], ["descubrir", "s=>mostrarDescubrir(7)"], ["victoria", "s=>{startTable(3);cancelarEspera();endGameSuccess()}"],
   ["progreso", "s=>mostrarProgreso()"], ["camino", "s=>mostrarCamino()"], ["mi-lugar", "s=>mostrarJardin()"], ["mapa", "s=>mostrarMapa()"], ["tienda", "s=>mostrarVivero()"],
-  ["aventura", "s=>mostrarAventura()"], ["aventura-nivel", "s=>{mostrarAventura();aventura.manual=true;empezarNivel(0,0)}"], ["equipo", "s=>mostrarEquipo()"],
+  ["aventura", "s=>mostrarAventura()"], ["aventura-nivel", "s=>{mostrarAventura();aventura.manual=true;empezarNivel(0,0)}"], ["equipo", "s=>mostrarEquipo()"], ["competencia", "s=>mostrarCompetencia()"], ["competencia-turno", "s=>{mostrarCompetencia();empezarCompetencia()}"],
   ["ensenar", "s=>mostrarEnsenar()"], ["semillero", "s=>mostrarSemillero()"], ["retos", "s=>mostrarRetos()"], ["fracciones", "s=>mostrarFracciones()"],
   ["tema-dinero", "s=>{startTable('dinero');cancelarEspera()}"], ["tema-tiempo", "s=>{startTable('tiempo');cancelarEspera()}"], ["tema-area", "s=>{startTable('area');cancelarEspera()}"],
   ...["div","residuo","problemas","multiplos","logica","decimales","porcentajes","calendario"].map((d) => [`actividad-${d}`, `s=>{abrirActividad('${d}');if(typeof cancelarEspera==='function')cancelarEspera()}`]),
