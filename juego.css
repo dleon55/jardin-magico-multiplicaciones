@@ -801,7 +801,7 @@ html.calma *, html.calma *::before, html.calma *::after {
 .ficha-muestra { min-width: 1.3rem; height: 1.2rem; font-size: 0.7rem; vertical-align: middle; margin-left: 0.4rem; }
 
 /* Inicio simple: con el mundo a la vista, menos cosas antes del mapa. */
-.inicio-mundo #cabecera-lema, .inicio-mundo #mision-leyenda, .inicio-mundo #mision-semana { display: none; }
+.inicio-mundo #mision-leyenda, .inicio-mundo #mision-semana { display: none; }
 .inicio-mundo #cabecera-menu { padding: 0.75rem; }
 .inicio-mundo #cabecera-menu > * + * { margin-top: 0.5rem; }
 
@@ -929,3 +929,6 @@ body[data-tono="brote"] .modulo-texto span { display: none; }
 
 /* «Practicar lo que me falta» se oculta sin pendientes: la clase de la tarjeta no debe ganarle a «hidden». */
 .juego-lugar.hidden { display: none; }
+
+/* La frase de Lumi en la victoria, como un globo junto a su carita. */
+.globo-victoria { background: #fff; border: 2px solid #fde68a; border-radius: 1.25rem; padding: 0.5rem 0.9rem; }

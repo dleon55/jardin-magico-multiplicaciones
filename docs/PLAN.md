@@ -3,7 +3,7 @@
 El Jardín Mágico de las Multiplicaciones: de un buen juego de tablas a uno de
 calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
-**Actualizado: 7 de diciembre de 2026.**
+**Actualizado: 8 de diciembre de 2026.**
 - El estado del día a día está en el
   [issue de estado #20](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/20).
 - El detalle de cada cambio, con su PR, está en el [CHANGELOG](../CHANGELOG.md).
@@ -193,6 +193,7 @@ del Hito 8; lo demás conviene decidirlo después de la primera clase.
 | 9.20 Preparar la prueba con niños | **Hecho** | Que diez minutos den respuestas concretas | Sesión corta en `PRUEBAS-CON-NINOS.md` con seis tareas y hoja de registro; tope de peso a 285 KB. |
 | 9.21 Lo que Lumi recuerda | **Hecho** | Emoción, orgullo y foco en lo difícil | El diario de Lumi en la victoria; «Tú contra ti» (solo si mejora); el álbum de las 10 rebeldes. Todo sale de los intentos guardados. |
 | 9.22 La plataforma, organizada | **Hecho** | Que todo se encuentre | Un inicio con Hoy, Aprender, Jugar y Mi avance; cinco módulos siempre abiertos, con su pantalla y su ruta; cada actividad en un solo módulo; al terminar se vuelve al módulo. Prueba `plataforma.spec` con el recorrido completo. |
+| 9.23 Orden y personalidad | **Hecho** | Que Lumi sea alguien y que cada pantalla diga lo justo | Saludo de Lumi según la hora y lo que recuerda; frase de Lumi en cada módulo; ficha de carácter; victoria sin «Diploma» y con un botón; «Mi huerto» con las plantas primero; volver coherente desde las pantallas del inicio. |
 | 9.9 Coherencia | **Hecho** (#161) | Que el juego diga una sola cosa | El primer mundo de la Aventura es de las tablas del 2 y del 5 (ya no pregunta por 10); el botón «Cambiar de jugador» pasa a «Cambiar de jardín» | Ningún texto habla de la tabla del 10 ni de «jugador» |
 | 9.4 Varios grupos y avance entre fechas | **Hecho** (#161) | Reportar el cambio, por grupo | Cada avance se suma al «grupo en uso» (3.º A, 3.º B…); al volver otro día, la lista dice cuántas aprendió desde el avance anterior | «+7 desde el 20 de noviembre», por grupo |
 | 9.5 Problemas con texto | **Ya existía** | Reconocer cuándo se multiplica | «Problemas cortos», en el Bosque de dividir, desde el Hito 3: enunciados breves en los que hay que decidir si se multiplica o se divide. Lo propuse sin revisar que ya estaba | — |

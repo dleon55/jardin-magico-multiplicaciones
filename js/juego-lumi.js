@@ -152,6 +152,7 @@ function abrirModulo(id) {
     titulo.style.color = lugar.tinta;
     document.getElementById("modulo-lugar").textContent = `En tu mundo: ${lugar.nombre}`;
     document.getElementById("lugar-sub").textContent = lugar.sub;
+    document.querySelector("#modulo-lumi span:last-child").textContent = lugar.lumi;
     // Abierto siempre; lo que conviene saber antes, como sugerencia.
     const faltan = faltanParaLugar(lugar);
     const sugerencia = document.getElementById("modulo-sugerencia");

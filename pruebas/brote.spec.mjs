@@ -31,7 +31,7 @@ test.describe("con el mundo a la vista", () => {
 
   test("al entrar, el saludo dice también lo que toca hoy y qué botón tocar", async ({ page }) => {
     await entrar(page, "brote");
-    expect(await ultimo(page)).toBe("¡Hola, Ana! Vamos a jugar con las matemáticas. Hoy: Tabla del 2. Después, enséñale a Lumi. Toca el botón grande.");
+    expect(await ultimo(page)).toMatch(/^¡Buen(?:os días|as tardes|as noches), Ana! Soy Lumi\. ¡Qué bueno que llegaste! Hoy: Tabla del 2\. Después, enséñale a Lumi\. Toca el botón grande\.$/);   // el saludo de Lumi va según la hora
     // Y al volver al inicio se repite la propuesta (sin el saludo).
     await page.evaluate(() => { mostrarJardin(); backToSelector(); });
     expect(await ultimo(page)).toBe("Hoy: Tabla del 2. Después, enséñale a Lumi. Toca el botón grande.");
@@ -40,7 +40,7 @@ test.describe("con el mundo a la vista", () => {
   for (const tono of ["explora", "pro"]) {
     test(`en ${tono} el saludo queda como siempre, y ni volver al inicio ni «Mi progreso» dicen nada`, async ({ page }) => {
       await entrar(page, tono);
-      expect(await ultimo(page)).toBe("¡Hola, Ana! Vamos a jugar con las matemáticas.");
+      expect(await ultimo(page)).toMatch(/^¡Buen(?:os días|as tardes|as noches), Ana! Soy Lumi\. ¡Qué bueno que llegaste!$/);
       await olvidarLoDicho(page);
       await page.evaluate(() => { mostrarJardin(); backToSelector(); });
       expect(await dicho(page)).toEqual([]);
@@ -56,7 +56,7 @@ test.describe("con el mundo a la vista", () => {
     await page.fill("#player-name", "Ana");
     await page.click("#screen-welcome button:has-text('A jugar')");
     await expect(page.locator("#seguir")).toBeVisible();
-    expect(await ultimo(page)).toBe("¡Hola, Ana! Vamos a jugar con las matemáticas.");
+    expect(await ultimo(page)).toMatch(/^¡Buen(?:os días|as tardes|as noches), Ana! Soy Lumi\. ¡Qué bueno que llegaste!$/);
   });
 
   test("las partidas duran la mitad: cinco aciertos, también dentro de la expedición", async ({ page }) => {
@@ -125,7 +125,7 @@ test.describe("con el mundo a la vista", () => {
 test("con el menú en lista: el botón de retos no se ve en Brote, y volver al inicio no habla de la expedición", async ({ page }) => {
   await entrar(page, "brote");
   await expect(page.locator("#btn-reto")).toBeHidden();
-  expect(await ultimo(page)).toBe("¡Hola, Ana! Vamos a jugar con las matemáticas.");
+  expect(await ultimo(page)).toMatch(/^¡Buen(?:os días|as tardes|as noches), Ana! Soy Lumi\. ¡Qué bueno que llegaste!$/);
   await olvidarLoDicho(page);
   await page.evaluate(() => { mostrarJardin(); backToSelector(); });
   expect(await dicho(page)).toEqual([]);

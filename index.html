@@ -360,7 +360,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-3">
                     <div>
                         <h2 class="text-xl font-bold text-sky-900"><span id="display-name" class="bubble-font">Tu mundo</span> <span id="display-personaje" aria-hidden="true">🧑‍🌾</span></h2>
-                        <p id="cabecera-lema" class="text-sm text-gray-600">¡Haz crecer tu mundo con cada tabla!</p>
+                        <p id="cabecera-lema" class="saludo-lumi text-sm font-semibold text-gray-800">¡Haz crecer tu mundo con cada tabla!</p>
                     </div>
                     <div class="flex items-center gap-2 bg-yellow-100 text-yellow-900 px-4 py-2 rounded-full font-bold whitespace-nowrap">
                         <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-estrella"/></svg> Tus estrellas:</span>
@@ -671,31 +671,25 @@
 
 
         <!-- ================= PANTALLA 4: FELICITACIONES / VICTORIA ================= -->
-        <div id="screen-victory" class="hidden text-center space-y-6 py-6">
+        <div id="screen-victory" class="hidden text-center space-y-4 py-4">
             <span id="lumi-victoria" class="lumi-caja lumi-victoria" data-lumi="contenta"></span>
 
             <h2 data-foco class="bubble-font text-4xl text-amber-700 animate-pulse-soft">¡Lo lograste<span id="victory-player-name" class="text-green-800"></span>!</h2>
             
-            <p class="text-gray-600 text-lg md:text-xl max-w-md mx-auto">
-                Respondiste todas las operaciones y tu mundo sigue creciendo. ¡Buen trabajo!
-            </p>
-
-            <div class="bg-yellow-50 border-4 border-dashed border-yellow-300 rounded-3xl p-6 max-w-sm mx-auto shadow-inner space-y-3 relative">
-                <div class="absolute -top-3 -right-3 text-3xl" aria-hidden="true">✨</div>
-                <div class="absolute -bottom-3 -left-3 text-3xl" aria-hidden="true">✨</div>
-                <p class="text-amber-800 text-xs font-bold uppercase tracking-widest">Premio especial</p>
-                <h3 class="bubble-font text-2xl text-amber-700">Diploma de Lumi y las tablas</h3>
-                <p class="text-gray-700 font-bold text-base">Completado con éxito: <span id="victory-table-name" class="text-green-700">La tabla del X</span></p>
+            <!-- La partida: qué se jugó y sus estrellas. El diploma de verdad es otro: se imprime al saberse las tablas. -->
+            <div class="bg-yellow-50 border-4 border-yellow-300 rounded-3xl px-6 py-4 max-w-sm mx-auto shadow-inner space-y-2">
+                <p class="text-amber-800 text-xs font-bold uppercase tracking-widest">Partida completa</p>
+                <h3 id="victory-table-name" class="bubble-font text-2xl text-amber-700">La tabla del X</h3>
                 <div id="estrellas-victoria" class="estrellas-victoria text-4xl" aria-hidden="true"><span class="estrella-victoria">🌟</span><span class="estrella-victoria">🌟</span><span class="estrella-victoria">🌟</span></div>
             </div>
 
             <p id="victoria-aprendido" class="text-green-800 font-bold text-lg max-w-md mx-auto"></p>
             <p id="victoria-tiempo" class="hidden text-indigo-900 font-bold max-w-md mx-auto"></p>
-            <!-- Lo que Lumi recuerda (js/juego-recuerdos.js): su frase, tú contra ti y las rebeldes. -->
-            <p id="victoria-lumi" class="hidden flex items-center justify-center gap-2 text-gray-800 font-bold max-w-md mx-auto"><span class="lumi-caja lumi-diario" data-lumi="contenta" aria-hidden="true"></span><span></span></p>
             <p id="victoria-contigo" class="hidden bg-indigo-50 border-2 border-indigo-200 text-indigo-900 font-bold rounded-2xl px-4 py-2 max-w-md mx-auto"></p>
             <p id="victoria-rebelde" class="hidden bg-amber-50 border-2 border-amber-400 text-amber-900 font-bold rounded-2xl px-4 py-2 max-w-md mx-auto"></p>
             <p id="victoria-estatus" class="victoria-estatus hidden flex items-center justify-center gap-3 bg-lime-50 border-2 border-lime-300 text-green-900 font-bold rounded-2xl px-4 py-2 max-w-md mx-auto"></p>
+            <!-- Lo que Lumi recuerda (js/juego-recuerdos.js): su frase, tú contra ti y las rebeldes. -->
+            <p id="victoria-lumi" class="hidden globo-victoria flex items-center justify-center gap-2 text-gray-800 font-bold max-w-md mx-auto"><span class="lumi-caja lumi-diario" data-lumi="contenta" aria-hidden="true"></span><span></span></p>
             <p id="victoria-estrellas" class="text-amber-900 font-bold max-w-md mx-auto"></p>
             <p id="victoria-mision" class="hidden bg-sky-50 border-2 border-sky-200 text-sky-900 font-bold rounded-2xl px-4 py-2 max-w-md mx-auto"></p>
             <p id="victoria-repaso" class="hidden bg-amber-50 border-2 border-amber-300 text-amber-900 font-bold rounded-2xl px-4 py-2 max-w-md mx-auto"></p>
@@ -708,14 +702,11 @@
                 </button>
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-xs sm:max-w-md mx-auto">
+            <!-- Un solo botón grande; lo demás, enlaces debajo. -->
+            <div class="max-w-xs mx-auto">
                 <button onclick="backToSelector()" 
-                        class="bubble-font bg-green-700 hover:bg-green-800 text-white text-lg px-6 py-3 rounded-2xl shadow-md transition w-full">
+                        class="bubble-font bg-green-700 hover:bg-green-800 text-white text-xl px-6 py-3 rounded-2xl shadow-md transition w-full">
                     Sigue jugando&nbsp;🌱
-                </button>
-                <button onclick="cambiarDeJugador()" 
-                        class="bubble-font bg-gray-300 hover:bg-gray-200 text-gray-800 text-lg px-6 py-3 rounded-2xl shadow-md transition w-full">
-                    ¿Quién juega? <span aria-hidden="true">👥</span>
                 </button>
             </div>
             <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
@@ -724,6 +715,9 @@
                 </button>
                 <button type="button" onclick="mostrarMapa()" class="enlace-tactil text-green-800 font-bold underline hover:text-green-900">
                     <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mapa"/></svg> Ver mi mapa de tablas
+                </button>
+                <button type="button" onclick="cambiarDeJugador()" class="enlace-tactil text-gray-800 font-bold underline hover:text-green-900">
+                    <span aria-hidden="true">👥</span> ¿Quién juega?
                 </button>
             </div>
         </div>
@@ -747,6 +741,7 @@
                 <p id="modulo-lugar" class="text-sm text-gray-700"></p>
                 <p id="lugar-sub" class="text-gray-800 max-w-md mx-auto"></p>
             </div>
+            <p id="modulo-lumi" class="globo-victoria flex items-center justify-center gap-2 text-gray-800 font-bold max-w-md mx-auto"><span class="lumi-caja lumi-diario" data-lumi="contenta" aria-hidden="true"></span><span></span></p>
             <p id="modulo-sugerencia" class="hidden bg-amber-50 border-2 border-amber-300 text-amber-900 text-sm font-bold rounded-2xl px-4 py-2 max-w-md mx-auto text-center"></p>
             <section id="modulo-tablas" class="hidden space-y-2" aria-labelledby="modulo-tablas-titulo">
                 <h3 id="modulo-tablas-titulo" class="bubble-font text-xl text-green-800 text-center">Las 9 tablas</h3>
@@ -787,20 +782,10 @@
                     <span aria-hidden="true">🎯</span> Practicar lo que me falta (<span class="cuenta-falta">0</span>)
                 </button>
             </div>
-            <ul class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-gray-700" aria-label="Cómo crece cada una">
-                <!-- La leyenda usa los mismos dibujos que las plantas (ver mostrarJardin). -->
-                <li><span class="leyenda-planta" data-leyenda="nuevo"></span> <span class="dice-nuevo">Por sembrar</span></li>
-                <li><span class="leyenda-planta" data-leyenda="practica"></span> Practicando</li>
-                <li><span class="leyenda-planta" data-leyenda="casi"></span> Casi</li>
-                <li><span class="leyenda-planta" data-leyenda="florecida"></span> Te la sabes</li>
-                <li><span class="leyenda-planta" data-leyenda="marchita"></span> <span class="dice-olvidado">Seca: riégala repasándola</span></li>
-            </ul>
-            <section aria-labelledby="estatus-titulo" class="bg-lime-50 border-2 border-lime-200 rounded-2xl px-3 py-2 text-center space-y-1">
-                <h3 id="estatus-titulo" class="text-sm font-bold text-green-900">Cómo crece cada tabla</h3>
-                <p id="metodo-explica" class="text-xs text-gray-800 max-w-md mx-auto">Cada tabla, en tres pasos: <strong>Descubrir</strong> (ves cómo se arma), <strong>Practicar</strong> (la juegas hasta sabértela) y <strong>Recordar</strong> (la escribes rápido otro día, para que no se te olvide).</p>
-                <ul id="estatus-leyenda" class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-gray-700"></ul>
-                <p id="estatus-explica" class="text-xs text-gray-700 max-w-md mx-auto"></p>
-            </section>
+            <div id="jardin-bancales" class="space-y-2"></div>
+            <p class="text-gray-600 text-xs text-center max-w-md mx-auto">
+                Cada tabla trae menos plantas nuevas: las demás ya las sembraste en las tablas de antes. Del 9 solo quedan 9 × 9 y 9 × 10.
+            </p>
             <section aria-labelledby="rebeldes-titulo" class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-3 py-2 text-center space-y-1">
                 <h3 id="rebeldes-titulo" class="text-sm font-bold text-amber-900">Las 10 rebeldes</h3>
                 <p class="text-xs text-gray-800">Las multiplicaciones más difíciles. Se atrapan cuando te las sabes de memoria. <span id="rebeldes-cuenta" class="font-bold"></span></p>
@@ -811,10 +796,26 @@
                 <ul id="jardin-amigos" class="flex flex-wrap justify-center gap-2 text-3xl"></ul>
                 <p id="jardin-amigos-vacio" class="text-sm text-gray-700">Aún no tienes amigos en tu mundo. Consíguelos con tus estrellas en la Tienda de Lumi.</p>
             </section>
-            <div id="jardin-bancales" class="space-y-2"></div>
-            <p class="text-gray-600 text-xs text-center max-w-md mx-auto">
-                Cada tabla trae menos plantas nuevas: las demás ya las sembraste en las tablas de antes. Del 9 solo quedan 9 × 9 y 9 × 10.
-            </p>
+            <!-- Las explicaciones, plegadas: primero se ven las plantas. -->
+            <details id="jardin-como" class="bg-white border-2 border-gray-200 rounded-2xl px-3 py-2 text-center">
+                <summary class="cursor-pointer font-bold text-green-900 min-h-11 flex items-center justify-center">¿Cómo se lee?</summary>
+                <div class="space-y-2 pt-2">
+                    <ul class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-gray-700" aria-label="Cómo crece cada una">
+                        <!-- La leyenda usa los mismos dibujos que las plantas (ver mostrarJardin). -->
+                        <li><span class="leyenda-planta" data-leyenda="nuevo"></span> <span class="dice-nuevo">Por sembrar</span></li>
+                        <li><span class="leyenda-planta" data-leyenda="practica"></span> Practicando</li>
+                        <li><span class="leyenda-planta" data-leyenda="casi"></span> Casi</li>
+                        <li><span class="leyenda-planta" data-leyenda="florecida"></span> Te la sabes</li>
+                        <li><span class="leyenda-planta" data-leyenda="marchita"></span> <span class="dice-olvidado">Seca: riégala repasándola</span></li>
+                    </ul>
+                    <section aria-labelledby="estatus-titulo" class="bg-lime-50 border-2 border-lime-200 rounded-2xl px-3 py-2 text-center space-y-1">
+                        <h3 id="estatus-titulo" class="text-sm font-bold text-green-900">Cómo crece cada tabla</h3>
+                        <p id="metodo-explica" class="text-xs text-gray-800 max-w-md mx-auto">Cada tabla, en tres pasos: <strong>Descubrir</strong> (ves cómo se arma), <strong>Practicar</strong> (la juegas hasta sabértela) y <strong>Recordar</strong> (la escribes rápido otro día, para que no se te olvide).</p>
+                        <ul id="estatus-leyenda" class="flex flex-wrap justify-center gap-x-3 gap-y-1 text-sm text-gray-700"></ul>
+                        <p id="estatus-explica" class="text-xs text-gray-700 max-w-md mx-auto"></p>
+                    </section>
+                </div>
+            </details>
         </div>
 
         <!-- ================= PANTALLA 7: VIVERO MÁGICO ================= -->
@@ -2058,8 +2059,7 @@
             document.getElementById("display-name").innerText =
                 playerName ? `El mundo de ${playerName}` : "Tu mundo";
 
-            speak(`${playerName ? `¡Hola, ${playerName}! Vamos a jugar con las matemáticas.`
-                             : "¡Hola! Vamos a jugar con las matemáticas."} ${fraseDeHoyBrote()}`.trim());
+            speak(`${saludoDeLumi()} ${fraseDeHoyBrote()}`.trim());
         }
 
         function buildSelectorGrid() {
@@ -2564,6 +2564,7 @@
         // «Mi progreso» (Hito 4.7) reúne estas cuatro: si se entró a una desde ahí,
         // «Menú» vuelve ahí y no al inicio.
         const PANTALLAS_PROGRESO = ["screen-camino", "screen-jardin", "screen-mapa", "screen-vivero"];
+        const PANTALLAS_DEL_INICIO = [...PANTALLAS_PROGRESO, "screen-progreso", "screen-aventura", "screen-equipo", "screen-reto", "screen-mundo"];
         let desdeProgreso = false;
         const PANTALLAS_EXPEDICION = ["screen-game", "screen-descubrir", "screen-victory", "screen-ensenar"];
 
