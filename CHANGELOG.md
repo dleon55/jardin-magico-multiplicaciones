@@ -9,6 +9,11 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-08
 
+- **El barrido cubre todo.** La prueba recorre ahora las 37 pantallas y
+  actividades (incluidas la guía, el diagnóstico, el fin de sesión y las ocho
+  actividades de Dividir, Números, Fracciones y Medir) en los tres tamaños, más la
+  presentación y el aviso de privacidad. La tabla del aviso de privacidad, que en
+  teléfono chico se desliza de lado, ya se puede recorrer con teclado.
 - **Barrido de calidad de todas las pantallas.** Se recorrieron 26 pantallas en
   teléfono chico, teléfono y tableta acostada: nada se sale de la pantalla y no hay
   fallas automáticas de accesibilidad. Se corrigió la letra de 11 px (pasos del
