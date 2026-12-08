@@ -1,11 +1,11 @@
-// Barrido de calidad: cada pantalla en teléfono chico (320×568), el caso más
-// apretado. Nada se sale de la pantalla, todo lo tocable mide 44 px (los radios y
+// Barrido de calidad: cada pantalla, actividad y página en teléfono chico
+// (320×568), teléfono (390×844) y tableta acostada (1024×700). Nada se sale de la pantalla, todo lo tocable mide 44 px (los radios y
 // casillas viven dentro de etiquetas grandes), ninguna letra baja de 12 px, sin
 // fallas automáticas de accesibilidad y sin errores.
 import { test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { expect } from "@playwright/test";
-const TAMANOS = [["chico", 320, 568]];
+const TAMANOS = [["chico", 320, 568], ["telefono", 390, 844], ["tableta-acostada", 1024, 700]];
 const PANTALLAS = [
   ["bienvenida", null], ["inicio-mundo", "s=>{ajustes.lista=false;aplicarAjustes();mostrarPantalla('screen-selector')}"],
   ["inicio-lista", "s=>{ajustes.lista=true;aplicarAjustes();mostrarPantalla('screen-selector')}"],
@@ -15,6 +15,8 @@ const PANTALLAS = [
   ["aventura", "s=>mostrarAventura()"], ["aventura-nivel", "s=>{mostrarAventura();aventura.manual=true;empezarNivel(0,0)}"], ["equipo", "s=>mostrarEquipo()"],
   ["ensenar", "s=>mostrarEnsenar()"], ["semillero", "s=>mostrarSemillero()"], ["retos", "s=>mostrarRetos()"], ["fracciones", "s=>mostrarFracciones()"],
   ["tema-dinero", "s=>{startTable('dinero');cancelarEspera()}"], ["tema-tiempo", "s=>{startTable('tiempo');cancelarEspera()}"], ["tema-area", "s=>{startTable('area');cancelarEspera()}"],
+  ...["div","residuo","problemas","multiplos","logica","decimales","porcentajes","calendario"].map((d) => [`actividad-${d}`, `s=>{abrirActividad('${d}');if(typeof cancelarEspera==='function')cancelarEspera()}`]),
+  ["guia", "s=>mostrarGuia()"], ["diagnostico", "s=>empezarDiagnostico()"], ["fin-sesion", "s=>mostrarPantalla('screen-fin-sesion')"],
   ["mi-mundo", "s=>mostrarMiMundo()"], ["adultos", "s=>mostrarAdultos()"],
 ];
 const hallazgos = [];
@@ -44,6 +46,20 @@ for (const [tam, w, h] of TAMANOS) {
       try { axe = (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze()).violations.map((v) => `${v.id}(${v.nodes.length}): ${v.nodes[0].target.join(" ")}`); } catch (e) { axe = ["axe falló: " + e.message.slice(0, 60)]; }
       hallazgos.push({ tam, nombre, ...r, axe, errores: errores.splice(0) });
     }
+    expect(hallazgos.filter((x) => x.tam === tam && x.nombre.startsWith("actividad-") && ["screen-modulo", "screen-selector", undefined].includes(x.pant)).map((x) => x.nombre)).toEqual([]);
     expect(hallazgos.filter((x) => x.desborde || x.sale.length || x.chicos.length || x.letra.length || x.axe.length || x.errores.length)).toEqual([]);
   });
+}
+
+for (const [tam, w, h] of TAMANOS) {
+  for (const pagina of ["presentacion.html", "privacidad.html"]) {
+    test(`${pagina} en ${tam}: sin desborde y accesible`, async ({ page }, info) => {
+      test.skip(info.project.name !== "escritorio");
+      await page.setViewportSize({ width: w, height: h });
+      await page.goto(`./${pagina}`);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)).toBe(false);
+      const axe = (await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze()).violations.map((v) => v.id);
+      expect(axe).toEqual([]);
+    });
+  }
 }
