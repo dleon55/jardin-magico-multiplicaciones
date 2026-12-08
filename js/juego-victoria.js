@@ -58,7 +58,8 @@ function mostrarPantalla(id) {
     if (id !== "screen-progreso" && !PANTALLAS_PROGRESO.includes(id)) desdeProgreso = false;
     // Lo que se empieza desde un módulo recuerda su módulo; volver al inicio lo olvida.
     if (pantallaActual === "screen-modulo" && id !== "screen-modulo" && id !== "screen-selector") moduloOrigen = moduloActual;
-    if (id === "screen-selector") moduloOrigen = null;
+    // Lo que vive en el inicio (Jugar y Mi avance) vuelve al inicio, aunque antes se jugara en un módulo.
+    if (id === "screen-selector" || PANTALLAS_DEL_INICIO.includes(id)) moduloOrigen = null;
     document.querySelectorAll(".volver-a").forEach((e) => { e.textContent = moduloOrigen && id !== "screen-modulo" ? LUGARES.find((l) => l.id === moduloOrigen).corto : "Inicio"; });
     PANTALLAS.forEach((p) => document.getElementById(p).classList.toggle("hidden", p !== id));
     if (id === "screen-welcome") pintarBienvenida();
@@ -73,6 +74,7 @@ function mostrarPantalla(id) {
         actualizarEstrellas();
         actualizarMision();
         document.getElementById("progreso-resumen").textContent = resumenCortoDeProgreso();
+        document.getElementById("cabecera-lema").textContent = saludoDeLumi();   // Lumi saluda: la hora y lo que recuerda
     }
     if (id !== "screen-aventura-juego") detenerAventura();   // el nivel no sigue de fondo
     pantallaActual = id;

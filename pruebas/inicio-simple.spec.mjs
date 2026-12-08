@@ -71,9 +71,9 @@ test.describe("con el mundo a la vista", () => {
     await expect(page.locator("#expedicion-tambien")).toHaveText("");
   });
 
-  test("el encabezado va sin lema y la meta del día compacta, sin la semana; el avance de la meta sigue a la vista", async ({ page }) => {
+  test("el encabezado lleva el saludo de Lumi y la meta del día compacta, sin la semana; el avance de la meta sigue a la vista", async ({ page }) => {
     await entrar(page);
-    await expect(page.locator("#cabecera-lema")).toBeHidden();
+    await expect(page.locator("#cabecera-lema")).toHaveText(/^¡Buen(os días|as tardes|as noches)/);   // el saludo de Lumi, también con el mundo
     await expect(page.locator("#mision")).toBeVisible();
     await expect(page.locator("#mision-texto")).toContainText("0 de 10");
     await expect(page.locator("#mision-progreso")).toBeVisible();

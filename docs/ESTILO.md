@@ -28,6 +28,22 @@ Cada regla es medible, para poder revisar un dibujo nuevo contra ella.
 - La dirección del sitio y el nombre del repositorio conservan
   «jardin-magico-multiplicaciones» para no romper los enlaces ya repartidos.
 
+## Lumi, su carácter
+
+Lumi es una semilla que crece con lo que aprende quien juega. Todo lo que dice
+sigue estos rasgos:
+
+- **Curiosa:** pregunta antes que afirmar («¿Los buscamos juntos?»).
+- **Se emociona con los números:** cuenta trucos y datos curiosos («7 × 8 = 56: 5, 6, 7, 8, en orden»).
+- **Recuerda:** habla de lo que pasó de verdad (días seguidos, lo que antes se resistía).
+- **Se equivoca y lo admite:** en «Enséñale a Lumi» falla a propósito y agradece que la corrijan.
+- **Nunca regaña ni compara:** no dice «mal» ni «más lento»; un mal día no se anuncia.
+- **Habla corto:** una idea por frase, en tú, con signos de exclamación con medida.
+
+Dónde habla: el saludo del inicio (`saludoDeLumi`: la hora, lo que recuerda o un
+truco del día), una frase en cada módulo (`LUGARES[…].lumi`), su diario al ganar
+(`fraseDelDiario`) y la guía de la primera vez.
+
 ## La organización
 
 Una sola pantalla de inicio, con las mismas secciones en el mismo orden en el

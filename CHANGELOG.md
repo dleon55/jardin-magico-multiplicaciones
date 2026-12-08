@@ -7,6 +7,24 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-08
+
+- **Lumi tiene carácter.** Al llegar al inicio saluda según la hora y dice una
+  sola cosa: lo que recuerda (los días seguidos, «¡Te extrañé!» si pasaron
+  días, «¿Otra ronda?» si ya jugaste hoy) o un truco del día. Ese saludo es
+  también lo que dice en voz al entrar. Cada módulo tiene su frase de Lumi
+  («¡Me encanta repartir!» en Dividir). La ficha de su carácter está en
+  `docs/ESTILO.md`.
+- **Una victoria limpia.** Ya no sale «Premio especial: Diploma» en cada
+  partida (el diploma de verdad se imprime al saberse las tablas): una tarjeta
+  «Partida completa» con sus estrellas, lo aprendido, la frase de Lumi y un
+  solo botón grande; «¿Quién juega?» pasa a ser un enlace.
+- **«Mi huerto» empieza por las plantas.** Después vienen las rebeldes y los
+  amigos; la leyenda y «Cómo crece cada tabla», plegadas en «¿Cómo se lee?».
+- Las pantallas del inicio (Mi progreso, Mi huerto, el mapa, la Tienda, la
+  Aventura, En equipo, los retos) vuelven siempre al inicio, aunque antes se
+  jugara en un módulo.
+
 ## 2026-12-07
 
 - **La plataforma, organizada.** Un solo inicio, igual con el mundo y con la

@@ -114,3 +114,46 @@ function pintarAlbumRebeldes() {
     document.getElementById("rebeldes-cuenta").textContent = n === REBELDES.length ? "¡Las atrapaste a todas!" : `Llevas ${n} de ${REBELDES.length}.`;
     document.getElementById("rebeldes-album").innerHTML = REBELDES.map(cartaRebelde).join("");
 }
+
+// EL SALUDO DE LUMI (docs/ESTILO.md, «Lumi, su carácter»). Al llegar al inicio, Lumi saluda
+// según la hora y dice una sola cosa: lo que recuerda de quien juega o, si no hay nada
+// especial, un truco del día (el mismo todo el día, distinto al siguiente).
+const TRUCOS_DE_LUMI = [
+    "Un truco: si sabes 3 × 4, ya sabes 4 × 3. ¡Es la misma!",
+    "¿Sabías? En la tabla del 9, las cifras suman 9: 9 × 3 = 27, y 2 + 7 = 9.",
+    "Un truco: 7 × 8 = 56. Fíjate: 5, 6, 7, 8, en orden.",
+    "Un truco: multiplicar por 4 es sacar el doble del doble.",
+    "¿Sabías? 5 por cualquier número termina en 0 o en 5.",
+    "Un truco: multiplicar por 10 es poner un cero a la derecha.",
+    "¿Sabías? 6 × 6 = 36, 7 × 7 = 49, 8 × 8 = 64: ¡los cuadrados!",
+];
+
+/** El último día (antes de hoy) en que se jugó, o null. */
+function ultimoDiaJugado() {
+    const dias = Object.values(hechos).flat().map((i) => i.d).filter((d) => d && d < hoy()).sort();
+    return dias.at(-1) ?? null;
+}
+
+function saludoDeLumi(ahora = new Date()) {
+    const h = ahora.getHours();
+    const hola = `${h < 12 ? "¡Buenos días" : h < 19 ? "¡Buenas tardes" : "¡Buenas noches"}${playerName ? `, ${playerName}` : ""}!`;
+    const intentos = Object.values(hechos).flat();
+    if (intentos.length === 0) return `${hola} Soy Lumi. ¡Qué bueno que llegaste!`;
+    const jugoHoy = intentos.some((i) => i.d === hoy());
+    const antes = ultimoDiaJugado();
+    const sinJugar = antes ? diasDesde(antes) : 0;
+    if (!jugoHoy && sinJugar >= 3) return `${hola} ¡Te extrañé! Pasaron ${sinJugar} días.`;
+    const seguidos = diasSeguidosJugando() + (jugoHoy ? 0 : (antes === fechaMenos(hoy(), 1) ? diasSeguidosDesde(antes) : 0));
+    if (seguidos >= 2) return `${hola} Llevas ${seguidos} días seguidos. ¡Así crezco!`;
+    if (jugoHoy) return `${hola} ¿Otra ronda? Me encanta.`;
+    const n = Math.floor(Date.parse(hoy()) / 86400000) % TRUCOS_DE_LUMI.length;
+    return `${hola} ${TRUCOS_DE_LUMI[n]}`;
+}
+
+/** Días seguidos jugando que terminan en `dia` (para contar la racha antes de jugar hoy). */
+function diasSeguidosDesde(dia) {
+    const dias = new Set(Object.values(hechos).flat().map((i) => i.d).filter(Boolean));
+    let n = 0;
+    while (dias.has(dia)) { n++; dia = fechaMenos(dia, 1); }
+    return n;
+}
