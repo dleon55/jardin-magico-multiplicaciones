@@ -370,6 +370,7 @@ function pintarAdultos() {
             `${BONO_MISION} por la meta de hoy (acertar ${META_DIARIA} en un día) y de 1 a 3 por nivel de la Aventura; ` +
             `se gastan en la tienda. Metas cumplidas: ${metas} ${metas === 1 ? "día" : "días"}.`);
         const piezas = [titulo, resumen, cuestaP, diasP, semana, monedaP];
+        piezas.push(cajaDeMedicion(perfil));
         if (confusiones.length) {
             piezas.splice(3, 0, parrafo("adulto-confusiones text-gray-800",
                 `Se le cruzan: ${confusiones.map(([n, v]) => `${n} (${v} veces)`).join("; ")}. ` +
@@ -500,4 +501,27 @@ function pintarAdultos() {
         tarjeta.append(...piezas);
         return tarjeta;
     }));
+}
+
+/** La medición de entrada y salida de un perfil: lo medido y, para quien juega ahora, el botón. */
+function cajaDeMedicion(perfil) {
+    const parrafo = (clase, texto) => Object.assign(document.createElement("p"), { className: clase, textContent: texto });
+    const caja = document.createElement("div");
+    caja.className = "adulto-medicion text-gray-800 space-y-2";
+    const linea = lineaDeMedicion(perfil.id);
+    const entrada = leerMedicion(perfil.id, "entrada");
+    const salida = leerMedicion(perfil.id, "salida");
+    caja.appendChild(parrafo("", linea || "Medición: todavía no hay. Son 16 multiplicaciones fijas (unos 3 minutos); se hace una al empezar y otra al terminar, para comparar."));
+    if (perfil.id !== perfilActual) {
+        caja.appendChild(parrafo("text-sm", `Para medir, entra como ${nombreDe(perfil)} con «¿Quién juega?».`));
+        return caja;
+    }
+    const cual = entrada ? "salida" : "entrada";
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn-medir min-h-11 bg-white hover:bg-sky-50 border-2 border-sky-300 text-sky-900 font-bold px-4 py-2 rounded-lg";
+    b.textContent = salida ? "Repetir la medición de salida" : entrada ? "Hacer la medición de salida" : "Hacer la medición de entrada";
+    b.onclick = () => empezarMedicion(cual);
+    caja.appendChild(b);
+    return caja;
 }

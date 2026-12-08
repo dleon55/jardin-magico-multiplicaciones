@@ -80,7 +80,7 @@ cuál es la buena, y Lumi lo entiende con la explicación de ese error.
   multiplicaciones elegidas según lo jugado, con respuestas al pie) y una
   **nota para la familia** en lenguaje llano.
 - **Diploma** imprimible por jardín, cuando ya se sabe al menos una tabla.
-- Para docentes: `docs/guia-docente.html`, una **guía de cuatro semanas**.
+- Para docentes: `docs/guia-docente.html`, una **guía de cuatro semanas**, con un piloto de dos semanas y la medición de entrada y salida.
 - Para compartir: `presentacion.html`, una **página de presentación** con un
   video de un minuto (`medios/`). Hay también un video horizontal y uno de veinte
   segundos. Se vuelven a hacer con `herramientas/grabar-video.cjs`; las

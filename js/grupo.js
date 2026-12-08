@@ -80,10 +80,11 @@ function avanceALaVista(codigo) {
 }
 
 /** El enlace de un avance: esta página con #avance=CÓDIGO&de=NOMBRE (lo de después de # no viaja al servidor). */
-function enlaceDeAvance(codigo, nombre, base = location.href) {
+function enlaceDeAvance(codigo, nombre, base = location.href, med = "") {
     const url = new URL(base);
     url.search = "";
-    url.hash = `avance=${codigo}&de=${encodeURIComponent(String(nombre ?? "").slice(0, 20))}`;
+    // «med» (opcional) es la medición de entrada y salida: no cambia el código, que sigue siendo de la versión A.
+    url.hash = `avance=${codigo}&de=${encodeURIComponent(String(nombre ?? "").slice(0, 20))}${med ? `&med=${med}` : ""}`;
     return url.href;
 }
 
@@ -94,7 +95,8 @@ function leerEnlaceDeAvance(hash) {
         const codigo = (datos.get("avance") ?? "").slice(0, 40);
         const avance = leerCodigoDeAvance(codigo);
         const nombre = (datos.get("de") ?? "").replace(/\s+/g, " ").trim().slice(0, 20);
-        return avance && nombre ? { codigo: codigoDeAvance(avance), nombre, avance } : null;
+        const med = datos.get("med") ?? "";
+        return avance && nombre ? { codigo: codigoDeAvance(avance), nombre, avance, ...(leerMedicionDeEnlace(med) ? { med } : {}) } : null;
     } catch (e) { return null; }
 }
 

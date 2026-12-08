@@ -8,7 +8,7 @@ const leer = (ruta) => readFile(new URL(`../${ruta}`, import.meta.url), "utf8");
 const ARCHIVOS_JS = ["js/datos.js", "js/arte.js", "js/sonido.js", "js/multiplos.js", "js/area.js", "js/dinero.js", "js/porcentajes.js", "js/decimales.js", "js/tiempo.js", "js/calendario.js", "js/mundo.js", "js/ensenar.js", "js/retos.js", "js/qr.js", "js/semillero.js", "js/grupo.js"];
 // Partes del juego que salieron de index.html (Hito 7.7): también solo declaran,
 // pero sus funciones sí leen y guardan cuando se las llama.
-const ARCHIVOS_JUEGO = ["js/juego-mision.js", "js/juego-fracciones.js", "js/juego-ayuda.js", "js/juego-adultos.js", "js/juego-retos.js", "js/juego-lumi.js", "js/juego-aventura.js", "js/juego-trazos.js", "js/juego-hojas.js", "js/juego-grupo.js", "js/juego-jardin.js", "js/juego-preguntas.js", "js/juego-temas.js", "js/juego-camino.js", "js/juego-modos.js", "js/juego-victoria.js", "js/juego-niveles.js", "js/juego-perfiles.js", "js/juego-recuerdos.js"];
+const ARCHIVOS_JUEGO = ["js/juego-medicion.js", "js/juego-mision.js", "js/juego-fracciones.js", "js/juego-ayuda.js", "js/juego-adultos.js", "js/juego-retos.js", "js/juego-lumi.js", "js/juego-aventura.js", "js/juego-trazos.js", "js/juego-hojas.js", "js/juego-grupo.js", "js/juego-jardin.js", "js/juego-preguntas.js", "js/juego-temas.js", "js/juego-camino.js", "js/juego-modos.js", "js/juego-victoria.js", "js/juego-niveles.js", "js/juego-perfiles.js", "js/juego-recuerdos.js"];
 const TODOS_JS = [...ARCHIVOS_JS, ...ARCHIVOS_JUEGO];
 
 test("todo lo que index.html carga del sitio está en la lista del service worker, y existe", async () => {

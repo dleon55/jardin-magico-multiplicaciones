@@ -16,7 +16,7 @@ const PANTALLAS = [
   ["ensenar", "s=>mostrarEnsenar()"], ["semillero", "s=>mostrarSemillero()"], ["retos", "s=>mostrarRetos()"], ["fracciones", "s=>mostrarFracciones()"],
   ["tema-dinero", "s=>{startTable('dinero');cancelarEspera()}"], ["tema-tiempo", "s=>{startTable('tiempo');cancelarEspera()}"], ["tema-area", "s=>{startTable('area');cancelarEspera()}"],
   ...["div","residuo","problemas","multiplos","logica","decimales","porcentajes","calendario"].map((d) => [`actividad-${d}`, `s=>{abrirActividad('${d}');if(typeof cancelarEspera==='function')cancelarEspera()}`]),
-  ["guia", "s=>mostrarGuia()"], ["diagnostico", "s=>empezarDiagnostico()"], ["fin-sesion", "s=>mostrarPantalla('screen-fin-sesion')"],
+  ["guia", "s=>mostrarGuia()"], ["medicion", "s=>empezarMedicion('entrada')"], ["diagnostico", "s=>empezarDiagnostico()"], ["fin-sesion", "s=>mostrarPantalla('screen-fin-sesion')"],
   ["mi-mundo", "s=>mostrarMiMundo()"], ["adultos", "s=>mostrarAdultos()"],
 ];
 const hallazgos = [];
@@ -52,7 +52,7 @@ for (const [tam, w, h] of TAMANOS) {
 }
 
 for (const [tam, w, h] of TAMANOS) {
-  for (const pagina of ["presentacion.html", "privacidad.html"]) {
+  for (const pagina of ["presentacion.html", "privacidad.html", "docs/guia-docente.html"]) {
     test(`${pagina} en ${tam}: sin desborde y accesible`, async ({ page }, info) => {
       test.skip(info.project.name !== "escritorio");
       await page.setViewportSize({ width: w, height: h });
