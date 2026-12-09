@@ -103,3 +103,35 @@ test("desde el juego se llega a la presentación, en la pantalla de adultos", as
   await expect(enlace).toHaveText("Presentación del juego");
   await expect(enlace).toHaveAttribute("rel", "noopener");
 });
+
+test("se lee como propuesta: índice que lleva a cada sección, el método con capturas y el piloto para escuelas", async ({ page }) => {
+  await page.goto("presentacion.html");
+  const destinos = await page.locator("nav.indice a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  expect(destinos).toEqual(["#como", "#dentro", "#escuelas", "#familias", "#datos", "#empezar"]);
+  for (const d of destinos) await expect(page.locator(`${d} h2`)).toHaveCount(1);
+  await expect(page.locator(".paso h3")).toHaveText(["Descubrir", "Practicar", "Recordar"]);
+  await expect(page.locator(".modulos b")).toHaveText(["Tablas", "Dividir", "Números", "Fracciones", "Medir"]);
+  await expect(page.locator(".linea li")).toHaveCount(5);
+  await expect(page.locator("#escuelas")).toContainText("Medición de entrada");
+  const imgs = await page.locator("main img").evaluateAll((is) => is.map((i) => ({ src: i.getAttribute("src"), alt: i.alt, ancho: i.getAttribute("width") })));
+  expect(imgs.length).toBe(4);
+  for (const i of imgs) {
+    expect(i.alt.length, i.src).toBeGreaterThan(20);
+    expect(i.ancho, i.src).toBeTruthy();
+    const r = await page.request.get(i.src);
+    expect(r.status(), i.src).toBe(200);
+    expect((await r.body()).length, i.src).toBeLessThan(90_000);
+  }
+});
+
+test("la ficha del piloto: una sola hoja carta, con el código QR del juego y el plan de diez días", async ({ page }) => {
+  await page.goto("docs/ficha-piloto.html");
+  await expect(page.locator("h1")).toHaveText("Lumi y las tablas");
+  await expect(page.locator(".qr svg")).toHaveCount(1);
+  await expect(page.locator("table tr")).toHaveCount(6);
+  expect(await page.locator("img").evaluateAll((is) => is.every((i) => i.complete && i.naturalWidth > 0))).toBe(true);
+  const pdf = await page.pdf({ format: "Letter", printBackground: true, preferCSSPageSize: true });
+  expect((pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) ?? []).length).toBe(1);
+  await page.goto("presentacion.html");
+  await expect(page.locator('a[href="docs/ficha-piloto.html"]')).toHaveCount(1);
+});

@@ -52,7 +52,7 @@ for (const [tam, w, h] of TAMANOS) {
 }
 
 for (const [tam, w, h] of TAMANOS) {
-  for (const pagina of ["presentacion.html", "privacidad.html", "docs/guia-docente.html"]) {
+  for (const pagina of ["presentacion.html", "privacidad.html", "docs/guia-docente.html", "docs/ficha-piloto.html"]) {
     test(`${pagina} en ${tam}: sin desborde y accesible`, async ({ page }, info) => {
       test.skip(info.project.name !== "escritorio");
       await page.setViewportSize({ width: w, height: h });

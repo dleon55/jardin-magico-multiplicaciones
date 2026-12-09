@@ -19,36 +19,77 @@
 <link rel="canonical" href="https://dleon55.github.io/jardin-magico-multiplicaciones/presentacion.html">
 <link rel="icon" href="iconos/icono.svg" type="image/svg+xml">
 <style>
-:root{--verde:#166534;--verde-o:#14532d;--suave:#f0fdf4;--borde:#bbf7d0;--tinta:#1f2937}
+:root{--verde:#166534;--verde-o:#14532d;--suave:#f0fdf4;--borde:#bbf7d0;--tinta:#1f2937;--gris:#4b5563;--ambar:#fef3c7;--ambar-b:#fcd34d}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;color:var(--tinta);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff}
 a{color:#075985;font-weight:700}
 a:focus-visible,video:focus-visible{outline:4px solid #0369a1;outline-offset:3px}
-header{background:linear-gradient(160deg,var(--verde-o),#0f766e);color:#fff;padding:2.2rem 1rem 2.6rem}
-.ancho{max-width:60rem;margin:0 auto}
-.portada{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:2rem;align-items:center}
-h1{font-size:2.3rem;line-height:1.12;margin:0 0 .6rem;font-weight:900}
-.lema{font-size:1.2rem;margin:0 0 1.2rem;font-weight:600}
-.boton{display:inline-block;background:#fff;color:var(--verde-o);font-weight:900;font-size:1.2rem;text-decoration:none;padding:.85rem 1.5rem;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+img{max-width:100%;height:auto;display:block}
+.ancho{max-width:62rem;margin:0 auto;padding:0 1rem}
+header{background:linear-gradient(160deg,var(--verde-o),#0f766e);color:#fff;padding:2.4rem 0 2.8rem}
+.portada{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:2rem;align-items:center}
+h1{font-size:2.5rem;line-height:1.1;margin:0 0 .5rem;font-weight:900}
+.lema{font-size:1.3rem;margin:0 0 .6rem;font-weight:700}
+.pitch{font-size:1.08rem;margin:0 0 1.3rem;max-width:34rem;color:#ecfdf5}
+.acciones{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.boton{display:inline-flex;align-items:center;min-height:44px;background:#fff;color:var(--verde-o);font-weight:900;font-size:1.15rem;text-decoration:none;padding:.75rem 1.4rem;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .boton:hover{background:var(--suave)}
-.boton:focus-visible{outline:4px solid #fde047;outline-offset:3px}
-.sellos{list-style:none;padding:0;margin:1.2rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
+.boton:focus-visible,.boton-2:focus-visible{outline:4px solid #fde047;outline-offset:3px}
+.boton-2{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:800;text-decoration:none;padding:.7rem 1.2rem;border-radius:999px;border:2px solid rgba(255,255,255,.7)}
+.boton-2:hover{background:rgba(255,255,255,.12)}
+.sellos{list-style:none;padding:0;margin:1.3rem 0 0;display:flex;flex-wrap:wrap;gap:.5rem}
 .sellos li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:.2rem .75rem;font-weight:700;font-size:.95rem}
-video{width:100%;max-width:20rem;aspect-ratio:9/16;border-radius:1.2rem;background:#052e16;display:block;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-main{padding:2rem 1rem 3rem}
-h2{color:var(--verde);font-size:1.5rem;margin:2rem 0 .6rem}
-.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.tarjeta{background:var(--suave);border:2px solid var(--borde);border-radius:1rem;padding:1rem 1.1rem}
-.tarjeta h3{margin:0 0 .3rem;color:var(--verde-o);font-size:1.15rem}
+video{width:100%;max-width:19rem;aspect-ratio:9/16;border-radius:1.2rem;background:#052e16;display:block;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+nav.indice{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:2px solid var(--borde)}
+nav.indice ul{list-style:none;margin:0 auto;padding:.3rem 1rem;display:flex;gap:.3rem;overflow-x:auto;max-width:62rem}
+nav.indice a{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;border-radius:999px;text-decoration:none;color:var(--verde-o);white-space:nowrap}
+nav.indice a:hover{background:var(--suave)}
+main .nota-video{color:var(--gris);font-size:.93rem;margin:1.2rem 0 0;max-width:48rem}
+main section.bloque{padding:2.6rem 0 .6rem;scroll-margin-top:3.5rem}
+.etiqueta{display:inline-block;font-size:.85rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0f766e;margin:0}
+h2{color:var(--verde-o);font-size:1.8rem;line-height:1.2;margin:.15rem 0 .6rem}
+h3{color:var(--verde-o);font-size:1.15rem;margin:0 0 .3rem}
+.intro{font-size:1.08rem;max-width:44rem;margin:0 0 1.3rem}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;counter-reset:paso}
+.paso{margin:0;background:var(--suave);border:2px solid var(--borde);border-radius:1.2rem;padding:1rem;display:flex;flex-direction:column;gap:.7rem}
+.paso img{border-radius:.9rem;border:1px solid var(--borde);aspect-ratio:390/640;object-fit:cover;object-position:top;width:100%}
+.paso figcaption h3::before{counter-increment:paso;content:counter(paso);display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;margin-right:.45rem;border-radius:50%;background:var(--verde);color:#fff;font-size:.95rem}
+.paso p{margin:0}
+.modulos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem;list-style:none;padding:0;margin:0 0 1.2rem}
+.modulos li{border:2px solid var(--borde);border-radius:1rem;padding:.8rem;background:#fff}
+.modulos b{display:block;color:var(--verde-o);font-size:1.05rem}
+.modulos span{display:block;color:var(--gris);font-size:.93rem;line-height:1.4}
+.jugar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;list-style:none;padding:0;margin:0}
+.jugar li{border-radius:1rem;padding:.8rem;background:var(--ambar);border:2px solid var(--ambar-b)}
+.jugar b{display:block;color:#78350f}
+.jugar span{display:block;color:#1f2937;font-size:.93rem;line-height:1.4}
+.escuela{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.5rem;align-items:start}
+.linea{list-style:none;padding:0;margin:0;border-left:4px solid var(--borde)}
+.linea li{position:relative;padding:.1rem 0 .9rem 1.2rem}
+.linea li::before{content:"";position:absolute;left:-.6rem;top:.45rem;width:.85rem;height:.85rem;border-radius:50%;background:var(--verde);border:3px solid #fff}
+.linea b{color:var(--verde-o)}
+.figura{margin:0}
+.figura img{border-radius:1rem;border:2px solid var(--borde);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.figura figcaption{color:var(--gris);font-size:.93rem;margin-top:.4rem}
+.resultado{background:var(--verde-o);color:#fff;border-radius:1.2rem;padding:1.1rem 1.3rem;margin-top:1.4rem}
+.resultado h3{color:#fff}
+.resultado p{margin:.2rem 0 0}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem}
+.tarjeta{background:var(--suave);border:2px solid var(--borde);border-radius:1.2rem;padding:1rem 1.2rem}
 .tarjeta ul{margin:.3rem 0 0;padding-left:1.15rem}
 .tarjeta li{margin:.25rem 0}
-.aviso{background:#fef3c7;border:2px solid #fde047;border-radius:1rem;padding:.9rem 1.1rem;margin-top:1.5rem}
+.aviso{background:var(--ambar);border:2px solid #fde047;border-radius:1rem;padding:.9rem 1.1rem;margin-top:1.5rem}
 .enlaces{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
 .enlaces a{display:block;border:2px solid var(--borde);border-radius:.9rem;padding:.7rem .9rem;text-decoration:none;min-height:44px}
 .enlaces a:hover{background:var(--suave)}
 .enlaces span{display:block;font-weight:400;color:var(--tinta);font-size:.95rem}
-footer{border-top:2px solid var(--borde);padding:1.2rem 1rem;color:#4b5563;font-size:.95rem;text-align:center}
-@media (max-width:760px){.portada,.tres,.enlaces{grid-template-columns:minmax(0,1fr)}h1{font-size:1.9rem}header{text-align:center}.sellos{justify-content:center}}
+footer{border-top:2px solid var(--borde);padding:1.2rem 1rem;color:var(--gris);font-size:.95rem;text-align:center;margin-top:2.5rem}
+@media (max-width:900px){.modulos{grid-template-columns:repeat(2,minmax(0,1fr))}.jugar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.portada,.pasos,.escuela,.dos,.enlaces{grid-template-columns:minmax(0,1fr)}h1{font-size:2rem}h2{font-size:1.5rem}header{text-align:center}.pitch{margin-left:auto;margin-right:auto}.acciones,.sellos{justify-content:center}.paso img{max-width:15rem;margin:0 auto}}
+@media (max-width:340px){.modulos,.jugar{grid-template-columns:minmax(0,1fr)}}
+@media print{nav.indice,video{display:none}header{background:#fff;color:var(--tinta)}.pitch{color:var(--tinta)}.sellos li{border-color:var(--borde)}}
 </style>
 </head>
 <body>
@@ -57,7 +98,11 @@ footer{border-top:2px solid var(--borde);padding:1.2rem 1rem;color:#4b5563;font-
     <div>
       <h1>Lumi y las tablas</h1>
       <p class="lema">Aprende las tablas, crece tu mundo.</p>
-      <a class="boton" id="abrir" href="./">Abrir el juego</a>
+      <p class="pitch">Un juego para que niñas y niños de primaria se sepan las tablas de memoria: primero las entienden con dibujos, luego las practican, y el juego comprueba que las recuerdan otro día.</p>
+      <div class="acciones">
+        <a class="boton" id="abrir" href="./">Abrir el juego</a>
+        <a class="boton-2" href="#escuelas">Para escuelas: piloto de dos semanas</a>
+      </div>
       <ul class="sellos">
         <li>Gratis</li><li>Sin publicidad</li><li>Sin cuentas</li><li>En español</li><li>Funciona sin internet</li>
       </ul>
@@ -69,55 +114,127 @@ footer{border-top:2px solid var(--borde);padding:1.2rem 1rem;color:#4b5563;font-
   </div>
 </header>
 
-<main class="ancho">
-  <p id="video-texto">El video dura un minuto y no tiene sonido. Muestra cómo se entra escribiendo solo un nombre, el mundo que despierta con cada tabla, una partida con un acierto y un error explicado, cómo se corrige a Lumi, la pantalla de progreso y lo que usa una docente: la tabla de la clase, el código para todo el grupo, la lista del grupo y las hojas para imprimir. También hay una <a href="medios/jardin-magico-promo-horizontal.mp4">versión horizontal</a>, para proyectar, y una <a href="medios/jardin-magico-familias.mp4">versión de veinte segundos</a> para familias.</p>
-
-  <h2>Qué es</h2>
-  <p>Un juego para que niñas y niños de primaria aprendan las tablas del 1 al 9 hasta sabérselas de memoria. Cada tabla se descubre con dibujos antes de practicarla. Cuando alguien se equivoca, el juego explica por qué y vuelve a preguntar justo eso más adelante. Lo que se aprende hace crecer su mundo (un huerto, una selva de dinosaurios, el espacio…); lo que se deja de practicar empieza a olvidarse y el juego lo vuelve a preguntar.</p>
-
-  <div class="tres">
-    <section class="tarjeta">
-      <h3>Para quien juega</h3>
-      <ul>
-        <li>Una expedición corta cada día, hecha a su medida.</li>
-        <li>Tres maneras de acompañar: con más ayuda, la normal o con tiempo.</li>
-        <li>Lumi, un personaje que se equivoca y hay que corregir.</li>
-        <li>Retos para mandar a otra persona con un código.</li>
-      </ul>
-    </section>
-    <section class="tarjeta">
-      <h3>Para docentes</h3>
-      <ul>
-        <li>La tabla de la clase y el tiempo de la sesión, en todos los aparatos con un código.</li>
-        <li>Todo el grupo en una lista, sin servidor ni cuentas.</li>
-        <li>Un reto para proyectar o imprimir.</li>
-        <li>Una guía de cuatro semanas.</li>
-      </ul>
-    </section>
-    <section class="tarjeta">
-      <h3>Para familias</h3>
-      <ul>
-        <li>Un informe de lo que ya sabe y lo que le cuesta.</li>
-        <li>Una hoja de práctica hecha con sus propios tropiezos.</li>
-        <li>Una nota en lenguaje llano y un diploma por tabla aprendida.</li>
-        <li>Letra grande, alto contraste y menos movimiento.</li>
-      </ul>
-    </section>
-  </div>
-
-  <h2>Los datos se quedan en el aparato</h2>
-  <p>El juego no pide cuentas, correos ni contraseñas. Lo que cada quien avanza se guarda solo en el aparato donde juega y no se envía a quienes hicimos el juego. El detalle está en el <a href="privacidad.html">aviso de privacidad</a>.</p>
-
-  <div class="aviso"><strong>Con franqueza.</strong> El juego está terminado y revisado técnicamente, pero todavía no se ha usado de forma ordenada con un grupo. Si lo prueba en su salón o en casa, lo que observe es justo lo que sirve para mejorarlo.</div>
-
-  <h2>Para empezar</h2>
-  <ul class="enlaces">
-    <li><a href="./">Abrir el juego<span>No se instala nada.</span></a></li>
-    <li><a href="docs/guia-docente.html">Guía de cuatro semanas<span>Qué hacer cada semana en clase, o un piloto de dos semanas con medición de entrada y salida.</span></a></li>
-    <li><a href="docs/programa-sep.html">El juego y el programa de la SEP<span>Qué contenidos de 1.º a 4.º practica.</span></a></li>
-    <li><a href="docs/para-escuelas.html">Carta y hoja para docentes<span>Para imprimir y presentar el juego a un colegio.</span></a></li>
-    <li><a href="privacidad.html">Aviso de privacidad<span>Qué se guarda, dónde y cómo se borra.</span></a></li>
+<nav class="indice" aria-label="En esta página">
+  <ul>
+    <li><a href="#como">Cómo aprende</a></li>
+    <li><a href="#dentro">Qué hay dentro</a></li>
+    <li><a href="#escuelas">Para escuelas</a></li>
+    <li><a href="#familias">Para familias</a></li>
+    <li><a href="#datos">Privacidad</a></li>
+    <li><a href="#empezar">Empezar</a></li>
   </ul>
+</nav>
+
+<main class="ancho">
+  <p id="video-texto" class="nota-video">El video dura un minuto y no tiene sonido. Muestra cómo se entra escribiendo solo un nombre, el mundo que despierta con cada tabla, una partida con un acierto y un error explicado, cómo se corrige a Lumi, la pantalla de progreso y lo que usa una docente: la tabla de la clase, el código para todo el grupo, la lista del grupo y las hojas para imprimir. También hay una <a href="medios/jardin-magico-promo-horizontal.mp4">versión horizontal</a>, para proyectar, y una <a href="medios/jardin-magico-familias.mp4">versión de veinte segundos</a> para familias.</p>
+
+  <section class="bloque" id="como" aria-labelledby="como-titulo">
+    <p class="etiqueta">El método</p>
+    <h2 id="como-titulo">Cómo aprende: tres pasos por tabla</h2>
+    <p class="intro">Una multiplicación cuenta como aprendida solo cuando se escribe bien y rápido (6 segundos o menos) en dos días distintos. Lo que se deja de practicar empieza a olvidarse, y el juego lo vuelve a preguntar primero.</p>
+    <div class="pasos">
+      <figure class="paso">
+        <img src="medios/pres-descubrir.jpg" width="520" height="1013" loading="lazy" alt="Pantalla «Descubre la tabla del 7»: cuatro filas de siete puntos y el texto 4 × 7 = 28.">
+        <figcaption><h3>Descubrir</h3><p>Cada tabla se entiende con dibujos antes de practicarla: filas de puntos que crecen y se cuentan a saltos.</p></figcaption>
+      </figure>
+      <figure class="paso">
+        <img src="medios/pres-partida.jpg" width="520" height="1013" loading="lazy" alt="Una partida: la pregunta 6 × 8 con cuatro respuestas para elegir.">
+        <figcaption><h3>Practicar</h3><p>Partidas cortas. Al equivocarse, el juego explica por qué y vuelve a preguntar justo eso un poco después.</p></figcaption>
+      </figure>
+      <figure class="paso">
+        <img src="medios/pres-huerto.jpg" width="520" height="1013" loading="lazy" alt="Mi huerto: 24 de 54 cosechas, con los pasos Descubrir, Practicar y Recordar de cada tabla.">
+        <figcaption><h3>Recordar</h3><p>Lo aprendido hace crecer su mundo. Cada tabla muestra en qué paso va: así se ve el método, no solo los puntos.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="bloque" id="dentro" aria-labelledby="dentro-titulo">
+    <p class="etiqueta">El contenido</p>
+    <h2 id="dentro-titulo">Qué hay dentro</h2>
+    <p class="intro">Cinco módulos, uno por tema, todos abiertos desde el principio. Practican contenidos de matemáticas de 1.º a 4.º de primaria.</p>
+    <ul class="modulos">
+      <li><b>Tablas</b><span>Del 1 al 9: descubrir, practicar y recordar.</span></li>
+      <li><b>Dividir</b><span>Repartir, divisiones con residuo y problemas cortos.</span></li>
+      <li><b>Números</b><span>Múltiplos, divisores y retos de lógica.</span></li>
+      <li><b>Fracciones</b><span>Fracciones, decimales y porcentajes.</span></li>
+      <li><b>Medir</b><span>Dinero, tiempo, calendario, perímetro y área.</span></li>
+    </ul>
+    <h3>Y para jugar con todo lo aprendido</h3>
+    <ul class="jugar">
+      <li><b>La Aventura</b><span>Niveles con enemigos que se vencen respondiendo.</span></li>
+      <li><b>En equipo</b><span>Dos o tres se turnan en un aparato, con una meta común.</span></li>
+      <li><b>Competencia por equipos</b><span>Para el salón, proyectada: cada equipo con su tabla.</span></li>
+      <li><b>Retos con código</b><span>Diez preguntas para compartir con un código QR o en papel.</span></li>
+    </ul>
+  </section>
+
+  <section class="bloque" id="escuelas" aria-labelledby="escuelas-titulo">
+    <p class="etiqueta">Para escuelas</p>
+    <h2 id="escuelas-titulo">Un piloto de dos semanas, con antes y después</h2>
+    <p class="intro">Diez sesiones de 10 a 15 minutos. Sin instalar nada, sin cuentas y sin internet en el salón. Al final, cada estudiante tiene una medición de entrada y otra de salida para comparar.</p>
+    <div class="escuela">
+      <ol class="linea">
+        <li><b>Día 1 · Medición de entrada.</b> 16 multiplicaciones fijas, unos 3 minutos por estudiante. El juego no dice si estuvieron bien: es para medir.</li>
+        <li><b>Días 2 a 4 · Expedición diaria.</b> Con la tabla de la clase puesta en todos los aparatos con un solo código QR.</li>
+        <li><b>Día 5 · La foto del grupo.</b> Cada estudiante muestra su avance con un código QR y el aparato del docente arma la lista: qué tablas sabe cada quien y cuáles le cuestan.</li>
+        <li><b>Días 6 a 8 · Competencia por equipos.</b> Proyectada, cada equipo con su tabla, para que compita parejo quien va empezando.</li>
+        <li><b>Día 10 · Medición de salida.</b> Las mismas 16 multiplicaciones, volteadas y en otro orden.</li>
+      </ol>
+      <figure class="figura">
+        <img src="medios/pres-competencia.jpg" width="1040" height="585" loading="lazy" alt="La competencia por equipos en pantalla grande: marcador de tres equipos, el turno de Los Girasoles con la tabla del 2 y la respuesta correcta marcada.">
+        <figcaption>La competencia por equipos, como se ve proyectada.</figcaption>
+      </figure>
+    </div>
+    <div class="resultado">
+      <h3>Lo que se lleva la escuela</h3>
+      <p>Una tabla imprimible del grupo con, para cada estudiante, cuántas multiplicaciones respondía bien al empezar y al terminar, y en cuántos segundos. Más la guía docente con el plan día por día.</p>
+    </div>
+  </section>
+
+  <section class="bloque" id="familias" aria-labelledby="familias-titulo">
+    <p class="etiqueta">En casa y en clase</p>
+    <h2 id="familias-titulo">Para familias y docentes</h2>
+    <div class="dos">
+      <section class="tarjeta" aria-labelledby="t-familias">
+        <h3 id="t-familias">Para familias</h3>
+        <ul>
+          <li>Un informe de lo que ya sabe y lo que le cuesta.</li>
+          <li>Una hoja de práctica hecha con sus propios tropiezos.</li>
+          <li>Una nota en lenguaje llano y un diploma por tabla aprendida.</li>
+          <li>Letra grande, alto contraste y menos movimiento.</li>
+        </ul>
+      </section>
+      <section class="tarjeta" aria-labelledby="t-docentes">
+        <h3 id="t-docentes">Para docentes</h3>
+        <ul>
+          <li>La tabla de la clase y el tiempo de la sesión, en todos los aparatos con un código.</li>
+          <li>Todo el grupo en una lista, sin servidor ni cuentas.</li>
+          <li>Un reto para proyectar o imprimir.</li>
+          <li>Una guía de cuatro semanas y un piloto de dos.</li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="bloque" id="datos" aria-labelledby="datos-titulo">
+    <p class="etiqueta">Privacidad</p>
+    <h2 id="datos-titulo">Los datos se quedan en el aparato</h2>
+    <p class="intro">El juego no pide cuentas, correos ni contraseñas. Lo que cada quien avanza se guarda solo en el aparato donde juega y no se envía a quienes hicimos el juego. El detalle está en el <a href="privacidad.html">aviso de privacidad</a>.</p>
+    <div class="aviso"><strong>Con franqueza.</strong> El juego está terminado y revisado técnicamente, pero todavía no se ha usado de forma ordenada con un grupo. Si lo prueba en su salón o en casa, lo que observe es justo lo que sirve para mejorarlo.</div>
+  </section>
+
+  <section class="bloque" id="empezar" aria-labelledby="empezar-titulo">
+    <p class="etiqueta">Para empezar</p>
+    <h2 id="empezar-titulo">Todo lo que necesita</h2>
+    <ul class="enlaces">
+      <li><a href="./">Abrir el juego<span>No se instala nada.</span></a></li>
+      <li><a href="docs/guia-docente.html">Guía para docentes<span>Cuatro semanas en clase, o un piloto de dos semanas con medición de entrada y salida.</span></a></li>
+      <li><a href="docs/programa-sep.html">El juego y el programa de la SEP<span>Qué contenidos de 1.º a 4.º practica.</span></a></li>
+      <li><a href="docs/ficha-piloto.html">Ficha del piloto<span>Una hoja para imprimir o adjuntar: el piloto de dos semanas en resumen.</span></a></li>
+      <li><a href="docs/para-escuelas.html">Carta y hoja para docentes<span>Para imprimir y presentar el juego a un colegio.</span></a></li>
+      <li><a href="privacidad.html">Aviso de privacidad<span>Qué se guarda, dónde y cómo se borra.</span></a></li>
+    </ul>
+  </section>
 </main>
 
 <footer>Un proyecto de <a id="credito" href="https://www.lionsystems.com.mx/">Lion Systems</a>, sin costo y sin fines de lucro · <a href="https://github.com/dleon55/jardin-magico-multiplicaciones">código abierto del proyecto</a></footer>
