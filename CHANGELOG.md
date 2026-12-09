@@ -9,6 +9,16 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-09
 
+- **Más claro para quien juega**, tras ver recorridos grabados del juego:
+  - Un solo número principal en el inicio: «Sabes 3 de 9 tablas». Las cosechas
+    quedan en el mundo, las estrellas en la cabecera y los tramos dentro del camino.
+  - «Mi progreso» es un resumen (las tablas que sabe y su mundo), no un menú que
+    repetía las pestañas.
+  - Tras un error, la partida espera lo que tarda en leerse la explicación (medio
+    segundo por palabra, de 3,5 a 12 s; en Brote, un tercio más). Antes avanzaba a
+    los 3,5 s, a media lectura.
+  - La victoria muestra un solo mensaje, el más importante; el resto queda en «Más
+    de esta partida».
 - **El inicio, con un solo diseño.** «Hoy» es una sola tarjeta (lo que sigue, el aviso
   de Lumi y la meta del día). «Jugar» y «Mi avance» son mosaicos iguales, cada uno
   con su color de acento, en lugar de nueve botones con estilos distintos. Las cinco

@@ -79,6 +79,11 @@ comprueba `pruebas/inicio-ordenado.spec.mjs`.
 - **Para las personas adultas**, tres partes en este orden y un índice arriba: Cada
   estudiante, Mi clase, Ayuda y ajustes. El índice desplaza la pantalla y no toca la
   dirección (ahí viajan los avances y la clase).
+- **Un número principal:** las tablas que sabe. Las cosechas (o dinosaurios…) son el
+  dibujo del mundo, las estrellas son la moneda y los tramos y banderines viven en su
+  pantalla. No sumar otro número al inicio.
+- **Un mensaje a la vez:** la victoria enseña uno (el más importante); lo demás va
+  plegado. Tras un error, el tiempo alcanza para leer la explicación.
 - Lo nuevo que se abra desde el inicio entra como mosaico, no como botón con su propio
   degradado.
 

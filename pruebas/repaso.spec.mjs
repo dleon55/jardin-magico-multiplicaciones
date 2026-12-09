@@ -68,7 +68,7 @@ test("al ganarlo: se anota la semana, hay 5 estrellas, la victoria lo dice y el 
   await page.click("#btn-expedicion");
   const antes = await page.evaluate(() => globalStars);
   await ganar(page);
-  await expect(page.locator("#victoria-repaso")).toBeVisible();
+  await expect(page.locator("#victoria-repaso")).not.toHaveClass(/\bhidden\b/);   // a la vista o en «Más de esta partida»
   await expect(page.locator("#victoria-repaso")).toHaveText("¡Repaso de la semana hecho! Ganaste 5 estrellas más. Llevas 1 semana cuidando lo que sabes.");
   expect(await repasos(page)).toEqual(["2026-11-16"]);
   const ganadas = await page.evaluate((antes) => globalStars - antes, antes);

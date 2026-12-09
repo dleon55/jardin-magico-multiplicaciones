@@ -21,7 +21,7 @@ const tramo = (page, id) => page.locator(`#camino-tramos [data-tramo="${id}"]`);
 
 test("el menú lleva al camino: 15 tramos, tablas y mundos, en el orden en que se aprenden", async ({ page }) => {
   await alMenu(page);
-  await expect(page.locator("#camino-menu-resumen")).toHaveText("0 de 15 tramos · Ahora: Tabla del 2");
+  await expect(page.locator("#camino-menu-resumen")).toHaveText("Ahora: Tabla del 2");   // los tramos se cuentan dentro del camino
   await page.click("#btn-camino");
   await expect(page.locator("#screen-camino")).toBeVisible();
   const orden = await page.locator("#camino-tramos li").evaluateAll((ls) => ls.map((l) => l.dataset.tramo));

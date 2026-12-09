@@ -115,6 +115,13 @@ function mostrarPantalla(id) {
 // tras acertar no hace falta mínimo.
 let espera = null;   // { alContinuar, desde, temporizador }
 
+/** Cuánto esperar sola tras un mensaje: medio segundo por palabra, entre 3,5 y 12 s (Brote, un tercio más). */
+function esperaParaLeer(texto) {
+    const palabras = String(texto ?? "").trim().split(/\s+/).filter(Boolean).length;
+    const ms = Math.min(12000, Math.max(3500, palabras * 500));
+    return document.body.dataset.tono === "brote" ? Math.min(16000, Math.round(ms * 1.33)) : ms;
+}
+
 function programarSiguiente(minimoMs, automaticoMs, alContinuar) {
     cancelarEspera();
     espera = {
@@ -240,6 +247,7 @@ function endGameSuccess() {
     }
     // En expedición, la victoria ofrece la segunda parada (entrar a «En equipo» ya la canceló).
     document.getElementById("victoria-expedicion").classList.toggle("hidden", expedicion?.paso !== 1);
+    ordenarVictoria();
     mostrarPantalla("screen-victory");
     celebrar(document.getElementById("estrellas-victoria"), "aparecen");
     if (atrapo) celebrar(document.getElementById("victoria-rebelde"), "aparecen");
@@ -409,4 +417,26 @@ async function compartirPuntaje() {
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     aviso.textContent = `Se descargó la imagen ${nombre}. Compártela con quien quieras.`;
+}
+
+// Los mensajes de la victoria, por importancia. A los 8 años, nueve recuadros son
+// mucho: se ve uno (el primero que haya) y los demás quedan en «Más de esta partida».
+const PRIORIDAD_VICTORIA = ["victoria-rebelde", "victoria-estatus", "victoria-lumi", "victoria-mision",
+    "victoria-aprendido", "victoria-contigo", "victoria-tiempo", "victoria-repaso", "victoria-estrellas"];
+
+function ordenarVictoria() {
+    const principal = document.getElementById("victoria-principal");
+    const lista = document.getElementById("victoria-mas-lista");
+    const mas = document.getElementById("victoria-mas");
+    const hay = (e) => !e.classList.contains("hidden") && e.textContent.trim() !== "";
+    // En Pro lo que se busca es la marca propia: el tiempo va primero.
+    const orden = document.body.dataset.tono === "pro" ? ["victoria-tiempo", ...PRIORIDAD_VICTORIA.filter((id) => id !== "victoria-tiempo")] : PRIORIDAD_VICTORIA;
+    const mensajes = orden.map((id) => document.getElementById(id));
+    const [primero, ...resto] = mensajes.filter(hay);
+    if (primero) principal.replaceChildren(primero);
+    else principal.replaceChildren();
+    lista.replaceChildren(...resto, ...mensajes.filter((e) => !hay(e)));
+    mas.open = false;
+    mas.classList.toggle("hidden", resto.length === 0);
+    mas.querySelector("summary").textContent = `Más de esta partida (${resto.length})`;
 }
