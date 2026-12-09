@@ -7,6 +7,16 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-09
+
+- **La presentación, rehecha como propuesta.** `presentacion.html` ahora tiene un índice
+  fijo y seis secciones: cómo aprende (los tres pasos con capturas reales), qué hay
+  dentro (los cinco módulos y los modos de juego), el piloto de dos semanas para
+  escuelas con lo que se lleva la escuela, familias y docentes, privacidad y cómo
+  empezar. Nueva **ficha del piloto** (`docs/ficha-piloto.html`, hecha por
+  `herramientas/ficha-piloto.cjs`): una hoja carta con el código QR del juego, para
+  adjuntar a la carta.
+
 ## 2026-12-08
 
 - **Competencia por equipos, para el salón.** Una niña que probó el juego contó que
