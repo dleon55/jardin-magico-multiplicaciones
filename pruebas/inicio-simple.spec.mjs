@@ -100,7 +100,8 @@ test.describe("con el mundo a la vista", () => {
     await entrar(page);
     const r = await page.evaluate(() => {
       const caja = (id) => document.getElementById(id).getBoundingClientRect();
-      const [cab, exp, boton] = [caja("cabecera-menu"), caja("expedicion"), caja("btn-expedicion")];
+      // La expedición va dentro de la tarjeta de hoy: la tarjeta es la que queda junto al encabezado.
+      const [cab, exp, boton] = [caja("cabecera-menu"), caja("hoy"), caja("btn-expedicion")];
       const ajustes = document.querySelector("#ajustes > summary").getBoundingClientRect();
       return { alLado: exp.left >= cab.right - 1 && Math.abs(exp.top - cab.top) < 4, botonAlto: boton.height, botonVisible: boton.bottom <= 360,
         tapa: ajustes ? exp.right > ajustes.left && exp.top < ajustes.bottom && exp.left < ajustes.right && exp.bottom > ajustes.top : null,

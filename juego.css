@@ -438,6 +438,8 @@ html:not(.calma) .enemigo.esperando { animation: esperar 1.6s ease-in-out infini
     #screen-selector > #seguir { grid-column: 2; grid-row: 1; max-width: none; padding-right: 3.25rem; }
     #screen-selector > #expedicion { grid-column: 2; grid-row: 1; max-width: none; margin-right: 3.25rem; width: auto; }
     #screen-selector > #mision { grid-column: 2; grid-row: 2; max-width: none; margin-right: 3.25rem; }
+    #screen-selector > #hoy { grid-column: 2; grid-row: 1 / span 2; max-width: none; margin-right: 3.25rem; width: auto; }
+    #hoy > #seguir, #hoy > #expedicion { padding-right: 0; margin-right: 0; }
     #grid-tablas-container { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; }
 
     /* La partida, lado a lado. */
@@ -955,3 +957,49 @@ body[data-tono="brote"] .modulo-texto span { display: none; }
 .btn-comp:disabled { opacity: 1; }
 .btn-comp.comp-correcta { border-color: #15803d; background: #dcfce7; }
 .btn-comp.comp-fallo { border-color: #b91c1c; background: #fee2e2; text-decoration: line-through; }
+
+/* ---- El inicio, con un solo sistema visual (diciembre de 2026) ----
+   Mosaicos: misma forma para todo lo que se abre desde el inicio; cada uno con su
+   color de acento (fondo claro del icono, borde y título oscuros, contraste AA). */
+.mosaicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.mosaicos-dentro { display: contents; }
+.mosaico { --m-tinta: #14532d; --m-fondo: #dcfce7; --m-borde: #86efac;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; min-height: 2.75rem; padding: 0.75rem;
+    text-align: left; background: #fff; color: var(--m-tinta); border: 2px solid var(--m-borde); border-radius: 1.1rem;
+    box-shadow: 0 3px 0 var(--m-borde); transition: transform 0.12s, box-shadow 0.12s; }
+.mosaico:hover { transform: translateY(-2px); box-shadow: 0 5px 0 var(--m-borde); }
+.mosaico:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--m-borde); }
+.mosaico-ancho { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 0.6rem; }
+.mosaico-ancho .mosaico-sub { flex-basis: 100%; }
+.mosaico-icono { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--m-fondo); font-size: 1.35rem; line-height: 1; }
+.mosaico-titulo { font-size: 1.1rem; line-height: 1.15; color: var(--m-tinta); }
+.mosaico-sub { font-size: 0.8rem; font-weight: 600; line-height: 1.3; color: #374151; }
+.mosaico-sub:empty { display: none; }
+.m-aventura { --m-tinta: #4c1d95; --m-fondo: #ede9fe; --m-borde: #c4b5fd; }
+.m-competencia { --m-tinta: #78350f; --m-fondo: #fef3c7; --m-borde: #fcd34d; }
+.m-equipo { --m-tinta: #881337; --m-fondo: #ffe4e6; --m-borde: #fda4af; }
+.m-reto { --m-tinta: #1e3a8a; --m-fondo: #dbeafe; --m-borde: #93c5fd; }
+.m-progreso { --m-tinta: #134e4a; --m-fondo: #ccfbf1; --m-borde: #5eead4; }
+.m-camino { --m-tinta: #134e4a; --m-fondo: #ccfbf1; --m-borde: #99f6e4; }
+.m-huerto { --m-tinta: #14532d; --m-fondo: #dcfce7; --m-borde: #86efac; }
+.m-mapa { --m-tinta: #064e3b; --m-fondo: #d1fae5; --m-borde: #6ee7b7; }
+.m-tienda { --m-tinta: #78350f; --m-fondo: #fef3c7; --m-borde: #fcd34d; }
+html.contraste .mosaico, html.contraste .mosaico-titulo { color: #000; border-color: #000; }
+@media (prefers-reduced-motion: reduce) { .mosaico, .mosaico:hover, .mosaico:active { transition: none; transform: none; } }
+
+/* Hoy: una sola tarjeta. Lo de adentro pierde su propio marco. */
+.tarjeta-hoy { background: #f0fdfa; border: 2px solid #5eead4; border-radius: 1.25rem; padding: 0.75rem; display: grid; gap: 0.6rem; }
+.tarjeta-hoy #expedicion, .tarjeta-hoy #mision { background: transparent; border: 0; border-radius: 0; padding: 0; max-width: none; }
+.tarjeta-hoy #mision { border-top: 2px dashed #99f6e4; padding-top: 0.6rem; }
+.tarjeta-hoy #lumi-crecio { position: relative; margin: 0; max-width: none; background: #fffbeb; border-width: 2px; font-size: 0.95rem; }
+.tarjeta-hoy #lumi-crecio::before { content: ""; position: absolute; top: -0.5rem; left: 1.6rem; border: 0.5rem solid transparent; border-top: 0; border-bottom-color: #fcd34d; }
+/* Pestañas de «Mi avance»: si no caben, pasan a otro renglón; la abierta, marcada. */
+.pestanas-avance { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; padding: 0.15rem 0 0.35rem; }
+.pestana-avance { flex: none; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.75rem; padding: 0 0.85rem; border-radius: 999px; border: 2px solid #99f6e4; background: #fff; color: #134e4a; font-weight: 800; font-size: 0.95rem; white-space: nowrap; }
+.pestana-avance:hover { background: #f0fdfa; }
+.pestana-avance[aria-current="page"] { background: #134e4a; border-color: #134e4a; color: #fff; }
+/* Para las personas adultas: un índice arriba y tres partes con su título. */
+.indice-adultos { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+.indice-adulto { min-height: 2.75rem; padding: 0 0.9rem; border-radius: 999px; border: 2px solid #bbf7d0; background: #fff; color: #14532d; font-weight: 800; }
+.indice-adulto:hover { background: #f0fdf4; }
+.parte-adultos { font-size: 1.35rem; color: #14532d; border-bottom: 3px solid #bbf7d0; padding: 0.6rem 0 0.2rem; scroll-margin-top: 0.5rem; }

@@ -54,11 +54,13 @@ test("el lugar de las 54 se llama como el mundo de cada quien, y el perfil es «
   expect(await page.evaluate(() => Object.fromEntries(Object.entries(MUNDOS).map(([k, m]) => [k, m.lugar])))).toEqual(lugares);
   for (const [clave, lugar] of Object.entries(lugares)) {
     await page.evaluate((c) => { perfilEnUso().mundo = c; aplicarMundo(); actualizarCuentaFlores(); }, clave);
-    await expect(boton).toContainText(`Mi ${lugar} (0 de 54`);
+    await expect(boton.locator(".mosaico-titulo")).toHaveText(`Mi ${lugar}`);
+    await expect(boton.locator(".mosaico-sub")).toContainText("0 de 54");
   }
   // En el espacio lo que florece son planetas: «estrellas» es solo la moneda del juego.
   await page.evaluate(() => { perfilEnUso().mundo = "espacio"; aplicarMundo(); actualizarCuentaFlores(); });
-  await expect(boton).toContainText("Mi cielo (0 de 54 planetas)");
+  await expect(boton.locator(".mosaico-titulo")).toHaveText("Mi cielo");
+  await expect(boton.locator(".mosaico-sub")).toHaveText("0 de 54 planetas");
   expect(await page.evaluate(() => Object.values(MUNDOS).filter((m) => /estrella/.test(m.nombreFlor + m.nombreFlores)).length)).toBe(0);
   await page.evaluate(() => { perfilEnUso().mundo = "flores"; aplicarMundo(); actualizarCuentaFlores(); });
   await boton.click();

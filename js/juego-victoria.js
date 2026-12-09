@@ -63,6 +63,7 @@ function mostrarPantalla(id) {
     document.querySelectorAll(".volver-a").forEach((e) => { e.textContent = moduloOrigen && id !== "screen-modulo" ? LUGARES.find((l) => l.id === moduloOrigen).corto : "Inicio"; });
     PANTALLAS.forEach((p) => document.getElementById(p).classList.toggle("hidden", p !== id));
     if (id === "screen-welcome") pintarBienvenida();
+    pintarPestanasAvance(id);
     if (id === "screen-selector") {
         pintarSeguir();
         actualizarResumenMenuAventura();

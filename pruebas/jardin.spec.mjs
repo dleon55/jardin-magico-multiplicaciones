@@ -110,7 +110,8 @@ test.describe("Mi jardín", () => {
     await page.goto("./");
     await ponerIntentos(page, "2x3", [rapida("2026-01-01"), rapida("2026-01-02")]);
     await page.click("#screen-welcome button");
-    await expect(page.locator("#screen-selector")).toContainText("Mi huerto (1 de 54 cosechas)");
+    await expect(page.locator("#btn-huerto")).toContainText("Mi huerto");
+    await expect(page.locator("#btn-huerto")).toContainText("1 de 54 cosechas");
   });
 
   test("tocar un bancal empieza a practicar esa tabla, y Esc vuelve al menú", async ({ page }, testInfo) => {

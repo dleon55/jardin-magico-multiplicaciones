@@ -397,6 +397,8 @@
                  una tabla, descubrir otra, repasar o un reto) y el niño solo toca.
                  Todo lo demás queda abajo, en «Juego libre». -->
             <h3 id="hoy-titulo" class="seccion-menu bubble-font text-xl text-teal-800 text-center">Hoy</h3>
+            <!-- Una sola tarjeta para hoy: lo que sigue (o la expedición), el aviso de Lumi y la meta. -->
+            <div id="hoy" class="tarjeta-hoy max-w-lg mx-auto w-full">
             <section id="seguir" aria-label="Lo que sigue" class="max-w-lg mx-auto w-full">
                 <button type="button" id="btn-seguir" onclick="seguir()" aria-describedby="seguir-detalle"
                         class="w-full flex items-center gap-3 text-left bg-gradient-to-r from-green-700 to-teal-700 hover:from-green-800 hover:to-teal-800 text-white rounded-2xl px-3 py-3 shadow-lg">
@@ -451,6 +453,7 @@
                 <p id="mision-leyenda" class="text-xs text-gray-700">Tu semana: cada <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-listo"/></svg><span class="sr-only">marca</span> es un día con la meta cumplida.</p>
                 <ol id="mision-semana" class="flex justify-between gap-1 text-xs" aria-label="Metas de los últimos 7 días"></ol>
             </section>
+            </div>
 
             <!-- EL MUNDO VIVO (Hito 4) -->
             <section id="mundo-vivo" aria-labelledby="mundo-titulo" class="hidden max-w-md mx-auto w-full space-y-2">
@@ -472,50 +475,58 @@
             <!-- JUGAR: lo que se juega con todas las tablas, en las dos vistas. -->
             <section aria-labelledby="jugar-titulo" class="space-y-3">
             <h3 id="jugar-titulo" class="seccion-menu bubble-font text-xl text-indigo-800 text-center pt-2">Jugar</h3>
-            <div class="grid grid-cols-2 gap-3 max-w-lg mx-auto">
-                <div class="col-span-2">
-                    <button type="button" id="btn-aventura" onclick="mostrarAventura()" class="w-full bubble-font bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:from-indigo-700 hover:via-violet-700 hover:to-fuchsia-700 text-white py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 text-xl flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">🐾</span> La Aventura</span>
-                    <span id="aventura-menu-resumen" class="text-xs subtitulo font-semibold">Vence a los enemigos con tu varita mágica</span>
+            <div class="mosaicos max-w-lg mx-auto">
+                <button type="button" id="btn-aventura" onclick="mostrarAventura()" class="mosaico m-aventura">
+                    <span class="mosaico-icono" aria-hidden="true">🐾</span>
+                    <span class="mosaico-titulo bubble-font">La Aventura</span>
+                    <span id="aventura-menu-resumen" class="mosaico-sub subtitulo">Vence a los enemigos con tu varita mágica</span>
                 </button>
-                </div>
-                <button type="button" id="btn-equipo" onclick="mostrarEquipo()" class="bubble-font bg-gradient-to-r from-rose-200 to-pink-200 hover:from-rose-300 hover:to-pink-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">👫</span> En equipo</span>
-                    <span class="text-xs subtitulo font-semibold">Se turnan en este aparato, y entre todos cuidan 10 de sus mundos</span>
+                <button type="button" id="btn-competencia" onclick="mostrarCompetencia()" class="mosaico m-competencia">
+                    <span class="mosaico-icono" aria-hidden="true">🏆</span>
+                    <span class="mosaico-titulo bubble-font">Competencia por equipos</span>
+                    <span class="mosaico-sub subtitulo">Para el salón: cada equipo con su tabla</span>
                 </button>
-                <button type="button" id="btn-reto" onclick="mostrarRetos()" class="bubble-font bg-gradient-to-r from-indigo-100 to-violet-200 hover:from-indigo-200 hover:to-violet-300 text-gray-900 py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span>Retos con código</span>
-                    <span class="text-xs subtitulo font-semibold">Diez multiplicaciones para mandarle a alguien</span>
+                <button type="button" id="btn-equipo" onclick="mostrarEquipo()" class="mosaico m-equipo">
+                    <span class="mosaico-icono" aria-hidden="true">👫</span>
+                    <span class="mosaico-titulo bubble-font">En equipo</span>
+                    <span class="mosaico-sub subtitulo">Se turnan y cuidan juntos sus mundos</span>
                 </button>
-                <button type="button" id="btn-competencia" onclick="mostrarCompetencia()" class="col-span-2 btn-competencia bubble-font py-3 px-2 rounded-2xl shadow-md hover:shadow-lg transition text-lg flex flex-col items-center gap-1">
-                    <span><span aria-hidden="true">🏆</span> Competencia por equipos</span>
-                    <span class="text-xs subtitulo font-semibold">Para el salón: de 2 a 4 equipos, cada uno con su tabla</span>
+                <button type="button" id="btn-reto" onclick="mostrarRetos()" class="mosaico m-reto">
+                    <span class="mosaico-icono" aria-hidden="true">🎯</span>
+                    <span class="mosaico-titulo bubble-font">Retos con código</span>
+                    <span class="mosaico-sub subtitulo">Diez preguntas para compartir</span>
                 </button>
             </div>
             </section>
 
             <h3 class="seccion-menu bubble-font text-xl text-green-800 text-center pt-2">Mi avance</h3>
-            <div class="max-w-lg mx-auto">
+            <div class="mosaicos max-w-lg mx-auto">
                 <!-- Mi avance: igual en las dos vistas. «Mi progreso» lo junta todo; debajo, cada parte. -->
-                <button type="button" id="btn-progreso" onclick="mostrarProgreso()" aria-describedby="progreso-resumen"
-                        class="w-full bubble-font bg-gradient-to-r from-teal-50 to-green-100 hover:from-teal-100 hover:to-green-200 border-2 border-teal-400 text-teal-900 py-3 px-2 rounded-2xl shadow-sm transition text-lg flex flex-col items-center gap-1 min-h-11">
-                    <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mapa"/></svg> Mi progreso</span>
-                    <span id="progreso-resumen" class="text-xs subtitulo font-semibold"></span>
+                <button type="button" id="btn-progreso" onclick="mostrarProgreso()" aria-describedby="progreso-resumen" class="mosaico mosaico-ancho m-progreso">
+                    <span class="mosaico-icono" aria-hidden="true">📈</span>
+                    <span class="mosaico-titulo bubble-font">Mi progreso</span>
+                    <span id="progreso-resumen" class="mosaico-sub subtitulo"></span>
                 </button>
-                <div id="progreso-lista">
-                <button type="button" id="btn-camino" onclick="mostrarCamino()" class="w-full bubble-font bg-gradient-to-r from-teal-50 to-green-100 hover:from-teal-100 hover:to-green-200 border-2 border-teal-400 text-teal-900 py-3 rounded-2xl shadow-sm transition text-lg mb-3 flex flex-col items-center gap-1">
-                    <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mapa"/></svg> Mi camino</span>
-                    <span id="camino-menu-resumen" class="text-xs subtitulo font-semibold"></span>
+                <div id="progreso-lista" class="mosaicos-dentro">
+                <button type="button" id="btn-camino" onclick="mostrarCamino()" class="mosaico m-camino">
+                    <span class="mosaico-icono" aria-hidden="true">🚩</span>
+                    <span class="mosaico-titulo bubble-font">Mi camino</span>
+                    <span id="camino-menu-resumen" class="mosaico-sub subtitulo"></span>
                 </button>
-                <button onclick="mostrarJardin()" class="w-full bubble-font bg-gradient-to-r from-green-100 to-emerald-100 hover:from-green-200 hover:to-emerald-200 border-2 border-green-400 text-green-900 py-3 rounded-2xl shadow-sm transition text-lg mb-3">
-                    <span class="sim-mundo" aria-hidden="true">🌱</span> Mi <span class="nombre-lugar">huerto</span> (<span class="cuenta-flores">0</span> de 54 <span class="nombre-flores">flores</span>)
+                <button type="button" id="btn-huerto" onclick="mostrarJardin()" class="mosaico m-huerto">
+                    <span class="mosaico-icono sim-mundo" aria-hidden="true">🌱</span>
+                    <span class="mosaico-titulo bubble-font">Mi <span class="nombre-lugar">huerto</span></span>
+                    <span class="mosaico-sub subtitulo"><span class="cuenta-flores">0</span> de 54 <span class="nombre-flores">flores</span></span>
                 </button>
-                <button onclick="mostrarVivero()" class="w-full bubble-font bg-gradient-to-r from-yellow-100 to-amber-100 hover:from-yellow-200 hover:to-amber-200 border-2 border-amber-400 text-amber-900 py-3 rounded-2xl shadow-sm transition text-lg mb-3 flex flex-col items-center gap-1">
-                    <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vivero"/></svg> Tienda de Lumi</span>
-                    <span id="vivero-antojo" class="text-xs subtitulo font-semibold"></span>
+                <button type="button" id="btn-mapa" onclick="mostrarMapa()" class="mosaico m-mapa">
+                    <span class="mosaico-icono" aria-hidden="true">🧭</span>
+                    <span class="mosaico-titulo bubble-font">Mi mapa de tablas</span>
+                    <span class="mosaico-sub subtitulo">Cada multiplicación, de un vistazo</span>
                 </button>
-                <button onclick="mostrarMapa()" class="w-full bubble-font bg-white hover:bg-green-50 border-2 border-green-300 text-green-800 py-3 rounded-2xl shadow-sm transition text-lg">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mapa"/></svg> Mi mapa de tablas
+                <button type="button" id="btn-tienda" onclick="mostrarVivero()" class="mosaico m-tienda">
+                    <span class="mosaico-icono" aria-hidden="true">🛍️</span>
+                    <span class="mosaico-titulo bubble-font">Tienda de Lumi</span>
+                    <span id="vivero-antojo" class="mosaico-sub subtitulo"></span>
                 </button>
                 </div>
             </div>
@@ -1062,11 +1073,61 @@
                 <h2 data-foco class="bubble-font text-2xl text-green-700">Para las personas adultas</h2>
                 <p class="text-gray-700 text-sm max-w-md mx-auto">Lo que lleva aprendido cada quien en este aparato. Una flor es una multiplicación escrita bien y rápido (6 segundos o menos) en dos días distintos; 7 × 8 y 8 × 7 cuentan como una sola.</p>
             </div>
+            <!-- Tres partes, en este orden: cada estudiante, la clase, y la ayuda y los ajustes. -->
+            <nav class="indice-adultos" aria-label="En esta pantalla">
+                <button type="button" class="indice-adulto" onclick="document.getElementById('adultos-estudiantes').scrollIntoView({ block: 'start' })">Cada estudiante</button>
+                <button type="button" class="indice-adulto" onclick="document.getElementById('adultos-clase').scrollIntoView({ block: 'start' })">Mi clase</button>
+                <button type="button" class="indice-adulto" onclick="document.getElementById('adultos-ayuda').scrollIntoView({ block: 'start' })">Ayuda y ajustes</button>
+            </nav>
+            <h3 id="adultos-estudiantes" class="parte-adultos bubble-font">Cada estudiante</h3>
             <div id="adultos-perfiles" class="space-y-3"></div>
 
+            <h3 id="adultos-clase" class="parte-adultos bubble-font">Mi clase</h3>
+            <!-- En clase (Hito 8): la tabla que toca y cuánto dura la sesión, en este aparato. -->
+            <section id="clase-adultos" aria-labelledby="clase-adultos-titulo" class="bg-white border-2 border-gray-200 rounded-2xl p-3 space-y-2">
+                <h4 id="clase-adultos-titulo" class="bubble-font text-xl text-gray-900">En clase</h4>
+                <p id="tabla-clase-detalle" class="text-sm text-gray-800">La tabla de la clase: si eliges una, «Seguir» y la Expedición de hoy empiezan por ella para todas las personas que juegan en este aparato, hasta que cada quien la aprenda o la quites.</p>
+                <div id="tabla-clase" role="group" aria-labelledby="tabla-clase-detalle" class="flex flex-wrap gap-2"><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="0" aria-pressed="false" onclick="elegirTablaDeClase(0)">Ninguna</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="2" aria-pressed="false" onclick="elegirTablaDeClase(2)">2</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="3" aria-pressed="false" onclick="elegirTablaDeClase(3)">3</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="4" aria-pressed="false" onclick="elegirTablaDeClase(4)">4</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="5" aria-pressed="false" onclick="elegirTablaDeClase(5)">5</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="6" aria-pressed="false" onclick="elegirTablaDeClase(6)">6</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="7" aria-pressed="false" onclick="elegirTablaDeClase(7)">7</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="8" aria-pressed="false" onclick="elegirTablaDeClase(8)">8</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="9" aria-pressed="false" onclick="elegirTablaDeClase(9)">9</button></div>
+                <p id="sesion-detalle" class="text-sm text-gray-800">Sesión con tiempo: al cumplirse, el juego deja terminar la partida en curso y después se despide con un resumen.</p>
+                <div id="sesion-minutos" role="group" aria-labelledby="sesion-detalle" class="flex flex-wrap gap-2"><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="0" aria-pressed="false" onclick="empezarSesion(0)">Sin límite</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="10" aria-pressed="false" onclick="empezarSesion(10)">10 min</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="15" aria-pressed="false" onclick="empezarSesion(15)">15 min</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="20" aria-pressed="false" onclick="empezarSesion(20)">20 min</button></div>
+                <p id="sesion-estado" role="status" aria-live="polite" class="min-h-5 text-sm font-bold text-green-800"></p>
+                <!-- El código de la clase (Hito 9.1): para no poner la tabla y el tiempo aparato por aparato. -->
+                <p id="codigo-clase-detalle" class="text-sm text-gray-800">Con varios aparatos: elige aquí la tabla y el tiempo, y muestra el código. Cada estudiante lo abre con la cámara y su aparato queda igual.</p>
+                <button type="button" id="btn-codigo-clase" onclick="abrirQRDeClase()" aria-describedby="codigo-clase-detalle" class="w-full min-h-11 bg-white hover:bg-green-50 border-2 border-green-300 text-green-900 font-bold px-3 py-2 rounded-xl">Mostrar el código de la clase</button>
+            </section>
+
+            <!-- Mi grupo (Hito 8.7): los avances que cada quien mostró, juntos en este aparato. -->
+            <section id="grupo-adultos" aria-labelledby="grupo-adultos-titulo" class="bg-white border-2 border-gray-200 rounded-2xl p-3 space-y-2">
+                <h4 id="grupo-adultos-titulo" class="bubble-font text-xl text-gray-900">Mi grupo</h4>
+                <p class="text-sm text-gray-800">Para ver a todo el grupo aquí: en el aparato de cada estudiante, «Mi progreso» y «Mostrar mi avance a mi docente». Apunta la cámara de este aparato a su código QR y se suma a la lista. No hace falta internet ni cuentas; el resumen pasa de un aparato a otro.</p>
+                <!-- Varios grupos (Hito 9.4): los avances que llegan se suman al grupo escrito aquí. -->
+                <label class="block text-sm font-bold text-gray-900" for="grupo-en-uso">Grupo en uso (los avances que lleguen se suman a este)</label>
+                <input id="grupo-en-uso" type="text" maxlength="20" autocomplete="off" placeholder="Sin nombre; por ejemplo, 3.º A" onchange="usarGrupo(this.value)" class="w-full min-h-11 px-3 rounded-xl border-2 border-gray-400">
+                <div id="grupo-otros-caja" class="hidden space-y-1">
+                    <p class="text-sm text-gray-800">Otros grupos en este aparato:</p>
+                    <div id="grupo-otros" class="flex flex-wrap gap-2"></div>
+                </div>
+                <p id="grupo-vacio" class="text-sm font-bold text-gray-900">Todavía no hay nadie en el grupo.</p>
+                <div id="grupo-lista" class="overflow-x-auto" tabindex="0" role="region" aria-label="Lista del grupo"></div>
+                <div id="grupo-acciones" class="hidden flex flex-wrap gap-2">
+                    <button type="button" id="btn-imprimir-grupo" onclick="imprimirGrupo()" class="min-h-11 bg-green-700 hover:bg-green-800 text-white font-bold px-4 py-2 rounded-lg">Imprimir el grupo</button>
+                    <button type="button" id="btn-vaciar-grupo" onclick="vaciarGrupo()" data-seguro="0" class="min-h-11 bg-white border-2 border-red-300 text-red-800 font-bold px-3 py-2 rounded-lg">Vaciar el grupo</button>
+                </div>
+                <details class="ayuda-adulto">
+                    <summary>Sumar a alguien sin cámara</summary>
+                    <form id="grupo-forma" onsubmit="agregarAlGrupoAMano(event)" class="px-3 pb-3 space-y-2">
+                        <label class="block text-sm font-bold text-gray-900">Nombre <input id="grupo-nombre" type="text" maxlength="20" autocomplete="off" class="mt-1 w-full min-h-11 px-3 rounded-xl border-2 border-gray-400"></label>
+                        <label class="block text-sm font-bold text-gray-900">Código de avance (el que se ve bajo su código QR) <input id="grupo-codigo" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" class="reto-codigo mt-1 w-full min-h-11 px-3 rounded-xl border-2 border-gray-400"></label>
+                        <button type="submit" id="btn-agregar-grupo" class="min-h-11 bg-white border-2 border-green-300 text-green-900 font-bold px-4 py-2 rounded-lg">Agregar</button>
+                    </form>
+                </details>
+                <p id="grupo-aviso" role="status" aria-live="polite" class="min-h-5 text-sm font-bold text-green-800"></p>
+            </section>
+
+            <h3 id="adultos-ayuda" class="parte-adultos bubble-font">Ayuda y ajustes</h3>
             <!-- Ayuda para quien acompaña (Hito 7): lo que más se pregunta, sin salir del juego. -->
             <section id="ayuda-adultos" aria-labelledby="ayuda-adultos-titulo" class="bg-white border-2 border-gray-200 rounded-2xl p-3 space-y-2">
-                <h3 id="ayuda-adultos-titulo" class="bubble-font text-xl text-gray-900">Cómo usarlo en casa o en el salón</h3>
+                <h4 id="ayuda-adultos-titulo" class="bubble-font text-xl text-gray-900">Cómo usarlo en casa o en el salón</h4>
                 <details class="ayuda-adulto">
                     <summary>¿Por dónde se empieza?</summary>
                     <p>Por la «Expedición de hoy»: dos paradas cortas que el juego elige según lo que cada quien ya sabe. Con 5 a 10 minutos al día basta; es mejor poco y seguido que mucho de una vez.</p>
@@ -1096,51 +1157,10 @@
                 <button type="button" id="btn-ejemplo" onclick="abrirJardinDeEjemplo()" aria-describedby="ejemplo-detalle" class="w-full bg-white hover:bg-green-50 border-2 border-green-300 text-green-900 font-bold px-3 py-2 min-h-11 rounded-xl">Ver un ejemplo ya avanzado</button>
             </section>
 
-            <!-- En clase (Hito 8): la tabla que toca y cuánto dura la sesión, en este aparato. -->
-            <section id="clase-adultos" aria-labelledby="clase-adultos-titulo" class="bg-white border-2 border-gray-200 rounded-2xl p-3 space-y-2">
-                <h3 id="clase-adultos-titulo" class="bubble-font text-xl text-gray-900">En clase</h3>
-                <p id="tabla-clase-detalle" class="text-sm text-gray-800">La tabla de la clase: si eliges una, «Seguir» y la Expedición de hoy empiezan por ella para todas las personas que juegan en este aparato, hasta que cada quien la aprenda o la quites.</p>
-                <div id="tabla-clase" role="group" aria-labelledby="tabla-clase-detalle" class="flex flex-wrap gap-2"><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="0" aria-pressed="false" onclick="elegirTablaDeClase(0)">Ninguna</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="2" aria-pressed="false" onclick="elegirTablaDeClase(2)">2</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="3" aria-pressed="false" onclick="elegirTablaDeClase(3)">3</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="4" aria-pressed="false" onclick="elegirTablaDeClase(4)">4</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="5" aria-pressed="false" onclick="elegirTablaDeClase(5)">5</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="6" aria-pressed="false" onclick="elegirTablaDeClase(6)">6</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="7" aria-pressed="false" onclick="elegirTablaDeClase(7)">7</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="8" aria-pressed="false" onclick="elegirTablaDeClase(8)">8</button><button type="button" class="btn-tabla-clase min-w-11 min-h-11 px-2 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-tabla="9" aria-pressed="false" onclick="elegirTablaDeClase(9)">9</button></div>
-                <p id="sesion-detalle" class="text-sm text-gray-800">Sesión con tiempo: al cumplirse, el juego deja terminar la partida en curso y después se despide con un resumen.</p>
-                <div id="sesion-minutos" role="group" aria-labelledby="sesion-detalle" class="flex flex-wrap gap-2"><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="0" aria-pressed="false" onclick="empezarSesion(0)">Sin límite</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="10" aria-pressed="false" onclick="empezarSesion(10)">10 min</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="15" aria-pressed="false" onclick="empezarSesion(15)">15 min</button><button type="button" class="btn-sesion min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900" data-minutos="20" aria-pressed="false" onclick="empezarSesion(20)">20 min</button></div>
-                <p id="sesion-estado" role="status" aria-live="polite" class="min-h-5 text-sm font-bold text-green-800"></p>
-                <!-- El código de la clase (Hito 9.1): para no poner la tabla y el tiempo aparato por aparato. -->
-                <p id="codigo-clase-detalle" class="text-sm text-gray-800">Con varios aparatos: elige aquí la tabla y el tiempo, y muestra el código. Cada estudiante lo abre con la cámara y su aparato queda igual.</p>
-                <button type="button" id="btn-codigo-clase" onclick="abrirQRDeClase()" aria-describedby="codigo-clase-detalle" class="w-full min-h-11 bg-white hover:bg-green-50 border-2 border-green-300 text-green-900 font-bold px-3 py-2 rounded-xl">Mostrar el código de la clase</button>
-            </section>
-
-            <!-- Mi grupo (Hito 8.7): los avances que cada quien mostró, juntos en este aparato. -->
-            <section id="grupo-adultos" aria-labelledby="grupo-adultos-titulo" class="bg-white border-2 border-gray-200 rounded-2xl p-3 space-y-2">
-                <h3 id="grupo-adultos-titulo" class="bubble-font text-xl text-gray-900">Mi grupo</h3>
-                <p class="text-sm text-gray-800">Para ver a todo el grupo aquí: en el aparato de cada estudiante, «Mi progreso» y «Mostrar mi avance a mi docente». Apunta la cámara de este aparato a su código QR y se suma a la lista. No hace falta internet ni cuentas; el resumen pasa de un aparato a otro.</p>
-                <!-- Varios grupos (Hito 9.4): los avances que llegan se suman al grupo escrito aquí. -->
-                <label class="block text-sm font-bold text-gray-900" for="grupo-en-uso">Grupo en uso (los avances que lleguen se suman a este)</label>
-                <input id="grupo-en-uso" type="text" maxlength="20" autocomplete="off" placeholder="Sin nombre; por ejemplo, 3.º A" onchange="usarGrupo(this.value)" class="w-full min-h-11 px-3 rounded-xl border-2 border-gray-400">
-                <div id="grupo-otros-caja" class="hidden space-y-1">
-                    <p class="text-sm text-gray-800">Otros grupos en este aparato:</p>
-                    <div id="grupo-otros" class="flex flex-wrap gap-2"></div>
-                </div>
-                <p id="grupo-vacio" class="text-sm font-bold text-gray-900">Todavía no hay nadie en el grupo.</p>
-                <div id="grupo-lista" class="overflow-x-auto" tabindex="0" role="region" aria-label="Lista del grupo"></div>
-                <div id="grupo-acciones" class="hidden flex flex-wrap gap-2">
-                    <button type="button" id="btn-imprimir-grupo" onclick="imprimirGrupo()" class="min-h-11 bg-green-700 hover:bg-green-800 text-white font-bold px-4 py-2 rounded-lg">Imprimir el grupo</button>
-                    <button type="button" id="btn-vaciar-grupo" onclick="vaciarGrupo()" data-seguro="0" class="min-h-11 bg-white border-2 border-red-300 text-red-800 font-bold px-3 py-2 rounded-lg">Vaciar el grupo</button>
-                </div>
-                <details class="ayuda-adulto">
-                    <summary>Sumar a alguien sin cámara</summary>
-                    <form id="grupo-forma" onsubmit="agregarAlGrupoAMano(event)" class="px-3 pb-3 space-y-2">
-                        <label class="block text-sm font-bold text-gray-900">Nombre <input id="grupo-nombre" type="text" maxlength="20" autocomplete="off" class="mt-1 w-full min-h-11 px-3 rounded-xl border-2 border-gray-400"></label>
-                        <label class="block text-sm font-bold text-gray-900">Código de avance (el que se ve bajo su código QR) <input id="grupo-codigo" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" class="reto-codigo mt-1 w-full min-h-11 px-3 rounded-xl border-2 border-gray-400"></label>
-                        <button type="submit" id="btn-agregar-grupo" class="min-h-11 bg-white border-2 border-green-300 text-green-900 font-bold px-4 py-2 rounded-lg">Agregar</button>
-                    </form>
-                </details>
-                <p id="grupo-aviso" role="status" aria-live="polite" class="min-h-5 text-sm font-bold text-green-800"></p>
-            </section>
-
             <!-- Cómo se ve el inicio (Hito 5.4): antes estaba en Ajustes, a mano de quien
                  juega, y dejaba saltarse los lugares que aún duermen. -->
             <section id="inicio-adultos" aria-labelledby="inicio-adultos-titulo" class="bg-white border-2 border-gray-200 rounded-2xl p-3 space-y-2">
-                <h3 id="inicio-adultos-titulo" class="bubble-font text-xl text-gray-900">Cómo se ve el inicio</h3>
+                <h4 id="inicio-adultos-titulo" class="bubble-font text-xl text-gray-900">Cómo se ve el inicio</h4>
                 <p id="inicio-adultos-detalle" class="text-sm text-gray-800">Normalmente, el inicio es un mundo con lugares que despiertan al aprender tablas. Con el menú en lista se ve todo de una vez, sin lugares dormidos, en este aparato.</p>
                 <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border-2 border-gray-300 hover:bg-sky-50 text-gray-900 font-bold" data-ajuste="lista" aria-pressed="false" aria-describedby="inicio-adultos-detalle">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-elegir"/></svg> Menú en lista</span><span class="estado font-bold">No</span>
@@ -1156,7 +1176,7 @@
                  si el sitio no se abre en 7 días y no está instalado, y al
                  cambiar de tableta no hay cómo llevárselo. Esto lo cuida. -->
             <section id="cuidar" aria-labelledby="cuidar-titulo" class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 space-y-2">
-                <h3 id="cuidar-titulo" class="bubble-font text-xl text-sky-900"><span aria-hidden="true">🛟</span> Cuidar el progreso</h3>
+                <h4 id="cuidar-titulo" class="bubble-font text-xl text-sky-900"><span aria-hidden="true">🛟</span> Cuidar el progreso</h4>
                 <p id="cuidar-ios" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-2 text-sm text-amber-950">
                     <strong>En iPad o iPhone, instala el juego:</strong> si no, Safari borra lo guardado cuando el sitio pasa 7 días sin abrirse.
                     Toca <span aria-hidden="true">⬆️</span> Compartir y luego «Agregar a Inicio» (o «Añadir a pantalla de inicio»), y ábrelo desde ese ícono.
@@ -1507,6 +1527,7 @@
     <script src="js/grupo.js"></script>
     <script src="js/juego-medicion.js"></script>
     <script src="js/juego-competencia.js"></script>
+    <script src="js/juego-pestanas.js"></script>
     <script src="js/juego-mision.js"></script>
     <script src="js/juego-fracciones.js"></script>
     <script src="js/juego-ayuda.js"></script>
@@ -1841,9 +1862,8 @@
             // Con el mundo, el inicio va ligero: sin lema y con la meta del día compacta.
             document.getElementById("screen-selector").classList.toggle("inicio-mundo", ajustes.lista !== true);
             // La meta del día va con lo de hoy, antes de los módulos, en las dos vistas.
-            const mundoVivo = document.getElementById("mundo-vivo");
             const mision = document.getElementById("mision");
-            mundoVivo.before(mision);   // en las dos vistas, con lo de hoy, antes de los módulos
+            document.getElementById("hoy").append(mision);   // en las dos vistas, dentro de la tarjeta de hoy, antes de los módulos
             const deslizador = document.getElementById("volumen-musica");
             deslizador.value = String(ajustes.volumenMusica);
             deslizador.setAttribute("aria-valuetext", ajustes.volumenMusica === 0 ? "0 de 10, en silencio" : `${ajustes.volumenMusica} de 10`);

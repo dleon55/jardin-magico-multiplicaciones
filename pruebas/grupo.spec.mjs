@@ -246,7 +246,7 @@ test.describe("en el aparato de la docente", () => {
       chicos: [...document.querySelectorAll("#grupo-adultos button, #grupo-adultos input, #grupo-adultos summary")].filter((b) => { const r = b.getBoundingClientRect(); return r.width < 44 || r.height < 44; }).length,
       orden: [...document.querySelectorAll("#screen-adultos > section")].map((s) => s.id),
     }));
-    expect(m).toEqual({ desborda: false, chicos: 0, orden: ["ayuda-adultos", "clase-adultos", "grupo-adultos", "inicio-adultos", "cuidar"] });
+    expect(m).toEqual({ desborda: false, chicos: 0, orden: ["clase-adultos", "grupo-adultos", "ayuda-adultos", "inicio-adultos", "cuidar"] });
     let axe = await new AxeBuilder({ page }).include("#grupo-adultos").analyze();
     await testInfo.attach("axe-grupo", { body: JSON.stringify(axe.violations, null, 2), contentType: "application/json" });
     expect(axe.violations).toEqual([]);
