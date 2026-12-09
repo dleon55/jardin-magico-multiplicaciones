@@ -61,6 +61,27 @@ final, **Para las personas adultas**. Reglas:
 - En el mapa, cada lugar se rotula con el nombre de su módulo; el nombre del
   lugar («Jardín de las partes») va dentro, como «En tu mundo: …».
 
+## El sistema visual del inicio
+
+Desde diciembre de 2026 todo lo que se abre desde el inicio usa la misma pieza. Lo
+comprueba `pruebas/inicio-ordenado.spec.mjs`.
+
+- **Hoy es una sola tarjeta** (`#hoy`): lo que sigue o la expedición, el aviso de
+  Lumi como globo y la meta del día. Nada de tarjetas sueltas una tras otra.
+- **Mosaicos** (`.mosaico`) para «Jugar» y «Mi avance»: fondo blanco, borde de 2 px,
+  esquinas de 1.1 rem, un icono en un círculo de color claro, el título y una línea
+  corta. Cada uno lleva su acento (`.m-aventura`, `.m-huerto`…) con tres valores: el
+  fondo del icono, el borde y la tinta del título; la tinta siempre oscura (AA).
+  El que resume una sección ocupa el renglón entero (`.mosaico-ancho`).
+- **Subtítulos de una idea**, de unas cinco palabras: el detalle va dentro.
+- **Pestañas de «Mi avance»** (`.pestanas-avance`): Progreso, el mundo, Mapa, Camino y
+  Tienda llevan arriba la misma barra; la abierta va rellena y con `aria-current`.
+- **Para las personas adultas**, tres partes en este orden y un índice arriba: Cada
+  estudiante, Mi clase, Ayuda y ajustes. El índice desplaza la pantalla y no toca la
+  dirección (ahí viajan los avances y la clase).
+- Lo nuevo que se abra desde el inicio entra como mosaico, no como botón con su propio
+  degradado.
+
 ## Las palabras
 
 Una sola palabra para cada cosa, en todo lo que lee quien juega o enseña:

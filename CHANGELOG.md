@@ -9,6 +9,12 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-09
 
+- **El inicio, con un solo diseño.** «Hoy» es una sola tarjeta (lo que sigue, el aviso
+  de Lumi y la meta del día). «Jugar» y «Mi avance» son mosaicos iguales, cada uno
+  con su color de acento, en lugar de nueve botones con estilos distintos. Las cinco
+  pantallas de «Mi avance» llevan arriba las mismas pestañas para pasar de una a
+  otra. «Para las personas adultas» se ordena en tres partes con un índice: Cada
+  estudiante, Mi clase, Ayuda y ajustes. Las reglas están en `docs/ESTILO.md`.
 - **La presentación, rehecha como propuesta.** `presentacion.html` ahora tiene un índice
   fijo y seis secciones: cómo aprende (los tres pasos con capturas reales), qué hay
   dentro (los cinco módulos y los modos de juego), el piloto de dos semanas para

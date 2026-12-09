@@ -54,8 +54,9 @@ test("la ayuda: seis preguntas cerradas que se abren al tocarlas, de una en una 
   await preguntas.nth(0).locator("summary").focus();
   await page.keyboard.press("Enter");
   await expect(preguntas.nth(0).locator("p")).toBeVisible();
-  // La ayuda va antes de los ajustes y de las copias: es lo primero que busca quien llega.
-  expect(await page.evaluate(() => document.querySelector("#screen-adultos > section").id)).toBe("ayuda-adultos");
+  // La ayuda va antes de los ajustes y de las copias, y el índice de arriba lleva a ella con un toque.
+  expect(await page.evaluate(() => [...document.querySelectorAll("#screen-adultos > section")].map((s) => s.id).filter((id) => ["ayuda-adultos", "inicio-adultos", "cuidar"].includes(id)))).toEqual(["ayuda-adultos", "inicio-adultos", "cuidar"]);
+  await expect(page.locator(".indice-adulto", { hasText: "Ayuda" })).toBeVisible();
 });
 
 test("la ayuda cabe en el teléfono, con todo abierto: sin desborde, de 44 px y accesible", async ({ page }, testInfo) => {
