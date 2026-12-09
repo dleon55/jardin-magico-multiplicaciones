@@ -363,8 +363,9 @@ function resumenDeProgreso() {
 
 /** La línea de la tarjeta del inicio. */
 function resumenCortoDeProgreso() {
-    const r = resumenDeProgreso();
-    return `${r.tramos} de ${CAMINO.length} tramos · ${tantos(r.plantas.florecida, mundo().nombreFlor, mundo().nombreFlores)} · ${tantos(globalStars, "estrella", "estrellas")}`;
+    // Un solo número principal: las tablas que sabe. Las cosechas viven en el mundo y las
+    // estrellas en la cabecera; los tramos, en su camino.
+    return `Sabes ${resumenDeProgreso().sabidas} de ${TABLAS} tablas`;
 }
 
 function mostrarProgreso() {
@@ -381,9 +382,7 @@ function pintarProgreso() {
     const r = resumenDeProgreso();
     const pon = (id, texto) => { document.getElementById(`progreso-${id}`).textContent = texto; };
     pon("lumi", textoEtapaLumi());
-    // El camino.
-    pon("camino-texto", r.actual ? `${r.tramos} de ${CAMINO.length} tramos · Ahora: ${nombreTramo(r.actual)}` : `¡Camino completo: ${r.tramos} de ${CAMINO.length} tramos!`);
-    document.getElementById("progreso-camino-barra").style.width = `${(r.tramos / CAMINO.length) * 100}%`;
+    // Un resumen: las tablas que sabe y su mundo. El camino y la tienda tienen su pestaña.
     // El jardín: una barra en tres tramos (florecidas, casi, en práctica); lo que falta queda en blanco.
     const total = plantas().length;
     pon("jardin-texto", `${r.plantas.florecida} de ${total} ${mundo().nombreFlores}`);
@@ -404,9 +403,4 @@ function pintarProgreso() {
         ficha.textContent = estado === "sabida" ? `${n} ✓` : estado === "empezada" ? `${n} •` : String(n);
         return ficha;
     }));
-    // El vivero.
-    pon("vivero-texto", `${tantos(globalStars, "estrella", "estrellas")} · Tienes ${r.amigos} de ${VIVERO.length} de la tienda`);
-    pon("vivero-detalle", document.getElementById("vivero-antojo").textContent);
-    // Lo demás que se ha ganado, si hay.
-    pon("datos", [r.banderines ? `${cuentaBanderines(r.banderines)} de expedición` : "", r.racha >= 2 ? `${r.racha} días seguidos con la meta` : ""].filter(Boolean).join(" · "));
 }

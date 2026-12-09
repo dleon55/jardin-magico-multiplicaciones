@@ -122,7 +122,7 @@ function actualizarResumenCamino() {
     if (!el) return;
     const hechos = CAMINO.filter((t) => estadoTramo(t).estado === "hecho").length;
     const actual = tramoActual();
-    el.textContent = actual ? `${hechos} de ${CAMINO.length} tramos · Ahora: ${nombreTramo(actual)}` : `${hechos} de ${CAMINO.length} tramos`;
+    el.textContent = actual ? `Ahora: ${nombreTramo(actual)}` : "¡Camino completo!";   // los tramos se cuentan dentro del camino
 }
 
 function mostrarAventura() {

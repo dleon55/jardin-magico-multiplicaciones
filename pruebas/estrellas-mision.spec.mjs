@@ -105,7 +105,7 @@ test.describe("la meta de hoy: acertar 10", () => {
       await siguiente(page);
     }
     await expect(page.locator("#screen-victory")).toBeVisible();
-    await expect(page.locator("#victoria-mision")).toBeVisible();
+    await expect(page.locator("#victoria-mision")).not.toHaveClass(/\bhidden\b/);   // a la vista o en «Más de esta partida»
     await expect(page.locator("#victoria-mision")).toContainText("¡Meta de hoy cumplida!");
     // 10 aciertos + 10 de la meta; con 20, ya alcanza para la mariposa.
     await expect(page.locator("#victoria-estrellas")).toContainText("Ganaste 20 estrellas en esta partida");
@@ -242,6 +242,7 @@ test.describe("accesibilidad de lo nuevo", () => {
     await page.click('#screen-selector button[onclick="mostrarJardin()"]');
     await auditar(page, "el jardín con amigos");
     await page.evaluate(() => { currentTable = 2; estrellasAlEmpezar = 0; metaEnEstaPartida = true; endGameSuccess(); });
+    await page.locator("#victoria-mas[open], #victoria-mas:not(.hidden) > summary").first().click().catch(() => {});   // despliega lo plegado para auditarlo todo
     await expect(page.locator("#victoria-mision")).toBeVisible();
     await auditar(page, "la victoria con la misión");
   });

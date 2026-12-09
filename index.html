@@ -718,6 +718,11 @@
                 <div id="estrellas-victoria" class="estrellas-victoria text-4xl" aria-hidden="true"><span class="estrella-victoria">🌟</span><span class="estrella-victoria">🌟</span><span class="estrella-victoria">🌟</span></div>
             </div>
 
+            <!-- Un solo mensaje a la vista (el más importante, ordenarVictoria); el resto, plegado. -->
+            <div id="victoria-principal" class="space-y-3"></div>
+            <details id="victoria-mas" class="victoria-mas hidden max-w-md mx-auto">
+                <summary>Más de esta partida</summary>
+                <div id="victoria-mas-lista" class="space-y-2 pt-2">
             <p id="victoria-aprendido" class="text-green-800 font-bold text-lg max-w-md mx-auto"></p>
             <p id="victoria-tiempo" class="hidden text-indigo-900 font-bold max-w-md mx-auto"></p>
             <p id="victoria-contigo" class="hidden bg-indigo-50 border-2 border-indigo-200 text-indigo-900 font-bold rounded-2xl px-4 py-2 max-w-md mx-auto"></p>
@@ -728,6 +733,8 @@
             <p id="victoria-estrellas" class="text-amber-900 font-bold max-w-md mx-auto"></p>
             <p id="victoria-mision" class="hidden bg-sky-50 border-2 border-sky-200 text-sky-900 font-bold rounded-2xl px-4 py-2 max-w-md mx-auto"></p>
             <p id="victoria-repaso" class="hidden bg-amber-50 border-2 border-amber-300 text-amber-900 font-bold rounded-2xl px-4 py-2 max-w-md mx-auto"></p>
+                </div>
+            </details>
 
             <div id="victoria-expedicion" class="hidden bg-teal-50 border-2 border-teal-300 rounded-2xl px-4 py-3 max-w-md mx-auto space-y-2">
                 <p class="font-bold text-teal-900">Expedición de hoy: primera parada lista. ¡Falta una!</p>
@@ -1407,37 +1414,26 @@
             </div>
             <div class="text-center space-y-1">
                 <h2 data-foco class="bubble-font text-2xl text-green-700">Mi progreso</h2>
-                <p class="text-gray-700 text-sm">Todo lo que llevas, en un solo lugar. Toca una tarjeta para verla completa.</p>
+                <p class="text-gray-700 text-sm">Lo que llevas aprendido. Arriba, las pestañas llevan a cada parte.</p>
             </div>
             <div class="max-w-md mx-auto flex items-center gap-3 bg-lime-50 border-2 border-lime-300 rounded-2xl px-3 py-2">
                 <span id="lumi-progreso" class="lumi-caja flex-none w-16 h-16" data-lumi="contenta"></span>
                 <p id="progreso-lumi" class="font-bold text-green-900"></p>
             </div>
+            <!-- Un resumen, no un menú: las pestañas ya llevan a cada pantalla. Primero lo principal
+                 (las tablas que sabe), luego su mundo. -->
             <div class="max-w-md mx-auto grid gap-3">
-                <button type="button" id="progreso-camino" onclick="mostrarCamino()" class="tarjeta-progreso border-teal-400 bg-gradient-to-r from-teal-50 to-green-100 hover:from-teal-100 hover:to-green-200 text-teal-900">
-                    <span class="bubble-font text-xl"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mapa"/></svg> Mi camino</span>
-                    <span id="progreso-camino-texto" class="font-bold text-sm text-gray-800"></span>
-                    <span class="progreso-barra" aria-hidden="true"><span id="progreso-camino-barra" class="tramo-barra"></span></span>
-                </button>
-                <button type="button" id="progreso-jardin" onclick="mostrarJardin()" class="tarjeta-progreso border-green-400 bg-gradient-to-r from-green-100 to-emerald-100 hover:from-green-200 hover:to-emerald-200 text-green-900">
-                    <span class="bubble-font text-xl"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-jardin"/></svg> Mi <span class="nombre-lugar">huerto</span></span>
-                    <span id="progreso-jardin-texto" class="font-bold text-sm text-gray-800"></span>
-                    <span id="progreso-jardin-barra" class="progreso-barra" aria-hidden="true"></span>
-                    <span id="progreso-jardin-detalle" class="text-xs font-semibold text-gray-700"></span>
-                </button>
-                <button type="button" id="progreso-mapa" onclick="mostrarMapa()" class="tarjeta-progreso border-green-300 bg-white hover:bg-green-50 text-green-800">
-                    <span class="bubble-font text-xl"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-mapa"/></svg> Mi mapa de tablas</span>
-                    <span id="progreso-mapa-texto" class="font-bold text-sm text-gray-800"></span>
+                <section id="progreso-tablas" class="panel-progreso" aria-labelledby="progreso-mapa-texto">
+                    <h3 id="progreso-mapa-texto" class="bubble-font text-2xl text-green-900"></h3>
                     <span id="progreso-mapa-fichas" class="fichas-tablas" aria-hidden="true"></span>
                     <span class="text-xs font-semibold text-gray-700" aria-hidden="true"><span class="ficha-tabla ficha-sabida ficha-muestra">✓</span> la sabes <span class="ficha-tabla ficha-empezada ficha-muestra">•</span> empezada <span class="ficha-tabla ficha-nueva ficha-muestra"></span> nueva</span>
-                </button>
-                <button type="button" id="progreso-vivero" onclick="mostrarVivero()" class="tarjeta-progreso border-amber-400 bg-gradient-to-r from-yellow-100 to-amber-100 hover:from-yellow-200 hover:to-amber-200 text-amber-900">
-                    <span class="bubble-font text-xl"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-vivero"/></svg> Tienda de Lumi</span>
-                    <span id="progreso-vivero-texto" class="font-bold text-sm text-gray-800"></span>
-                    <span id="progreso-vivero-detalle" class="text-xs font-semibold text-gray-700"></span>
-                </button>
+                </section>
+                <section id="progreso-jardin" class="panel-progreso" aria-labelledby="progreso-jardin-titulo">
+                    <h3 id="progreso-jardin-titulo" class="bubble-font text-xl text-green-900">Mi <span class="nombre-lugar">huerto</span>: <span id="progreso-jardin-texto"></span></h3>
+                    <span id="progreso-jardin-barra" class="progreso-barra" aria-hidden="true"></span>
+                    <span id="progreso-jardin-detalle" class="text-xs font-semibold text-gray-700"></span>
+                </section>
             </div>
-            <p id="progreso-datos" class="max-w-md mx-auto text-center text-sm font-bold text-indigo-900 empty:hidden"></p>
             <!-- Para la docente (Hito 8.7): el avance en un código QR que su aparato suma a «Mi grupo». -->
             <div class="max-w-md mx-auto text-center">
                 <button type="button" id="btn-avance" onclick="abrirQRDeAvance()" class="bg-white hover:bg-indigo-50 border-2 border-indigo-200 text-gray-900 font-bold px-4 py-2 min-h-11 rounded-2xl shadow-sm">Mostrar mi avance a mi docente</button>
@@ -3193,7 +3189,9 @@
 
                 // Mínimo de 1,2 s: la respuesta correcta tiene que verse y
                 // oírse antes de poder saltarla. Luego, la decide quien juega.
-                programarSiguiente(1200, 3500, nextQuestion);
+                // La espera automática crece con el mensaje: a los 8 años se leen unas
+                // dos palabras por segundo, y 3,5 s cortaban la explicación a media lectura.
+                programarSiguiente(1200, esperaParaLeer(feedback.innerText), nextQuestion);
             }
         }
 
