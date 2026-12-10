@@ -76,6 +76,8 @@ comprueba `pruebas/inicio-ordenado.spec.mjs`.
 - **Subtítulos de una idea**, de unas cinco palabras: el detalle va dentro.
 - **Pestañas de «Mi avance»** (`.pestanas-avance`): Progreso, el mundo, Mapa, Camino y
   Tienda llevan arriba la misma barra; la abierta va rellena y con `aria-current`.
+- **La tarjeta de cada estudiante:** tres datos a la vista (tablas que sabe, lo que le
+  cuesta, días practicados), la medición y las hojas; el resto en «Ver el detalle».
 - **Para las personas adultas**, tres partes en este orden y un índice arriba: Cada
   estudiante, Mi clase, Ayuda y ajustes. El índice desplaza la pantalla y no toca la
   dirección (ahí viajan los avances y la clase).

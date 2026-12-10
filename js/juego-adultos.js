@@ -369,10 +369,24 @@ function pintarAdultos() {
             `Estrellas: ${Math.max(0, estrellasP)}. Se consiguen 1 por acierto, 5 cuando una multiplicación florece, ` +
             `${BONO_MISION} por la meta de hoy (acertar ${META_DIARIA} en un día) y de 1 a 3 por nivel de la Aventura; ` +
             `se gastan en la tienda. Metas cumplidas: ${metas} ${metas === 1 ? "día" : "días"}.`);
-        const piezas = [titulo, resumen, cuestaP, diasP, semana, monedaP];
-        piezas.push(cajaDeMedicion(perfil));
+        // A la vista, tres datos que una docente con 30 estudiantes lee de un vistazo; el resto, plegado.
+        const sabidasP = tablasSabidasDe(perfil.id).length;
+        const vista = document.createElement("ul");
+        vista.className = "adulto-vista";
+        vista.setAttribute("aria-label", `Resumen de ${nombreDe(perfil)}`);
+        for (const [clase, texto] of [
+            ["adulto-dato-tablas", `Sabe ${sabidasP} de ${TABLAS} tablas`],
+            ["adulto-dato-cuesta", Object.keys(h).length === 0 ? "Aún no juega" : cuesta.length ? `Le cuesta: ${cuesta.slice(0, 2).map((x) => `${x.a} × ${x.b}`).join(", ")}` : "Nada le cuesta por ahora"],
+            ["adulto-dato-dias", `Practicó ${practicados} de ${DIAS_VISTOS} días`],
+        ]) {
+            const li = document.createElement("li");
+            li.className = `adulto-dato ${clase}`;
+            li.textContent = texto;
+            vista.appendChild(li);
+        }
+        const piezas = [resumen, cuestaP, diasP, semana, monedaP];
         if (confusiones.length) {
-            piezas.splice(3, 0, parrafo("adulto-confusiones text-gray-800",
+            piezas.splice(2, 0, parrafo("adulto-confusiones text-gray-800",
                 `Se le cruzan: ${confusiones.map(([n, v]) => `${n} (${v} veces)`).join("; ")}. ` +
                 "El juego se lo dice al fallar y, si se repite, las pregunta juntas."));
         }
@@ -444,6 +458,16 @@ function pintarAdultos() {
             piezas.push(parrafo("adulto-consejo text-sm text-amber-900",
                 `Para repasar: «Practicar lo que me falta» empieza justo ${porDonde}.`));
         }
+        const detalle = document.createElement("details");
+        detalle.className = "adulto-detalle";
+        const verMas = document.createElement("summary");
+        verMas.textContent = `Ver el detalle de ${nombreDe(perfil)}`;
+        const cuerpo = document.createElement("div");
+        cuerpo.className = "space-y-2 pt-2";
+        cuerpo.append(...piezas);
+        detalle.append(verMas, cuerpo);
+        piezas.length = 0;
+        piezas.push(titulo, vista, cajaDeMedicion(perfil), detalle);
 
         const informe = document.createElement("button");
         informe.type = "button";

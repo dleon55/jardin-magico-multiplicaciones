@@ -1008,3 +1008,14 @@ html.contraste .mosaico, html.contraste .mosaico-titulo { color: #000; border-co
 .victoria-mas[open] > summary { margin-bottom: 0.25rem; }
 /* Mi progreso: un resumen en paneles (no botones: las pestañas ya llevan a cada parte). */
 .panel-progreso { display: grid; gap: 0.4rem; justify-items: start; text-align: left; padding: 0.9rem; border: 2px solid #86efac; border-radius: 1.1rem; background: #fff; }
+/* La tarjeta de cada estudiante: tres datos a la vista y el detalle plegado. */
+.adulto-vista { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
+.adulto-dato { padding: 0.3rem 0.75rem; border-radius: 999px; border: 2px solid #bbf7d0; background: #f0fdf4; color: #14532d; font-weight: 800; font-size: 0.95rem; }
+.adulto-dato-cuesta { border-color: #fcd34d; background: #fffbeb; color: #78350f; }
+.adulto-detalle > summary { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.9rem; border-radius: 999px; border: 2px solid #d1d5db; background: #fff; color: #1f2937; font-weight: 800; cursor: pointer; }
+/* La explicación de los puntitos de cada tabla, arriba de las tablas. */
+.pasos-explica { display: grid; gap: 0.35rem; justify-items: center; text-align: center; padding: 0.6rem 0.75rem; border: 2px dashed #93c5fd; border-radius: 1rem; background: #eff6ff; font-size: 0.95rem; }
+.pasos-explica-lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; list-style: none; margin: 0; padding: 0; }
+.pasos-explica-lista li { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: #fff; border: 2px solid #bfdbfe; font-weight: 700; color: #1e3a8a; }
+.pasos-explica-lista b { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #1d4ed8; color: #fff; font-size: 0.8rem; }
+.pasos-explica-colores { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem; color: #1f2937; font-weight: 600; }

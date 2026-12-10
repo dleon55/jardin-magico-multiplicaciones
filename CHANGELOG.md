@@ -7,6 +7,16 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-10
+
+- **La tarjeta de cada estudiante se lee de un vistazo.** Arriba, tres datos: cuántas
+  tablas sabe, lo que le cuesta y cuántos días practicó de los últimos 14. Debajo, la
+  medición y las hojas para imprimir; el resto del detalle, plegado en «Ver el detalle».
+- **Los puntitos de cada tabla se explican.** Arriba de las nueve tablas: «Los 3
+  puntitos de cada tabla son sus pasos: 1 Descubrir, 2 Practicar, 3 Recordar», con
+  verde para lo hecho y azul para el que toca. Antes la leyenda estaba debajo, en
+  letra chica, donde nadie la veía.
+
 ## 2026-12-09
 
 - **Más claro para quien juega**, tras ver recorridos grabados del juego:

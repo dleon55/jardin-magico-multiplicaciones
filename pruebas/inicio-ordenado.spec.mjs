@@ -61,3 +61,32 @@ test("Para las personas adultas: tres partes en orden, con un índice que lleva 
   await expect(page.locator("#adultos-ayuda")).toBeInViewport();
   expect(await page.evaluate(() => location.hash)).toBe("");   // no toca la dirección: ahí viajan los avances y la clase
 });
+
+test("la tarjeta de cada estudiante: tres datos a la vista y el detalle plegado", async ({ page }) => {
+  await alMenu(page, false);
+  await page.evaluate(() => { sembrarJardinDeEjemplo(); cargarPerfilActual(); mostrarAdultos(); });
+  const tarjeta = page.locator(".tarjeta-adulto").first();
+  await expect(tarjeta.locator(".adulto-dato")).toHaveCount(3);
+  await expect(tarjeta.locator(".adulto-dato-tablas")).toHaveText(/^Sabe \d de 9 tablas$/);
+  await expect(tarjeta.locator(".adulto-dato-cuesta")).toHaveText(/^(Le cuesta: \d+ × \d+(, \d+ × \d+)?|Nada le cuesta por ahora)$/);
+  await expect(tarjeta.locator(".adulto-dato-dias")).toHaveText(/^Practicó \d+ de 14 días$/);
+  await expect(tarjeta.locator(".adulto-medicion")).toBeVisible();
+  await expect(tarjeta.locator(".btn-informe")).toBeVisible();
+  // El detalle (flores, estrellas, actividad…) está, pero plegado.
+  await expect(tarjeta.locator(".adulto-resumen")).toBeHidden();
+  await tarjeta.locator(".adulto-detalle > summary").click();
+  await expect(tarjeta.locator(".adulto-resumen")).toBeVisible();
+  await expect(tarjeta.locator(".adulto-estrellas")).toBeVisible();
+});
+
+test("los puntitos de cada tabla se explican arriba de las tablas, con los tres pasos en orden", async ({ page }) => {
+  await alMenu(page, false);
+  await page.evaluate(() => abrirModulo("huerto"));
+  const leyenda = page.locator("#pasos-menu-leyenda");
+  await expect(leyenda).toBeVisible();
+  await expect(leyenda.locator(".pasos-explica-lista li")).toHaveText(["1 Descubrir", "2 Practicar", "3 Recordar"]);
+  await expect(leyenda).toContainText("verde: hecho");
+  await expect(leyenda).toContainText("azul: el que toca");
+  const [l, g] = await page.evaluate(() => [document.getElementById("pasos-menu-leyenda").getBoundingClientRect().top, document.getElementById("grid-tablas-container").getBoundingClientRect().top]);
+  expect(l).toBeLessThan(g);
+});

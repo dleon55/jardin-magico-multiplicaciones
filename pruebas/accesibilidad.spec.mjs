@@ -248,6 +248,7 @@ test("pregunta que se responde escribiendo, con un número a medias", async ({ p
   await auditar(page, "corregir lo que leyó, para aprender la letra");
   await page.evaluate(() => { aprenderCifra(pizarraJuego.trazos, 1); guardarLetra(); });
   await page.evaluate(() => mostrarAdultos());
+  await page.locator(".adulto-detalle > summary").first().click();   // la letra va en el detalle plegado
   await expect(page.locator(".adulto-letra")).toBeVisible();
   await auditar(page, "la vista para adultos con la letra aprendida");
 });
