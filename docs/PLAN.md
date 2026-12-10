@@ -3,7 +3,7 @@
 El Jardín Mágico de las Multiplicaciones: de un buen juego de tablas a uno de
 calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
-**Actualizado: 9 de diciembre de 2026.**
+**Actualizado: 10 de diciembre de 2026.**
 - El estado del día a día está en el
   [issue de estado #20](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/20).
 - El detalle de cada cambio, con su PR, está en el [CHANGELOG](../CHANGELOG.md).
@@ -177,6 +177,7 @@ del Hito 8; lo demás conviene decidirlo después de la primera clase.
 |-------|--------|----------|--------------------|--------------|
 | 9.1 El código de la clase | **Hecho** (#157) | No poner la tabla y el tiempo aparato por aparato | La docente proyecta un QR con `#clase=TABLA.MINUTOS`; cada aparato que lo abre queda con esa tabla y empieza a contar ese tiempo | Un aparato que abre el código queda igual que el de la docente |
 | 9.2 Diploma imprimible | **Hecho** (#158) | Celebrar cada tabla aprendida | Una hoja con el nombre, las tablas que se sabe, una flor por tabla y la fecha. Solo se ofrece con al menos una tabla sabida | Se imprime desde la tarjeta de adulto y cabe en una hoja |
+| 9.29 Tarjeta docente y pasos explicados | **Hecho** | La tarjeta era un muro de texto; los puntitos no se entendían | Tres datos a la vista y detalle plegado; explicación de los pasos arriba de las tablas | `pruebas/inicio-ordenado.spec.mjs` |
 | 9.28 Claridad para quien juega | **Hecho** | Lo que se vio al grabar recorridos reales | Un número principal, Mi progreso como resumen, tiempo para leer el error, victoria con un mensaje | `pruebas/claridad.spec.mjs`, `pruebas/progreso.spec.mjs` |
 | 9.27 Inicio con un solo diseño | **Hecho** | Que el juego se vea ordenado y fino al abrirlo | Tarjeta única de hoy, mosaicos, pestañas de «Mi avance», adultos en tres partes | `pruebas/inicio-ordenado.spec.mjs` |
 | 9.26 Presentación como propuesta y ficha del piloto | **Hecho** | Que la escuela entienda el producto y el piloto en un minuto | `presentacion.html` con índice y secciones; `docs/ficha-piloto.html` de una hoja | `pruebas/pagina-presentacion.spec.mjs` |

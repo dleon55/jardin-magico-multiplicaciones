@@ -788,6 +788,17 @@
             <section id="modulo-tablas" class="hidden space-y-2" aria-labelledby="modulo-tablas-titulo">
                 <h3 id="modulo-tablas-titulo" class="bubble-font text-xl text-green-800 text-center">Las 9 tablas</h3>
                 <p class="text-gray-700 text-sm text-center">Toca una para jugarla. <span class="solo-teclado">O pulsa del 1 al 9.</span></p>
+                <!-- Los tres puntos de cada tabla son sus pasos (ver pasosDeTabla). La explicación va
+                     arriba de las tablas, a la vista: abajo nadie la veía. -->
+                <div id="pasos-menu-leyenda" class="pasos-explica max-w-md mx-auto">
+                    <p class="font-bold text-gray-900">Los 3 puntitos de cada tabla son sus pasos:</p>
+                    <ol class="pasos-explica-lista">
+                        <li><b>1</b> Descubrir</li>
+                        <li><b>2</b> Practicar</li>
+                        <li><b>3</b> Recordar</li>
+                    </ol>
+                    <p class="pasos-explica-colores"><span class="punto-paso hecho" aria-hidden="true"></span> verde: hecho <span class="punto-paso ahora" aria-hidden="true"></span> azul: el que toca</p>
+                </div>
                 <!-- Rejilla de selección de tablas del 1 al 9 -->
                 <div class="grid grid-cols-3 gap-4 max-w-md mx-auto">
                 </div>
@@ -795,10 +806,6 @@
                 <div id="grid-tablas-container" class="escalonar grid grid-cols-3 gap-3 md:gap-4 max-w-lg mx-auto">
                     <!-- Los botones se insertarán dinámicamente aquí -->
                 </div>
-                <!-- Los tres puntos de cada tabla son sus pasos (ver pasosDeTabla): la leyenda, en una línea. -->
-                <p id="pasos-menu-leyenda" class="text-xs text-gray-700 text-center" aria-hidden="true">
-                    <span class="punto-paso hecho"></span> hecho · <span class="punto-paso ahora"></span> lo que toca · Descubrir, Practicar, Recordar
-                </p>
             </section>
             <section aria-labelledby="modulo-juegos-titulo" class="space-y-2">
                 <h3 id="modulo-juegos-titulo" class="bubble-font text-xl text-indigo-800 text-center">Actividades</h3>
