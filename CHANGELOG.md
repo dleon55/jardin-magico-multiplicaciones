@@ -7,6 +7,16 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-11
+
+- **«Comparte el juego»** (`docs/comparte.html`): para que llegue a más escuelas y
+  familias. Por qué sirve en una escuela pública, cómo empezar en tres pasos, dos
+  mensajes listos (docentes y familias) con «Copiar» y «Enviar por WhatsApp», una
+  imagen vertical para estados con el código QR del juego y los materiales para
+  imprimir. No pide nada a otros sitios al abrirse. Se generan con
+  `herramientas/comparte.cjs`. Enlazada desde la presentación y desde la sección de
+  adultos.
+
 ## 2026-12-10
 
 - **La tarjeta de cada estudiante se lee de un vistazo.** Arriba, tres datos: cuántas
