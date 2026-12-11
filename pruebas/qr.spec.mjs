@@ -364,3 +364,10 @@ test("sin un reto terminado no se imprime nada, y el botón es táctil", async (
   expect(caja.height).toBeGreaterThanOrEqual(44);
   await expect(page.locator("#btn-reto-hoja")).toHaveText("Imprimir la hoja");
 });
+
+test("el QR impreso de «Comparte el juego» (medios/qr-juego.svg) abre el juego", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const svg = await readFile(new URL("../medios/qr-juego.svg", import.meta.url), "utf8");
+  expect(svg).toContain('xmlns="http://www.w3.org/2000/svg"');   // se abre como imagen suelta
+  expect(leerQR(matrizDeSvg(svg))).toBe("https://dleon55.github.io/jardin-magico-multiplicaciones/");
+});
