@@ -160,6 +160,26 @@ function registrarIntento(a, b, acierto, { modo = "o", ms = null, dada = null } 
     if (!acierto && Number.isInteger(dada) && dada >= 0 && dada <= 1000) intento.r = dada;
     hechos[clave] = [...intentosDe(a, b), intento].slice(-MAX_INTENTOS);
     guardarHechos();
+    anotarDiaJugado(intento.d);
+}
+
+// Los días jugados, aparte: de cada multiplicación se guardan solo los últimos
+// MAX_INTENTOS intentos, y seis rondas hoy borraban el día de ayer de la racha.
+const DIAS_JUGADOS_MAX = 400;
+function anotarDiaJugado(dia) {
+    let dias = [];
+    try { dias = JSON.parse(almacen.leer("dias-jugados") || "[]"); } catch (e) { dias = []; }
+    if (!Array.isArray(dias)) dias = [];
+    if (dias.includes(dia)) return;
+    almacen.guardar("dias-jugados", JSON.stringify([...dias.filter((d) => typeof d === "string" && fechaValida(d)), dia].sort().slice(-DIAS_JUGADOS_MAX)));
+}
+
+/** Los días con algún intento: los anotados y los que aún quedan en los intentos. */
+function diasJugados() {
+    let dias = [];
+    try { dias = JSON.parse(almacen.leer("dias-jugados") || "[]"); } catch (e) { dias = []; }
+    const validos = Array.isArray(dias) ? dias.filter((d) => typeof d === "string" && fechaValida(d)) : [];
+    return new Set([...validos, ...Object.values(hechos).flat().map((i) => i.d).filter(Boolean)]);
 }
 
 function esRapida(i) {
@@ -436,6 +456,12 @@ function fraseDeLoAprendido() {
             : `${casi} multiplicaciones están casi. Otro día, escríbelas rápido y ${mundo().dice.seran}.`;
     }
     const enCamino = jugadas("practica").length;
+    // Todo lo jugado ya estaba sabido y no se falló nada: antes decía «Llevas 0 en camino».
+    if (enCamino === 0) {
+        const sabidas = jugadas("florecida").length;
+        return sabidas > 0 ? `Repasaste ${sabidas === 1 ? "1 multiplicación que ya sabías" : `${sabidas} multiplicaciones que ya sabías`}: así no se olvidan.`
+            : "¡Partida completa! Cada partida te acerca a saberlas de memoria.";
+    }
     return enCamino === 1
         ? `Llevas 1 multiplicación en camino. Sigue practicando y ${mundo().dice.sera}.`
         : `Llevas ${enCamino} multiplicaciones en camino. Sigue practicando y ${mundo().dice.seran}.`;

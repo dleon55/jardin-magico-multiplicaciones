@@ -158,3 +158,17 @@ test("cabe en el teléfono, y la banda del turno no tapa las opciones", async ({
   expect(banda.y + banda.height).toBeLessThanOrEqual(opcion.y);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+test("en equipo, lo que alguien falla se le vuelve a preguntar a esa persona, en su turno", async ({ page }) => {
+  await page.goto("./");
+  const r = await page.evaluate(() => {
+    equipo = { ids: ["p1", "p2", "p3"], turno: 0, original: "p1" };
+    colaRepaso = [];
+    perfilActual = "p1"; programarRepaso(7, 9, 2, 0);   // p1 falla 7 × 9
+    const salen = [];
+    for (const quien of ["p2", "p3", "p1"]) { perfilActual = quien; const t = tomarRepasoPendiente(); salen.push(t ? `${quien}:${t.a}x${t.b}` : `${quien}:-`); }
+    equipo = null; perfilActual = "p1";
+    return salen;
+  });
+  expect(r).toEqual(["p2:-", "p3:-", "p1:7x9"]);   // antes le tocaba a p3
+});

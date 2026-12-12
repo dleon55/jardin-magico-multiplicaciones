@@ -410,6 +410,8 @@ function marcarObjetivo() {
 }
 
 function enemigoLlega(e) {
+    // Dos enemigos que llegan en el mismo cuadro con el último corazón terminaban el nivel dos veces.
+    if (aventura.terminado) return;
     aventura.corazones--;
     aventura.racha = 0;
     mensajeAventura(`¡Uy! ${e.op.texto} = ${e.op.respuesta}`);

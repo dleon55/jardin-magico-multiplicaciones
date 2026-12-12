@@ -17,7 +17,7 @@ function rebeldesDeLaPartida() {
 
 /** Días seguidos jugando (con algún intento), contando hasta hoy. */
 function diasSeguidosJugando() {
-    const dias = new Set(Object.values(hechos).flat().map((i) => i.d).filter(Boolean));
+    const dias = diasJugados();
     let dia = hoy(), n = 0;
     while (dias.has(dia)) { n++; dia = fechaMenos(dia, 1); }
     return n;
@@ -53,7 +53,8 @@ function fraseDelDiario() {
 
 const segundos = (ms) => {
     const s = ms / 1000;
-    return `${s < 10 ? s.toFixed(1).replace(".", ",").replace(",0", "") : Math.round(s)} ${s === 1 ? "segundo" : "segundos"}`;
+    const texto = String(s < 10 ? s.toFixed(1).replace(".", ",").replace(",0", "") : Math.round(s));
+    return `${texto} ${texto === "1" ? "segundo" : "segundos"}`;   // el singular, del número que se lee (0,96 s es «1 segundo»)
 };
 
 /**
@@ -130,7 +131,7 @@ const TRUCOS_DE_LUMI = [
 
 /** El último día (antes de hoy) en que se jugó, o null. */
 function ultimoDiaJugado() {
-    const dias = Object.values(hechos).flat().map((i) => i.d).filter((d) => d && d < hoy()).sort();
+    const dias = [...diasJugados()].filter((d) => d < hoy()).sort();
     return dias.at(-1) ?? null;
 }
 
@@ -139,7 +140,7 @@ function saludoDeLumi(ahora = new Date()) {
     const hola = `${h < 12 ? "¡Buenos días" : h < 19 ? "¡Buenas tardes" : "¡Buenas noches"}${playerName ? `, ${playerName}` : ""}!`;
     const intentos = Object.values(hechos).flat();
     if (intentos.length === 0) return `${hola} Soy Lumi. ¡Qué bueno que llegaste!`;
-    const jugoHoy = intentos.some((i) => i.d === hoy());
+    const jugoHoy = diasJugados().has(hoy());
     const antes = ultimoDiaJugado();
     const sinJugar = antes ? diasDesde(antes) : 0;
     if (!jugoHoy && sinJugar >= 3) return `${hola} ¡Te extrañé! Pasaron ${sinJugar} días.`;
@@ -152,7 +153,7 @@ function saludoDeLumi(ahora = new Date()) {
 
 /** Días seguidos jugando que terminan en `dia` (para contar la racha antes de jugar hoy). */
 function diasSeguidosDesde(dia) {
-    const dias = new Set(Object.values(hechos).flat().map((i) => i.d).filter(Boolean));
+    const dias = diasJugados();
     let n = 0;
     while (dias.has(dia)) { n++; dia = fechaMenos(dia, 1); }
     return n;
