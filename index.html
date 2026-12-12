@@ -1672,7 +1672,9 @@
                 try {
                     const ids = [...new Set(Object.keys(localStorage).map((k) => new RegExp(`^${PREFIJO}(p\\d{1,4}):`).exec(k)?.[1]).filter(Boolean))]
                         .sort((x, y) => Number(x.slice(1)) - Number(y.slice(1)));
-                    perfiles = limpiarPerfiles(ids.map((id) => ({ id, nombre: localStorage.getItem(`${PREFIJO}${id}:nombre`) || "", iniciado: true })));
+                    // Empezado: si ya jugó o tiene nombre (solo con lo de la Aventura, aún no).
+                    const empezo = (id) => ["nombre", "hechos", "intentos", "estrellas"].some((c) => localStorage.getItem(`${PREFIJO}${id}:${c}`) !== null);
+                    perfiles = limpiarPerfiles(ids.map((id) => ({ id, nombre: localStorage.getItem(`${PREFIJO}${id}:nombre`) || "", iniciado: empezo(id) })));
                 } catch (e) { perfiles = []; }
             }
             if (perfiles.length === 0) {

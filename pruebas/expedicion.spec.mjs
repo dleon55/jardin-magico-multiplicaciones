@@ -225,12 +225,12 @@ test("los banderines: uno por día hasta diez a la vista, sin tapar los lugares,
   expect(await page.evaluate(() => leerExpediciones())).toEqual([]);
 });
 
-test("solo se guardan los últimos 60 días", async ({ page }) => {
+test("solo se guardan los últimos 400 días (antes 60: la cuenta de banderines se quedaba ahí)", async ({ page }) => {
   await alMundo(page);
-  const viejos = Array.from({ length: 60 }, (_, i) => `2025-${String(1 + Math.floor(i / 28)).padStart(2, "0")}-${String(1 + (i % 28)).padStart(2, "0")}`);
+  const viejos = Array.from({ length: 400 }, (_, i) => new Date(Date.UTC(2024, 0, 1) + i * 86400000).toISOString().slice(0, 10));
   await page.evaluate((d) => { almacen.guardar("expediciones", JSON.stringify(d)); expedicion = { paso: 2 }; completarExpedicion(); }, viejos);
   const ahora = await guardadas(page);
-  expect(ahora).toHaveLength(60);
+  expect(ahora).toHaveLength(400);
   expect(ahora[0]).toBe(viejos[1]);
   expect(ahora.at(-1)).toBe(await dia(page, 0));
 });

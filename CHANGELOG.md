@@ -7,6 +7,27 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-12
+
+- **Corregidos 17 de los 19 errores** que encontraron dos revisiones independientes del código:
+  - Para el piloto: escribir con el dedo y tocar «Listo» enseguida ya no evalúa solo la
+    primera cifra; un doble toque ya no contesta dos preguntas de la medición ni del
+    diagnóstico; la medición viaja en la copia; una copia de más de 50 personas ya no
+    borra a las demás; un avance viejo ya no pisa al más reciente en «Mi grupo»; con el
+    candado puesto, un enlace de avance avisa en lugar de abrir la pantalla de adultos.
+  - En el juego: en equipo, el repaso le toca a quien falló; la racha cuenta los días
+    jugados aunque se juegue mucho la misma tabla; la victoria ya no dice «Llevas 0 en
+    camino»; «1:59,6» se muestra «2:00» y «1 segundo» va en singular; los banderines y
+    las semanas de repaso siguen contando después de 60; «Seguir» propone el jefe final;
+    un nivel de la Aventura termina una sola vez.
+  - En la plataforma: la versión nueva se estrena al volver al inicio, sin esperar a que
+    se cierren todas las pestañas; la presentación y las guías se guardan al visitarlas
+    para abrirlas sin internet; una lista de perfiles dañada se rehace con los jardines
+    guardados; el juego solo borra sus propias cachés; el aviso de privacidad explica que
+    la dirección github.io es compartida.
+  - Pendientes que no son de código: un dominio propio y un candado técnico para el
+    sello de versión.
+
 ## 2026-12-11
 
 - **«Comparte el juego»** (`docs/comparte.html`): para que llegue a más escuelas y
