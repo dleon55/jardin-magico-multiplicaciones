@@ -3,8 +3,9 @@
 //   1. estilos.css   Tailwind compilado a partir de las clases de index.html y js/.
 //   2. sw.js         su VERSION, sellada con el hash del contenido.
 //
-// Hay que correrlo tras cambiar index.html, y el CI comprueba que se hizo:
-// regenera ambos y falla si difieren de lo que hay en el repositorio.
+// Hay que correrlo tras cambiar index.html. Lo comprueba «npm run comprobar», que
+// regenera ambos y falla si difieren de lo que hay en el repositorio. Ojo: desde
+// octubre de 2026 la CI es local, así que nada lo impone si se publica sin correrlo.
 //
 // Por qué la versión es un hash y no un número que se sube a mano: el service
 // worker sirve todo desde la caché. Si se publica un cambio y la versión no

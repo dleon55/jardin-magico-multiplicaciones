@@ -1666,6 +1666,15 @@
             let guardados = null;
             try { guardados = JSON.parse(localStorage.getItem(PREFIJO + "perfiles") || "null"); } catch (e) { guardados = null; }
             perfiles = limpiarPerfiles(guardados);
+            // La lista dañada o perdida, pero con jardines guardados: se rehace con ellos. Antes
+            // se creaba un «p1» nuevo que heredaba el avance de otro y dejaba huérfanos a los demás.
+            if (perfiles.length === 0) {
+                try {
+                    const ids = [...new Set(Object.keys(localStorage).map((k) => new RegExp(`^${PREFIJO}(p\\d{1,4}):`).exec(k)?.[1]).filter(Boolean))]
+                        .sort((x, y) => Number(x.slice(1)) - Number(y.slice(1)));
+                    perfiles = limpiarPerfiles(ids.map((id) => ({ id, nombre: localStorage.getItem(`${PREFIJO}${id}:nombre`) || "", iniciado: true })));
+                } catch (e) { perfiles = []; }
+            }
             if (perfiles.length === 0) {
                 // La primera vez con perfiles: lo guardado hasta ahora (de un
                 // solo jugador) pasa a ser del primer perfil, sin perder nada.
@@ -2033,10 +2042,37 @@
         // por un servidor web, como GitHub Pages.
         if ("serviceWorker" in navigator && location.protocol !== "file:") {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("sw.js").catch(() => {
+                navigator.serviceWorker.register("sw.js").then((reg) => {
+                    registroSW = reg;
+                    reg.addEventListener("updatefound", () => {
+                        reg.installing?.addEventListener("statechange", () => estrenarVersionSiToca());
+                    });
+                    estrenarVersionSiToca();
+                }).catch(() => {
                     /* sin modo sin internet, pero el juego sigue funcionando */
                 });
+                // Cuando la versión nueva toma el relevo, se recarga una vez (solo pasa desde el inicio).
+                let recargando = false;
+                navigator.serviceWorker.addEventListener("controllerchange", () => {
+                    if (recargando || !pidioEstrenar) return;
+                    recargando = true;
+                    location.reload();
+                });
             });
+        }
+
+        // La versión nueva, sin esperar a que se cierren todas las pestañas: se estrena al
+        // estar en el inicio o la bienvenida (nunca a mitad de una partida). Al volver al
+        // inicio se busca versión nueva, como mucho una vez por hora.
+        let registroSW = null, pidioEstrenar = false, ultimaBusquedaSW = Date.now();
+        const PANTALLAS_PARA_ESTRENAR = ["screen-selector", "screen-welcome"];
+        function estrenarVersionSiToca() {
+            if (!registroSW) return;
+            if (Date.now() - ultimaBusquedaSW > 3600000) { ultimaBusquedaSW = Date.now(); registroSW.update().catch(() => {}); }
+            if (registroSW.waiting && navigator.serviceWorker?.controller && PANTALLAS_PARA_ESTRENAR.includes(pantallaActual)) {
+                pidioEstrenar = true;
+                registroSW.waiting.postMessage("activar");
+            }
         }
 
         window.onload = function() {

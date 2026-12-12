@@ -218,3 +218,18 @@ test("en la victoria, Enter sobre un botón lo activa (no siempre lleva al menú
   await page.keyboard.press("Enter");   // sin un botón con el foco, sigue llevando al menú
   await expect(page.locator("#screen-selector")).toBeVisible();
 });
+
+test("si la lista de perfiles se daña, se rehace con los jardines guardados: nadie hereda el avance de otro", async ({ page }) => {
+  await page.goto("./");
+  await page.evaluate(() => {
+    localStorage.setItem("jardin:p1:estrellas", "77");
+    localStorage.setItem("jardin:p1:nombre", "Ana");
+    localStorage.setItem("jardin:p2:estrellas", "5");
+    localStorage.setItem("jardin:p2:nombre", "Leo");
+    localStorage.setItem("jardin:perfiles", "{{dañado");
+  });
+  await page.reload();
+  const r = await page.evaluate(() => perfiles.map((p) => `${p.id}:${p.nombre}:${p.iniciado}`));
+  expect(r).toEqual(["p1:Ana:true", "p2:Leo:true"]);
+  expect(await page.evaluate(() => almacen.leerDe("p2", "estrellas"))).toBe("5");
+});

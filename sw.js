@@ -11,15 +11,18 @@
 // los estilos de una caché vieja: HTML nuevo con CSS antiguo, y botones que
 // dependen de clases que todavía no existen. Aquí cada versión precachea sus
 // archivos juntos y los sirve juntos. Una versión nueva se descarga en segundo
-// plano y toma el relevo la siguiente vez que se abre el juego, nunca a mitad
-// de una partida.
+// plano. Antes tomaba el relevo solo al cerrar TODAS las pestañas, y una tableta de
+// aula que nunca cierra el juego se quedaba en la versión vieja. Ahora la página le
+// pide relevarse (mensaje «activar») cuando quien juega está en el inicio, nunca a
+// mitad de una partida, y recarga.
 //
 // VERSION no se escribe a mano: la calcula `npm run construir` con el hash del
-// contenido de los archivos de abajo, y el CI falla si no está al día. Si se
+// contenido de los archivos de abajo, y «npm run comprobar» falla si no está al día.
+// La CI es local desde octubre de 2026: nada lo impone si se publica sin correrlo. Si se
 // olvidara cambiarla, quien ya tuviera el juego instalado se quedaría para
 // siempre en la versión vieja, porque todo se sirve desde la caché.
 
-const VERSION = "f649ab8ebbb7";
+const VERSION = "d7eda2cc6acf";
 const CACHE = `jardin-${VERSION}`;
 
 const ARCHIVOS = [
@@ -86,12 +89,19 @@ self.addEventListener("install", (evento) => {
   );
 });
 
+// La página avisa cuando es buen momento (en el inicio) para estrenar la versión nueva.
+self.addEventListener("message", (evento) => {
+  if (evento.data === "activar") self.skipWaiting();
+});
+
 self.addEventListener("activate", (evento) => {
   evento.waitUntil(
     caches.keys().then((nombres) =>
       Promise.all(
         nombres
-          .filter((n) => n.startsWith("jardin-") && n !== CACHE)
+          // Solo las cachés de este juego (jardin- y un sello de 12 cifras): la dirección
+          // github.io la comparten otros proyectos, y sus cachés no son nuestras.
+          .filter((n) => /^jardin-[0-9a-f]{12}$/.test(n) && n !== CACHE)
           .map((n) => caches.delete(n))
       )
     ).then(() => self.clients.claim())
@@ -110,11 +120,16 @@ self.addEventListener("fetch", (evento) => {
       if (guardada) {
         return guardada;
       }
-      // Navegar a cualquier ruta del sitio sin conexión devuelve el juego.
+      // Navegar a cualquier ruta del sitio sin conexión devuelve el juego. Las páginas
+      // aparte (presentación, guías) se guardan al visitarlas con internet, para poder
+      // abrirlas después sin él; la primera vez sin conexión, el juego.
       if (peticion.mode === "navigate") {
         const portada = await cache.match("./");
         if (portada) {
-          return fetch(peticion).catch(() => portada);
+          return fetch(peticion).then((r) => {
+            if (r.ok && /\.html$/.test(new URL(peticion.url).pathname)) cache.put(peticion, r.clone());
+            return r;
+          }).catch(() => portada);
         }
       }
       return fetch(peticion);
