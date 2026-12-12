@@ -237,3 +237,33 @@ test.describe("lo que encontró la revisión", () => {
     expect(await page.evaluate(() => window.__pedidos)).toBe(1);
   });
 });
+
+test("la medición de entrada y salida viaja en la copia y vuelve al recuperarla", async ({ page }) => {
+  await page.goto("./");
+  await page.fill("#player-name", "Ana");
+  await page.click("#screen-welcome button:has-text('A jugar')");
+  const med = { bien: 9, total: 16, seg: 6.4, sabidas: [2], fecha: "2026-12-01" };
+  const r = await page.evaluate((m) => {
+    almacen.guardar("medicion-entrada", JSON.stringify(m));
+    const copia = JSON.stringify(armarCopia());
+    copiaPendiente = revisarCopia(copia);
+    aplicarCopia();
+    return almacen.leer("medicion-entrada");
+  }, med);
+  expect(JSON.parse(r)).toEqual(med);
+});
+
+test("una copia con más personas de las que caben se rechaza con aviso, sin borrar a nadie en silencio", async ({ page }) => {
+  await page.goto("./");
+  const r = await page.evaluate(() => {
+    const perfiles = Array.from({ length: 56 }, (_, i) => ({ id: `p${i + 1}`, nombre: `N${i + 1}`, iniciado: true }));
+    const datos = Object.fromEntries(perfiles.map((p) => [p.id, { estrellas: "1" }]));
+    const bien = revisarCopia(JSON.stringify({ app: APP_COPIA, version: VERSION_COPIA, creada: "2026-12-01", perfiles, datos }));
+    const muchos = Array.from({ length: COPIA_MAXIMO + 1 }, (_, i) => ({ id: `p${i + 1}`, nombre: `N${i + 1}`, iniciado: true }));
+    const mal = revisarCopia(JSON.stringify({ app: APP_COPIA, version: VERSION_COPIA, creada: "2026-12-01", perfiles: muchos, datos: {} }));
+    return [bien.perfiles.length, Object.keys(bien.datos).length, mal];
+  });
+  expect(r[0]).toBe(56);   // antes, 50: los otros seis se borraban al recuperar
+  expect(r[1]).toBe(56);
+  expect(r[2]).toMatch(/^La copia tiene 501 personas y el juego recupera hasta 500\. No se cambió nada\.$/);
+});

@@ -66,8 +66,10 @@ function siguientePaso(sinAventura = false) {
     if (casi > 0) return { tipo: "falta", que: "Terminar lo que está casi", detalle: casi === 1 ? `Una está casi: escríbela rápido y ${mundo().dice.sera}.` : `${casi} están casi: escríbelas rápido y ${mundo().dice.seran}.`, cara: "contenta" };
     // Con todas las tablas sabidas, una vez por semana toca repasarlas todas (Hito 6.6).
     if (repasoPendiente()) return { tipo: "repaso", que: "Repaso de la semana", detalle: "Diez de todas las tablas, para que nada se olvide.", cara: "contenta" };
-    const ultimoNivel = AVENTURA_MUNDOS.length * NIVELES_POR_MUNDO - 1;
-    if (!sinAventura && (aventuraGuardada.alcanzado ?? 0) < ultimoNivel) return { tipo: "aventura", que: "La Aventura", detalle: "¡Tu mundo está completo! Ve por el siguiente nivel.", cara: "celebrando" };
+    // Falta la Aventura mientras el jefe final no esté vencido (antes se miraba solo si
+    // estaba abierto, y con el último nivel abierto ya no se proponía).
+    const jefeFinal = claveNivel(AVENTURA_MUNDOS.length - 1, NIVELES_POR_MUNDO - 1);
+    if (!sinAventura && !((aventuraGuardada.estrellas?.[jefeFinal] || 0) > 0)) return { tipo: "aventura", que: "La Aventura", detalle: "¡Tu mundo está completo! Ve por el siguiente nivel.", cara: "celebrando" };
     return { tipo: "logica", que: "Un reto de lógica", detalle: "¡Tu mundo está completo! Pon a prueba tu cabeza.", cara: "celebrando" };
 }
 
@@ -126,7 +128,7 @@ const repasoPendiente = () => TABLAS_DEL_REPASO.every((n) => tablaSabida(n)) && 
 /** Al ganar el Desafío con el repaso pendiente: se anota la semana y se premia. Devuelve lo que se dice, o "". */
 function anotarRepaso() {
     if (currentTable !== "mix" || equipo || !repasoPendiente()) return "";
-    const semanas = [...leerRepasos(), lunesDe(hoy())].slice(-60);
+    const semanas = [...leerRepasos(), lunesDe(hoy())].slice(-400);   // antes 60: la cuenta se quedaba ahí
     almacen.guardar("repasos", JSON.stringify(semanas));
     ganarEstrellas(BONO_REPASO);
     return `¡Repaso de la semana hecho! Ganaste ${BONO_REPASO} estrellas más. Llevas ${semanas.length === 1 ? "1 semana" : `${semanas.length} semanas`} cuidando lo que sabes.`;
@@ -204,7 +206,7 @@ function completarExpedicion() {
     const dias = leerExpediciones();
     const primera = !dias.includes(hoy());
     if (primera) {
-        almacen.guardar("expediciones", JSON.stringify([...dias, hoy()].slice(-60)));
+        almacen.guardar("expediciones", JSON.stringify([...dias, hoy()].slice(-400)));   // antes 60: «Llevas 60 banderines» no subía
         ganarEstrellas(BONO_EXPEDICION);
     }
     expedicion = null;
@@ -263,6 +265,8 @@ function pintarPreguntaDiagnostico() {
         return boton;
     }));
     lumi("lumi-diag", "pensando");
+    diag.desde = performance.now();
+    bloquearUnMomento("#diag-opciones button, #diag-nose");
 }
 
 /** Una respuesta (null = «No la sé»). Sin decir si estuvo bien: es para saber, no un examen. */

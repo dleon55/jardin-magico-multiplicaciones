@@ -23,6 +23,7 @@ const saber = (page, tablas) => page.evaluate((tablas) => {
   guardarHechos();
   aventuraGuardada.alcanzado = AVENTURA_MUNDOS.length * NIVELES_POR_MUNDO - 1;
   for (let m = 0; m < AVENTURA_MUNDOS.length; m++) aventuraGuardada.estrellas[`${m}-0`] = 1;
+  aventuraGuardada.estrellas[`${AVENTURA_MUNDOS.length - 1}-${NIVELES_POR_MUNDO - 1}`] = 1;   // el jefe final, vencido
   guardarAventura();
   mostrarPantalla("screen-selector");
 }, tablas);
@@ -118,16 +119,16 @@ test("solo cuenta el Desafío de todas las tablas, jugado por una persona: otra 
   expect(await repasos(page)).toEqual([]);
 });
 
-test("lo guardado dañado no rompe nada, guarda solo las últimas 60 semanas y viaja en la copia", async ({ page }) => {
+test("lo guardado dañado no rompe nada, guarda solo las últimas 400 semanas y viaja en la copia", async ({ page }) => {
   await entrar(page);
   for (const malo of ["no es json", '{"a":1}', "null", '"hola"']) expect(await page.evaluate((t) => leerRepasos(t), malo)).toEqual([]);
   expect(await page.evaluate(() => leerRepasos(JSON.stringify(["2026-11-16", "2026-11-16", "ayer", 7, null, "2026-11-09"])))).toEqual(["2026-11-16", "2026-11-09"]);
   await saber(page, TODAS);
-  const viejas = Array.from({ length: 60 }, (_, i) => `2025-${String(1 + Math.floor(i / 28)).padStart(2, "0")}-${String(1 + (i % 28)).padStart(2, "0")}`);
+  const viejas = Array.from({ length: 400 }, (_, i) => new Date(Date.UTC(2024, 0, 1) + i * 86400000).toISOString().slice(0, 10));
   await page.evaluate((v) => { almacen.guardar("repasos", JSON.stringify(v)); startTable("mix"); }, viejas);
   await ganar(page);
   const ahora = await repasos(page);
-  expect([ahora.length, ahora[0], ahora.at(-1)]).toEqual([60, viejas[1], "2026-11-16"]);
+  expect([ahora.length, ahora[0], ahora.at(-1)]).toEqual([400, viejas[1], "2026-11-16"]);
   expect(JSON.parse(await page.evaluate(() => Object.values(armarCopia().datos)[0].repasos)).at(-1)).toBe("2026-11-16");
 });
 

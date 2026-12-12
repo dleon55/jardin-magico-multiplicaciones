@@ -79,6 +79,7 @@ function mostrarPantalla(id) {
     }
     if (id !== "screen-aventura-juego") detenerAventura();   // el nivel no sigue de fondo
     pantallaActual = id;
+    if (id === "screen-selector") estrenarVersionSiToca();   // ya en el inicio: buen momento para la versión nueva
     // El aviso de «clase lista» se ve al llegar; al ponerse a jugar ya no hace falta.
     if (!["screen-welcome", "screen-guia", "screen-selector"].includes(id)) document.getElementById("aviso-clase").classList.add("hidden");
     // Con el tiempo de la sesión cumplido, la despedida sale al volver al inicio.

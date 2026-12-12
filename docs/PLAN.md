@@ -3,7 +3,7 @@
 El Jardín Mágico de las Multiplicaciones: de un buen juego de tablas a uno de
 calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
-**Actualizado: 11 de diciembre de 2026.**
+**Actualizado: 12 de diciembre de 2026.**
 - El estado del día a día está en el
   [issue de estado #20](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/20).
 - El detalle de cada cambio, con su PR, está en el [CHANGELOG](../CHANGELOG.md).
@@ -20,8 +20,8 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 | 6 · Enseñanza a la medida y uso real | [#145](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/145) | **8 de 8** | **Completo** el 23 de noviembre: seis partes hechas (#146 a #151) y dos descartadas con datos (la compuerta más corta y la carga tardía) |
 
 **Cifras al día:**
-- 77 PRs fusionados desde que empezó el plan (#73 a #163), cada uno verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **1931 pruebas en verde** (unos 28 minutos con 4 procesos), en escritorio y tableta.
+- Hasta el PR #187 (12 de diciembre de 2026), cada cambio fusionado y verificado en el sitio publicado.
+- La compuerta de calidad (`npm run comprobar`) tiene **2136 pruebas en 88 archivos** (de 23 a 32 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
 - El juego, en varios archivos desde #96: `index.html` pesa 256 KB (57 KB comprimido, como lo sirve el sitio; antes de partirlo en #154 y #162, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 224 KB de texto comprimido en total, con tope de 270 en una prueba. Sin dependencias externas, y funciona sin internet.
 
@@ -177,6 +177,7 @@ del Hito 8; lo demás conviene decidirlo después de la primera clase.
 |-------|--------|----------|--------------------|--------------|
 | 9.1 El código de la clase | **Hecho** (#157) | No poner la tabla y el tiempo aparato por aparato | La docente proyecta un QR con `#clase=TABLA.MINUTOS`; cada aparato que lo abre queda con esa tabla y empieza a contar ese tiempo | Un aparato que abre el código queda igual que el de la docente |
 | 9.2 Diploma imprimible | **Hecho** (#158) | Celebrar cada tabla aprendida | Una hoja con el nombre, las tablas que se sabe, una flor por tabla y la fecha. Solo se ofrece con al menos una tabla sabida | Se imprime desde la tarjeta de adulto y cabe en una hoja |
+| 9.31 Errores de la revisión del 12 de diciembre | **Hecho** | Dos revisiones independientes encontraron 19 errores | 17 corregidos con pruebas; quedan el dominio propio (decisión del titular) y un candado técnico para el sello de versión | `pruebas/errores-juego.spec.mjs` y pruebas en copia, grupo, medición, dedo, equipo, perfiles y sin-internet |
 | 9.30 Comparte el juego | **Hecho** | El objetivo es llegar a más niñas y niños, no cobrar | Página con mensajes para WhatsApp, imagen de estados con QR y materiales; sin medir a nadie | `pruebas/comparte.spec.mjs`, `pruebas/qr.spec.mjs` |
 | 9.29 Tarjeta docente y pasos explicados | **Hecho** | La tarjeta era un muro de texto; los puntitos no se entendían | Tres datos a la vista y detalle plegado; explicación de los pasos arriba de las tablas | `pruebas/inicio-ordenado.spec.mjs` |
 | 9.28 Claridad para quien juega | **Hecho** | Lo que se vio al grabar recorridos reales | Un número principal, Mi progreso como resumen, tiempo para leer el error, victoria con un mensaje | `pruebas/claridad.spec.mjs`, `pruebas/progreso.spec.mjs` |
@@ -230,6 +231,9 @@ más, se abre un issue nuevo y se hacen con el mismo método.
 - [ ] **Probar en iPad y con lector de pantalla real** (VoiceOver o TalkBack).
 - [ ] **Escuchar las muestras de sonido** (#50).
 - [ ] **Revisar legalmente el aviso de privacidad** (#67), cuando se redacte.
+- [ ] **Licencia del código:** la presentación dice «código abierto», pero el repositorio no tiene archivo de licencia. Elegir una (por ejemplo MIT para el código y CC BY para los materiales).
+- [ ] **Dominio propio:** la dirección dleon55.github.io la comparten todos los proyectos de la cuenta, que pueden leer lo que el juego guarda en el navegador.
+- [ ] **Candado para el sello de versión:** con la CI local, nada impide publicar sin correr `npm run comprobar`. Un gancho de git lo resolvería; requiere tu permiso.
 - [ ] **Borrar las ramas fusionadas** (más de 60) y activar «Automatically delete head branches»: Claude no tiene permiso para borrar ramas.
 
 ## Cronograma

@@ -183,9 +183,11 @@ function programarRepaso(a, b, enTurnos, repasosHechos, extra = {}) {
     const existente = colaRepaso.find((r) => claveDe(r) === clave);
     if (existente) {
         existente.enTurnos = enTurnos;
+        if (equipo) existente.de = perfilActual;
         return;
     }
-    colaRepaso.push({ a, b, ...extra, enTurnos, repasosHechos: repasosHechos || 0 });
+    // En equipo, el repaso es de quien falló: vuelve en su turno, no en el de otra persona.
+    colaRepaso.push({ a, b, ...extra, enTurnos, repasosHechos: repasosHechos || 0, ...(equipo ? { de: perfilActual } : {}) });
 }
 
 /**
@@ -198,7 +200,7 @@ function programarRepaso(a, b, enTurnos, repasosHechos, extra = {}) {
  */
 function tomarRepasoPendiente() {
     colaRepaso.forEach((r) => { r.enTurnos--; });
-    const indice = colaRepaso.findIndex((r) => r.enTurnos <= 0);
+    const indice = colaRepaso.findIndex((r) => r.enTurnos <= 0 && (!r.de || r.de === perfilActual));
     if (indice === -1) {
         return null;
     }

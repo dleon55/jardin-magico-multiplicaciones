@@ -170,14 +170,14 @@ test.describe("en el aparato de la docente", () => {
     const k = await codigo(page, AV);
     const k0 = await codigo(page, { tablas: Array(9).fill(0), flores: 0, dias: 0, cuesta: [], fecha: "2026-11-28" });
     expect(await page.evaluate(([k, k0]) => [agregarAlGrupo("Zoe", k), agregarAlGrupo("  Ana   Lía ", k0), agregarAlGrupo("Émile", k), agregarAlGrupo("zoe", k0), agregarAlGrupo("", k), agregarAlGrupo("Otro", "A222")], [k, k0]))
-      .toEqual(["nuevo", "nuevo", "nuevo", "actualizado", "", ""]);
+      .toEqual(["nuevo", "nuevo", "nuevo", "viejo", "", ""]);   // «zoe» llega con un avance más viejo: no pisa el de Zoe
     await page.evaluate(() => mostrarAdultos());
     await expect(page.locator("#grupo-vacio")).toBeHidden();
     const f = await filas(page);
-    expect(f.map((x) => x[0])).toEqual(["Ana Lía", "Émile", "zoe"]);
+    expect(f.map((x) => x[0])).toEqual(["Ana Lía", "Émile", "Zoe"]);
     expect(f[0].slice(1, 6)).toEqual(["—", "—", "—", "0 de 54", "0 de 14"]);
     await page.click('button[aria-label="Quitar a Émile del grupo"]');
-    expect((await filas(page)).map((x) => x[0])).toEqual(["Ana Lía", "zoe"]);
+    expect((await filas(page)).map((x) => x[0])).toEqual(["Ana Lía", "Zoe"]);
     // A mano, con el código como se ve bajo el QR.
     await page.click("#grupo-adultos details summary");
     await page.fill("#grupo-nombre", "Íker");
@@ -189,7 +189,7 @@ test.describe("en el aparato de la docente", () => {
     await page.click("#btn-agregar-grupo");
     await expect(page.locator("#grupo-aviso")).toHaveText("Se sumó a Íker al grupo.");
     await expect(page.locator("#grupo-nombre")).toHaveValue("");
-    expect((await filas(page)).map((x) => x[0])).toEqual(["Ana Lía", "Íker", "zoe"]);
+    expect((await filas(page)).map((x) => x[0])).toEqual(["Ana Lía", "Íker", "Zoe"]);
     // Vaciar pide un segundo toque.
     await page.click("#btn-vaciar-grupo");
     await expect(page.locator("#btn-vaciar-grupo")).toHaveText("¿Seguro? Tócalo otra vez para vaciarlo");
@@ -317,7 +317,7 @@ test.describe("varios grupos", () => {
     // La misma Ana puede estar en dos grupos: son personas distintas.
     expect(await page.evaluate((k) => [agregarAlGrupo("Ana", k), agregarAlGrupo("ana", k)], k)).toEqual(["nuevo", "actualizado"]);
     await page.evaluate(() => pintarGrupo());
-    expect((await filas(page)).map((f) => f[0])).toEqual(["ana"]);
+    expect((await filas(page)).map((f) => f[0])).toEqual(["Ana"]);   // el nombre queda como se escribió la primera vez
     await expect(page.locator(".btn-otro-grupo")).toHaveText(["3.º A (2)"]);
     await page.click(".btn-otro-grupo");
     expect(await page.evaluate(() => ajustes.grupo)).toBe("3.º A");
@@ -381,4 +381,22 @@ test("los otros grupos salen por orden alfabético, no por orden de llegada", as
   await alMenu(page);
   const k = await codigo(page, AV);
   expect(await page.evaluate((k) => { for (const g of ["4.º B", "2.º A", "3.º C"]) { usarGrupo(g); agregarAlGrupo("Ana", k); } usarGrupo("Otro"); return otrosGrupos().map(([n]) => n); }, k)).toEqual(["2.º A", "3.º C", "4.º B"]);
+});
+
+test.describe("con el candado de adultos puesto", () => {
+  test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }, { name: "jardin:ajustes", value: '{"lista":true,"candado":true}' }] }] } });
+  test("un enlace de avance no abre la pantalla de adultos: avisa, y se suma cuando entra una persona adulta", async ({ page }) => {
+    await page.goto("./");
+    const k = await page.evaluate((av) => codigoDeAvance(av), AV);
+    const enlace = await page.evaluate((k) => enlaceDeAvance(k, "Ana"), k);
+    await page.goto(enlace); await page.reload();
+    await page.fill("#player-name", "Leo");
+    await page.click("#screen-welcome button:has-text('A jugar')");
+    await expect(page.locator("#screen-adultos")).toBeHidden();
+    await expect(page.locator("#aviso-clase")).toHaveText("Llegó el avance de Ana. Para sumarlo a tu grupo, entra a «Para las personas adultas».");
+    expect(await page.evaluate(() => leerGrupo().length)).toBe(0);
+    await page.evaluate(() => mostrarAdultos());   // lo que hace el candado al mantener presionado
+    await expect(page.locator("#grupo-aviso")).toHaveText("Se sumó a Ana al grupo.");
+    expect(await page.evaluate(() => leerGrupo().map((x) => x.nombre))).toEqual(["Ana"]);
+  });
 });

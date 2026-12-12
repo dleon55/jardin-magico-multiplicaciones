@@ -1576,7 +1576,7 @@
         // Lo que es de cada jardín y viaja en la copia de seguridad. «vistos»:
         // el estado de cada planta la última vez que se abrió «Mi jardín», para
         // animar lo que cambió desde entonces (también al pasar a otro equipo).
-        const DEL_PERFIL = ["nombre", "estrellas", "intentos", "hechos", "compras", "misiones", "descubiertas", "otros", "aventura", "letra", "vistos", "diagnostico", "estatus", "lumi", "marcas", "expediciones", "actividad", "repasos"];
+        const DEL_PERFIL = ["nombre", "estrellas", "intentos", "hechos", "compras", "misiones", "descubiertas", "otros", "aventura", "letra", "vistos", "diagnostico", "estatus", "lumi", "marcas", "expediciones", "actividad", "repasos", "medicion-entrada", "medicion-salida", "dias-jugados"];
         let perfilActual = "p1";
 
         const almacen = {
@@ -1666,6 +1666,17 @@
             let guardados = null;
             try { guardados = JSON.parse(localStorage.getItem(PREFIJO + "perfiles") || "null"); } catch (e) { guardados = null; }
             perfiles = limpiarPerfiles(guardados);
+            // La lista dañada o perdida, pero con jardines guardados: se rehace con ellos. Antes
+            // se creaba un «p1» nuevo que heredaba el avance de otro y dejaba huérfanos a los demás.
+            if (perfiles.length === 0) {
+                try {
+                    const ids = [...new Set(Object.keys(localStorage).map((k) => new RegExp(`^${PREFIJO}(p\\d{1,4}):`).exec(k)?.[1]).filter(Boolean))]
+                        .sort((x, y) => Number(x.slice(1)) - Number(y.slice(1)));
+                    // Empezado: si ya jugó o tiene nombre (solo con lo de la Aventura, aún no).
+                    const empezo = (id) => ["nombre", "hechos", "intentos", "estrellas"].some((c) => localStorage.getItem(`${PREFIJO}${id}:${c}`) !== null);
+                    perfiles = limpiarPerfiles(ids.map((id) => ({ id, nombre: localStorage.getItem(`${PREFIJO}${id}:nombre`) || "", iniciado: empezo(id) })));
+                } catch (e) { perfiles = []; }
+            }
             if (perfiles.length === 0) {
                 // La primera vez con perfiles: lo guardado hasta ahora (de un
                 // solo jugador) pasa a ser del primer perfil, sin perder nada.
@@ -2033,10 +2044,37 @@
         // por un servidor web, como GitHub Pages.
         if ("serviceWorker" in navigator && location.protocol !== "file:") {
             window.addEventListener("load", () => {
-                navigator.serviceWorker.register("sw.js").catch(() => {
+                navigator.serviceWorker.register("sw.js").then((reg) => {
+                    registroSW = reg;
+                    reg.addEventListener("updatefound", () => {
+                        reg.installing?.addEventListener("statechange", () => estrenarVersionSiToca());
+                    });
+                    estrenarVersionSiToca();
+                }).catch(() => {
                     /* sin modo sin internet, pero el juego sigue funcionando */
                 });
+                // Cuando la versión nueva toma el relevo, se recarga una vez (solo pasa desde el inicio).
+                let recargando = false;
+                navigator.serviceWorker.addEventListener("controllerchange", () => {
+                    if (recargando || !pidioEstrenar) return;
+                    recargando = true;
+                    location.reload();
+                });
             });
+        }
+
+        // La versión nueva, sin esperar a que se cierren todas las pestañas: se estrena al
+        // estar en el inicio o la bienvenida (nunca a mitad de una partida). Al volver al
+        // inicio se busca versión nueva, como mucho una vez por hora.
+        let registroSW = null, pidioEstrenar = false, ultimaBusquedaSW = Date.now();
+        const PANTALLAS_PARA_ESTRENAR = ["screen-selector", "screen-welcome"];
+        function estrenarVersionSiToca() {
+            if (!registroSW) return;
+            if (Date.now() - ultimaBusquedaSW > 3600000) { ultimaBusquedaSW = Date.now(); registroSW.update().catch(() => {}); }
+            if (registroSW.waiting && navigator.serviceWorker?.controller && PANTALLAS_PARA_ESTRENAR.includes(pantallaActual)) {
+                pidioEstrenar = true;
+                registroSW.waiting.postMessage("activar");
+            }
         }
 
         window.onload = function() {
@@ -2610,6 +2648,8 @@
             document.getElementById("aviso-copia").textContent = "";
             document.getElementById("confirmar-copia").classList.add("hidden");
             mostrarPantalla("screen-adultos");
+            // Un avance que llegó por enlace se suma ahora, ya dentro (con el candado, no antes).
+            if (avancePendiente) sumarAvancePendiente();
         }
 
         function volverDeAdultos() {
@@ -3235,6 +3275,7 @@
             };
 
             p.leer = () => {
+                p.pendiente = false;
                 const n = reconocerNumero(p.trazos);
                 const largo = n !== null && String(n).length > maxCifras;
                 const texto = n === null || largo ? "" : String(n);
@@ -3346,6 +3387,7 @@
                     if (!puede()) return;
                     l.setPointerCapture?.(ev.pointerId);
                     clearTimeout(p.espera);
+                    p.pendiente = true;       // hay trazos sin leer: «Listo» los leerá
                     mostrarCorregir(false);   // escribe más: lo leído ya no vale
                     p.actual = [punto(ev)];
                     p.trazos.push(p.actual);
@@ -3372,7 +3414,9 @@
             /** Lo escrito, leyéndolo ya si aún no se había leído. */
             p.ahora = (actual) => {
                 clearTimeout(p.espera);
-                if (p.trazos.length && actual === "") p.leer();
+                // También si ya se había leído algo y luego se escribió más: si no, «Listo»
+                // mandaba solo la primera cifra (escribir «3», luego «5» y tocar pronto).
+                if (p.trazos.length && (actual === "" || p.pendiente)) p.leer();
             };
             return p;
         }

@@ -227,7 +227,8 @@ function terminarEnsenar() {
 // Pro mide: la precisión de lo respondido y el tiempo de cada partida
 // contra la mejor marca propia (nunca contra otros). Con «Sin prisa» o
 // en equipo no se mide el tiempo.
-const minSeg = (ms) => `${Math.floor(ms / 60000)}:${String(Math.round((ms % 60000) / 1000) % 60).padStart(2, "0")}`;
+// Se redondea a segundos antes de partir en minutos: 1:59,6 era «1:00» y no «2:00».
+const minSeg = (ms) => { const t = Math.round(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
 
 function leerMarcas() {
     try {

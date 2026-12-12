@@ -62,3 +62,29 @@ test("el manifiesto permite instalarlo en la pantalla de inicio", async ({ page,
     expect(r.ok(), icono.src).toBe(true);
   }
 });
+
+test("una versión nueva se estrena al volver al inicio, nunca a mitad de una partida", async ({ page }) => {
+  await page.goto("./");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await page.fill("#player-name", "Ana");
+  await page.click("#screen-welcome button:has-text('A jugar')");
+  const r = await page.evaluate(() => {
+    const avisos = [];
+    registroSW = { waiting: { postMessage: (m) => avisos.push(m) }, update: () => Promise.resolve() };
+    startTable(2); cancelarEspera();
+    estrenarVersionSiToca();                    // en la partida: no
+    const enPartida = avisos.length;
+    pidioEstrenar = false;
+    mostrarPantalla("screen-selector");         // en el inicio: sí
+    return [enPartida, avisos, pidioEstrenar];
+  });
+  expect(r).toEqual([0, ["activar"], true]);
+});
+
+test("el service worker acepta el aviso «activar» y guarda las páginas aparte al visitarlas", async ({ request }) => {
+  const sw = await (await request.get("sw.js")).text();
+  expect(sw).toMatch(/evento\.data === "activar"\) self\.skipWaiting\(\)/);
+  expect(sw).toMatch(/cache\.put\(peticion, r\.clone\(\)\)/);
+});
