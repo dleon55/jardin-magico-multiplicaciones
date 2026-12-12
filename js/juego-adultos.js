@@ -86,6 +86,8 @@ function guardarCopia() {
  * texto con el problema. Solo pasan claves conocidas y textos: lo que
  * hay dentro lo vuelven a validar los cargadores de siempre.
  */
+const COPIA_MAXIMO = 500;
+
 function revisarCopia(texto) {
     if (texto.length > 2_000_000) return "El archivo es demasiado grande para ser una copia del juego.";
     let c;
@@ -94,7 +96,10 @@ function revisarCopia(texto) {
         return "El archivo no es una copia del juego.";
     }
     if (c.version > VERSION_COPIA) return "La copia es de una versión más nueva del juego: actualízalo y vuelve a intentarlo.";
-    const lista = limpiarPerfiles(c.perfiles).slice(0, 50);
+    // Sin recortar en silencio: antes entraban solo 50 y los demás se borraban al recuperar.
+    // Crear personas no tiene tope; una copia con más de COPIA_MAXIMO se rechaza con aviso.
+    const lista = limpiarPerfiles(c.perfiles);
+    if (lista.length > COPIA_MAXIMO) return `La copia tiene ${lista.length} personas y el juego recupera hasta ${COPIA_MAXIMO}. No se cambió nada.`;
     // Recuperar una copia sin jardines empezados solo borraría todo.
     if (!lista.some((p) => p.iniciado)) return "La copia no tiene a nadie.";
     const datos = {};

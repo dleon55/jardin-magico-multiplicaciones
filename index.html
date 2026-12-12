@@ -1576,7 +1576,7 @@
         // Lo que es de cada jardín y viaja en la copia de seguridad. «vistos»:
         // el estado de cada planta la última vez que se abrió «Mi jardín», para
         // animar lo que cambió desde entonces (también al pasar a otro equipo).
-        const DEL_PERFIL = ["nombre", "estrellas", "intentos", "hechos", "compras", "misiones", "descubiertas", "otros", "aventura", "letra", "vistos", "diagnostico", "estatus", "lumi", "marcas", "expediciones", "actividad", "repasos"];
+        const DEL_PERFIL = ["nombre", "estrellas", "intentos", "hechos", "compras", "misiones", "descubiertas", "otros", "aventura", "letra", "vistos", "diagnostico", "estatus", "lumi", "marcas", "expediciones", "actividad", "repasos", "medicion-entrada", "medicion-salida"];
         let perfilActual = "p1";
 
         const almacen = {
@@ -2610,6 +2610,8 @@
             document.getElementById("aviso-copia").textContent = "";
             document.getElementById("confirmar-copia").classList.add("hidden");
             mostrarPantalla("screen-adultos");
+            // Un avance que llegó por enlace se suma ahora, ya dentro (con el candado, no antes).
+            if (avancePendiente) sumarAvancePendiente();
         }
 
         function volverDeAdultos() {
@@ -3235,6 +3237,7 @@
             };
 
             p.leer = () => {
+                p.pendiente = false;
                 const n = reconocerNumero(p.trazos);
                 const largo = n !== null && String(n).length > maxCifras;
                 const texto = n === null || largo ? "" : String(n);
@@ -3346,6 +3349,7 @@
                     if (!puede()) return;
                     l.setPointerCapture?.(ev.pointerId);
                     clearTimeout(p.espera);
+                    p.pendiente = true;       // hay trazos sin leer: «Listo» los leerá
                     mostrarCorregir(false);   // escribe más: lo leído ya no vale
                     p.actual = [punto(ev)];
                     p.trazos.push(p.actual);
@@ -3372,7 +3376,9 @@
             /** Lo escrito, leyéndolo ya si aún no se había leído. */
             p.ahora = (actual) => {
                 clearTimeout(p.espera);
-                if (p.trazos.length && actual === "") p.leer();
+                // También si ya se había leído algo y luego se escribió más: si no, «Listo»
+                // mandaba solo la primera cifra (escribir «3», luego «5» y tocar pronto).
+                if (p.trazos.length && (actual === "" || p.pendiente)) p.leer();
             };
             return p;
         }

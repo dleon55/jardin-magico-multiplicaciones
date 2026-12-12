@@ -86,7 +86,7 @@ function usarGrupo(nombre) {
 /**
  * Suma o pone al día a alguien en el grupo en uso. Si ya estaba y el avance es de un día
  * posterior, el que tenía queda como «antes», para decir cuánto cambió.
- * Devuelve "nuevo", "actualizado", "lleno" o "" si el código o el nombre no sirven.
+ * Devuelve "nuevo", "actualizado", "viejo" (no se cambió: ya había uno más reciente), "lleno" o "" si el código o el nombre no sirven.
  */
 function agregarAlGrupo(nombre, codigo, med = "") {
     const limpio = String(nombre ?? "").replace(/\s+/g, " ").trim().slice(0, 20);
@@ -99,6 +99,9 @@ function agregarAlGrupo(nombre, codigo, med = "") {
     const entrada = { nombre: limpio, codigo: codigoDeAvance(avance), grupo };
     if (i >= 0) {
         const anterior = leerCodigoDeAvance(todo[i].codigo);
+        // Un enlace o QR más viejo que lo guardado no lo pisa (antes bajaba a alguien de 30 a 3).
+        if (avance.fecha < anterior.fecha) return "viejo";
+        entrada.nombre = todo[i].nombre;   // como se escribió la primera vez, no como venga en el enlace
         // De otro día: el de antes pasa a ser la referencia. Del mismo día: se conserva la que hubiera.
         const antes = avance.fecha > anterior.fecha ? todo[i].codigo : todo[i].antes;
         if (antes) entrada.antes = antes;
@@ -187,7 +190,7 @@ function pintarGrupo(aviso = "") {
     vaciar.dataset.seguro = "0";
 }
 
-const AVISOS_GRUPO = { nuevo: (n) => `Se sumó a ${n} al grupo.`, actualizado: (n) => `Se puso al día a ${n}.`, lleno: () => `El grupo ya tiene ${GRUPO_MAXIMO}: quita a alguien para sumar a otra persona.` };
+const AVISOS_GRUPO = { nuevo: (n) => `Se sumó a ${n} al grupo.`, actualizado: (n) => `Se puso al día a ${n}.`, viejo: (n) => `Ese avance de ${n} es más viejo que el que ya está en el grupo: no se cambió.`, lleno: () => `El grupo ya tiene ${GRUPO_MAXIMO}: quita a alguien para sumar a otra persona.` };
 
 /** «Agregar» a mano: el nombre y el código que se ve bajo el QR. */
 function agregarAlGrupoAMano(evento) {
@@ -222,12 +225,27 @@ function imprimirGrupo() {
 }
 
 /** El avance que llegó en el enlace: se suma al grupo y se muestra la pantalla de adultos. */
+/**
+ * Un avance llegó por enlace. Con el candado puesto no se abre la pantalla de adultos
+ * (un niño podía entrar así abriendo un enlace reenviado): se avisa y se suma cuando
+ * una persona adulta entra. Sin candado, se entra directo, como antes.
+ */
 function recibirAvancePendiente() {
+    if (!avancePendiente) return;
+    if (ajustes.candado && pantallaActual !== "screen-adultos") {
+        const aviso = document.getElementById("aviso-clase");
+        aviso.textContent = `Llegó el avance de ${avancePendiente.nombre}. Para sumarlo a tu grupo, entra a «Para las personas adultas».`;
+        aviso.classList.remove("hidden");
+        return;
+    }
+    mostrarAdultos();   // suma el avance al entrar
+}
+
+function sumarAvancePendiente() {
     if (!avancePendiente) return;
     const { nombre, codigo, med } = avancePendiente;
     avancePendiente = null;
     const que = agregarAlGrupo(nombre, codigo, med);
-    mostrarAdultos();
     pintarGrupo(que ? AVISOS_GRUPO[que](nombre) : "");
     document.getElementById("grupo-adultos").scrollIntoView({ block: "start" });
 }

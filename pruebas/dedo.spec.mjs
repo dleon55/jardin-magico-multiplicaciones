@@ -412,3 +412,39 @@ test("la vista para adultos dice qué cifras aprendió de cada quien, y se puede
   await expect(page.locator(".adulto-letra")).toHaveCount(0);
   expect(await page.evaluate(() => [letra.muestras, JSON.parse(almacen.leer("letra")).muestras])).toEqual([{}, {}]);
 });
+
+test("escribir una cifra, esperar a que se lea y escribir la otra: «Listo» cuenta las dos", async ({ page }) => {
+  await page.goto("./");
+  for (let b = 1; b <= 10; b++) await ponerIntentos(page, `9x${b}`, [elegida("2026-11-01")]);
+  await entrarATabla(page, 9);
+  await expect(page.locator("#escritura")).toBeVisible();
+  await page.click("#btn-letra");
+  let { a, b, producto } = await preguntaActual(page);
+  if (producto < 10) {   // 9 × 1: se contesta y se pasa a una de dos cifras
+    await escribir(page, producto, "#pizarra-juego");
+    await page.click("#pizarra-juego-listo");
+    await page.locator("#btn-siguiente:not([disabled])").click();
+    ({ a, b, producto } = await preguntaActual(page));
+  }
+  const [c1, c2] = String(producto);
+  // Una cifra en su lugar del recuadro, como lo haría un dedo.
+  const cifra = async (c, i) => {
+    const m = await muestras(page);
+    await page.locator("#pizarra-juego").scrollIntoViewIfNeeded();
+    const caja = await page.locator("#pizarra-juego").boundingBox();
+    const escala = caja.height / 200;
+    for (const trazo of m[c][0]) {
+      const pts = trazo.map((p) => ({ x: caja.x + (40 + i * 110 + p.x * 1.4) * escala, y: caja.y + (30 + p.y * 1.4) * escala }));
+      await page.mouse.move(pts[0].x, pts[0].y);
+      await page.mouse.down();
+      for (const p of pts.slice(1)) await page.mouse.move(p.x, p.y);
+      await page.mouse.up();
+    }
+  };
+  await cifra(c1, 0);
+  await expect(page.locator("#escrito")).toHaveText(c1);   // ya se leyó la primera
+  await cifra(c2, 1);
+  await page.click("#pizarra-juego-listo");                // antes de que pase medio segundo
+  await expect(page.locator("#escrito")).toContainText("✓");
+  expect(await page.evaluate(([x, y]) => intentosDe(x, y).at(-1).ok, [a, b])).toBe(1);
+});

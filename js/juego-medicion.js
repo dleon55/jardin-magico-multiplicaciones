@@ -14,6 +14,14 @@ const MEDICION_HECHOS = [[2, 7], [5, 6], [3, 8], [4, 7], [9, 6], [6, 7], [7, 9],
     [2, 9], [5, 8], [3, 6], [4, 3], [9, 4], [6, 8], [7, 5], [8, 7]];   // 16 hechos distintos
 const MEDICION_TOPE_MS = 30000;   // una pregunta abandonada no arruina la mediana
 let medicion = null;
+const TOQUE_DOBLE_MS = 300;
+
+/** Desactiva un momento los botones de una pregunta nueva: el segundo toque de un doble toque no cae en ellos. */
+function bloquearUnMomento(selector) {
+    const botones = [...document.querySelectorAll(selector)];
+    botones.forEach((b) => { b.disabled = true; });
+    setTimeout(() => botones.forEach((b) => { b.disabled = false; }), TOQUE_DOBLE_MS);
+}
 
 /** Las 16 preguntas de una medición ("entrada" o "salida"). */
 function preguntasDeMedicion(cual) {
@@ -121,6 +129,7 @@ function pintarPreguntaMedicion() {
         return boton;
     }));
     medicion.desde = performance.now();
+    bloquearUnMomento("#med-opciones button, #med-nose");
 }
 
 /** Una respuesta (null = «No la sé»). No se dice si estuvo bien. */

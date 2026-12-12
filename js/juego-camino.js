@@ -263,6 +263,8 @@ function pintarPreguntaDiagnostico() {
         return boton;
     }));
     lumi("lumi-diag", "pensando");
+    diag.desde = performance.now();
+    bloquearUnMomento("#diag-opciones button, #diag-nose");
 }
 
 /** Una respuesta (null = «No la sé»). Sin decir si estuvo bien: es para saber, no un examen. */

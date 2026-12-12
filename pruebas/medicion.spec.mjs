@@ -84,3 +84,20 @@ test("la guía docente trae el piloto de dos semanas y nombra los botones como e
   expect(await page.evaluate(() => COLUMNAS_GRUPO.some(([, t]) => t === "Medición: entrada → salida"))).toBe(true);
   await expect(page.locator('#ayuda-adultos a[href="docs/guia-docente.html"]')).toHaveCount(1);
 });
+
+test("un doble toque contesta una sola pregunta, en la medición y en el diagnóstico", async ({ page }) => {
+  await entrar(page);
+  await page.click(".btn-medir");
+  await expect(page.locator("#med-progreso")).toHaveText("Pregunta 1 de 16");
+  const [a, b] = (await page.locator("#med-op").textContent()).split("×").map((x) => Number(x.trim()));
+  await page.locator(`#med-opciones button[data-valor="${a * b}"]`).dblclick();
+  await expect(page.locator("#med-progreso")).toHaveText("Pregunta 2 de 16");
+  expect(await page.evaluate(() => medicion.respuestas.length)).toBe(1);
+  await page.locator("#med-nose").dblclick();
+  await expect(page.locator("#med-progreso")).toHaveText("Pregunta 3 de 16");
+  expect(await page.evaluate(() => medicion.respuestas.length)).toBe(2);
+  // El diagnóstico tiene el mismo cuidado.
+  await page.evaluate(() => empezarDiagnostico());
+  await page.locator("#diag-nose").dblclick();
+  expect(await page.evaluate(() => diag.hechas)).toBe(1);
+});
