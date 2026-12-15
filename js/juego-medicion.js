@@ -16,11 +16,15 @@ const MEDICION_TOPE_MS = 30000;   // una pregunta abandonada no arruina la media
 let medicion = null;
 const TOQUE_DOBLE_MS = 300;
 
-/** Desactiva un momento los botones de una pregunta nueva: el segundo toque de un doble toque no cae en ellos. */
+/** Desactiva un momento los botones de una pregunta nueva: el segundo toque de un doble toque no cae en ellos.
+ *  Al volver, le regresa el foco que perdió al desactivarse (teclado). */
 function bloquearUnMomento(selector) {
-    const botones = [...document.querySelectorAll(selector)];
+    const botones = [...document.querySelectorAll(selector)], foco = document.activeElement;
     botones.forEach((b) => { b.disabled = true; });
-    setTimeout(() => botones.forEach((b) => { b.disabled = false; }), TOQUE_DOBLE_MS);
+    setTimeout(() => {
+        botones.forEach((b) => { b.disabled = false; });
+        if (document.activeElement === document.body && botones.includes(foco)) foco.focus();
+    }, TOQUE_DOBLE_MS);
 }
 
 /** Las 16 preguntas de una medición ("entrada" o "salida"). */
@@ -75,7 +79,7 @@ function lineaDeMedicion(perfil) {
     }
     for (const cual of ["entrada", "salida"]) {
         const a = leerMedicion(perfil, `${cual}-anterior`);
-        if (a) linea += ` La de ${cual} fue repetida; la anterior ${textoDeMedicion(a)}.`;
+        if (a) linea += ` La de ${cual} fue repetida; la primera ${textoDeMedicion(a)}.`;
     }
     return linea;
 }
@@ -144,7 +148,8 @@ function responderMedicion(valor) {
     medicion.i++;
     if (medicion.i < medicion.preguntas.length) { pintarPreguntaMedicion(); return; }
     const clave = `medicion-${medicion.cual}`, previa = almacen.leer(clave);
-    if (previa) almacen.guardar(`${clave}-anterior`, previa);
+    // Solo se anota la primera: repetir otra vez no la borra.
+    if (previa && !leerMedicion(perfilActual, `${medicion.cual}-anterior`)) almacen.guardar(`${clave}-anterior`, previa);
     almacen.guardar(clave, JSON.stringify({ ...resumenDeMedicion(medicion.respuestas), fecha: hoy() }));
     document.getElementById("med-pregunta").classList.add("hidden");
     document.getElementById("med-resultado").classList.remove("hidden");

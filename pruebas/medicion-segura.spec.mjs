@@ -1,6 +1,6 @@
 // La medición de entrada y salida, segura para el piloto: quien responde no ve
 // cifras ni termina en la sección de adultos (ahí está «Borrar este avance»),
-// repetir no borra la anterior y una salida pegada a la entrada se confirma.
+// repetir no borra la primera y una salida pegada a la entrada se confirma.
 import { test, expect } from "@playwright/test";
 
 async function entrar(page) {
@@ -57,7 +57,7 @@ test("«Salir» a media medición lleva a su inicio, no a la sección de adultos
   expect(await page.evaluate(() => almacen.leer("medicion-entrada"))).toBeNull();
 });
 
-test("repetir la salida pide confirmación con su fecha y resultado, y la anterior queda anotada y viaja en la copia", async ({ page }) => {
+test("repetir la salida pide confirmación con su fecha y resultado, y la que había queda anotada y viaja en la copia", async ({ page }) => {
   await entrar(page);
   const fEntrada = await sembrar(page, "entrada", 6, 12);
   const fSalida = await sembrar(page, "salida", 11, 1);
@@ -65,7 +65,7 @@ test("repetir la salida pide confirmación con su fecha y resultado, y la anteri
   await expect(page.locator(".btn-medir")).toHaveText("Repetir la medición de salida");
   await page.click(".btn-medir");
   // El primer toque solo avisa: no empieza ni borra nada.
-  await expect(aviso(page)).toHaveText(`Ya hay una de salida (${fSalida}): 11 de 16 bien · 4,5 s por respuesta. Si la repites, queda anotada como la anterior.`);
+  await expect(aviso(page)).toHaveText(`Ya hay una de salida (${fSalida}): 11 de 16 bien · 4,5 s por respuesta. Si la repites, queda anotada como la primera.`);
   await expect(page.locator(".btn-medir")).toHaveText("Sí, empezar");
   await expect(page.locator("#screen-adultos")).toBeVisible();
   await page.click(".btn-medir");
@@ -81,12 +81,12 @@ test("repetir la salida pide confirmación con su fecha y resultado, y la anteri
   expect(r.anterior).toMatchObject({ bien: 11, total: 16, seg: 4.5, sabidas: [2] });
   expect(Object.keys(r.salida).sort()).toEqual(["bien", "fecha", "sabidas", "seg", "total"]);
   expect(JSON.parse(r.copia["medicion-salida-anterior"]).bien).toBe(11);
-  // La tarjeta dice que fue repetida y cuál era la anterior; el cambio sigue siendo entrada → salida.
+  // La tarjeta dice que fue repetida y cuál fue la primera; el cambio sigue siendo entrada → salida.
   await page.evaluate(() => mostrarAdultos());
   const tarjeta = page.locator(".adulto-medicion");
   await expect(tarjeta).toContainText(`Medición de entrada (${fEntrada}): 6 de 16 bien`);
   await expect(tarjeta).toContainText("Cambio: 8 más bien");
-  await expect(tarjeta).toContainText(`La de salida fue repetida; la anterior (${fSalida}): 11 de 16 bien`);
+  await expect(tarjeta).toContainText(`La de salida fue repetida; la primera (${fSalida}): 11 de 16 bien`);
   // La copia la devuelve al recuperarla, y borrar el avance la borra.
   const vuelta = await page.evaluate(() => {
     copiaPendiente = revisarCopia(JSON.stringify(armarCopia()));
@@ -110,16 +110,57 @@ test("una salida el mismo día que la entrada pide confirmación con la fecha de
   await expect(page.locator("#screen-adultos")).toBeVisible();
   await page.click(".btn-medir");
   await expect(page.locator("#med-titulo")).toHaveText("Medición de salida");
-  // A los 6 días todavía avisa; a los 10, empieza directo.
+  // El borde: a los 6 días todavía avisa; a los 7, empieza directo.
   await sembrar(page, "entrada", 7, 6);
   await page.evaluate(() => mostrarAdultos());
   await page.click(".btn-medir");
   await expect(aviso(page)).toContainText("unos 10 días después de la entrada");
-  await sembrar(page, "entrada", 7, 10);
+  await sembrar(page, "entrada", 7, 7);
   await page.evaluate(() => mostrarAdultos());
   await page.click(".btn-medir");
   await expect(page.locator("#med-titulo")).toHaveText("Medición de salida");
   await expect(page.locator("#screen-medicion")).toBeVisible();
+});
+
+test("repetir la salida otra vez conserva la primera, y el aviso dice que la de ahora es la que se borra", async ({ page }) => {
+  await entrar(page);
+  await sembrar(page, "entrada", 6, 12);
+  const fPrimera = await sembrar(page, "salida-anterior", 11, 3);
+  const fAhora = await sembrar(page, "salida", 6, 1);
+  await page.evaluate(() => mostrarAdultos());
+  await page.click(".btn-medir");
+  await expect(aviso(page)).toHaveText(`Ya hay una de salida (${fAhora}): 6 de 16 bien · 4,5 s por respuesta. Si la repites, esta se borra; la primera (${fPrimera}) sigue anotada.`);
+  await page.click(".btn-medir");
+  await responder(page, 1);
+  await page.click("#med-seguir");
+  const r = await page.evaluate(() => [almacen.leer("medicion-salida"), almacen.leer("medicion-salida-anterior")].map((x) => JSON.parse(x)));
+  expect(r[0].bien).toBe(15);
+  expect(r[1]).toMatchObject({ bien: 11, total: 16, seg: 4.5, sabidas: [2] });
+  await page.evaluate(() => mostrarAdultos());
+  await expect(page.locator(".adulto-medicion")).toContainText(`La de salida fue repetida; la primera (${fPrimera}): 11 de 16 bien`);
+});
+
+test("con el teclado, el aviso no le quita el foco al botón y el segundo Enter empieza", async ({ page }) => {
+  await entrar(page);
+  await sembrar(page, "entrada", 7, 0);
+  await page.evaluate(() => mostrarAdultos());
+  await page.focus(".btn-medir");
+  await page.keyboard.press("Enter");
+  await expect(aviso(page)).toContainText("unos 10 días después de la entrada");
+  await expect(page.locator(".btn-medir")).toHaveText("Sí, empezar");
+  // Pasado el momento contra el doble toque, el foco vuelve al botón (no se queda en body).
+  // Justo al desactivarlo todavía lo tiene: por eso primero se espera a que vuelva.
+  await expect(page.locator(".btn-medir")).toBeEnabled();
+  await expect(page.locator(".btn-medir")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#med-titulo")).toHaveText("Medición de salida");
+  // Lo mismo en la medición: tras «No la sé» con Enter, el foco sigue ahí.
+  await expect(page.locator("#med-nose")).toBeEnabled();
+  await page.focus("#med-nose");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#med-progreso")).toHaveText("Pregunta 2 de 16");
+  await expect(page.locator("#med-nose")).toBeEnabled();
+  await expect(page.locator("#med-nose")).toBeFocused();
 });
 
 test("con el mismo tiempo, el cambio no dice «0 s más rápido»", async ({ page }) => {
