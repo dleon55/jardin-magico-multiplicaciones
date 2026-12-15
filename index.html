@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="estilos.css">
     <link rel="stylesheet" href="juego.css">
 </head>
-<body class="min-h-screen flex items-center justify-center p-4">
+<body class="min-h-screen flex items-center has-[#preparando]:items-start justify-center p-4">
 
     <!-- ICONOS DE LA INTERFAZ (docs/ESTILO.md): 24 × 24, contorno de 2 en
          --contorno, colores planos de la guía. Se usan con
@@ -211,17 +211,18 @@
                 <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="contraste" aria-pressed="false">
                     <span><span class="icono-letra icono-contraste" aria-hidden="true">◐</span> Alto contraste</span><span class="estado font-bold">No</span>
                 </button>
-                <p id="aviso-voz" class="hidden text-xs text-gray-700 px-1"></p>
+                <button type="button" onclick="probarVoz()" class="w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50"><span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-voz"/></svg> Probar la voz</span></button>
+                <p id="aviso-voz" role="status" class="hidden text-xs text-gray-700 px-1"></p>
             </div>
         </details>
         
         <!-- ================= BIENVENIDA GUIADA (la primera vez) ================= -->
         <!-- Al abrir el código de la clase (Hito 9.1): confirma lo que quedó puesto. -->
         <p id="aviso-clase" role="status" aria-live="polite" class="hidden max-w-md mx-auto mb-3 text-center font-bold text-green-900 bg-green-50 border-2 border-green-300 rounded-2xl px-3 py-2"></p>
-        <div id="screen-guia" class="hidden text-center space-y-4 py-2">
+        <div id="screen-guia" aria-busy="true" class="hidden text-center space-y-4 py-2">
             <div class="flex justify-between items-center gap-2">
                 <p id="guia-paso" class="text-sm font-bold text-gray-700"></p>
-                <button type="button" id="guia-saltar" onclick="saltarGuia()" class="enlace-tactil text-sm font-bold text-gray-700 underline hover:text-green-800">Saltar</button>
+                <button type="button" id="guia-saltar" onclick="saltarGuia()" disabled class="enlace-tactil text-sm font-bold text-gray-700 underline hover:text-green-800">Saltar</button>
             </div>
             <span id="lumi-guia" class="lumi-caja lumi-bienvenida" data-lumi="contenta"></span>
             <h1 id="guia-titulo" data-foco class="bubble-font text-3xl md:text-4xl text-sky-800 leading-tight"></h1>
@@ -267,12 +268,12 @@
                 </section>
             </div>
 
-            <button type="button" id="guia-seguir" onclick="seguirGuia()"
+            <button type="button" id="guia-seguir" onclick="seguirGuia()" disabled
                     class="w-full max-w-xs mx-auto block bubble-font bg-green-700 hover:bg-green-800 disabled:opacity-50 text-white text-xl px-8 py-4 rounded-2xl shadow-lg"></button>
         </div>
 
         <!-- ================= PANTALLA 1: BIENVENIDA ================= -->
-        <div id="screen-welcome" class="text-center space-y-6 py-4">
+        <div id="screen-welcome" aria-busy="true" class="text-center space-y-6 py-4">
             <span id="lumi-bienvenida" class="lumi-caja lumi-bienvenida" data-lumi="contenta"></span>
             
             <h1 data-foco class="bubble-font tracking-wide leading-none text-teal-700">
@@ -300,9 +301,9 @@
                 <input type="text" id="player-name" placeholder="Escríbelo aquí…" maxlength="20" autocomplete="off"
                        class="w-full max-w-xs mx-auto block px-5 py-3 rounded-2xl border-2 border-sky-500 text-center text-xl font-bold text-sky-900 focus:border-sky-700 focus:ring-4 focus:ring-sky-200 shadow-inner placeholder-gray-500">
                 
-                <button onclick="saveNameAndGo()" 
-                        class="w-full max-w-xs mx-auto block bubble-font bg-orange-700 hover:bg-orange-800 text-white text-2xl px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 active:translate-y-0 transition-all duration-200 animate-pulse-soft">
-                    ¡A jugar! <span aria-hidden="true">🌱</span>
+                <button onclick="saveNameAndGo()" disabled
+                        class="relative w-full max-w-xs mx-auto block bubble-font bg-orange-700 hover:bg-orange-800 text-white text-2xl px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 active:translate-y-0 transition-all duration-200 animate-pulse-soft">
+                    ¡A jugar! <span aria-hidden="true">🌱</span><span id="preparando" class="absolute inset-0 flex items-center justify-center rounded-2xl bg-amber-100 text-orange-700 text-xl">Preparando a Lumi…</span>
                 </button>
 
                 <!-- El botón va antes que las elecciones: en un teléfono quedaba fuera de la pantalla.
@@ -322,7 +323,7 @@
                 </fieldset>
 
             </div>
-            <button type="button" id="btn-adultos-bienvenida" class="entrada-adultos enlace-tactil text-sm font-bold text-gray-700 underline hover:text-green-800">
+            <button type="button" id="btn-adultos-bienvenida" disabled class="entrada-adultos enlace-tactil text-sm font-bold text-gray-700 underline hover:text-green-800">
                 <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-adultos"/></svg> Para las personas adultas
             </button>
         </div>
@@ -582,6 +583,7 @@
 
             <!-- Área de Pregunta (El Girasol Gigante) -->
             <div class="flex flex-col items-center justify-center py-2 relative">
+                <div class="relative">
                 <div id="girasol" class="relative w-40 h-40 md:w-48 md:h-48 flex items-center justify-center animate-sway">
                     <svg aria-hidden="true" class="absolute inset-0 w-full h-full text-yellow-400" fill="currentColor" viewBox="0 0 100 100">
                         <path d="M50 15 C45 2 55 2 50 15 Z" />
@@ -600,6 +602,8 @@
                              al empezar la partida. -->
                         <div id="question-text" data-foco aria-live="polite" class="bubble-font text-3xl md:text-4xl drop-shadow-md">3 × 4</div>
                     </div>
+                </div>
+                <button type="button" id="oir-otra-vez" onclick="callarVoz(); speak(pregunta.voz)" aria-label="Oír otra vez" class="absolute inset-y-0 my-auto left-full ml-1 w-11 h-11 bg-white hover:bg-sky-100 border-2 border-sky-200 rounded-full shadow-sm"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-voz"/></svg></button>
                 </div>
             </div>
 
@@ -1895,6 +1899,7 @@
                 boton.querySelector(".estado").textContent = activo ? "Sí" : "No";
                 boton.classList.toggle("bg-green-50", activo);
             });
+            pintarOir();
         }
 
         function cambiarAjuste(nombre) {
@@ -1971,28 +1976,33 @@
         const PREFERENCIA_VOZ = ["es-mx", "es-us", "es-419", "es-es"];
         let vozElegida = null;
         let hayVozEspanol = null;   // null = todavía no se sabe
+        let soloLocal = false;      // una voz de red se calló: solo las del aparato
 
         function elegirVoz() {
             if (!("speechSynthesis" in window)) {
                 marcarSinVoz("Este navegador no puede leer en voz alta.");
                 return;
             }
-            const voces = window.speechSynthesis.getVoices();
+            let voces = window.speechSynthesis.getVoices();
             if (voces.length === 0) return;   // Chrome las entrega más tarde
+            // En cada variante, primero la del aparato: las de red se callan sin internet.
+            voces = voces.filter((v) => v.localService || !soloLocal).sort((a, b) => b.localService - a.localService);
             const normal = (v) => v.lang.toLowerCase().replace("_", "-");
             vozElegida =
                 PREFERENCIA_VOZ.map((l) => voces.find((v) => normal(v) === l)).find(Boolean) ||
                 voces.find((v) => normal(v).startsWith("es")) || null;
             if (vozElegida) {
                 hayVozEspanol = true;
+                pintarOir();
                 document.getElementById("aviso-voz").classList.add("hidden");
             } else {
-                marcarSinVoz("Este aparato no tiene voz en español, así que la voz está apagada.");
+                marcarSinVoz(soloLocal ? "Este aparato no tiene voz en español sin internet. El juego funciona igual, sin voz." : "Este aparato no tiene voz en español, así que la voz está apagada.");
             }
         }
 
         function marcarSinVoz(motivo) {
             hayVozEspanol = false;
+            pintarOir();
             // Se supo tarde que no hay voz: si el inicio está a la vista, la señal de Brote sale ya.
             if (pantallaActual === "screen-selector") pintarExpedicion();
             const aviso = document.getElementById("aviso-voz");
@@ -2015,9 +2025,12 @@
         // Lo último que se mandó decir: si se pide lo mismo mientras aún suena o espera turno, no se
         // repite. Tocar muchas veces el mismo botón ponía la frase en fila, una vez por toque.
         let ultimoDicho = "";
+        // Sin voz, Brote pide su flecha y no sale «Oír otra vez».
+        const sinVoz = () => !ajustes.voz || hayVozEspanol === false || !("speechSynthesis" in window);
+        function pintarOir() { document.getElementById("oir-otra-vez").hidden = sinVoz(); }
 
-        function speak(text) {
-            if (!ajustes.voz || hayVozEspanol === false || !("speechSynthesis" in window)) return;
+        function speak(text, vigilar) {
+            if (sinVoz()) return;
             const voz = window.speechSynthesis;
             if (text === ultimoDicho && (voz.speaking || voz.pending)) return;
             ultimoDicho = text;
@@ -2032,11 +2045,37 @@
             // se entiende peor, y 1.0 es rápido para quien empieza a leer.
             frase.rate = VELOCIDADES[ajustes.velocidad].rate;
             frase.pitch = 1.1;
+            // Con voz de red (o al probarla) y la fila vacía (detrás de otra frase, esperar es normal):
+            // si no empieza en 2.5 s o la voz falla, a una del aparato o a «sin voz». Callar a propósito
+            // cambia el turno, y cancelar o no tener permiso no son fallas de la voz.
+            if (vozElegida && (vigilar || vozElegida.localService === false) && !voz.speaking && !voz.pending) {
+                const turno = turnoVoz, falla = () => {
+                    if (turno !== turnoVoz) return;
+                    callarVoz();
+                    if (frase.voice.localService) return marcarSinVoz("Este aparato no tiene voz en español sin internet. El juego funciona igual, sin voz.");
+                    soloLocal = true;
+                    elegirVoz();
+                    speak(text, vigilar);
+                }, reloj = setTimeout(falla, 2500);
+                frase.onstart = () => clearTimeout(reloj);
+                frase.onerror = (e) => { clearTimeout(reloj); if (/net|synth|unav/.test(e.error)) falla(); };
+            }
             window.speechSynthesis.speak(frase);
         }
 
+        let turnoVoz = 0;
         function callarVoz() {
+            turnoVoz++;
             if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        }
+
+        /** «Probar la voz»: con todas las voces otra vez, vigilada. */
+        function probarVoz() {
+            ajustes.voz || cambiarAjuste("voz");
+            soloLocal = false;
+            elegirVoz();
+            callarVoz();
+            speak("¡Hola! Soy Lumi.", true);
         }
 
         // --- INICIALIZAR Y CARGAR PANTALLAS ---
@@ -2104,6 +2143,7 @@
                     setTimeout(recibirClasePendiente, 0);
                 }
             } catch (e) { /* sin dirección que leer */ }
+            const nombre = document.getElementById("player-name"), escrito = nombre.value;   // mientras cargaba
             cargarAjustes();
             vigilarSesion();
             cargarPerfilActual();
@@ -2125,7 +2165,11 @@
 
             buildSelectorGrid();
             setupMagicParticles();
+            // Listo: se encienden la bienvenida y la guía; lo escrito se queda.
+            document.getElementById("preparando").remove();
+            document.querySelectorAll("[aria-busy], [aria-busy] [disabled]").forEach((e) => e.removeAttribute(e.disabled ? "disabled" : "aria-busy"));
             if (debeGuiar()) mostrarGuia();   // el saludo espera al primer toque: ver decirPasoGuia
+            if (escrito) nombre.value = document.getElementById("guia-nombre").value = escrito;
         };
 
         function saveNameAndGo() {
@@ -2294,7 +2338,7 @@
         const decirEnBrote = (texto) => { if (esBrote() && texto) speak(texto); };
         // Brote se apoya en la voz. Si no hay (está apagada, o el aparato no tiene
         // voz en español), en su lugar una flecha señala el botón que toca.
-        const brotePideSenal = () => esBrote() && (!ajustes.voz || hayVozEspanol === false || !("speechSynthesis" in window));
+        const brotePideSenal = () => esBrote() && sinVoz();
 
         /** Lo que Lumi propone hoy, dicho: solo en Brote y con la expedición a la vista. */
         function fraseDeHoyBrote() {
