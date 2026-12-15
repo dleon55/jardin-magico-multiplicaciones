@@ -21,7 +21,7 @@ function avanceDePerfil(id) {
         flores: cuentaPorEstado().florecida,
         dias: Array.from({ length: 14 }, (_, i) => fechaMenos(hoy(), i)).filter((d) => dias.has(d)).length,
         cuesta: loQueCuesta(h).slice(0, 2).map(({ a, b }) => [a, b]),
-        fecha: hoy(),
+        fecha: hoy(), marca: perfiles.find((p) => p.id === id)?.marca,
     }));
 }
 
@@ -51,6 +51,7 @@ const GRUPOS_TOTAL = 300;
 const grupoLimpio = (g) => String(g ?? "").replace(/\s+/g, " ").trim().slice(0, 20);
 const grupoEnUso = () => grupoLimpio(ajustes.grupo);
 const mismaPersona = (x, nombre, grupo) => x.grupo === grupo && x.nombre.toLowerCase() === String(nombre).toLowerCase();
+const marcaDe = (x) => leerCodigoDeAvance(x.codigo)?.marca;
 
 /** Todo lo guardado en este aparato: [{ nombre, codigo, grupo, antes? }], limpio y sin repetir persona dentro de un grupo. */
 function leerGrupo() {
@@ -60,7 +61,7 @@ function leerGrupo() {
         const vistos = new Set();
         return lista.filter((x) => x && typeof x.nombre === "string" && x.nombre.trim() && leerCodigoDeAvance(x.codigo))
             .map((x) => ({ nombre: x.nombre.slice(0, 20), codigo: String(x.codigo), grupo: grupoLimpio(x.grupo), ...(leerCodigoDeAvance(x.antes) ? { antes: String(x.antes) } : {}), ...(leerMedicionDeEnlace(x.med) ? { med: String(x.med) } : {}) }))
-            .filter((x) => { const clave = `${x.grupo}\n${x.nombre.toLowerCase()}`; return !vistos.has(clave) && vistos.add(clave); })
+            .filter((x) => { const clave = `${x.grupo}\n${x.nombre.toLowerCase()}\n${marcaDe(x)}`; return !vistos.has(clave) && vistos.add(clave); })
             .slice(0, GRUPOS_TOTAL);
     } catch (e) { return []; }
 }
@@ -86,7 +87,7 @@ function usarGrupo(nombre) {
 /**
  * Suma o pone al día a alguien en el grupo en uso. Si ya estaba y el avance es de un día
  * posterior, el que tenía queda como «antes», para decir cuánto cambió.
- * Devuelve "nuevo", "actualizado", "viejo" (no se cambió: ya había uno más reciente), "lleno" o "" si el código o el nombre no sirven.
+ * Devuelve "nuevo", "doble" (otra persona con su nombre), "actualizado", "viejo" (no se cambió: ya había uno más reciente), "lleno" o "" si el código o el nombre no sirven.
  */
 function agregarAlGrupo(nombre, codigo, med = "") {
     const limpio = String(nombre ?? "").replace(/\s+/g, " ").trim().slice(0, 20);
@@ -94,7 +95,9 @@ function agregarAlGrupo(nombre, codigo, med = "") {
     if (!limpio || !avance) return "";
     const todo = leerGrupo();
     const grupo = grupoEnUso();
-    const i = todo.findIndex((x) => mismaPersona(x, limpio, grupo));
+    // La misma persona: mismo nombre y misma marca, o a uno le falta (los códigos de antes no la traen).
+    const tocayos = todo.filter((x) => mismaPersona(x, limpio, grupo));
+    const i = todo.indexOf(tocayos.find((x) => marcaDe(x) === avance.marca) || tocayos.find((x) => !avance.marca || !marcaDe(x)));
     if (i < 0 && (todo.filter((x) => x.grupo === grupo).length >= GRUPO_MAXIMO || todo.length >= GRUPOS_TOTAL)) return "lleno";
     const entrada = { nombre: limpio, codigo: codigoDeAvance(avance), grupo };
     if (i >= 0) {
@@ -102,6 +105,7 @@ function agregarAlGrupo(nombre, codigo, med = "") {
         // Un enlace o QR más viejo que lo guardado no lo pisa (antes bajaba a alguien de 30 a 3).
         if (avance.fecha < anterior.fecha) return "viejo";
         entrada.nombre = todo[i].nombre;   // como se escribió la primera vez, no como venga en el enlace
+        entrada.codigo = codigoDeAvance({ marca: anterior.marca, ...avance });   // la marca que tenía, si el código no trae
         // De otro día: el de antes pasa a ser la referencia. Del mismo día: se conserva la que hubiera.
         const antes = avance.fecha > anterior.fecha ? todo[i].codigo : todo[i].antes;
         if (antes) entrada.antes = antes;
@@ -110,11 +114,12 @@ function agregarAlGrupo(nombre, codigo, med = "") {
     if (leerMedicionDeEnlace(med)) entrada.med = med;
     if (i < 0) todo.push(entrada); else todo[i] = entrada;
     guardarGrupo(todo);
-    return i < 0 ? "nuevo" : "actualizado";
+    return i >= 0 ? "actualizado" : tocayos[0] ? "doble" : "nuevo";
 }
 
-function quitarDelGrupo(nombre) {
-    guardarGrupo(leerGrupo().filter((x) => !mismaPersona(x, nombre, grupoEnUso())));
+/** Con su código, solo ese renglón: puede haber dos con el mismo nombre. */
+function quitarDelGrupo(nombre, codigo) {
+    guardarGrupo(leerGrupo().filter((x) => !mismaPersona(x, nombre, grupoEnUso()) || (codigo && x.codigo !== codigo)));
     pintarGrupo();
 }
 
@@ -125,13 +130,15 @@ function cambioDeAvance(ahora, antes) {
     return `${d > 0 ? `+${d}` : d === 0 ? "igual" : `−${-d}`} desde el ${fechaLarga(antes.fecha)}`;
 }
 
-/** El grupo, por nombre, con lo que dice cada código en palabras. */
+/** El grupo, por nombre, con lo que dice cada código en palabras; dos con el mismo nombre, con su marca. */
 function filasDeGrupo() {
-    return delGrupo().sort((x, y) => x.nombre.localeCompare(y.nombre, "es")).map(({ nombre, codigo, antes, med }) => {
-        const av = leerCodigoDeAvance(codigo);
+    const lista = delGrupo();
+    return lista.sort((x, y) => x.nombre.localeCompare(y.nombre, "es")).map((x) => {
+        const av = leerCodigoDeAvance(x.codigo);
         const cuales = (estado) => av.tablas.map((e, i) => (e === estado ? i + 1 : 0)).filter(Boolean).join(", ") || "—";
-        return { nombre, sabe: cuales(2), aprende: cuales(1), cuesta: av.cuesta.map(([a, b]) => `${a} × ${b}`).join(", ") || "—",
-            flores: `${av.flores} de 54`, dias: `${av.dias} de 14`, fecha: fechaLarga(av.fecha), cambio: cambioDeAvance(av, leerCodigoDeAvance(antes)), medicion: medicionEnGrupo(med) };
+        return { x, nombre: av.marca && lista.filter((y) => mismaPersona(y, x.nombre, x.grupo))[1] ? `${x.nombre} (${av.marca})` : x.nombre,
+            sabe: cuales(2), aprende: cuales(1), cuesta: av.cuesta.map(([a, b]) => `${a} × ${b}`).join(", ") || "—",
+            flores: `${av.flores} de 54`, dias: `${av.dias} de 14`, fecha: fechaLarga(av.fecha), cambio: cambioDeAvance(av, leerCodigoDeAvance(x.antes)), medicion: medicionEnGrupo(x.med) };
     });
 }
 
@@ -158,7 +165,7 @@ function tablaDeGrupo(conQuitar) {
             b.className = "btn-quitar-grupo min-w-11 min-h-11 rounded-lg border-2 border-gray-300 bg-white font-bold text-red-800";
             b.textContent = "×";
             b.setAttribute("aria-label", `Quitar a ${fila.nombre} del grupo`);
-            b.onclick = () => quitarDelGrupo(fila.nombre);
+            b.onclick = () => quitarDelGrupo(fila.x.nombre, fila.x.codigo);
             tr.insertCell().append(b);
         }
     }
@@ -190,14 +197,15 @@ function pintarGrupo(aviso = "") {
     vaciar.dataset.seguro = "0";
 }
 
-const AVISOS_GRUPO = { nuevo: (n) => `Se sumó a ${n} al grupo.`, actualizado: (n) => `Se puso al día a ${n}.`, viejo: (n) => `Ese avance de ${n} es más viejo que el que ya está en el grupo: no se cambió.`, lleno: () => `El grupo ya tiene ${GRUPO_MAXIMO}: quita a alguien para sumar a otra persona.` };
+const AVISOS_GRUPO = { nuevo: (n) => `Se sumó a ${n} al grupo.`, actualizado: (n) => `Se puso al día a ${n}.`, viejo: (n) => `Ese avance de ${n} es más viejo que el que ya está en el grupo: no se cambió.`, lleno: () => `El grupo ya tiene ${GRUPO_MAXIMO}: quita a alguien para sumar a otra persona.`,
+    doble: (n) => `Ya había alguien con el nombre ${n}: quedaron en dos renglones. Si es la misma persona, quita el que sobra.` };
 
 /** «Agregar» a mano: el nombre y el código que se ve bajo el QR. */
 function agregarAlGrupoAMano(evento) {
     evento.preventDefault();
     const [nombre, codigo] = [document.getElementById("grupo-nombre"), document.getElementById("grupo-codigo")];
     const que = agregarAlGrupo(nombre.value, codigo.value);
-    if (!que) { pintarGrupo("Revisa el nombre y el código: son 13 letras y números, como se ven bajo el código QR."); return; }
+    if (!que) { pintarGrupo("Revisa el nombre y el código: letras y números, como se ven bajo el código QR."); return; }
     if (que !== "lleno") { nombre.value = ""; codigo.value = ""; }
     pintarGrupo(AVISOS_GRUPO[que](nombre.value || delGrupo().at(-1)?.nombre));
 }

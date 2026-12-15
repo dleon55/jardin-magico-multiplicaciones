@@ -1621,7 +1621,7 @@
             } catch (e) { /* almacenamiento no disponible */ }
         })();
 
-        // Cada perfil: { id: "p1", nombre: "Ana" o "", emoji, iniciado }.
+        // Cada perfil: { id: "p1", nombre: "Ana" o "", emoji, iniciado, marca }.
         // `iniciado` es false mientras nadie ha tocado «Comenzar» con él: el
         // primer perfil existe desde que abre la página, para guardar lo que
         // pase antes, pero no se ofrece en «¿Quién juega?» hasta empezar.
@@ -1641,7 +1641,7 @@
             const usados = new Set(perfiles.map((p) => p.id));
             let n = 1;
             while (usados.has(`p${n}`)) n++;
-            const perfil = { id: `p${n}`, nombre, emoji, mundo, tono, iniciado };
+            const perfil = { id: `p${n}`, nombre, emoji, mundo, tono, iniciado, marca: marcaNueva() };
             perfiles.push(perfil);
             return perfil;
         }
@@ -1659,6 +1659,7 @@
                     // Los de antes de los tonos siguen como estaban: Explora.
                     tono: TONOS[p.tono] ? p.tono : TONO_INICIAL,
                     iniciado: Boolean(p.iniciado),
+                    marca: MARCA.test(p.marca) ? p.marca : marcaNueva(),   // la de su código de avance
                 }));
         }
 

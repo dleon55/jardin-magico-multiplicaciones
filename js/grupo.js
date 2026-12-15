@@ -2,7 +2,7 @@
 //
 // Cada jardín puede mostrar su «código de avance»: un resumen en 13 signos
 // (qué tablas sabe, cuáles lleva a medias, cuántas flores, cuántos días practicó, lo
-// que más le cuesta y la fecha). Va dentro de un enlace con el nombre, dibujado
+// que más le cuesta y la fecha) y su marca. Va dentro de un enlace con el nombre, dibujado
 // como código QR: la docente lo abre con la cámara de su aparato y el juego,
 // allí, lo suma a la tabla de su grupo. El enlace lleva los datos después de
 // «#», la parte de una dirección que no viaja al servidor.
@@ -17,6 +17,10 @@ const AVANCE_INICIO = "2026-01-01";
 // días de los últimos 14, cuántas le cuestan (0 a 2), dos multiplicaciones
 // (a, b; 0 si no hay), días desde AVANCE_INICIO y la suma que delata un error.
 const AVANCE_BASES = [3, 3, 3, 3, 3, 3, 3, 3, 3, 55, 15, 3, 10, 11, 10, 11, 4000, 31];
+
+// La marca: 3 signos al azar de cada jardín; distingue a dos con el mismo nombre.
+const MARCA = /^[2-9A-HJ-NP-Z]{3}$/;
+const marcaNueva = () => [1, 2, 3].map(() => AVANCE_SIGNOS[Math.random() * 32 | 0]).join("");
 
 const diasEntreFechas = (desde, hasta) => Math.round((Date.parse(`${hasta}T00:00:00Z`) - Date.parse(`${desde}T00:00:00Z`)) / 86400000);
 
@@ -43,15 +47,16 @@ function codigoDeAvance(av) {
         codigo = AVANCE_SIGNOS[Number(valor % 32n)] + codigo;
         valor /= 32n;
     }
-    return AVANCE_VERSION + codigo;
+    return AVANCE_VERSION + codigo + (MARCA.test(av.marca) ? av.marca : "");
 }
 
 /** Lo que dice un código; null si está mal copiado, es de otra versión o no tiene sentido. */
 function leerCodigoDeAvance(texto) {
     const limpio = String(texto ?? "").toUpperCase().replace(/[^0-9A-Z]/g, "");
-    if (limpio.length !== AVANCE_LARGO + 1 || limpio[0] !== AVANCE_VERSION) return null;
+    const marca = limpio.slice(AVANCE_LARGO + 1);
+    if (limpio.length <= AVANCE_LARGO || limpio[0] !== AVANCE_VERSION || (marca && !MARCA.test(marca))) return null;
     let valor = 0n;
-    for (const signo of limpio.slice(1)) {
+    for (const signo of limpio.slice(1, AVANCE_LARGO + 1)) {
         const i = AVANCE_SIGNOS.indexOf(signo);
         if (i < 0) return null;
         valor = valor * 32n + BigInt(i);
@@ -70,13 +75,13 @@ function leerCodigoDeAvance(texto) {
     if (campos[9] > 54 || campos[10] > 14) return null;
     return {
         tablas: campos.slice(0, 9), flores: campos[9], dias: campos[10], cuesta: pares.slice(0, n),
-        fecha: new Date(Date.parse(`${AVANCE_INICIO}T00:00:00Z`) + dias * 86400000).toISOString().slice(0, 10),
+        fecha: new Date(Date.parse(`${AVANCE_INICIO}T00:00:00Z`) + dias * 86400000).toISOString().slice(0, 10), ...(marca && { marca }),
     };
 }
 
-/** Como se escribe para leerlo: «A7KM 2QXB 9HTRC». */
+/** Como se escribe para leerlo: «A7KM 2QXB 9HTRC K7M». */
 function avanceALaVista(codigo) {
-    return `${codigo.slice(0, 4)} ${codigo.slice(4, 8)} ${codigo.slice(8)}`;
+    return `${codigo.slice(0, 4)} ${codigo.slice(4, 8)} ${codigo.slice(8, 13)} ${codigo.slice(13)}`.trim();
 }
 
 /** El enlace de un avance: esta página con #avance=CÓDIGO&de=NOMBRE (lo de después de # no viaja al servidor). */
