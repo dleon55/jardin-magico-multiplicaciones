@@ -47,7 +47,8 @@ test("la copia guarda todos los jardines y se recupera en otro aparato", async (
   const ruta = await descargarCopia(page, testInfo);
   await expect(page.locator("#cuidar-estado")).toContainText("Última copia descargada: 3 de noviembre.");
   const copia = JSON.parse(await readFile(ruta, "utf8"));
-  expect(copia).toMatchObject({ app: "jardin-magico-multiplicaciones", version: 1, creada: "2026-11-03" });
+  // Versión 2: la copia lleva también «Mi grupo» (aquí, vacío).
+  expect(copia).toMatchObject({ app: "jardin-magico-multiplicaciones", version: 2, creada: "2026-11-03", grupo: [] });
   expect(copia.perfiles.map((p) => [p.nombre, p.mundo])).toEqual([["Ana", "flores"], ["Leo", "dinos"]]);
   expect(Object.keys(copia.datos.p1)).toEqual(expect.arrayContaining(["intentos", "estrellas", "compras"]));
 
@@ -59,7 +60,7 @@ test("la copia guarda todos los jardines y se recupera en otro aparato", async (
   await otro.click("#screen-selector >> text=Para las personas adultas");
   await otro.setInputFiles("#archivo-copia", ruta);
   await expect(otro.locator("#confirmar-copia-texto")).toHaveText(
-    "La copia del 3 de noviembre tiene a 2 personas: Ana, Leo. Reemplaza todo el avance guardado en este aparato. No se puede deshacer.");
+    "La copia del 3 de noviembre tiene a 2 personas: Ana, Leo. Reemplaza el avance de quienes juegan en este aparato. No se puede deshacer.");
   await otro.click("#btn-copia-si");
   await expect(otro.locator("#aviso-copia")).toHaveText("Copia recuperada.");
   await expect(otro.locator(".tarjeta-adulto")).toHaveCount(2);
@@ -151,7 +152,7 @@ test.describe("lo que encontró la revisión", () => {
     }));
     await page.setInputFiles("#archivo-copia", ruta);
     await expect(page.locator("#confirmar-copia-texto")).toHaveText(
-      "La copia tiene a 1 persona: Leo. Reemplaza todo el avance guardado en este aparato. No se puede deshacer.");
+      "La copia tiene a 1 persona: Leo. Reemplaza el avance de quienes juegan en este aparato. No se puede deshacer.");
     await page.click("#btn-copia-si");
     await expect(page.locator("#aviso-copia")).toHaveText("Copia recuperada.");
     // El «ok» de texto no cuenta como acierto, la fecha mala queda vacía y el tiempo malo, sin medir.

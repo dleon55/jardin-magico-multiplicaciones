@@ -53,10 +53,10 @@ const grupoEnUso = () => grupoLimpio(ajustes.grupo);
 const mismaPersona = (x, nombre, grupo) => x.grupo === grupo && x.nombre.toLowerCase() === String(nombre).toLowerCase();
 const marcaDe = (x) => leerCodigoDeAvance(x.codigo)?.marca;
 
-/** Todo lo guardado en este aparato: [{ nombre, codigo, grupo, antes? }], limpio y sin repetir persona dentro de un grupo. */
-function leerGrupo() {
+/** Todo lo guardado en este aparato (o en una copia): [{ nombre, codigo, grupo, antes? }], limpio y sin repetir persona dentro de un grupo. */
+function leerGrupo(lista) {
     try {
-        const lista = JSON.parse(almacen.leer("grupo") || "[]");
+        lista ??= JSON.parse(almacen.leer("grupo") || "[]");
         if (!Array.isArray(lista)) return [];
         const vistos = new Set();
         return lista.filter((x) => x && typeof x.nombre === "string" && x.nombre.trim() && leerCodigoDeAvance(x.codigo))
@@ -86,20 +86,20 @@ function usarGrupo(nombre) {
 
 /**
  * Suma o pone al día a alguien en el grupo en uso. Si ya estaba y el avance es de un día
- * posterior, el que tenía queda como «antes», para decir cuánto cambió.
+ * posterior, el que tenía queda como «antes», para decir cuánto cambió. Al recuperar una
+ * copia, cada renglón (con su grupo y su «antes», `previo`) se junta en `lista`, sin guardar.
  * Devuelve "nuevo", "doble" (otra persona con su nombre), "actualizado", "viejo" (no se cambió: ya había uno más reciente), "lleno" o "" si el código o el nombre no sirven.
  */
-function agregarAlGrupo(nombre, codigo, med = "") {
+function agregarAlGrupo(nombre, codigo, med = "", grupo = grupoEnUso(), lista, previo) {
     const limpio = String(nombre ?? "").replace(/\s+/g, " ").trim().slice(0, 20);
     const avance = leerCodigoDeAvance(codigo);
     if (!limpio || !avance) return "";
-    const todo = leerGrupo();
-    const grupo = grupoEnUso();
+    const todo = lista || leerGrupo();
     // La misma persona: mismo nombre y misma marca, o a uno le falta (los códigos de antes no la traen).
     const tocayos = todo.filter((x) => mismaPersona(x, limpio, grupo));
     const i = todo.indexOf(tocayos.find((x) => marcaDe(x) === avance.marca) || tocayos.find((x) => !avance.marca || !marcaDe(x)));
     if (i < 0 && (todo.filter((x) => x.grupo === grupo).length >= GRUPO_MAXIMO || todo.length >= GRUPOS_TOTAL)) return "lleno";
-    const entrada = { nombre: limpio, codigo: codigoDeAvance(avance), grupo };
+    const entrada = { nombre: limpio, codigo: codigoDeAvance(avance), grupo, ...(previo && { antes: previo }) };
     if (i >= 0) {
         const anterior = leerCodigoDeAvance(todo[i].codigo);
         // Un enlace o QR más viejo que lo guardado no lo pisa (antes bajaba a alguien de 30 a 3).
@@ -113,7 +113,7 @@ function agregarAlGrupo(nombre, codigo, med = "") {
     }
     if (leerMedicionDeEnlace(med)) entrada.med = med;
     if (i < 0) todo.push(entrada); else todo[i] = entrada;
-    guardarGrupo(todo);
+    if (!lista) guardarGrupo(todo);
     return i >= 0 ? "actualizado" : tocayos[0] ? "doble" : "nuevo";
 }
 

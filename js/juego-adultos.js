@@ -13,9 +13,10 @@
 //   - se pide al navegador que lo conserve (storage.persist);
 //   - en iPad o iPhone sin instalar, se avisa cómo instalarlo;
 //   - la copia de seguridad es un archivo que guarda el adulto: sin
-//     servidor ni cuentas, y se recupera aquí o en otro aparato.
+//     servidor ni cuentas, y se recupera aquí o en otro aparato. Desde la
+//     versión 2 lleva «Mi grupo», que se junta con el de aquí.
 const APP_COPIA = "jardin-magico-multiplicaciones";
-const VERSION_COPIA = 1;
+const VERSION_COPIA = 2;
 let conservado = null;   // true, false o null si el navegador no lo dice
 let copiaPendiente = null;
 
@@ -48,7 +49,7 @@ function pintarCuidar() {
         `${textoUltima}${textoConserva}`;
 }
 
-/** Todo lo de los jardines (no los ajustes del aparato), como objeto. */
+/** Todo lo de los jardines y el grupo (no los ajustes del aparato), como objeto. */
 function armarCopia() {
     const datos = {};
     for (const p of perfiles) {
@@ -58,11 +59,11 @@ function armarCopia() {
             if (valor !== null) datos[p.id][clave] = valor;
         }
     }
-    return { app: APP_COPIA, version: VERSION_COPIA, creada: hoy(), perfiles, datos };
+    return { app: APP_COPIA, version: VERSION_COPIA, creada: hoy(), perfiles, datos, grupo: leerGrupo() };
 }
 
 function guardarCopia() {
-    if (!perfiles.some((p) => p.iniciado)) {
+    if (!perfiles.some((p) => p.iniciado) && !leerGrupo()[0]) {
         document.getElementById("aviso-copia").textContent = "Aún no hay ningún avance que guardar.";
         return;
     }
@@ -100,8 +101,9 @@ function revisarCopia(texto) {
     // Crear personas no tiene tope; una copia con más de COPIA_MAXIMO se rechaza con aviso.
     const lista = limpiarPerfiles(c.perfiles);
     if (lista.length > COPIA_MAXIMO) return `La copia tiene ${lista.length} personas y el juego recupera hasta ${COPIA_MAXIMO}. No se cambió nada.`;
-    // Recuperar una copia sin jardines empezados solo borraría todo.
-    if (!lista.some((p) => p.iniciado)) return "La copia no tiene a nadie.";
+    const grupo = leerGrupo(c.grupo || []);   // las de la versión 1 no lo traen; como en el aparato, hasta GRUPOS_TOTAL
+    // Recuperar una copia sin jardines empezados (ni grupo) solo borraría todo.
+    if (!lista.some((p) => p.iniciado) && !grupo[0]) return "La copia no tiene a nadie.";
     const datos = {};
     for (const p of lista) {
         datos[p.id] = {};
@@ -110,7 +112,7 @@ function revisarCopia(texto) {
             if (typeof suyos[clave] === "string") datos[p.id][clave] = suyos[clave];
         }
     }
-    return { perfiles: lista, datos, creada: typeof c.creada === "string" && fechaValida(c.creada) ? c.creada : null };
+    return { perfiles: lista, datos, grupo, creada: typeof c.creada === "string" && fechaValida(c.creada) ? c.creada : null };
 }
 
 function leerCopia(input) {
@@ -133,10 +135,9 @@ function mostrarCopia(texto) {
     aviso.textContent = "";
     const nombres = r.perfiles.filter((p) => p.iniciado).map(nombreDe);
     const deCuando = r.creada ? ` del ${fechaLarga(r.creada)}` : "";
-    document.getElementById("confirmar-copia-texto").textContent =
-        `La copia${deCuando} tiene ${nombres.length === 1 ? "a 1 persona" : `a ${nombres.length} personas`}` +
-        (nombres.length ? `: ${nombres.join(", ")}` : "") +
-        ". Reemplaza todo el avance guardado en este aparato. No se puede deshacer.";
+    document.getElementById("confirmar-copia-texto").textContent = `La copia${deCuando} ` +
+        (nombres.length ? `tiene ${nombres.length === 1 ? "a 1 persona" : `a ${nombres.length} personas`}: ${nombres.join(", ")}. Reemplaza el avance de quienes juegan en este aparato. ` : "trae solo Mi grupo. ") +
+        (r.grupo[0] ? `Mi grupo (${r.grupo.length}) se junta con el de aquí, sin borrar a nadie. ` : "") + "No se puede deshacer.";
     document.getElementById("confirmar-copia").classList.remove("hidden");
     document.getElementById("btn-copia-no").focus();
 }
@@ -149,7 +150,11 @@ function cancelarCopia() {
 
 function aplicarCopia() {
     if (!copiaPendiente) return;
-    const { perfiles: lista, datos } = copiaPendiente;
+    // Una copia con solo el grupo deja los jardines como están; el grupo se junta como si llegara cada avance.
+    const { perfiles: lista, datos } = copiaPendiente.perfiles.some((p) => p.iniciado) ? copiaPendiente : armarCopia();
+    const { grupo } = copiaPendiente;
+    const todo = leerGrupo();
+    const juntos = grupo.map((x) => agregarAlGrupo(x.nombre, x.codigo, x.med, x.grupo, todo, x.antes));
     // Se guarda lo de ahora para volver a dejarlo si algo falla a
     // medias (sin espacio, almacenamiento bloqueado): o se recupera
     // todo, o no se toca nada.
@@ -157,6 +162,7 @@ function aplicarCopia() {
     let antes = {};
     try {
         antes = Object.fromEntries(Object.keys(localStorage).filter(esJardin).map((k) => [k, localStorage.getItem(k)]));
+        if (juntos.includes("lleno")) throw 0;   // alguien del grupo ya no cabe: mejor no cambiar nada
         Object.keys(antes).forEach((k) => localStorage.removeItem(k));
         for (const [id, claves] of Object.entries(datos)) {
             for (const [clave, valor] of Object.entries(claves)) localStorage.setItem(`${PREFIJO}${id}:${clave}`, valor);
@@ -164,6 +170,7 @@ function aplicarCopia() {
         const primero = (lista.find((p) => p.iniciado) || lista[0]).id;
         localStorage.setItem(PREFIJO + "perfiles", JSON.stringify(lista));
         localStorage.setItem(PREFIJO + "perfil", primero);
+        if (grupo[0]) localStorage.setItem(PREFIJO + "grupo", JSON.stringify(todo));   // lo último: si falla, no cambió
     } catch (e) {
         try {
             Object.keys(localStorage).filter(esJardin).forEach((k) => localStorage.removeItem(k));
@@ -181,6 +188,7 @@ function aplicarCopia() {
     copiaPendiente = null;
     document.getElementById("confirmar-copia").classList.add("hidden");
     adultosDesde = "screen-welcome";   // a elegir quién juega con lo recuperado
+    usarGrupo(grupo[0] && !delGrupo()[0] ? grupo[0].grupo : ajustes.grupo);   // sin grupo aquí, el de la copia
     pintarAdultos();
     document.getElementById("aviso-copia").textContent = "Copia recuperada.";
     document.querySelector("#screen-adultos [data-foco]").focus();
