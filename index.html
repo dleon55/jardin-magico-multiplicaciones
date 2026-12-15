@@ -2105,14 +2105,15 @@
         }
 
         // La versión nueva, sin esperar a que se cierren todas las pestañas: se estrena al
-        // estar en el inicio o la bienvenida (nunca a mitad de una partida). Al volver al
-        // inicio se busca versión nueva, como mucho una vez por hora.
+        // estar en el inicio o la bienvenida (nunca a mitad de una partida ni de una
+        // competencia, que vive en memoria y se borraría). Al volver al inicio se busca
+        // versión nueva, como mucho una vez por hora.
         let registroSW = null, pidioEstrenar = false, ultimaBusquedaSW = Date.now();
         const PANTALLAS_PARA_ESTRENAR = ["screen-selector", "screen-welcome"];
         function estrenarVersionSiToca() {
             if (!registroSW) return;
             if (Date.now() - ultimaBusquedaSW > 3600000) { ultimaBusquedaSW = Date.now(); registroSW.update().catch(() => {}); }
-            if (registroSW.waiting && navigator.serviceWorker?.controller && PANTALLAS_PARA_ESTRENAR.includes(pantallaActual)) {
+            if (registroSW.waiting && navigator.serviceWorker?.controller && PANTALLAS_PARA_ESTRENAR.includes(pantallaActual) && !competencia) {
                 pidioEstrenar = true;
                 registroSW.waiting.postMessage("activar");
             }

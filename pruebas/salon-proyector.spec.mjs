@@ -1,7 +1,8 @@
 // La competencia por equipos, lista para el proyector del salón (piloto de enero de
 // 2027): se lee desde el fondo y cabe sin desplazar, el fallo suena, ir al inicio no
-// borra la partida, la tabla de la clase se propone a todos, la correcta se marca
-// también sin color y el cierre dice primero lo que logró el grupo.
+// borra la partida (tampoco al estrenar una versión nueva), la tabla de la clase se
+// propone a todos, la correcta se marca también sin color (y el tachado se ve en
+// Safari) y el cierre dice primero lo que logró el grupo.
 import { test, expect } from "@playwright/test";
 import { readFile, readdir } from "node:fs/promises";
 
@@ -153,6 +154,49 @@ test("ir al inicio a media partida no la borra: se sigue en la misma ronda, el m
   await expect(page.locator("#comp-marcador li").first()).toHaveText("Los Girasoles: 0");
 });
 
+test("seguir una partida con la última respuesta ya dada lleva al ganador", async ({ page }) => {
+  const errores = [];
+  page.on("pageerror", (e) => errores.push(e.message));
+  await alMenu(page);
+  await empezar(page, 2);
+  // Los Girasoles aciertan todo y Los Cometas fallan todo; la última respuesta se da y se sale sin ver el final.
+  for (let i = 0; i < 5; i++) { await responder(page, i % 2 === 0); await page.click("#comp-siguiente"); }
+  await responder(page, false);
+  await expect(page.locator("#comp-siguiente")).toHaveText("Ver quién ganó");
+  await page.click("#screen-competencia .btn-volver");
+  await page.click("#btn-competencia");
+  await expect(page.locator("#comp-seguir")).toHaveText("Seguir la competencia (ronda 3 de 3)");
+  await page.click("#comp-seguir");
+  await expect(page.locator("#comp-final")).toBeVisible();
+  await expect(page.locator("#comp-ganador")).toHaveText("¡Ganó Los Girasoles!");
+  expect(errores).toEqual([]);
+});
+
+test("una versión nueva no se estrena con una competencia a medias: «Inicio» no recarga y la partida sigue", async ({ page }) => {
+  await page.goto("./");
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.reload();
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  await page.fill("#player-name", "Sofía");
+  await page.click("#screen-welcome button:has-text('A jugar')");
+  await page.evaluate(() => { almacen.guardar("diagnostico", "saltado"); cargarPerfilActual(); backToSelector(); });
+  await empezar(page, 2);
+  await responder(page, true);
+  // Una versión nueva esperando (la recarga que la estrena borraría la partida, que vive en memoria).
+  await page.evaluate(() => { window.__avisos = []; registroSW = { waiting: { postMessage: (m) => window.__avisos.push(m) }, update: () => Promise.resolve() }; });
+  await page.click("#screen-competencia .btn-volver");
+  await expect(page.locator("#screen-selector")).toBeVisible();
+  expect(await page.evaluate(() => [window.__avisos, pidioEstrenar])).toEqual([[], false]);
+  await page.click("#btn-competencia");
+  await page.click("#comp-seguir");
+  await expect(page.locator("#comp-marcador li").first()).toHaveText("Los Girasoles: 1");
+  // Ya terminada, al volver al inicio sí se estrena.
+  for (let i = 0; i < 5; i++) { await responder(page, true); await page.click("#comp-siguiente"); }
+  await expect(page.locator("#comp-final")).toBeVisible();
+  await page.click("#screen-competencia .btn-volver");
+  expect(await page.evaluate(() => [window.__avisos, pidioEstrenar])).toEqual([["activar"], true]);
+});
+
 test("una partida terminada no se ofrece para seguir", async ({ page }) => {
   await alMenu(page);
   await empezar(page, 2);
@@ -188,6 +232,29 @@ test("con la tabla de la clase en 7, el armado la propone a todos los equipos, y
   await expect(page.locator("#comp-turno")).toHaveText("Turno de Los Girasoles · la del 7");
 });
 
+test("lo que se cambió en un equipo se respeta en la otra competencia, hasta que cambia la tabla de la clase", async ({ page }) => {
+  await alMenu(page);
+  await page.evaluate(() => elegirTablaDeClase(7));
+  await page.click("#btn-competencia");
+  const tablas = page.locator("#comp-equipos .comp-tabla");
+  await tablas.nth(1).selectOption("3");
+  await page.click('#comp-rondas button:has-text("3 por equipo")');
+  await page.click("#comp-empezar");
+  await expect(page.locator("#comp-turno")).toHaveText("Turno de Los Girasoles · la del 7");
+  for (let i = 0; i < 6; i++) { await responder(page, true); await page.click("#comp-siguiente"); }
+  await expect(page.locator("#comp-final")).toBeVisible();
+  await page.click("#comp-otra");
+  await expect(tablas).toHaveCount(2);
+  await expect(tablas.nth(0)).toHaveValue("7");
+  await expect(tablas.nth(1)).toHaveValue("3");
+  // Otra tabla de la clase: se vuelve a proponer a todos.
+  await page.click("#screen-competencia .btn-volver");
+  await page.evaluate(() => elegirTablaDeClase(8));
+  await page.click("#btn-competencia");
+  await expect(tablas.nth(0)).toHaveValue("8");
+  await expect(tablas.nth(1)).toHaveValue("8");
+});
+
 test("la correcta lleva ✓ y su nombre para el lector; la elegida y equivocada va tachada, sin ✗", async ({ page }) => {
   await alMenu(page);
   await empezar(page, 2);
@@ -198,6 +265,16 @@ test("la correcta lleva ✓ y su nombre para el lector; la elegida y equivocada 
   const fallo = page.locator("#comp-opciones .comp-fallo");
   await expect(fallo).toHaveCSS("text-decoration-line", "line-through");
   await expect(page.locator("#comp-opciones")).not.toContainText("✗");
+});
+
+test("el tachado también se ve en Safari: el atajo text-decoration lleva solo la línea", async () => {
+  // Safari antes de la 26.2 (iPad, iPhone, Mac) descarta entera una declaración
+  // text-decoration con grosor, estilo o color, y la opción equivocada quedaría sin tachar.
+  const css = await leer("juego.css");
+  const atajos = [...css.matchAll(/(?<![-\w])text-decoration\s*:\s*([^;}]+)/g)].map((m) => m[1].trim());
+  expect(atajos).toContain("line-through");
+  expect(atajos.filter((v) => v.split(/\s+/).length > 1)).toEqual([]);
+  expect(css).toMatch(/\.comp-fallo \{[^}]*text-decoration-thickness:/);
 });
 
 test("al final, primero «Entre todos» (arriba y en la voz) y después el ganador, con la ráfaga de confeti", async ({ page }) => {
