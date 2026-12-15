@@ -493,7 +493,7 @@ test.describe("«Descargar la tabla del grupo»", () => {
     expect(texto).toContain('"2, 3, 5"');   // con comas dentro, entre comillas
     expect(texto).toContain('"Ana ""la grande"""');
     const filas = leerCSV(texto);
-    expect(filas[0]).toEqual(["Grupo", "Nombre", "Marca", "Tablas que sabe", "A medias", "Le cuestan", "Aprendidas (de 54)", "Días de práctica (de 14)", "Fecha del avance",
+    expect(filas[0]).toEqual(["Grupo", "Nombre", "Distintivo", "Tablas que sabe", "A medias", "Le cuestan", "Aprendidas (de 54)", "Días de práctica (de 14)", "Fecha del avance",
       "Entrada: bien (de 16)", "Entrada: segundos por respuesta", "Salida: bien (de 16)", "Salida: segundos por respuesta", "Aprendidas antes", "Fecha de antes"]);
     expect(filas).toHaveLength(9);
     expect(filas.every((f) => f.length === 15)).toBe(true);

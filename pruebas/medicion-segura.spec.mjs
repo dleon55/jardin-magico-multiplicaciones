@@ -65,7 +65,7 @@ test("repetir la salida pide confirmación con su fecha y resultado, y la que ha
   await expect(page.locator(".btn-medir")).toHaveText("Repetir la medición de salida");
   await page.click(".btn-medir");
   // El primer toque solo avisa: no empieza ni borra nada.
-  await expect(aviso(page)).toHaveText(`Ya hay una de salida (${fSalida}): 11 de 16 bien · 4,5 s por respuesta. Si la repites, queda anotada como la primera.`);
+  await expect(aviso(page)).toHaveText(`Ya hay una de salida (${fSalida}): 11 de 16 bien · 4,5 s por respuesta. Si la repites, esta queda anotada como la primera y es la que cuenta.`);
   await expect(page.locator(".btn-medir")).toHaveText("Sí, empezar");
   await expect(page.locator("#screen-adultos")).toBeVisible();
   await page.click(".btn-medir");
@@ -81,12 +81,16 @@ test("repetir la salida pide confirmación con su fecha y resultado, y la que ha
   expect(r.anterior).toMatchObject({ bien: 11, total: 16, seg: 4.5, sabidas: [2] });
   expect(Object.keys(r.salida).sort()).toEqual(["bien", "fecha", "sabidas", "seg", "total"]);
   expect(JSON.parse(r.copia["medicion-salida-anterior"]).bien).toBe(11);
-  // La tarjeta dice que fue repetida y cuál fue la primera; el cambio sigue siendo entrada → salida.
+  // Cuenta la primera, que se respondió sin conocer las preguntas: el cambio es
+  // entrada → primera salida, y la repetida se dice aparte.
   await page.evaluate(() => mostrarAdultos());
   const tarjeta = page.locator(".adulto-medicion");
+  const fHoy = await page.evaluate(() => fechaLarga(hoy()));
   await expect(tarjeta).toContainText(`Medición de entrada (${fEntrada}): 6 de 16 bien`);
-  await expect(tarjeta).toContainText("Cambio: 8 más bien");
-  await expect(tarjeta).toContainText(`La de salida fue repetida; la primera (${fSalida}): 11 de 16 bien`);
+  await expect(tarjeta).toContainText(`Medición de salida (${fSalida}): 11 de 16 bien`);
+  await expect(tarjeta).toContainText("Cambio: 5 más bien");
+  await expect(tarjeta).toContainText(`La de salida se repitió (${fHoy}): 14 de 16 bien`);
+  await expect(tarjeta).toContainText("; cuenta la primera.");
   // La copia la devuelve al recuperarla, y borrar el avance la borra.
   const vuelta = await page.evaluate(() => {
     copiaPendiente = revisarCopia(JSON.stringify(armarCopia()));
@@ -129,7 +133,7 @@ test("repetir la salida otra vez conserva la primera, y el aviso dice que la de 
   const fAhora = await sembrar(page, "salida", 6, 1);
   await page.evaluate(() => mostrarAdultos());
   await page.click(".btn-medir");
-  await expect(aviso(page)).toHaveText(`Ya hay una de salida (${fAhora}): 6 de 16 bien · 4,5 s por respuesta. Si la repites, esta se borra; la primera (${fPrimera}) sigue anotada.`);
+  await expect(aviso(page)).toHaveText(`Ya hay una de salida (${fAhora}): 6 de 16 bien · 4,5 s por respuesta. Si la repites, esta se borra; la primera (${fPrimera}) sigue anotada y es la que cuenta.`);
   await page.click(".btn-medir");
   await responder(page, 1);
   await page.click("#med-seguir");
@@ -137,7 +141,21 @@ test("repetir la salida otra vez conserva la primera, y el aviso dice que la de 
   expect(r[0].bien).toBe(15);
   expect(r[1]).toMatchObject({ bien: 11, total: 16, seg: 4.5, sabidas: [2] });
   await page.evaluate(() => mostrarAdultos());
-  await expect(page.locator(".adulto-medicion")).toContainText(`La de salida fue repetida; la primera (${fPrimera}): 11 de 16 bien`);
+  await expect(page.locator(".adulto-medicion")).toContainText(`Medición de salida (${fPrimera}): 11 de 16 bien`);
+  await expect(page.locator(".adulto-medicion")).toContainText("; cuenta la primera.");
+});
+
+test("Mi grupo, la tabla del grupo y el código de avance llevan la primera salida, no la repetida", async ({ page }) => {
+  await entrar(page);
+  await sembrar(page, "entrada", 6, 12);
+  await sembrar(page, "salida", 13, 1);
+  expect(await page.evaluate(() => medicionParaEnlace(perfilActual))).toBe("6.45-13.45");
+  // Se repite y sale mejor (ya conocía las preguntas): lo que viaja no cambia.
+  await sembrar(page, "salida-anterior", 13, 1);
+  await sembrar(page, "salida", 16, 0);
+  const r = await page.evaluate(() => ({ enlace: medicionParaEnlace(perfilActual), grupo: medicionEnGrupo(medicionParaEnlace(perfilActual)) }));
+  expect(r.enlace).toBe("6.45-13.45");
+  expect(r.grupo).toBe("6 (4,5 s) → 13 (4,5 s) de 16");
 });
 
 test("con el teclado, el aviso no le quita el foco al botón y el segundo Enter empieza", async ({ page }) => {

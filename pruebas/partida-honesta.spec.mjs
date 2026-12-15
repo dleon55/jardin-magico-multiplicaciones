@@ -71,6 +71,18 @@ test.describe("lo que se acierta con la ayuda abierta", () => {
     expect(["casi", "florecida"]).not.toContain(await estado(page, a, b));
   });
 
+  test("al acertar con la ayuda abierta se dice, sin regañar, que así no cuenta; sin la ayuda, no se dice", async ({ page }) => {
+    await aLaPartida(page);
+    await responder(page, true);
+    await expect(page.locator("#game-feedback")).not.toContainText("sin la ayuda");
+    await page.evaluate(() => continuar());
+    await page.click("#btn-help");
+    await responder(page, true);
+    const sera = await page.evaluate(() => mundo().dice.sera);
+    // Si no, quien deja la ayuda abierta juega sin avanzar y sin saber por qué.
+    await expect(page.locator("#game-feedback")).toContainText(`. Cuando te salga sin la ayuda, ${sera}.`);
+  });
+
   test("una tabla acertada con la ayuda abierta no es «tabla sabida»: ni arbolito, ni el camino, ni «Sin prisa»", async ({ page }) => {
     await alMenu(page);
     const r = await page.evaluate(() => {

@@ -19,6 +19,7 @@ const AVANCE_INICIO = "2026-01-01";
 const AVANCE_BASES = [3, 3, 3, 3, 3, 3, 3, 3, 3, 55, 15, 3, 10, 11, 10, 11, 4000, 31];
 
 // La marca: 3 signos al azar de cada jardín (no la «marca» de los retos); distingue a dos con el mismo nombre.
+// Con personas adultas se llama «distintivo» (columna del CSV): ver «Las palabras» en docs/ESTILO.md.
 const MARCA = /^[2-9A-HJ-NP-Z]{3}$/;
 const marcaNueva = () => [1, 2, 3].map(() => AVANCE_SIGNOS[Math.random() * 32 | 0]).join("");
 

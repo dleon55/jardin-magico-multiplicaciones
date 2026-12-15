@@ -83,6 +83,20 @@ test.describe("el arranque", () => {
     expect(errores).toEqual([]);
   });
 
+  test("si algo falla al preparar (aquí, la voz del navegador), los botones se encienden igual", async ({ page }) => {
+    const errores = [];
+    page.on("pageerror", (e) => errores.push(e.message));
+    await page.addInitScript(() => {
+      if ("speechSynthesis" in window) speechSynthesis.getVoices = () => { throw new Error("voces rotas"); };
+    });
+    await page.goto("./");
+    await expect.poll(() => errores.join()).toContain("voces rotas");
+    await expect(page.locator("#preparando")).toHaveCount(0);
+    await expect(page.locator("#screen-welcome")).not.toHaveAttribute("aria-busy", "true");
+    await expect(jugar(page)).toBeEnabled();
+    await expect(page.locator("#btn-adultos-bienvenida")).toBeEnabled();
+  });
+
   test.describe("la primera vez en el aparato", () => {
     test.use({ storageState: { cookies: [], origins: [] } });
 

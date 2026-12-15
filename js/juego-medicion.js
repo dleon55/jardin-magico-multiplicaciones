@@ -65,10 +65,13 @@ function leerMedicion(perfil, cual) {
 /** «(8 de enero): 12 de 16 bien · 5.2 s por respuesta»; sin correctas, sin segundos. */
 const textoDeMedicion = (m) => `(${fechaLarga(m.fecha)}): ${m.bien} de ${m.total} bien${m.seg === null ? "" : ` · ${String(m.seg).replace(".", ",")} s por respuesta`}`;
 
+/** La que cuenta: si se repitió, la primera, porque la repetida ya conocía las preguntas. */
+const medicionQueCuenta = (perfil, cual) => leerMedicion(perfil, `${cual}-anterior`) || leerMedicion(perfil, cual);
+
 /** La línea para quien acompaña: antes, después y cuánto cambió. "" si no hay medición. */
 function lineaDeMedicion(perfil) {
-    const e = leerMedicion(perfil, "entrada");
-    const s = leerMedicion(perfil, "salida");
+    const e = medicionQueCuenta(perfil, "entrada");
+    const s = medicionQueCuenta(perfil, "salida");
     if (!e) return "";
     let linea = `Medición de entrada ${textoDeMedicion(e)}.`;
     if (s) {
@@ -78,8 +81,8 @@ function lineaDeMedicion(perfil) {
             (e.seg !== null && s.seg !== null && e.seg !== s.seg ? `, ${String(Math.abs(Math.round((e.seg - s.seg) * 10) / 10)).replace(".", ",")} s ${s.seg < e.seg ? "más rápido" : "más lento"}.` : ".");
     }
     for (const cual of ["entrada", "salida"]) {
-        const a = leerMedicion(perfil, `${cual}-anterior`);
-        if (a) linea += ` La de ${cual} fue repetida; la primera ${textoDeMedicion(a)}.`;
+        const r = leerMedicion(perfil, `${cual}-anterior`) && leerMedicion(perfil, cual);
+        if (r) linea += ` La de ${cual} se repitió ${textoDeMedicion(r)}; cuenta la primera.`;
     }
     return linea;
 }
@@ -87,8 +90,8 @@ function lineaDeMedicion(perfil) {
 /** Para el enlace de avance: «12.52» (bien y décimas) o «12.52-15.31»; "" sin medición. */
 function medicionParaEnlace(perfil) {
     const parte = (m) => `${m.bien}.${m.seg === null ? 0 : Math.min(300, Math.round(m.seg * 10))}`;
-    const e = leerMedicion(perfil, "entrada");
-    const s = leerMedicion(perfil, "salida");
+    const e = medicionQueCuenta(perfil, "entrada");
+    const s = medicionQueCuenta(perfil, "salida");
     return e ? parte(e) + (s ? `-${parte(s)}` : "") : "";
 }
 

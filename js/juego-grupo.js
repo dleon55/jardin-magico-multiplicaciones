@@ -252,7 +252,7 @@ function descargarTablaGrupo() {
         const av = leerCodigoDeAvance(x.codigo), an = leerCodigoDeAvance(x.antes), m = leerMedicionDeEnlace(x.med);
         return [x.grupo, x.nombre, av.marca, sabe, aprende, cuesta, av.flores, av.dias, av.fecha, m?.entrada.bien, m?.entrada.seg, m?.salida?.bien, m?.salida?.seg, an?.flores, an?.fecha];
     });
-    const texto = [["Grupo", "Nombre", "Marca", "Tablas que sabe", "A medias", "Le cuestan", "Aprendidas (de 54)", "Días de práctica (de 14)", "Fecha del avance",
+    const texto = [["Grupo", "Nombre", "Distintivo", "Tablas que sabe", "A medias", "Le cuestan", "Aprendidas (de 54)", "Días de práctica (de 14)", "Fecha del avance",
         "Entrada: bien (de 16)", "Entrada: segundos por respuesta", "Salida: bien (de 16)", "Salida: segundos por respuesta", "Aprendidas antes", "Fecha de antes"], ...filas]
         .map((f) => f.map((v) => String(v ?? "").replace(/^[=+\-@\t\r]/, "'$&").replace(/.*[",\n\r].*/s, (t) => `"${t.replace(/"/g, '""')}"`)).join(",")).join("\r\n");
     pintarGrupo(`Se descargó ${descargar(`\uFEFF${texto}`, "text/csv", `jardin-magico-grupo-${hoy()}.csv`)}.`);

@@ -2160,30 +2160,35 @@
                 }
             } catch (e) { /* sin dirección que leer */ }
             const nombre = document.getElementById("player-name"), escrito = nombre.value;   // mientras cargaba
-            cargarAjustes();
-            vigilarSesion();
-            cargarPerfilActual();
-            pintarBienvenida();
-            aplicarAjustes();
-            movimientoReducido.addEventListener("change", aplicarAjustes);
-            document.querySelectorAll(".ajuste").forEach((boton) =>
-                boton.addEventListener("click", () => cambiarAjuste(boton.dataset.ajuste)));
-            // El volumen se oye al momento, mientras se desliza.
-            document.getElementById("volumen-musica").addEventListener("input", (ev) => cambiarVolumenMusica(Number(ev.target.value)));
+            // Pase lo que pase al preparar (datos dañados, un navegador raro), los
+            // botones se encienden: una bienvenida que espera para siempre es peor.
+            try {
+                cargarAjustes();
+                vigilarSesion();
+                cargarPerfilActual();
+                pintarBienvenida();
+                aplicarAjustes();
+                movimientoReducido.addEventListener("change", aplicarAjustes);
+                document.querySelectorAll(".ajuste").forEach((boton) =>
+                    boton.addEventListener("click", () => cambiarAjuste(boton.dataset.ajuste)));
+                // El volumen se oye al momento, mientras se desliza.
+                document.getElementById("volumen-musica").addEventListener("input", (ev) => cambiarVolumenMusica(Number(ev.target.value)));
 
-            elegirVoz();
-            // Si en 3 s el navegador no ha entregado ninguna voz, no la va a
-            // entregar: mejor saberlo y avisar que intentar leer a ciegas.
-            setTimeout(() => { if (hayVozEspanol === null) elegirVoz(); }, 1500);
-            setTimeout(() => {
-                if (hayVozEspanol === null) marcarSinVoz("Este aparato no tiene voces para leer en voz alta.");
-            }, 3000);
+                elegirVoz();
+                // Si en 3 s el navegador no ha entregado ninguna voz, no la va a
+                // entregar: mejor saberlo y avisar que intentar leer a ciegas.
+                setTimeout(() => { if (hayVozEspanol === null) elegirVoz(); }, 1500);
+                setTimeout(() => {
+                    if (hayVozEspanol === null) marcarSinVoz("Este aparato no tiene voces para leer en voz alta.");
+                }, 3000);
 
-            buildSelectorGrid();
-            setupMagicParticles();
-            // Listo: se encienden la bienvenida, la guía y Ajustes; lo escrito se queda.
-            document.getElementById("preparando").remove();
-            document.querySelectorAll("[aria-busy], [aria-busy] [disabled]").forEach((e) => e.removeAttribute(e.disabled ? "disabled" : "aria-busy"));
+                buildSelectorGrid();
+                setupMagicParticles();
+            } finally {
+                // Listo: se encienden la bienvenida, la guía y Ajustes; lo escrito se queda.
+                document.getElementById("preparando").remove();
+                document.querySelectorAll("[aria-busy], [aria-busy] [disabled]").forEach((e) => e.removeAttribute(e.disabled ? "disabled" : "aria-busy"));
+            }
             if (debeGuiar()) mostrarGuia();   // el saludo espera al primer toque: ver decirPasoGuia
             if (escrito) nombre.value = document.getElementById("guia-nombre").value = escrito;
         };
@@ -3178,9 +3183,11 @@
                     : felicitaciones[Math.floor(Math.random() * felicitaciones.length)];
                 // Escrita pero lenta: cuenta como acierto y no reinicia nada,
                 // pero así no florece. Se dice, sin regañar, qué falta.
-                const consejo = multiplica && modoEscrito && ms !== null && ms > RAPIDO_MS
-                    ? ` Cuando te salga sin pensar, ${mundo().dice.sera}.`
-                    : "";
+                // Con la ayuda abierta no cuenta (ver registrarIntento): también se
+                // dice, o quien la deja abierta jugaría sin avanzar y sin saber por qué.
+                const consejo = !multiplica ? ""
+                    : ayudaUsada ? (estadoAntes === "florecida" ? "" : `. Cuando te salga sin la ayuda, ${mundo().dice.sera}.`)
+                    : modoEscrito && ms > RAPIDO_MS ? `. Cuando te salga sin pensar, ${mundo().dice.sera}.` : "";
                 // Florecer vale más que acertar: es lo que de verdad se aprendió.
                 const bono = florecio ? ` +${BONO_FLOR} ⭐` : "";
                 // «Escribe bien 5 respuestas» se cumple a mitad de partida: se
