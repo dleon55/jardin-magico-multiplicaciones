@@ -26,6 +26,7 @@
 //   nuevo      sin jugar.
 //
 // Un acierto lento no quita lo ganado: solo un fallo reinicia la cuenta.
+// Un acierto con la ayuda abierta («a: 1») no cuenta para casi ni florecida.
 //
 // UNA PLANTA POR PAREJA (Fase 2). 7 × 8 y 8 × 7 son la misma
 // multiplicación: quien se sabe una se sabe la otra, y el rectángulo de
@@ -65,6 +66,7 @@ function limpiarIntento(i) {
     if (typeof i.t === "number" && Number.isFinite(i.t)) limpio.t = i.t;
     // La respuesta equivocada, para reconocer confusiones típicas.
     if (!limpio.ok && Number.isInteger(i.r) && i.r >= 0 && i.r <= 1000) limpio.r = i.r;
+    if (i.a === 1) limpio.a = 1;
     return limpio;
 }
 
@@ -153,11 +155,12 @@ function intentosDe(a, b) {
     return hechos[claveHecho(a, b)] || [];
 }
 
-function registrarIntento(a, b, acierto, { modo = "o", ms = null, dada = null } = {}) {
+function registrarIntento(a, b, acierto, { modo = "o", ms = null, dada = null, ayuda = false } = {}) {
     const clave = claveHecho(a, b);
     hechosDeLaPartida.add(clave);
     const intento = { d: hoy(), t: Date.now(), m: modo, ok: acierto ? 1 : 0, ms: ms === null ? null : Math.round(ms) };
     if (!acierto && Number.isInteger(dada) && dada >= 0 && dada <= 1000) intento.r = dada;
+    if (ayuda) intento.a = 1;
     hechos[clave] = [...intentosDe(a, b), intento].slice(-MAX_INTENTOS);
     guardarHechos();
     anotarDiaJugado(intento.d);
@@ -186,11 +189,14 @@ function esRapida(i) {
     return Boolean(i.ok) && i.m === "e" && typeof i.ms === "number" && i.ms <= RAPIDO_MS;
 }
 
-function estadoHecho(a, b) {
+function aciertosQueCuentan(a, b) {
     const lista = intentosDe(a, b);
-    if (lista.length === 0) return "nuevo";
-    const ultimoFallo = lista.map((i) => i.ok).lastIndexOf(0);
-    const desdeFallo = lista.slice(ultimoFallo + 1);
+    return lista.slice(lista.map((i) => i.ok).lastIndexOf(0) + 1).filter((i) => !i.a);
+}
+
+function estadoHecho(a, b) {
+    if (intentosDe(a, b).length === 0) return "nuevo";
+    const desdeFallo = aciertosQueCuentan(a, b);
     const rapidas = desdeFallo.filter(esRapida);
     if (new Set(rapidas.map((i) => i.d).filter(Boolean)).size >= 2) return "florecida";
     if (rapidas.length >= 1 || desdeFallo.length >= 2) return "casi";
@@ -237,9 +243,7 @@ function sinPrisaActiva() {
 
 /** Días distintos con la respuesta escrita bien (y rápido, salvo «Sin prisa») desde el último fallo. */
 function diasConSoltura(a, b, sinPrisa = sinPrisaActiva()) {
-    const lista = intentosDe(a, b);
-    const desdeFallo = lista.slice(lista.map((i) => i.ok).lastIndexOf(0) + 1);
-    const sueltas = desdeFallo.filter((i) => sinPrisa ? Boolean(i.ok) && i.m === "e" : esRapida(i));
+    const sueltas = aciertosQueCuentan(a, b).filter((i) => sinPrisa ? Boolean(i.ok) && i.m === "e" : esRapida(i));
     return new Set(sueltas.map((i) => i.d).filter(Boolean)).size;
 }
 

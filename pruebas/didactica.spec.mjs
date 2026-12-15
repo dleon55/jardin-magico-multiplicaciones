@@ -176,7 +176,9 @@ test.describe("mapa de lo que ya se sabe", () => {
       "una sola vez rápida": [[rapida("2026-11-02")], "casi"],
       "eligiendo, aunque sea rápido": [[elegida("2026-11-01"), elegida("2026-11-02")], "casi"],
       "escrita pero lenta": [[lenta("2026-11-01"), lenta("2026-11-02")], "casi"],
-      "con la ayuda abierta": [[conAyuda("2026-11-01"), conAyuda("2026-11-02")], "casi"],
+      // Con la ayuda abierta se ve la respuesta: no cuenta (antes daba «casi»).
+      "con la ayuda abierta": [[conAyuda("2026-11-01"), conAyuda("2026-11-02")], "practica"],
+      "guardada sin la marca de la ayuda, como antes": [[{ d: "2026-11-01", m: "e", ok: 1, ms: null }, { d: "2026-11-02", m: "e", ok: 1, ms: null }], "casi"],
       "una sola elegida": [[elegida("2026-11-02")], "practica"],
       "falló la última": [[rapida("2026-11-01"), rapida("2026-11-02"), fallo("2026-11-03")], "practica"],
       "un acierto lento no quita lo florecido": [[rapida("2026-11-01"), rapida("2026-11-02"), lenta("2026-11-03")], "florecida"],
