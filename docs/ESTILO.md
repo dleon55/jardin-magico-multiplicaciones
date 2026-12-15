@@ -88,6 +88,20 @@ comprueba `pruebas/inicio-ordenado.spec.mjs`.
   plegado. Tras un error, el tiempo alcanza para leer la explicación.
 - Lo nuevo que se abra desde el inicio entra como mosaico, no como botón con su propio
   degradado.
+- **Mientras carga**, nada se puede tocar a medias: la bienvenida, la guía y Ajustes
+  esperan apagados (`aria-busy`) con «Preparando a Lumi…», y se encienden aunque algo
+  falle al preparar.
+- **La partida en una laptop o un proyector** (641 px o más de ancho y hasta 820 de
+  alto) va en dos columnas: la pregunta a la izquierda, la respuesta, lo que pasó y
+  «Siguiente» a la derecha. Tras un error, todo se ve sin desplazarse.
+- **La competencia proyectada** (900 px o más de ancho) va a todo el ancho y sin
+  título; marcador y turno de 32 px o más. «Siguiente equipo» tiene su lugar apartado
+  para que nada se mueva al responder.
+- **Marcar respuestas:** la correcta lleva ✓ (y «correcta» para el lector de pantalla);
+  la elegida y equivocada va tachada, sin ✗, porque «✗» junto a un número se lee como
+  «×». Pendiente: la partida todavía marca la equivocada con ✗.
+- **La medición** no muestra cifras a quien responde; el resultado es para la persona
+  adulta, en su tarjeta.
 
 ## Las palabras
 
@@ -98,6 +112,8 @@ Una sola palabra para cada cosa, en todo lo que lee quien juega o enseña:
 | **mundo** | Todo lo de quien juega: su mapa, sus lugares y lo que ha crecido («El mundo de Sofía», «¡Tu mundo va creciendo!»). También el escenario que se elige al entrar (huerto, espacio, mar…). | «jardín» para hablar del perfil o del juego entero |
 | **Mi huerto / Mi bosque / Mi selva / Mi cielo / Mi mar / Mi granja / Mi desierto / Mi jardín** | El lugar donde crecen las 54 multiplicaciones; se llama según el mundo elegido (`MUNDOS[…].lugar`). | «Mi jardín» en un mundo que no es de flores |
 | **¿Quién juega?** | Cambiar de persona en un mismo aparato. | «Cambiar de jardín», «Cambiar de jugador» |
+| **marca** | El mejor resultado de un reto («Tu marca va en el código»). | — |
+| **distintivo** | Con personas adultas: los 3 signos al azar que separan a dos personas con el mismo nombre en «Mi grupo» («Sofía (K7M)»). En el código se llama `marca`. | «marca» |
 | **avance** | Lo guardado de cada quien, al hablar con personas adultas (copia, borrar, informe). | «jardín» |
 | **Tienda de Lumi** | Donde las estrellas se cambian por amigos. | «Vivero mágico» |
 | **Expedición de hoy**, con **paradas** y **banderines** | La práctica corta del día. | — |

@@ -65,7 +65,10 @@ cuál es la buena, y Lumi lo entiende con la explicación de ese error.
   «Mostrar mi avance a mi docente») y el aparato de la docente lo suma, con la
   cámara, a una lista del grupo que se imprime. Sin servidor ni cuentas. Admite
   varios grupos y, cuando alguien vuelve a mostrar su avance otro día, dice
-  cuántas multiplicaciones aprendió desde el anterior.
+  cuántas multiplicaciones aprendió desde el anterior. Un distintivo de 3 signos
+  al azar separa a dos personas con el mismo nombre («Juntar los dos renglones»
+  si resultan ser la misma); la copia de seguridad lo lleva, y «Descargar la
+  tabla del grupo» lo baja en CSV, con una columna por dato.
 - Lo que florece **cambia de planta en planta**: ocho flores en el jardín de
   flores y seis cosechas en el huerto.
 - Para colegios: `docs/programa-sep.html`, lo que el juego practica del
@@ -472,12 +475,13 @@ mismo.
   | --- | --- |
   | 🌸 Florecida (o lo de su mundo) | Desde el último fallo, **escrita en 6 segundos o menos en dos días distintos**. Es saberla de memoria |
   | 🥀 Marchita | Florecida, pero sin repasar en 14 días o más. Pide riego |
-  | 🌷 Casi (o lo de su mundo) | Desde el último fallo, escrita rápido una vez, o acertada dos veces |
+  | 🌷 Casi (o lo de su mundo) | Desde el último fallo, escrita rápido una vez, o acertada dos veces, sin la ayuda abierta |
   | 🌱 Practicando | Jugada, sin llegar a «casi» |
   | (gris) | Sin jugar |
 
   Dos días, porque lo que se recuerda al día siguiente ya no es memoria de
-  corto plazo. El tiempo no cuenta si se abrió la ayuda. Un acierto lento no
+  corto plazo. Lo acertado con la ayuda abierta no cuenta para «casi» ni para
+  florecer (el dibujo deja contar los puntos), y el juego lo dice al acertar. Un acierto lento no
   quita lo ganado; solo un fallo reinicia la cuenta. Tocar una tabla en el
   mapa la abre para practicar.
 - **«🌻 Mi jardín»** dibuja las 54 plantas en nueve bancales en escalera, uno
@@ -871,7 +875,10 @@ Con teclado (en una tableta estos atajos no se muestran):
 | `Esc` | Volver al menú, desde el juego, el mapa, el jardín, la tienda o al descubrir una tabla; desde la vista para adultos, volver a donde se estaba |
 
 En **Ajustes** se pueden apagar por separado la voz, los sonidos y la música, ajustar el volumen de la música (de 0 a 10; se oye al momento), elegir la
-velocidad de la voz (despacio, normal o rápida) y activar «menos movimiento».
+velocidad de la voz (despacio, normal o rápida), «Probar la voz» y activar «menos movimiento».
+El juego prefiere la voz del aparato a la de red (que se calla sin internet) y, si
+una voz de red no empieza, se pasa a la del aparato o avisa. Junto a la pregunta,
+🔊 «Oír otra vez» la vuelve a leer.
 Este último se enciende solo si el dispositivo ya lo pide, y apaga los
 fundidos de entrada, la onda de los botones y los adornos que flotan.
 

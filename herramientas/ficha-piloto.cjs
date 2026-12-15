@@ -65,7 +65,7 @@ th{background:var(--suave);width:22%;color:var(--verde)}
   <ul class="pasos">
     <li><b>1 · Descubrir</b>Cada tabla se entiende con dibujos antes de practicarla.</li>
     <li><b>2 · Practicar</b>Partidas cortas; al fallar, explica por qué y lo vuelve a preguntar.</li>
-    <li><b>3 · Recordar</b>Cuenta como aprendida solo si se recuerda rápido en dos días distintos.</li>
+    <li><b>3 · Recordar</b>Cuenta como aprendida solo si se recuerda rápido en dos días distintos, sin la ayuda abierta.</li>
   </ul>
 
   <h2>El piloto, día por día</h2>
@@ -75,7 +75,7 @@ th{background:var(--suave);width:22%;color:var(--verde)}
     <tr><th>Día 5</th><td>Cada estudiante muestra su avance con un código QR: la lista del grupo.</td></tr>
     <tr><th>Días 6 a 8</th><td>Competencia por equipos, proyectada, cada equipo con su tabla.</td></tr>
     <tr><th>Día 9</th><td>Expedición y práctica libre.</td></tr>
-    <tr><th>Día 10</th><td>Medición de salida: las mismas 16, volteadas y en otro orden.</td></tr>
+    <tr><th>Día 10</th><td>Medición de salida: las mismas 16, volteadas y en otro orden. Si se repite, cuenta la primera.</td></tr>
   </table>
 </div>
 <div>
@@ -86,7 +86,7 @@ th{background:var(--suave);width:22%;color:var(--verde)}
   </div>
   <div class="resultado"><b>Lo que se lleva la escuela</b>Una tabla imprimible del grupo con lo que cada estudiante respondía bien al empezar y al terminar, y en cuántos segundos.</div>
   <h2>Qué se necesita</h2>
-  <p>Aparatos con navegador (uno por estudiante o compartidos), 10 a 15 minutos diarios y, si hay, un proyector. La guía docente trae el plan completo.</p>
+  <p>Aparatos con navegador (uno por estudiante o compartidos), 10 a 15 minutos diarios y, si hay, un proyector. Cada estudiante, siempre con su mismo jardín en el mismo aparato. Antes del día 1, probar la voz sin internet. La guía docente trae el plan completo.</p>
 </div>
 </div>
 
