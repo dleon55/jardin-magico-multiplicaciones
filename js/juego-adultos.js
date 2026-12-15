@@ -62,24 +62,29 @@ function armarCopia() {
     return { app: APP_COPIA, version: VERSION_COPIA, creada: hoy(), perfiles, datos, grupo: leerGrupo() };
 }
 
+/** Descarga un texto como archivo (la copia, la tabla del grupo); devuelve su nombre. */
+function descargar(texto, tipo, nombre) {
+    const url = URL.createObjectURL(new Blob([texto], { type: tipo }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = nombre;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return nombre;
+}
+
 function guardarCopia() {
     if (!perfiles.some((p) => p.iniciado) && !leerGrupo()[0]) {
         document.getElementById("aviso-copia").textContent = "Aún no hay ningún avance que guardar.";
         return;
     }
-    const texto = JSON.stringify(armarCopia());
-    const url = URL.createObjectURL(new Blob([texto], { type: "application/json" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `jardin-magico-copia-${hoy()}.json`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const nombre = descargar(JSON.stringify(armarCopia()), "application/json", `jardin-magico-copia-${hoy()}.json`);
     try { localStorage.setItem(PREFIJO + "ultima-copia", hoy()); } catch (e) { /* sin memoria */ }
     pintarCuidar();
     document.getElementById("aviso-copia").textContent =
-        `Se descargó la copia ${a.download}. Comprueba que quedó en tus descargas y guárdala en un lugar seguro.`;
+        `Se descargó la copia ${nombre}. Comprueba que quedó en tus descargas y guárdala en un lugar seguro.`;
 }
 
 /**

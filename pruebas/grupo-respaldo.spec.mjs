@@ -1,6 +1,7 @@
 // «Mi grupo» para el piloto: dos personas con el mismo nombre no se pisan,
-// gracias a la marca de cada jardín, que va en su código de avance; y la copia
-// de seguridad lleva el grupo y, al recuperarla, lo junta con el que haya.
+// gracias a la marca de cada jardín, que va en su código de avance; la copia
+// de seguridad lleva el grupo y, al recuperarla, lo junta con el que haya; y
+// la tabla del grupo se descarga para abrirla en una hoja de cálculo.
 import { test, expect } from "@playwright/test";
 import { readFile, writeFile, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -450,4 +451,73 @@ test("a mano: al poner al día a alguien, el aviso la nombra a ella y no a quien
     await expect(page.locator("#grupo-aviso")).toHaveText(aviso.replace("Ana", "ana"));
     await expect(page.locator("#grupo-nombre")).toHaveValue("");
   }
+});
+
+/** Las celdas de un CSV (comillas dobles, comas y saltos de línea CRLF). */
+function leerCSV(texto) {
+  const filas = [[]];
+  let celda = "", comillas = false;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (comillas) {
+      if (c === '"' && texto[i + 1] === '"') { celda += '"'; i++; } else if (c === '"') comillas = false; else celda += c;
+    } else if (c === '"') comillas = true;
+    else if (c === ",") { filas.at(-1).push(celda); celda = ""; }
+    else if (c === "\r" && texto[i + 1] === "\n") { filas.at(-1).push(celda); celda = ""; filas.push([]); i++; }
+    else celda += c;
+  }
+  filas.at(-1).push(celda);
+  return filas;
+}
+
+test.describe("«Descargar la tabla del grupo»", () => {
+  test("un CSV con una columna por dato (la entrada y la salida aparte), con BOM, comillas donde hace falta y sin fórmulas", async ({ page }) => {
+    await page.goto("./");
+    const k = (flores, fecha, marca) => page.evaluate((a) => codigoDeAvance(a), { ...AV, flores, fecha, marca });
+    const [viejo, nuevo, s1, s2] = [await k(16, "2027-01-08"), await k(23, "2027-01-19"), await k(3, "2027-01-19", "K7M"), await k(4, "2027-01-19", "Q3P")];
+    await page.evaluate(([viejo, nuevo, s1, s2]) => {
+      usarGrupo("3.º A");
+      agregarAlGrupo("Beto", viejo, "9.64");
+      agregarAlGrupo("Beto", nuevo, "9.64-14.39");
+      for (const n of ["=1+1", "+Carla", "-Dani", "@Eva", 'Ana "la grande"']) agregarAlGrupo(n, viejo);
+      agregarAlGrupo("Sofía", s1, "12.0");
+      agregarAlGrupo("Sofía", s2);
+      mostrarAdultos();
+    }, [viejo, nuevo, s1, s2]);
+    const [descarga] = await Promise.all([page.waitForEvent("download"), page.click("#btn-tabla-grupo")]);
+    expect(descarga.suggestedFilename()).toBe(`jardin-magico-grupo-${HOY}.csv`);
+    await expect(page.locator("#grupo-aviso")).toHaveText(`Se descargó jardin-magico-grupo-${HOY}.csv.`);
+    const bytes = await readFile(await descarga.path());
+    expect([...bytes.subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
+    const texto = bytes.subarray(3).toString("utf8");
+    expect(texto).toContain('"2, 3, 5"');   // con comas dentro, entre comillas
+    expect(texto).toContain('"Ana ""la grande"""');
+    const filas = leerCSV(texto);
+    expect(filas[0]).toEqual(["Grupo", "Nombre", "Marca", "Tablas que sabe", "A medias", "Le cuestan", "Aprendidas (de 54)", "Días de práctica (de 14)", "Fecha del avance",
+      "Entrada: bien (de 16)", "Entrada: segundos por respuesta", "Salida: bien (de 16)", "Salida: segundos por respuesta", "Aprendidas antes", "Fecha de antes"]);
+    expect(filas).toHaveLength(9);
+    expect(filas.every((f) => f.length === 15)).toBe(true);
+    const fila = (nombre, marca = "") => filas.find((f) => f[1] === nombre && f[2] === marca);
+    // Cada dato en su columna: se puede restar la salida menos la entrada en la hoja.
+    expect(fila("Beto")).toEqual(["3.º A", "Beto", "", "2, 3, 5", "4, 6", "6 × 8", "23", "4", "2027-01-19", "9", "6.4", "14", "3.9", "16", "2027-01-08"]);
+    // Las dos Sofías, cada una con su marca; sin medición ni avance anterior, las celdas quedan vacías.
+    expect(fila("Sofía", "K7M").slice(6)).toEqual(["3", "4", "2027-01-19", "12", "", "", "", "", ""]);
+    expect(fila("Sofía", "Q3P").slice(9)).toEqual(["", "", "", "", "", ""]);
+    // Lo que una hoja de cálculo tomaría por fórmula lleva un apóstrofo delante.
+    for (const n of ["=1+1", "+Carla", "-Dani", "@Eva"]) expect(fila(`'${n}`), n).toBeTruthy();
+    expect(fila('Ana "la grande"')).toBeTruthy();
+    expect(filas.flat().filter((c) => /^[=+\-@]/.test(c))).toEqual([]);
+  });
+
+  test("el botón está con los del grupo, mide 44 px y solo aparece si hay alguien", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto("./");
+    await page.evaluate(() => mostrarAdultos());
+    await expect(page.locator("#btn-tabla-grupo")).toBeHidden();
+    await page.evaluate((k) => { agregarAlGrupo("Ana", k); pintarGrupo(); }, await page.evaluate((a) => codigoDeAvance(a), AV));
+    await expect(page.locator("#grupo-acciones #btn-tabla-grupo")).toHaveText("Descargar la tabla del grupo");
+    const caja = await page.locator("#btn-tabla-grupo").boundingBox();
+    expect(caja.height).toBeGreaterThanOrEqual(44);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)).toBe(false);
+  });
 });
