@@ -60,6 +60,29 @@ test.describe("el arranque", () => {
     expect(Math.abs(despues.height - antes.height)).toBeLessThan(2);
   });
 
+  test("Ajustes durante la carga: «Probar la voz» y los interruptores esperan apagados, sin error", async ({ page }) => {
+    const errores = [];
+    page.on("pageerror", (e) => errores.push(e.message));
+    await vozDeMentira(page, [APARATO_MX]);
+    const soltar = await retenerCarga(page);
+    await page.goto("./", { waitUntil: "commit" });
+    await expect(page.locator("#preparando")).toBeVisible();
+    await page.click("#ajustes summary");   // Ajustes se abre en todas las pantallas, también al cargar
+    const panel = page.locator("#ajustes > div");
+    await expect(panel).toHaveAttribute("aria-busy", "true");
+    const probar = page.getByRole("button", { name: "Probar la voz" });
+    await expect(probar).toBeDisabled();
+    for (const b of await panel.locator(".ajuste, input").all()) await expect(b).toBeDisabled();
+    await probar.click({ force: true });   // antes: «probarVoz is not defined»
+    soltar();
+    await expect(page.locator("#preparando")).toHaveCount(0);
+    await expect(panel).not.toHaveAttribute("aria-busy");
+    for (const b of await panel.locator(".ajuste, input").all()) await expect(b).toBeEnabled();
+    await probar.click();
+    expect(await dicho(page, "¡Hola! Soy Lumi.")).toEqual(["Aparato MX"]);
+    expect(errores).toEqual([]);
+  });
+
   test.describe("la primera vez en el aparato", () => {
     test.use({ storageState: { cookies: [], origins: [] } });
 
@@ -86,7 +109,8 @@ test.describe("el arranque", () => {
  * Voces de mentira con fila, como la de verdad: lo dicho espera su turno, y «speaking» y
  * «pending» dicen la verdad. Cada voz se porta como se le pida (y se puede cambiar a media
  * prueba en window.__voces): `muda`, nunca empieza ni avisa (la de red sin internet);
- * `error`, falla con ese error; `dura`, lo que tarda cada frase (ms).
+ * `error`, falla con ese error; `dura`, lo que tarda cada frase (ms); `sinAviso`, termina sin
+ * avisar que terminó (el navegador que pierde el «end»).
  * Lo dicho queda en window.__dicho como { texto, voz }.
  */
 async function vozDeMentira(page, voces) {
@@ -101,16 +125,17 @@ async function vozDeMentira(page, voces) {
       if (!u || v.muda) return;
       const luego = (ms, hacer) => setTimeout(() => { if (mia === vuelta) hacer(); }, ms);
       if (v.error) return luego(20, () => { fila.shift(); u.onerror?.({ error: v.error }); siguiente(); });
-      luego(20, () => { u.empezo = true; u.onstart?.(); luego(v.dura ?? 50, () => { fila.shift(); u.onend?.(); siguiente(); }); });
+      luego(20, () => { u.empezo = true; u.onstart?.(); luego(v.dura ?? 50, () => { fila.shift(); if (!v.sinAviso) u.onend?.(); siguiente(); }); });
     };
     Object.defineProperty(window, "speechSynthesis", {
       configurable: true,
       value: {
         getVoices: () => window.__voces,
         speak: (u) => { window.__dicho.push({ texto: u.text, voz: u.voice?.name ?? null }); fila.push(u); if (fila.length === 1) siguiente(); },
-        // La que suena se interrumpe y las que esperaban se cancelan; la muda, que nunca
-        // empezó, no avisa nada (así lo hace Chrome con la voz de red sin internet).
-        cancel: () => { vuelta++; fila.splice(0).forEach((u, i) => { if (!deVoz(u).muda) u.onerror?.({ error: i === 0 && u.empezo ? "interrupted" : "canceled" }); }); },
+        // La que suena se interrumpe y las que esperaban se cancelan, y se avisa después, como en
+        // Chrome; la muda, que nunca empezó, no avisa nada (así lo hace Chrome con la voz de red
+        // sin internet).
+        cancel: () => { vuelta++; fila.splice(0).forEach((u, i) => { if (!deVoz(u).muda) setTimeout(() => u.onerror?.({ error: i === 0 && u.empezo ? "interrupted" : "canceled" })); }); },
         get speaking() { return fila.length > 0; },
         get pending() { return fila.length > 1; },
         addEventListener: () => {},
@@ -174,6 +199,74 @@ test.describe("la voz de red que se calla", () => {
     expect(await dicho(page, "Hola, soy Lumi.")).toEqual(["Red MX", "Aparato ES"]);
   });
 
+  test("los errores de la voz misma (no solo de la red) también hacen cambiar de voz", async ({ page }) => {
+    await vozDeMentira(page, [RED_MX, APARATO_ES]);
+    await page.goto("./");
+    for (const error of ["synthesis-failed", "synthesis-unavailable", "voice-unavailable", "language-unavailable"]) {
+      await page.evaluate((e) => { soloLocal = false; elegirVoz(); window.__voces[0].error = e; speak(`Frase ${e}`); }, error);
+      await expect.poll(() => vozElegida(page), { timeout: 1000, message: error }).toBe("Aparato ES");
+      expect(await dicho(page, `Frase ${error}`)).toEqual(["Red MX", "Aparato ES"]);
+    }
+  });
+
+  test("si la red se cae con frases esperando turno, la que llega al frente también se vigila", async ({ page }) => {
+    await vozDeMentira(page, [{ ...RED_MX, dura: 1500 }, APARATO_ES]);
+    await page.goto("./");
+    await page.evaluate(() => { speak("Primera, con internet."); speak("Segunda, esperando turno."); });
+    await page.waitForTimeout(500);
+    await page.evaluate(() => { window.__voces[0].muda = true; });   // se cae mientras suena la primera
+    await expect.poll(() => vozElegida(page), { timeout: 6000 }).toBe("Aparato ES");
+    expect(await dicho(page, "Primera, con internet.")).toEqual(["Red MX"]);
+    expect(await dicho(page, "Segunda, esperando turno.")).toEqual(["Red MX", "Aparato ES"]);
+  });
+
+  test("si el navegador no avisa que una frase terminó, la siguiente igual se vigila", async ({ page }) => {
+    await vozDeMentira(page, [{ ...RED_MX, sinAviso: true }, APARATO_ES]);
+    await page.goto("./");
+    await page.evaluate(() => speak("Suena, pero no avisa que terminó."));
+    await page.waitForTimeout(300);
+    await page.evaluate(() => { window.__voces[0].muda = true; speak("La siguiente, ya sin red."); });
+    await expect.poll(() => vozElegida(page), { timeout: 4000 }).toBe("Aparato ES");
+    expect(await dicho(page, "La siguiente, ya sin red.")).toEqual(["Red MX", "Aparato ES"]);
+  });
+
+  test("callar y volver a hablar en seguida también se vigila, aunque el navegador tarde en soltar la fila", async ({ page }) => {
+    await vozDeMentira(page, [{ ...RED_MX, muda: true }, APARATO_ES]);
+    await page.goto("./");
+    // Como en Safari, donde tras cancel() «speaking» puede seguir en true un momento.
+    await page.evaluate(() => {
+      const s = window.speechSynthesis, cancelar = s.cancel, real = Object.getOwnPropertyDescriptor(s, "speaking").get;
+      let hasta = 0;
+      s.cancel = () => { cancelar(); hasta = performance.now() + 200; };
+      Object.defineProperty(s, "speaking", { get: () => performance.now() < hasta || real.call(s) });
+      speak("La de antes.");
+    });
+    await page.waitForTimeout(500);
+    await page.evaluate(() => { callarVoz(); speak("La de ahora."); });
+    await expect.poll(() => vozElegida(page), { timeout: 4000 }).toBe("Aparato ES");
+    expect(await dicho(page, "La de ahora.")).toEqual(["Red MX", "Aparato ES"]);
+  });
+
+  test("al pasarse a la del aparato, dice lo que seguía en la fila, no la frase vieja que se calló", async ({ page }) => {
+    await vozDeMentira(page, [{ ...RED_MX, muda: true }, APARATO_ES]);
+    await page.goto("./");
+    await page.evaluate(() => speak("¡Muy bien! 3 por 5, 15."));
+    await page.waitForTimeout(1000);
+    await page.evaluate(() => speak("¿Cuánto es, 3 por 3?"));   // la pregunta que ya se ve
+    await expect.poll(() => vozElegida(page), { timeout: 4000 }).toBe("Aparato ES");
+    expect(await dicho(page, "¡Muy bien! 3 por 5, 15.")).toEqual(["Red MX"]);
+    expect(await dicho(page, "¿Cuánto es, 3 por 3?")).toEqual(["Red MX", "Aparato ES"]);
+  });
+
+  test("en la partida, al pasarse se oye la pregunta que está en pantalla", async ({ page }) => {
+    await vozDeMentira(page, [{ ...RED_MX, muda: true }, APARATO_ES]);
+    await entrar(page);
+    await page.evaluate(() => { window.__dicho.length = 0; startTable(3); });
+    await expect.poll(() => vozElegida(page), { timeout: 4000 }).toBe("Aparato ES");
+    const r = await page.evaluate(() => ({ voz: pregunta.voz, aparato: window.__dicho.filter((d) => d.voz === "Aparato ES").map((d) => d.texto) }));
+    expect(r.aparato).toEqual([r.voz]);
+  });
+
   test.describe("con el mundo a la vista (sin «Menú en lista»)", () => {
     test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }] }] } });
 
@@ -211,6 +304,30 @@ test.describe("nunca «sin voz» por error", () => {
     await page.waitForTimeout(2500);
     expect(await hayVoz(page)).toBe(true);
     expect(await vozElegida(page)).toBe("Red MX");
+  });
+
+  test("callar una frase que ya sonaba y hablar en seguida no cuenta como falla", async ({ page }) => {
+    await vozDeMentira(page, [{ ...RED_MX, dura: 1000 }, APARATO_ES]);
+    await page.goto("./");
+    await page.evaluate(() => speak("La que suena."));
+    await page.waitForTimeout(300);
+    // El aviso de «interrumpida» de la primera llega cuando la segunda ya está al frente.
+    await page.evaluate(() => { callarVoz(); speak("La que sigue."); });
+    await page.waitForTimeout(3000);
+    expect(await vozElegida(page)).toBe("Red MX");
+    expect(await dicho(page, "La que sigue.")).toEqual(["Red MX"]);
+  });
+
+  test("la voz del aparato no se vigila: si una frase suya falla, no se declara «sin voz» ni hay error", async ({ page }) => {
+    const errores = [];
+    page.on("pageerror", (e) => errores.push(e.message));
+    await vozDeMentira(page, [{ ...APARATO_MX, error: "synthesis-failed" }]);
+    await page.goto("./");
+    await page.evaluate(() => speak("Una frase que falla."));
+    await page.waitForTimeout(500);
+    expect(await hayVoz(page)).toBe(true);
+    expect(await vozElegida(page)).toBe("Aparato MX");
+    expect(errores).toEqual([]);
   });
 
   test("los errores que no son de la voz (interrumpida, cancelada, sin permiso, audio ocupado) no cuentan", async ({ page }) => {
@@ -252,6 +369,19 @@ test.describe("🔊 «Oír otra vez»", () => {
     // Si a media partida se sabe que no hay voz, también se va.
     await page.evaluate(() => marcarSinVoz("Sin voz."));
     await expect(oir).toBeHidden();
+  });
+
+  test("vuelve a salir cuando «Probar la voz» encuentra voz otra vez", async ({ page }) => {
+    await vozDeMentira(page, [APARATO_MX]);
+    await entrar(page);
+    await page.evaluate(() => startTable(3));
+    const oir = page.getByRole("button", { name: "Oír otra vez" });
+    await expect(oir).toBeVisible();
+    await page.evaluate(() => marcarSinVoz("Sin voz."));
+    await expect(oir).toBeHidden();
+    await page.click("#ajustes summary");
+    await page.getByRole("button", { name: "Probar la voz" }).click();
+    await expect(oir).toBeVisible();
   });
 
   test("en un aparato sin voz en español no sale", async ({ page }) => {
@@ -297,6 +427,34 @@ test.describe("«Probar la voz»", () => {
     await expect(aviso(page)).toBeHidden();
     expect(await hayVoz(page)).toBe(true);
     expect(await dicho(page, "¡Hola! Soy Lumi.")).toEqual(["Red MX", "Red MX"]);
+  });
+
+  test("con una frase trabada en la fila, la prueba no se queda esperando detrás: avisa", async ({ page }) => {
+    await vozDeMentira(page, [{ ...APARATO_MX, muda: true }]);
+    await page.goto("./");
+    await page.evaluate(() => speak("Una frase que se quedó trabada."));   // la del aparato no se vigila
+    await page.click("#ajustes summary");
+    await probar(page).click();
+    await expect(aviso(page)).toContainText("El juego funciona igual", { timeout: 4000 });
+  });
+
+  test.describe("en un teléfono", () => {
+    test.use({ viewport: { width: 360, height: 640 } });
+
+    test("el aviso queda a la vista dentro del panel de Ajustes, aunque caiga al fondo", async ({ page }) => {
+      await vozDeMentira(page, [{ ...RED_MX, muda: true }]);
+      await page.goto("./");
+      await page.click("#ajustes summary");
+      await probar(page).click();
+      await expect(aviso(page)).toContainText("El juego funciona igual", { timeout: 4000 });
+      // Lo que sobra arriba y abajo del aviso, dentro de lo que se ve del panel.
+      const holgura = () => page.evaluate(() => {
+        const a = document.getElementById("aviso-voz").getBoundingClientRect();
+        const p = document.querySelector("#ajustes > div").getBoundingClientRect();
+        return Math.min(a.top - p.top, p.bottom - a.bottom, innerHeight - a.bottom);
+      });
+      await expect.poll(holgura).toBeGreaterThanOrEqual(0);
+    });
   });
 
   test("con la voz apagada, la enciende y la prueba", async ({ page }) => {

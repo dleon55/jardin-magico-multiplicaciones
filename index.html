@@ -177,14 +177,14 @@
             <summary class="cursor-pointer list-none bg-white border-2 border-sky-200 rounded-full px-3 py-1 min-h-11 inline-flex items-center gap-1 font-bold text-gray-700 shadow-sm hover:bg-sky-50">
                 <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-ajustes"/></svg> <span class="texto-ajustes">Ajustes</span>
             </summary>
-            <div class="mt-2 bg-white border-2 border-sky-200 rounded-2xl p-3 shadow-lg w-60 space-y-2">
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="voz" aria-pressed="true">
+            <div aria-busy="true" class="mt-2 bg-white border-2 border-sky-200 rounded-2xl p-3 shadow-lg w-60 space-y-2">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="voz" aria-pressed="true">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-habla"/></svg> Voz</span><span class="estado font-bold">Sí</span>
                 </button>
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="efectos" aria-pressed="true">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="efectos" aria-pressed="true">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-efectos"/></svg> Sonidos</span><span class="estado font-bold">Sí</span>
                 </button>
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="musica" aria-pressed="true">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="musica" aria-pressed="true">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-musica"/></svg> Música</span><span class="estado font-bold">Sí</span>
                 </button>
                 <!-- Volumen de la música: de 0 a 10; 5 es el de antes. -->
@@ -193,25 +193,25 @@
                         <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-voz"/></svg> Volumen de la música</span>
                         <span id="volumen-musica-valor" aria-hidden="true">5</span>
                     </label>
-                    <input type="range" id="volumen-musica" min="0" max="10" step="1" value="5"
+                    <input type="range" id="volumen-musica" disabled min="0" max="10" step="1" value="5"
                            class="deslizador-tactil w-full accent-green-700" style="touch-action: pan-y">
                 </div>
                 <!-- Tres posiciones: cada toque pasa a la siguiente. Sin aria-pressed:
                      no es un interruptor, y el nombre accesible ya incluye el valor. -->
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="velocidad">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="velocidad">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-velocidad"/></svg> Velocidad<span class="sr-only"> de la voz</span></span><span class="estado font-bold">Normal</span>
                 </button>
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="calma" aria-pressed="false">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="calma" aria-pressed="false">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-calma"/></svg> Menos movimiento</span><span class="estado font-bold">No</span>
                 </button>
                 <!-- Para ver mejor (Hito 8): letra más grande y más contraste, en este aparato. -->
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="grande" aria-pressed="false">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="grande" aria-pressed="false">
                     <span><span class="icono-letra" aria-hidden="true">A</span> Letra grande</span><span class="estado font-bold">No</span>
                 </button>
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="contraste" aria-pressed="false">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="contraste" aria-pressed="false">
                     <span><span class="icono-letra icono-contraste" aria-hidden="true">◐</span> Alto contraste</span><span class="estado font-bold">No</span>
                 </button>
-                <button type="button" onclick="probarVoz()" class="w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50"><span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-voz"/></svg> Probar la voz</span></button>
+                <button type="button" onclick="probarVoz()" disabled class="w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50"><span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-voz"/></svg> Probar la voz</span></button>
                 <p id="aviso-voz" role="status" class="hidden text-xs text-gray-700 px-1"></p>
             </div>
         </details>
@@ -2011,6 +2011,7 @@
             const aviso = document.getElementById("aviso-voz");
             aviso.textContent = motivo;
             aviso.classList.remove("hidden");
+            aviso.scrollIntoView({ block: "nearest" });   // al fondo de Ajustes abierto; cerrado, nada
         }
 
         if ("speechSynthesis" in window) {
@@ -2048,27 +2049,38 @@
             // se entiende peor, y 1.0 es rápido para quien empieza a leer.
             frase.rate = VELOCIDADES[ajustes.velocidad].rate;
             frase.pitch = 1.1;
-            // Con voz de red (o al probarla) y la fila vacía (detrás de otra frase, esperar es normal):
-            // si no empieza en 2.5 s o la voz falla, a una del aparato o a «sin voz». Callar a propósito
+            // Con voz de red (o al probarla), cada frase se vigila al llegar al frente de la fila (esperar
+            // turno es normal; la red puede caerse con frases esperando): si no empieza en 2.5 s o la voz
+            // falla, a una del aparato (o «sin voz»), diciendo lo que seguía y no lo viejo. Callar a propósito
             // cambia el turno, y cancelar o no tener permiso no son fallas de la voz.
-            if (vozElegida && (vigilar || vozElegida.localService === false) && !voz.speaking && !voz.pending) {
-                const turno = turnoVoz, falla = () => {
-                    if (turno !== turnoVoz) return;
-                    callarVoz();
-                    if (frase.voice.localService) return marcarSinVoz("Este aparato no tiene voz en español sin internet. El juego funciona igual, sin voz.");
-                    soloLocal = true;
-                    elegirVoz();
-                    speak(text, vigilar);
-                }, reloj = setTimeout(falla, 2500);
-                frase.onstart = () => clearTimeout(reloj);
-                frase.onerror = (e) => { clearTimeout(reloj); if (/net|synth|unav/.test(e.error)) falla(); };
-            }
-            window.speechSynthesis.speak(frase);
+            const turno = turnoVoz, vigila = vozElegida && (vigilar || vozElegida.localService === false);
+            let reloj = 0;
+            const falla = () => {
+                if (turno !== turnoVoz) return;   // callada a propósito, o ya se atendió
+                const resto = filaVoz.length > 1 ? filaVoz.slice(1) : [frase];
+                callarVoz();
+                if (frase.voice.localService) return marcarSinVoz("Este aparato no tiene voz en español sin internet. El juego funciona igual, sin voz.");
+                soloLocal = true;
+                elegirVoz();
+                resto.forEach((f) => speak(f.text, vigilar));
+            }, sigue = () => {   // dejó el frente: se vigila la siguiente
+                clearTimeout(reloj);
+                (filaVoz = filaVoz.filter((f) => f !== frase))[0]?.alFrente();
+            };
+            frase.alFrente = () => { if (vigila && !reloj) reloj = setTimeout(falla, 2500); };
+            frase.onstart = () => clearTimeout(reloj);
+            frase.onend = sigue;
+            frase.onerror = (e) => vigila && /net|synth|unav/.test(e.error) ? falla() : sigue();
+            if (!voz.speaking && !voz.pending) filaVoz = [];   // nada suena: ya pasó todo
+            if (filaVoz.push(frase) === 1) frase.alFrente();
+            voz.speak(frase);
         }
 
-        let turnoVoz = 0;
+        let turnoVoz = 0, filaVoz = [];   // filaVoz: lo dicho que no ha terminado
         function callarVoz() {
             turnoVoz++;
+            filaVoz = [];
+            ultimoDicho = "";   // ya no suena nada: se puede volver a decir, aunque el navegador tarde
             if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         }
 
@@ -2169,7 +2181,7 @@
 
             buildSelectorGrid();
             setupMagicParticles();
-            // Listo: se encienden la bienvenida y la guía; lo escrito se queda.
+            // Listo: se encienden la bienvenida, la guía y Ajustes; lo escrito se queda.
             document.getElementById("preparando").remove();
             document.querySelectorAll("[aria-busy], [aria-busy] [disabled]").forEach((e) => e.removeAttribute(e.disabled ? "disabled" : "aria-busy"));
             if (debeGuiar()) mostrarGuia();   // el saludo espera al primer toque: ver decirPasoGuia
