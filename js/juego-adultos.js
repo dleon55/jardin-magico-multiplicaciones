@@ -137,7 +137,7 @@ function mostrarCopia(texto) {
     const deCuando = r.creada ? ` del ${fechaLarga(r.creada)}` : "";
     document.getElementById("confirmar-copia-texto").textContent = `La copia${deCuando} ` +
         (nombres.length ? `tiene ${nombres.length === 1 ? "a 1 persona" : `a ${nombres.length} personas`}: ${nombres.join(", ")}. Reemplaza el avance de quienes juegan en este aparato. ` : "trae solo Mi grupo. ") +
-        (r.grupo[0] ? `Mi grupo (${r.grupo.length}) se junta con el de aquí, sin borrar a nadie. ` : "") + "No se puede deshacer.";
+        (r.grupo[0] ? `Mi grupo (${contarGrupos(r.grupo).map(([g, n]) => `${n} ${g ? `de ${g}` : "del grupo sin nombre"}`).join(", ")}) se junta con el de aquí, sin borrar a nadie. ` : "") + "No se puede deshacer.";
     document.getElementById("confirmar-copia").classList.remove("hidden");
     document.getElementById("btn-copia-no").focus();
 }
@@ -150,26 +150,28 @@ function cancelarCopia() {
 
 function aplicarCopia() {
     if (!copiaPendiente) return;
-    // Una copia con solo el grupo deja los jardines como están; el grupo se junta como si llegara cada avance.
-    const { perfiles: lista, datos } = copiaPendiente.perfiles.some((p) => p.iniciado) ? copiaPendiente : armarCopia();
-    const { grupo } = copiaPendiente;
+    const { perfiles: lista, datos, grupo } = copiaPendiente;
+    // Sin jardines empezados, la copia trae solo Mi grupo: los jardines de aquí y quién juega no se tocan.
+    const empezados = lista.some((p) => p.iniciado);
+    // El grupo se junta como si llegara cada avance; si alguien no cabe, no se cambia nada.
     const todo = leerGrupo();
-    const juntos = grupo.map((x) => agregarAlGrupo(x.nombre, x.codigo, x.med, x.grupo, todo, x.antes));
+    const lleno = grupo.find((x) => agregarAlGrupo(x.nombre, x.codigo, x.med, todo, x) === "lleno");
     // Se guarda lo de ahora para volver a dejarlo si algo falla a
     // medias (sin espacio, almacenamiento bloqueado): o se recupera
     // todo, o no se toca nada.
-    const esJardin = (k) => /^jardin:p\d+:/.test(k) || k === PREFIJO + "perfiles" || k === PREFIJO + "perfil";
+    const esJardin = (k) => empezados && (/^jardin:p\d+:/.test(k) || k === PREFIJO + "perfiles" || k === PREFIJO + "perfil");
     let antes = {};
     try {
         antes = Object.fromEntries(Object.keys(localStorage).filter(esJardin).map((k) => [k, localStorage.getItem(k)]));
-        if (juntos.includes("lleno")) throw 0;   // alguien del grupo ya no cabe: mejor no cambiar nada
+        if (lleno) throw 0;
         Object.keys(antes).forEach((k) => localStorage.removeItem(k));
-        for (const [id, claves] of Object.entries(datos)) {
-            for (const [clave, valor] of Object.entries(claves)) localStorage.setItem(`${PREFIJO}${id}:${clave}`, valor);
+        if (empezados) {
+            for (const [id, claves] of Object.entries(datos)) {
+                for (const [clave, valor] of Object.entries(claves)) localStorage.setItem(`${PREFIJO}${id}:${clave}`, valor);
+            }
+            localStorage.setItem(PREFIJO + "perfiles", JSON.stringify(lista));
+            localStorage.setItem(PREFIJO + "perfil", lista.find((p) => p.iniciado).id);
         }
-        const primero = (lista.find((p) => p.iniciado) || lista[0]).id;
-        localStorage.setItem(PREFIJO + "perfiles", JSON.stringify(lista));
-        localStorage.setItem(PREFIJO + "perfil", primero);
         if (grupo[0]) localStorage.setItem(PREFIJO + "grupo", JSON.stringify(todo));   // lo último: si falla, no cambió
     } catch (e) {
         try {
@@ -178,16 +180,19 @@ function aplicarCopia() {
         } catch (e2) { /* nada más que hacer */ }
         copiaPendiente = null;
         document.getElementById("confirmar-copia").classList.add("hidden");
-        document.getElementById("aviso-copia").textContent =
-            "No se pudo recuperar la copia: este aparato no dejó guardarla (¿sin espacio?). No se cambió nada.";
+        document.getElementById("aviso-copia").textContent = lleno
+            ? `Con la copia, el grupo ${lleno.grupo || "sin nombre"} pasaría de ${GRUPO_MAXIMO} personas (o, entre todos los grupos, de ${GRUPOS_TOTAL}). Quita a alguien o vacía un grupo y vuelve a intentarlo. No se cambió nada.`
+            : "No se pudo recuperar la copia: este aparato no dejó guardarla (¿sin espacio?). No se cambió nada.";
         return;
     }
-    perfiles = lista;
-    perfilActual = (perfiles.find((p) => p.iniciado) || perfiles[0]).id;
-    cargarPerfilActual();
+    if (empezados) {
+        perfiles = lista;
+        perfilActual = perfiles.find((p) => p.iniciado).id;
+        cargarPerfilActual();
+        adultosDesde = "screen-welcome";   // a elegir quién juega con lo recuperado
+    }
     copiaPendiente = null;
     document.getElementById("confirmar-copia").classList.add("hidden");
-    adultosDesde = "screen-welcome";   // a elegir quién juega con lo recuperado
     usarGrupo(grupo[0] && !delGrupo()[0] ? grupo[0].grupo : ajustes.grupo);   // sin grupo aquí, el de la copia
     pintarAdultos();
     document.getElementById("aviso-copia").textContent = "Copia recuperada.";

@@ -116,7 +116,7 @@ test.describe("dos personas con el mismo nombre", () => {
     await expect(page.locator("#grupo-aviso")).toHaveText("Se sumó a Sofía al grupo.");
     await page.goto("about:blank");
     await page.goto(enlaces[1][1]);
-    await expect(page.locator("#grupo-aviso")).toHaveText("Ya había alguien con el nombre Sofía: quedaron en dos renglones. Si es la misma persona, quita el que sobra.");
+    await expect(page.locator("#grupo-aviso")).toHaveText("Ya había alguien con el nombre Sofía en 3.º A: quedaron en dos renglones. Si es la misma persona, toca «Juntar los dos renglones de Sofía»: no se pierde su medición.");
     expect(await nombresEnLista(page)).toEqual(["Sofía (K7M)", "Sofía (Q3P)"]);
     await expect(page.locator('button[aria-label="Quitar a Sofía (Q3P) del grupo"]')).toHaveCount(1);
     // Un avance nuevo de la de Q3P pone al día solo su renglón.
@@ -202,7 +202,7 @@ test.describe("la copia lleva «Mi grupo»", () => {
     await otro.evaluate(() => mostrarAdultos());
     await otro.setInputFiles("#archivo-copia", ruta);
     await expect(otro.locator("#confirmar-copia-texto")).toHaveText(
-      "La copia del 20 de enero trae solo Mi grupo. Mi grupo (25) se junta con el de aquí, sin borrar a nadie. No se puede deshacer.");
+      "La copia del 20 de enero trae solo Mi grupo. Mi grupo (25 de 3.º A) se junta con el de aquí, sin borrar a nadie. No se puede deshacer.");
     await otro.click("#btn-copia-si");
     await expect(otro.locator("#aviso-copia")).toHaveText("Copia recuperada.");
     expect(await grupoGuardado(otro)).toBe(original);
@@ -233,7 +233,7 @@ test.describe("la copia lleva «Mi grupo»", () => {
     }, [nueva, vieja, beto, sofia]);
     await otro.evaluate(() => mostrarAdultos());
     await otro.setInputFiles("#archivo-copia", ruta);
-    await expect(otro.locator("#confirmar-copia-texto")).toContainText("Mi grupo (25) se junta con el de aquí, sin borrar a nadie.");
+    await expect(otro.locator("#confirmar-copia-texto")).toContainText("Mi grupo (25 de 3.º A) se junta con el de aquí, sin borrar a nadie.");
     await otro.click("#btn-copia-si");
     const r = await otro.evaluate(() => ({ a: delGrupo("3.º A"), b: delGrupo("4.º B").map((x) => x.nombre) }));
     expect(r.b).toEqual(["Lía"]);
@@ -308,7 +308,7 @@ test.describe("la copia lleva «Mi grupo»", () => {
     await expect(page.locator("#aviso-copia")).toHaveText("Aún no hay ningún avance que guardar.");
   });
 
-  test("si con la copia el grupo pasara de 60, no se recupera nada", async ({ page }) => {
+  test("si con la copia el grupo pasara de 60, no se recupera nada y se dice por qué", async ({ page }) => {
     await page.goto("./");
     const k = await page.evaluate((a) => codigoDeAvance(a), AV);
     await page.evaluate((k) => { usarGrupo("3.º A"); for (let i = 1; i <= 59; i++) agregarAlGrupo(`E${i}`, k); }, k);
@@ -319,7 +319,135 @@ test.describe("la copia lleva «Mi grupo»", () => {
     await page.evaluate(() => mostrarAdultos());
     await page.setInputFiles("#archivo-copia", ruta);
     await page.click("#btn-copia-si");
-    await expect(page.locator("#aviso-copia")).toHaveText("No se pudo recuperar la copia: este aparato no dejó guardarla (¿sin espacio?). No se cambió nada.");
+    // No es falta de espacio: hay que quitar a alguien (antes el aviso culpaba al aparato).
+    await expect(page.locator("#aviso-copia")).toHaveText("Con la copia, el grupo 3.º A pasaría de 60 personas (o, entre todos los grupos, de 300). Quita a alguien o vacía un grupo y vuelve a intentarlo. No se cambió nada.");
     expect(await grupoGuardado(page)).toBe(grupoAntes);
   });
+});
+
+// --- Lo que corrigió la revisión del piloto ---
+
+const COPIA = { app: "jardin-magico-multiplicaciones", version: 2, creada: "2027-01-10", perfiles: [{ id: "p1", nombre: "", iniciado: false }], datos: {} };
+
+/** Recupera en `p` una copia (como objeto), como si se eligiera el archivo, y dice que sí. */
+async function recuperar(p, copia) {
+  await p.evaluate((t) => { mostrarAdultos(); mostrarCopia(t); }, JSON.stringify(copia));
+  await p.click("#btn-copia-si");
+  await expect(p.locator("#aviso-copia")).toHaveText("Copia recuperada.");
+}
+
+test.describe("al juntar, la medición no se pierde", () => {
+  test("recuperar la copia antes o después de escanear da lo mismo: se quedan la entrada y el «antes» de la copia", async ({ page, browser }) => {
+    await page.goto("./");
+    const k = (flores, fecha) => page.evaluate((a) => codigoDeAvance(a), { ...AV, flores, fecha, marca: "K7M" });
+    const [del7, del19] = [await k(10, "2027-01-07"), await k(30, "2027-01-19")];
+    // La copia tiene la medición de entrada de Ana, del 7 de enero.
+    const copia = { ...COPIA, grupo: [{ nombre: "Ana", codigo: del7, grupo: "3.º A", med: "12.52" }] };
+    // Aquí, Ana ya mostró un avance más nuevo, sin la medición; luego se recupera la copia...
+    await page.evaluate((k) => { usarGrupo("3.º A"); agregarAlGrupo("Ana", k); }, del19);
+    await recuperar(page, copia);
+    // ...o al revés, en otro aparato: primero la copia, luego el avance.
+    const otro = await otroAparato(browser);
+    await recuperar(otro, copia);
+    expect(await otro.evaluate((k) => agregarAlGrupo("Ana", k), del19)).toBe("actualizado");
+    const esperado = [{ nombre: "Ana", codigo: del19, grupo: "3.º A", antes: del7, med: "12.52" }];
+    expect(await page.evaluate(() => leerGrupo())).toEqual(esperado);
+    expect(await otro.evaluate(() => leerGrupo())).toEqual(esperado);
+    await otro.close();
+    await expect(page.locator("#grupo-lista tbody tr")).toContainText(["+20 desde el 7 de enero"]);
+    await expect(page.locator("#grupo-lista tbody tr")).toContainText(["12 (5,2 s) de 16; falta la salida"]);
+  });
+
+  test("del mismo día, una medición con salida no se cambia por una sin salida", async ({ page }) => {
+    await page.goto("./");
+    const k = (flores) => page.evaluate((a) => codigoDeAvance(a), { ...AV, flores, fecha: "2027-01-20", marca: "K7M" });
+    const [doce, diez] = [await k(12), await k(10)];
+    await page.evaluate((k) => { usarGrupo("3.º A"); agregarAlGrupo("Ana", k, "12.52-15.40"); }, doce);
+    // La copia es de esa mañana, antes de la salida: lo de aquí se queda.
+    await recuperar(page, { ...COPIA, grupo: [{ nombre: "Ana", codigo: diez, grupo: "3.º A", med: "12.52" }] });
+    expect(await page.evaluate(() => leerGrupo())).toEqual([{ nombre: "Ana", codigo: doce, grupo: "3.º A", med: "12.52-15.40" }]);
+    // Igual si llega por enlace un código QR de esa mañana.
+    expect(await page.evaluate((k) => [agregarAlGrupo("Ana", k, "12.52"), leerGrupo()[0].med], diez)).toEqual(["actualizado", "12.52-15.40"]);
+  });
+});
+
+test.describe("la misma persona en dos renglones", () => {
+  test("con otro jardín (otra marca), un toque los junta sin perder la medición; su siguiente avance ya no se separa", async ({ page }) => {
+    await page.goto("./");
+    const k = (flores, fecha, marca) => page.evaluate((a) => codigoDeAvance(a), { ...AV, flores, fecha, marca });
+    const [vieja, nueva, despues] = [await k(10, "2027-01-07", "K7M"), await k(30, "2027-01-19", "Z9Z"), await k(35, "2027-01-20", "Z9Z")];
+    await page.evaluate((k) => { usarGrupo("3.º A"); agregarAlGrupo("Sofía", k, "11.60"); mostrarAdultos(); }, vieja);
+    const juntar = page.locator("#grupo-juntar button");
+    await expect(page.locator("#grupo-juntar")).toBeHidden();
+    // Se borró su navegador: su jardín nuevo trae otra marca y no trae la medición.
+    await page.evaluate((k) => { avancePendiente = { nombre: "Sofía", codigo: k }; sumarAvancePendiente(); }, nueva);
+    await expect(page.locator("#grupo-aviso")).toHaveText("Ya había alguien con el nombre Sofía en 3.º A: quedaron en dos renglones. Si es la misma persona, toca «Juntar los dos renglones de Sofía»: no se pierde su medición.");
+    expect(await nombresEnLista(page)).toEqual(["Sofía (K7M)", "Sofía (Z9Z)"]);
+    await expect(juntar).toHaveText(["Juntar los dos renglones de Sofía"]);
+    expect((await juntar.boundingBox()).height).toBeGreaterThanOrEqual(44);
+    await juntar.click();
+    await expect(page.locator("#grupo-aviso")).toHaveText("Se juntaron los dos renglones de Sofía.");
+    await expect(page.locator("#grupo-juntar")).toBeHidden();
+    // Queda el avance nuevo, con su marca; la medición y el avance del 7, de «antes».
+    expect(await page.evaluate(() => leerGrupo())).toEqual([{ nombre: "Sofía", codigo: nueva, grupo: "3.º A", antes: vieja, med: "11.60" }]);
+    expect(await nombresEnLista(page)).toEqual(["Sofía"]);
+    expect(await page.evaluate((k) => [agregarAlGrupo("Sofía", k), delGrupo().length, delGrupo()[0].med], despues)).toEqual(["actualizado", 1, "11.60"]);
+    // El orden en la lista no importa: gana el avance más nuevo.
+    expect(await page.evaluate(([n, v]) => { guardarGrupo([{ nombre: "Sofía", codigo: n, grupo: "3.º A" }, { nombre: "sofía", codigo: v, grupo: "3.º A", med: "11.60" }]); juntarTocayos("Sofía"); return leerGrupo(); }, [nueva, vieja]))
+      .toEqual([{ nombre: "Sofía", codigo: nueva, grupo: "3.º A", antes: vieja, med: "11.60" }]);
+  });
+});
+
+test.describe("la copia, sin sorpresas", () => {
+  test("una copia con solo el grupo no cambia quién juega ni toca lo demás del aparato", async ({ page }) => {
+    await page.goto("./");
+    await page.fill("#player-name", "Ana");
+    await page.click("#screen-welcome button:has-text('A jugar')");
+    // Juega Leo, el segundo jardín; y hay una clave de un jardín que ya no está.
+    await page.evaluate(() => { const leo = nuevoPerfil("Leo", true); perfilActual = leo.id; guardarPerfiles(); cargarPerfilActual(); localStorage.setItem("jardin:p9:estrellas", "3"); });
+    const antes = await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter((k) => k !== "jardin:grupo" && k !== "jardin:ajustes").map((k) => [k, localStorage.getItem(k)])));
+    expect(antes["jardin:perfil"]).toBe("p2");
+    const k = await page.evaluate((a) => codigoDeAvance(a), AV);
+    await recuperar(page, { ...COPIA, grupo: [{ nombre: "Beto", codigo: k, grupo: "3.º A" }] });
+    expect(await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter((k) => k !== "jardin:grupo" && k !== "jardin:ajustes").map((k) => [k, localStorage.getItem(k)])))).toEqual(antes);
+    expect(await page.evaluate(() => [perfilActual, playerName, leerGrupo().map((x) => x.nombre)])).toEqual(["p2", "Leo", ["Beto"]]);
+  });
+
+  test("la confirmación dice cuántas personas trae de cada grupo", async ({ page }) => {
+    await page.goto("./");
+    const k = await page.evaluate((a) => codigoDeAvance(a), AV);
+    const fila = (nombre, grupo) => ({ nombre, codigo: k, grupo });
+    await page.evaluate((t) => { mostrarAdultos(); mostrarCopia(t); }, JSON.stringify({ ...COPIA, grupo: [fila("A1", "3.º A"), fila("A2", "3.º A"), fila("A3", "3.º A"), fila("B1", "3.º B"), fila("B2", "3.º B"), fila("Suelta", "")] }));
+    await expect(page.locator("#confirmar-copia-texto")).toHaveText(
+      "La copia del 10 de enero trae solo Mi grupo. Mi grupo (1 del grupo sin nombre, 3 de 3.º A, 2 de 3.º B) se junta con el de aquí, sin borrar a nadie. No se puede deshacer.");
+  });
+
+  test("si con la copia ya no cabe alguien, los jardines de aquí tampoco cambian", async ({ page }) => {
+    await page.goto("./");
+    await page.fill("#player-name", "Ana");
+    await page.click("#screen-welcome button:has-text('A jugar')");
+    await page.evaluate(() => ganarEstrellas(40));
+    const k = await page.evaluate((a) => codigoDeAvance(a), AV);
+    await page.evaluate((k) => { usarGrupo("3.º A"); for (let i = 1; i <= 60; i++) agregarAlGrupo(`E${i}`, k); }, k);
+    const antes = await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter((k) => k.startsWith("jardin:")).map((k) => [k, localStorage.getItem(k)])));
+    await page.evaluate((t) => { mostrarAdultos(); mostrarCopia(t); }, JSON.stringify({ ...COPIA, perfiles: [{ id: "p1", nombre: "Leo", iniciado: true }], datos: { p1: { estrellas: "12" } }, grupo: [{ nombre: "Nueva", codigo: k, grupo: "3.º A" }] }));
+    await page.click("#btn-copia-si");
+    await expect(page.locator("#aviso-copia")).toContainText("Con la copia, el grupo 3.º A pasaría de 60 personas");
+    expect(await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter((k) => k.startsWith("jardin:")).map((k) => [k, localStorage.getItem(k)])))).toEqual(antes);
+    expect(await page.evaluate(() => [perfiles.map((p) => p.nombre), globalStars])).toEqual([["Ana"], 40]);
+  });
+});
+
+test("a mano: al poner al día a alguien, el aviso la nombra a ella y no a quien se sumó al último", async ({ page }) => {
+  await page.goto("./");
+  const k = (flores, fecha) => page.evaluate((a) => codigoDeAvance(a), { ...AV, flores, fecha });
+  const [ana, beto, anaNueva] = [await k(10, "2027-01-07"), await k(12, "2027-01-07"), await k(20, "2027-01-19")];
+  await page.evaluate(([a, b]) => { agregarAlGrupo("Ana", a); agregarAlGrupo("Beto", b); mostrarAdultos(); document.querySelector("#grupo-adultos details").open = true; }, [ana, beto]);
+  for (const [codigo, aviso] of [[anaNueva, "Se puso al día a Ana."], [ana, "Ese avance de Ana es más viejo que el que ya está en el grupo: no se cambió."]]) {
+    await page.fill("#grupo-nombre", " ana ");
+    await page.fill("#grupo-codigo", codigo);
+    await page.click("#btn-agregar-grupo");
+    await expect(page.locator("#grupo-aviso")).toHaveText(aviso.replace("Ana", "ana"));
+    await expect(page.locator("#grupo-nombre")).toHaveValue("");
+  }
 });
