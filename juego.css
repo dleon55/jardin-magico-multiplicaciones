@@ -956,7 +956,20 @@ body[data-tono="brote"] .modulo-texto span { display: none; }
 .btn-comp { min-height: 2.75rem; padding: 0.75rem 0; border-radius: 1rem; border: 4px solid #fcd34d; background: #fff; font-size: 2rem; font-weight: 800; color: #111827; }
 .btn-comp:disabled { opacity: 1; }
 .btn-comp.comp-correcta { border-color: #15803d; background: #dcfce7; }
-.btn-comp.comp-fallo { border-color: #b91c1c; background: #fee2e2; text-decoration: line-through; }
+.btn-comp.comp-fallo { border-color: #b91c1c; background: #fee2e2; text-decoration: line-through 0.1em; }
+/* Al jugar, sin título; en el proyector, a lo ancho y sin desplazar. */
+#comp-titulo:has(~ #comp-jugar:not(.hidden)) { display: none; }
+@media (min-width: 900px) {
+    main:has(#screen-competencia:not(.hidden) > #comp-jugar:not(.hidden)) { max-width: none; padding-top: 0.75rem; padding-bottom: 1rem; }
+    #comp-jugar { max-width: none; line-height: 1.2; }
+    #comp-marcador { column-gap: 1.25rem; }   /* el del turno crece */
+    #comp-marcador .comp-marca, #comp-turno { font-size: 2rem; }
+    #comp-ronda { display: inline-block; margin-right: 1rem; font-size: 1.25rem; }
+    #comp-op { font-size: clamp(3.5rem, 14vh, 9rem); line-height: 1; }
+    #comp-opciones { grid-template-columns: repeat(4, 1fr); }
+    .btn-comp { padding: 0.4rem 0; font-size: clamp(2.25rem, 8vh, 4.5rem); }
+    #comp-siguiente.hidden { display: block; visibility: hidden; }   /* nada brinca al responder */
+}
 
 /* ---- El inicio, con un solo sistema visual (diciembre de 2026) ----
    Mosaicos: misma forma para todo lo que se abre desde el inicio; cada uno con su

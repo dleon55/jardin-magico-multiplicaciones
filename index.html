@@ -1347,14 +1347,15 @@
         <div id="screen-competencia" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button type="button" onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span>
                 </button>
             </div>
-            <div class="text-center space-y-1">
+            <div id="comp-titulo" class="text-center space-y-1">
                 <h2 data-foco class="bubble-font text-2xl text-amber-900">Competencia por equipos</h2>
                 <p id="comp-intro" class="text-gray-700 text-sm max-w-md mx-auto">Para proyectar en el salón. Cada equipo tiene su tabla: así compite parejo quien va empezando. El equipo dice la respuesta en voz alta y quien proyecta la toca.</p>
             </div>
             <section id="comp-armar" class="max-w-md mx-auto space-y-3">
+                <button type="button" id="comp-seguir" onclick="jugarCompetencia()" class="hidden w-full bubble-font btn-competencia text-xl px-8 py-3 rounded-2xl shadow-lg"></button>
                 <p id="comp-cuantos-titulo" class="font-bold text-gray-900 text-center">¿Cuántos equipos?</p>
                 <div id="comp-cuantos" role="group" aria-labelledby="comp-cuantos-titulo" class="flex justify-center gap-2"></div>
                 <p class="font-bold text-gray-900 text-center">Nombre y tabla de cada equipo</p>
@@ -1373,9 +1374,9 @@
                 <button type="button" id="comp-siguiente" onclick="siguienteCompetencia()" class="hidden w-full bubble-font btn-competencia text-xl px-8 py-3 rounded-2xl shadow-lg">Siguiente equipo</button>
             </section>
             <section id="comp-final" class="hidden max-w-md mx-auto space-y-3 text-center">
+                <p id="comp-todos" tabindex="-1" class="font-bold text-green-900"></p>
                 <h3 id="comp-ganador" class="bubble-font text-3xl text-amber-900"></h3>
                 <ol id="comp-podio" class="space-y-2"></ol>
-                <p id="comp-todos" class="font-bold text-green-900"></p>
                 <button type="button" id="comp-otra" onclick="mostrarCompetencia()" class="w-full bubble-font btn-competencia text-xl px-8 py-3 rounded-2xl shadow-lg">Otra competencia</button>
             </section>
         </div>

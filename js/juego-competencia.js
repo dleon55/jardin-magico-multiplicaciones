@@ -39,9 +39,12 @@ const nombreTabla = (t) => (t === "mix" ? "todas" : `la del ${t}`);
 
 function mostrarCompetencia() {
     initAudio();
-    competencia = null;
+    // La tabla de la clase, para todos.
+    const clase = ajustes.tablaClase;
+    if (clase && clase !== armadoCompetencia.clase) armadoCompetencia.tablas.fill(clase);
+    armadoCompetencia.clase = clase;
+    pintarArmado();   // antes: el título, a donde va el foco, se oculta al jugar
     mostrarPantalla("screen-competencia");
-    pintarArmado();
 }
 
 function pintarArmado() {
@@ -49,6 +52,9 @@ function pintarArmado() {
     document.getElementById("comp-armar").classList.remove("hidden");
     document.getElementById("comp-jugar").classList.add("hidden");
     document.getElementById("comp-final").classList.add("hidden");
+    const seguir = document.getElementById("comp-seguir");
+    seguir.classList.toggle("hidden", !competencia);
+    if (competencia) seguir.textContent = `Seguir la competencia (ronda ${Math.min(rondaDelTurno() + 1, competencia.rondas)} de ${competencia.rondas})`;
     const elegir = (caja, valores, actual, texto, alElegir) => {
         document.getElementById(caja).replaceChildren(...valores.map((v) => {
             const b = document.createElement("button");
@@ -94,10 +100,15 @@ function empezarCompetencia() {
             return { nombre: armadoCompetencia.nombres[i].trim() || COMPETENCIA_NOMBRES[i], tabla, color: COMPETENCIA_COLORES[i], puntos: 0, preguntas: preguntasDeEquipo(tabla, rondas) };
         }),
     };
+    jugarCompetencia();
+}
+
+/** La nueva, o la de a medias donde iba, con la misma pregunta. */
+function jugarCompetencia() {
     document.getElementById("comp-armar").classList.add("hidden");
     document.getElementById("comp-intro").classList.add("hidden");   // en el proyector, que quepa el botón de seguir
     document.getElementById("comp-jugar").classList.remove("hidden");
-    pintarTurnoComp();
+    siguienteCompetencia();
 }
 
 /** Quién juega ahora: los turnos van equipo por equipo, ronda por ronda. */
@@ -144,14 +155,19 @@ function responderCompetencia(valor) {
     const { a, b } = e.preguntas[rondaDelTurno()];
     const bien = valor === a * b;
     if (bien) e.puntos++;
+    // También sin color: ✓ y tachada («✗» junto a un número parece multiplicar).
     botones.forEach((boton) => {
         boton.disabled = true;
-        if (Number(boton.dataset.valor) === a * b) boton.classList.add("comp-correcta");
-        else if (Number(boton.dataset.valor) === valor) boton.classList.add("comp-fallo");
+        const v = Number(boton.dataset.valor);
+        if (v === a * b) {
+            boton.classList.add("comp-correcta");
+            boton.append(" ✓");
+            boton.setAttribute("aria-label", `${v}, correcta`);
+        } else if (v === valor) boton.classList.add("comp-fallo");
     });
     const eco = bien ? `¡Bien, ${e.nombre}! Un punto.` : `Casi. ${a} × ${b} = ${a * b}.`;
     document.getElementById("comp-eco").textContent = eco;
-    sonar(bien ? "acierto" : "error");
+    sonar(bien ? "acierto" : "fallo");
     speak(eco);
     pintarMarcadorComp();
     competencia.turno++;
@@ -179,12 +195,13 @@ function terminarCompetencia() {
         li.textContent = `${e.nombre}: ${e.puntos} de ${competencia.rondas} (${nombreTabla(e.tabla)})`;
         return li;
     }));
+    // Primero el grupo, después quién ganó: arriba y en la voz.
     const total = competencia.equipos.reduce((s, e) => s + e.puntos, 0);
-    document.getElementById("comp-todos").textContent = `Entre todos: ${total} de ${competencia.equipos.length * competencia.rondas} bien.`;
+    const todos = document.getElementById("comp-todos");
+    todos.textContent = `Entre todos: ${total} de ${competencia.equipos.length * competencia.rondas} bien.`;
+    competencia = null;   // terminada: no se ofrece seguirla
     sonar("florecer");
-    createConfetti();
-    speak(`${titulo} Entre todos, ${total} bien.`);
-    const h = document.getElementById("comp-ganador");
-    h.setAttribute("tabindex", "-1");
-    h.focus({ preventScroll: true });
+    if (!calmaEfectiva()) for (let i = 0; i < 40; i++) setTimeout(createConfetti, i * 100);
+    speak(`Entre todos, ${total} bien. ${titulo}`);
+    todos.focus({ preventScroll: true });
 }
