@@ -366,8 +366,7 @@
             </section>
             <section id="med-resultado" class="hidden space-y-3 max-w-md mx-auto">
                 <p id="med-resumen" class="text-lg font-bold text-green-900"></p>
-                <p id="med-detalle" class="text-gray-700"></p>
-                <button type="button" id="med-seguir" onclick="terminarMedicion()" class="w-full bubble-font bg-green-700 hover:bg-green-800 text-white text-xl px-8 py-3 rounded-2xl shadow-lg">Listo</button>
+                <button type="button" id="med-seguir" onclick="terminarMedicion()" class="w-full bubble-font bg-green-700 hover:bg-green-800 text-white text-xl px-8 py-3 rounded-2xl shadow-lg">Ir a mi inicio</button>
             </section>
         </div>
 
@@ -1577,7 +1576,7 @@
         // Lo que es de cada jardín y viaja en la copia de seguridad. «vistos»:
         // el estado de cada planta la última vez que se abrió «Mi jardín», para
         // animar lo que cambió desde entonces (también al pasar a otro equipo).
-        const DEL_PERFIL = ["nombre", "estrellas", "intentos", "hechos", "compras", "misiones", "descubiertas", "otros", "aventura", "letra", "vistos", "diagnostico", "estatus", "lumi", "marcas", "expediciones", "actividad", "repasos", "medicion-entrada", "medicion-salida", "dias-jugados"];
+        const DEL_PERFIL = ["nombre", "estrellas", "intentos", "hechos", "compras", "misiones", "descubiertas", "otros", "aventura", "letra", "vistos", "diagnostico", "estatus", "lumi", "marcas", "expediciones", "actividad", "repasos", "medicion-entrada", "medicion-salida", "medicion-entrada-anterior", "medicion-salida-anterior", "dias-jugados"];
         let perfilActual = "p1";
 
         const almacen = {

@@ -6,7 +6,7 @@
 // terminar. En la salida van volteadas (7 × 4 se vuelve 4 × 7) y en otro orden,
 // para que no se responda de memoria la posición. Se guarda cuántas salieron
 // bien, qué tablas salieron completas y la mediana de segundos de las correctas.
-// Nunca se dice si una respuesta estuvo bien: es para medir, no un examen.
+// Nunca se dice si una respuesta estuvo bien, ni al final: es para medir, no un examen.
 //
 // Es un script clásico que solo declara.
 
@@ -58,20 +58,24 @@ function leerMedicion(perfil, cual) {
     } catch (e) { return null; }
 }
 
-/** «12 de 16 bien · 5.2 s por respuesta»; sin correctas, sin segundos. */
-const textoDeMedicion = (m) => `${m.bien} de ${m.total} bien${m.seg === null ? "" : ` · ${String(m.seg).replace(".", ",")} s por respuesta`}`;
+/** «(8 de enero): 12 de 16 bien · 5.2 s por respuesta»; sin correctas, sin segundos. */
+const textoDeMedicion = (m) => `(${fechaLarga(m.fecha)}): ${m.bien} de ${m.total} bien${m.seg === null ? "" : ` · ${String(m.seg).replace(".", ",")} s por respuesta`}`;
 
 /** La línea para quien acompaña: antes, después y cuánto cambió. "" si no hay medición. */
 function lineaDeMedicion(perfil) {
     const e = leerMedicion(perfil, "entrada");
     const s = leerMedicion(perfil, "salida");
     if (!e) return "";
-    let linea = `Medición de entrada (${fechaLarga(e.fecha)}): ${textoDeMedicion(e)}.`;
+    let linea = `Medición de entrada ${textoDeMedicion(e)}.`;
     if (s) {
         const d = s.bien - e.bien;
-        linea += ` Medición de salida (${fechaLarga(s.fecha)}): ${textoDeMedicion(s)}. ` +
+        linea += ` Medición de salida ${textoDeMedicion(s)}. ` +
             `Cambio: ${d > 0 ? `${d} más bien` : d === 0 ? "las mismas bien" : `${-d} menos bien`}` +
-            (e.seg !== null && s.seg !== null ? `, ${String(Math.abs(Math.round((e.seg - s.seg) * 10) / 10)).replace(".", ",")} s ${s.seg <= e.seg ? "más rápido" : "más lento"}.` : ".");
+            (e.seg !== null && s.seg !== null && e.seg !== s.seg ? `, ${String(Math.abs(Math.round((e.seg - s.seg) * 10) / 10)).replace(".", ",")} s ${s.seg < e.seg ? "más rápido" : "más lento"}.` : ".");
+    }
+    for (const cual of ["entrada", "salida"]) {
+        const a = leerMedicion(perfil, `${cual}-anterior`);
+        if (a) linea += ` La de ${cual} fue repetida; la anterior ${textoDeMedicion(a)}.`;
     }
     return linea;
 }
@@ -139,13 +143,13 @@ function responderMedicion(valor) {
     medicion.respuestas.push({ a, b, bien: valor === a * b, ms: Math.round(performance.now() - medicion.desde) });
     medicion.i++;
     if (medicion.i < medicion.preguntas.length) { pintarPreguntaMedicion(); return; }
-    const resumen = { ...resumenDeMedicion(medicion.respuestas), fecha: hoy() };
-    almacen.guardar(`medicion-${medicion.cual}`, JSON.stringify(resumen));
+    const clave = `medicion-${medicion.cual}`, previa = almacen.leer(clave);
+    if (previa) almacen.guardar(`${clave}-anterior`, previa);
+    almacen.guardar(clave, JSON.stringify({ ...resumenDeMedicion(medicion.respuestas), fecha: hoy() }));
     document.getElementById("med-pregunta").classList.add("hidden");
     document.getElementById("med-resultado").classList.remove("hidden");
-    document.getElementById("med-progreso").textContent = `${resumen.total} preguntas`;
+    document.getElementById("med-progreso").textContent = "";
     document.getElementById("med-resumen").textContent = "¡Listo! Gracias por responder.";
-    document.getElementById("med-detalle").textContent = `Para quien acompaña: ${textoDeMedicion(resumen)}. Se ve en «Para las personas adultas».`;
     callarVoz();
     speak("¡Listo! Gracias por responder.");
     const titulo = document.getElementById("med-titulo");
@@ -153,7 +157,8 @@ function responderMedicion(valor) {
     titulo.focus({ preventScroll: true });
 }
 
+/** A su inicio: en la de adultos está «Borrar este avance». */
 function terminarMedicion() {
     medicion = null;
-    mostrarAdultos();
+    backToSelector();
 }

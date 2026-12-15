@@ -550,7 +550,16 @@ function cajaDeMedicion(perfil) {
     b.type = "button";
     b.className = "btn-medir min-h-11 bg-white hover:bg-sky-50 border-2 border-sky-300 text-sky-900 font-bold px-4 py-2 rounded-lg";
     b.textContent = salida ? "Repetir la medición de salida" : entrada ? "Hacer la medición de salida" : "Hacer la medición de entrada";
-    b.onclick = () => empezarMedicion(cual);
+    // Repetir la salida, o hacerla antes de 7 días de la entrada, pide un segundo toque.
+    let aviso = [entrada && salida && `Ya hay una de salida ${textoDeMedicion(salida)}. Si la repites, queda anotada como la anterior.`,
+        entrada && diasEntreFechas(entrada.fecha, hoy()) < 7 && `La salida va al final del piloto, unos 10 días después de la entrada (${fechaLarga(entrada.fecha)}).`].filter(Boolean).join(" ");
+    b.onclick = () => {
+        if (!aviso) return empezarMedicion(cual);
+        avisoAdultos(b, aviso);
+        aviso = "";
+        b.textContent = "Sí, empezar";
+        bloquearUnMomento(".btn-medir");
+    };
     caja.appendChild(b);
     return caja;
 }
