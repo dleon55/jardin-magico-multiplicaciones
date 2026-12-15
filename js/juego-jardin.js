@@ -26,7 +26,8 @@
 //   nuevo      sin jugar.
 //
 // Un acierto lento no quita lo ganado: solo un fallo reinicia la cuenta.
-// Un acierto con la ayuda abierta («a: 1») no cuenta para casi ni florecida.
+// Un acierto con la ayuda abierta («a: 1») no cuenta para casi ni florecida,
+// ni como «salió bien la última vez», ni saca de la lista lo que sí cuenta.
 //
 // UNA PLANTA POR PAREJA (Fase 2). 7 × 8 y 8 × 7 son la misma
 // multiplicación: quien se sabe una se sabe la otra, y el rectángulo de
@@ -76,13 +77,19 @@ function fechaValida(d) {
 }
 
 function juntarIntentos(...listas) {
-    return listas.flat()
+    return recortarIntentos(listas.flat()
         .map(limpiarIntento)
         .filter(Boolean)
         .map((i, n) => ({ i, n }))
         .sort((x, y) => (x.i.d || "").localeCompare(y.i.d || "") || (x.i.t || 0) - (y.i.t || 0) || x.n - y.n)
-        .map(({ i }) => i)
-        .slice(-MAX_INTENTOS);
+        .map(({ i }) => i));
+}
+
+/** Los últimos MAX_INTENTOS que cuentan y, si es lo último, el acierto con la ayuda. */
+function recortarIntentos(lista) {
+    const ultimo = lista.at(-1);
+    const cuentan = lista.filter((i) => !(i.a && i.ok)).slice(-MAX_INTENTOS);
+    return ultimo?.a && ultimo.ok ? [...cuentan, ultimo] : cuentan;
 }
 
 /**
@@ -161,7 +168,7 @@ function registrarIntento(a, b, acierto, { modo = "o", ms = null, dada = null, a
     const intento = { d: hoy(), t: Date.now(), m: modo, ok: acierto ? 1 : 0, ms: ms === null ? null : Math.round(ms) };
     if (!acierto && Number.isInteger(dada) && dada >= 0 && dada <= 1000) intento.r = dada;
     if (ayuda) intento.a = 1;
-    hechos[clave] = [...intentosDe(a, b), intento].slice(-MAX_INTENTOS);
+    hechos[clave] = recortarIntentos([...intentosDe(a, b), intento]);
     guardarHechos();
     anotarDiaJugado(intento.d);
 }
@@ -406,7 +413,7 @@ function textoSubidas(subidas) {
  */
 function seEscribe(a, b) {
     const ultimo = intentosDe(a, b).at(-1);
-    return Boolean(ultimo && ultimo.ok);
+    return Boolean(ultimo && ultimo.ok && !ultimo.a);
 }
 
 // --- LO APRENDIDO EN ESTA PARTIDA ---

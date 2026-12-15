@@ -562,7 +562,8 @@
             </div>
 
             <!-- La pregunta y la respuesta van en dos bloques: uno debajo del
-                 otro en vertical, y lado a lado con el teléfono acostado. -->
+                 otro en vertical, y lado a lado con el teléfono acostado o en
+                 una laptop. -->
             <div id="partida-pregunta" class="grupo-partida space-y-6">
             <!-- En equipo: de quién es el turno y cuánto llevan entre todos. -->
             <p id="turno-equipo" aria-live="polite" class="hidden bg-rose-50 border-2 border-rose-200 text-rose-900 rounded-xl px-3 py-1 text-center font-bold"></p>
@@ -648,13 +649,6 @@
                 </div>
             </div>
 
-            <!-- Cómo funciona el repaso: equivocarse no castiga, hace volver.
-                 Solo hasta la primera respuesta, y donde luego se dice qué pasó:
-                 arriba, al quitarse, subía las opciones. -->
-            <div id="aviso-repaso" class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl px-4 py-2 text-xs md:text-sm text-center font-semibold">
-                🌱 Equivocarse no quita nada: la que falles <span class="font-bold">vuelve a aparecer</span> un poquito después, para que te la aprendas. ¡Usa la ayuda mágica si tienes dudas!
-            </div>
-
             <!-- Qué pasó con la respuesta: justo debajo de donde se respondió. -->
             <div id="game-feedback" role="status" aria-live="polite" class="min-h-8 text-center text-xl font-bold transition-all duration-300"></div>
 
@@ -672,6 +666,13 @@
                 </button>
             </div>
 
+            </div>
+
+            <!-- Cómo funciona el repaso: equivocarse no castiga, hace volver.
+                 Solo hasta la primera respuesta, y donde al quitarse no mueve
+                 las opciones: debajo, o a la izquierda si van lado a lado. -->
+            <div id="aviso-repaso" class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl px-4 py-2 text-xs md:text-sm text-center font-semibold">
+                🌱 Equivocarse no quita nada: la que falles <span class="font-bold">vuelve a aparecer</span> un poquito después, para que te la aprendas. ¡Usa la ayuda mágica si tienes dudas!
             </div>
 
             <!-- Panel de ayuda: la multiplicación como rectángulo de filas × columnas,
