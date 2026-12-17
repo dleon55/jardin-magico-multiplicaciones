@@ -65,7 +65,7 @@ th{background:var(--suave);width:22%;color:var(--verde)}
   <ul class="pasos">
     <li><b>1 · Descubrir</b>Cada tabla se entiende con dibujos antes de practicarla.</li>
     <li><b>2 · Practicar</b>Partidas cortas; al fallar, explica por qué y lo vuelve a preguntar.</li>
-    <li><b>3 · Recordar</b>Cuenta como aprendida solo si se recuerda rápido en dos días distintos, sin la ayuda abierta.</li>
+    <li><b>3 · Recordar</b>Cuenta como aprendida solo si se recuerda rápido en dos días distintos, sin abrir la ayuda.</li>
   </ul>
 
   <h2>El piloto, día por día</h2>

@@ -475,13 +475,14 @@ mismo.
   | --- | --- |
   | 🌸 Florecida (o lo de su mundo) | Desde el último fallo, **escrita en 6 segundos o menos en dos días distintos**. Es saberla de memoria |
   | 🥀 Marchita | Florecida, pero sin repasar en 14 días o más. Pide riego |
-  | 🌷 Casi (o lo de su mundo) | Desde el último fallo, escrita rápido una vez, o acertada dos veces, sin la ayuda abierta |
+  | 🌷 Casi (o lo de su mundo) | Desde el último fallo, escrita rápido una vez, o acertada dos veces, sin abrir la ayuda |
   | 🌱 Practicando | Jugada, sin llegar a «casi» |
   | (gris) | Sin jugar |
 
   Dos días, porque lo que se recuerda al día siguiente ya no es memoria de
-  corto plazo. Lo acertado con la ayuda abierta no cuenta para «casi» ni para
-  florecer (el dibujo deja contar los puntos), y el juego lo dice al acertar. Un acierto lento no
+  corto plazo. Lo acertado en una pregunta en la que se abrió la ayuda no cuenta
+  para «casi», florecer ni regar (el dibujo deja contar los puntos), y el juego lo
+  dice al acertar, en voz y por escrito. Un acierto lento no
   quita lo ganado; solo un fallo reinicia la cuenta. Tocar una tabla en el
   mapa la abre para practicar.
 - **«🌻 Mi jardín»** dibuja las 54 plantas en nueve bancales en escalera, uno
@@ -876,11 +877,14 @@ Con teclado (en una tableta estos atajos no se muestran):
 
 En **Ajustes** se pueden apagar por separado la voz, los sonidos y la música, ajustar el volumen de la música (de 0 a 10; se oye al momento), elegir la
 velocidad de la voz (despacio, normal o rápida), «Probar la voz» y activar «menos movimiento».
-El juego prefiere la voz del aparato a la de red (que se calla sin internet) y, si
-una voz de red no empieza, se pasa a la del aparato o avisa. Junto a la pregunta,
-🔊 «Oír otra vez» la vuelve a leer.
 Este último se enciende solo si el dispositivo ya lo pide, y apaga los
 fundidos de entrada, la onda de los botones y los adornos que flotan.
+
+**La voz.** En cada variante de español (primero la de México, luego la de Estados
+Unidos, la latinoamericana y la de España) el juego prefiere la voz del aparato a la
+de red, que se calla sin internet. Si una voz de red no empieza en 2,5 s o falla, se
+pasa a una del aparato o avisa. Junto a la pregunta, 🔊 «Oír otra vez» la vuelve a
+leer, y en Ajustes, «Probar la voz» la prueba.
 
 **Música de fondo.** Compuesta para el juego y tocada con el sintetizador del
 navegador, sin archivos ni internet: una pieza para cada mundo del jardín, más

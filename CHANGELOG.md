@@ -25,18 +25,21 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
     antes de 7 días de la entrada se confirma.
   - **Mi grupo:** un distintivo de 3 signos al azar separa a dos personas con el mismo
     nombre; si resultan ser la misma, «Juntar los dos renglones de…» lo arregla sin
-    perder la medición. Los códigos de antes siguen sirviendo. La copia de seguridad
+    perder la medición (con dos entradas, cuenta la primera). Los códigos de antes siguen sirviendo. La copia de seguridad
     lleva Mi grupo y, al recuperarla, lo junta con el de aquí sin borrar a nadie; una
     copia con solo el grupo no cambia quién juega. «Descargar la tabla del grupo» lo
     baja en CSV, con una columna por dato y protegido contra fórmulas.
-  - **Partida honesta y a la vista:** lo acertado con la ayuda abierta se guarda
-    marcado y no cuenta para «casi», florecer, «tabla sabida» ni «Seguir»; el juego
-    lo dice al acertar («Cuando te salga sin la ayuda, dará cosecha.»), sin regañar.
-    En una laptop o un proyector la partida va en dos columnas y, tras un error,
-    «Siguiente» se ve sin desplazarse.
+  - **Partida honesta y a la vista:** lo acertado en una pregunta en la que se abrió
+    la ayuda se guarda marcado y no cuenta para «casi», florecer, regar lo marchito,
+    «tabla sabida» ni «Seguir»; el juego lo dice al acertar, en voz y por escrito, y
+    deja tiempo para leerlo («Cuando te salga sin la ayuda, dará cosecha.»), sin
+    regañar. En una laptop o un proyector (hasta 820 px de alto, como 1366 × 768 o
+    1280 × 720) la partida va en dos columnas y, tras un error, «Siguiente» se ve
+    sin desplazarse.
   - **Arranque y voz:** mientras carga, la bienvenida, la guía y Ajustes esperan
     apagados con «Preparando a Lumi…», sin perder el nombre escrito, y se encienden
-    aunque algo falle. La voz del aparato va antes que la de red; si una de red no
+    aunque algo falle, con las tablas listas. En cada variante de español (primero
+    la de México), la voz del aparato va antes que la de red; si una de red no
     empieza en 2,5 s o falla, se pasa a la del aparato o se avisa. 🔊 «Oír otra vez»
     junto a la pregunta y «Probar la voz» en Ajustes.
 - La guía docente, la ficha del piloto, la carta a escuelas, el aviso de privacidad
