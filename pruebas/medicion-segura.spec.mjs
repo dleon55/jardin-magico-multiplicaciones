@@ -110,7 +110,7 @@ test("una salida el mismo día que la entrada pide confirmación con la fecha de
   await expect(page.locator(".btn-medir")).toHaveText("Hacer la medición de salida");
   // Un doble toque no se salta el aviso.
   await page.locator(".btn-medir").dblclick();
-  await expect(aviso(page)).toHaveText(`La salida va al final del piloto, unos 10 días después de la entrada (${fEntrada}).`);
+  await expect(aviso(page)).toHaveText(`La salida va al final del piloto, unos 10 días después de la entrada (${fEntrada}). Si la haces ahora, es la que cuenta aunque la repitas después.`);
   await expect(page.locator("#screen-adultos")).toBeVisible();
   await page.click(".btn-medir");
   await expect(page.locator("#med-titulo")).toHaveText("Medición de salida");

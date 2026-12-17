@@ -83,18 +83,25 @@ test.describe("el arranque", () => {
     expect(errores).toEqual([]);
   });
 
-  test("si algo falla al preparar (aquí, la voz del navegador), los botones se encienden igual", async ({ page }) => {
+  test("si algo falla al preparar (aquí, la voz del navegador), todo se enciende igual: botones, tablas y el nombre escrito", async ({ page }) => {
     const errores = [];
     page.on("pageerror", (e) => errores.push(e.message));
     await page.addInitScript(() => {
       if ("speechSynthesis" in window) speechSynthesis.getVoices = () => { throw new Error("voces rotas"); };
     });
-    await page.goto("./");
+    const soltar = await retenerCarga(page);
+    await page.goto("./", { waitUntil: "commit" });
+    await page.fill("#player-name", "Ana");
+    soltar();
     await expect.poll(() => errores.join()).toContain("voces rotas");
     await expect(page.locator("#preparando")).toHaveCount(0);
     await expect(page.locator("#screen-welcome")).not.toHaveAttribute("aria-busy", "true");
     await expect(jugar(page)).toBeEnabled();
     await expect(page.locator("#btn-adultos-bienvenida")).toBeEnabled();
+    await expect(page.locator("#player-name")).toHaveValue("Ana");
+    await expect(page.locator("#grid-tablas-container button")).toHaveCount(9);
+    // Sin voces que dar, a los 3 s se sabe: «sin voz», con su aviso.
+    await expect.poll(() => page.evaluate(() => hayVozEspanol), { timeout: 6000 }).toBe(false);
   });
 
   test.describe("la primera vez en el aparato", () => {

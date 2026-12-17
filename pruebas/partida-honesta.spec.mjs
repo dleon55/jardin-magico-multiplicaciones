@@ -83,6 +83,35 @@ test.describe("lo que se acierta con la ayuda abierta", () => {
     await expect(page.locator("#game-feedback")).toContainText(`. Cuando te salga sin la ayuda, ${sera}.`);
   });
 
+  test("el aviso de la ayuda también se oye, y da tiempo de leerlo antes de la pregunta siguiente", async ({ page }) => {
+    await aLaPartida(page);
+    await page.evaluate(() => { window.__dicho = []; const antes = speak; window.speak = (t, ...r) => { __dicho.push(t); return antes(t, ...r); }; });
+    await page.click("#btn-help");
+    await responder(page, true);
+    const sera = await page.evaluate(() => mundo().dice.sera);
+    expect((await page.evaluate(() => __dicho)).join(" ")).toContain(`Cuando te salga sin la ayuda, ${sera}.`);
+    // A los 2 s sigue a la vista (sin aviso, a los 1,6 s ya pasaba sola a la siguiente).
+    await page.clock.runFor(2000);
+    await expect(page.locator("#game-feedback")).toContainText("sin la ayuda");
+  });
+
+  test("lo marchito no se riega con la ayuda abierta, y se dice qué falta", async ({ page }) => {
+    await aLaPartida(page);
+    const { a, b } = await preguntaActual(page);
+    // Florecida hace 20 días: marchita.
+    await page.evaluate(([a, b]) => {
+      const d = (n) => new Date(Date.parse(hoy()) - n * 86400000).toISOString().slice(0, 10);
+      hechos[claveHecho(a, b)] = [{ d: d(22), t: 1, m: "e", ok: 1, ms: 3000 }, { d: d(20), t: 2, m: "e", ok: 1, ms: 3000 }];
+      guardarHechos();
+    }, [a, b]);
+    expect(await page.evaluate(([a, b]) => [estadoHecho(a, b), estaMarchita(a, b)], [a, b])).toEqual(["florecida", true]);
+    await page.click("#btn-help");
+    await responder(page, true);
+    expect(await page.evaluate(([a, b]) => estaMarchita(a, b), [a, b])).toBe(true);
+    const vuelve = await page.evaluate(() => mundo().dice.vuelve);
+    await expect(page.locator("#game-feedback")).toContainText(`Cuando te salga sin la ayuda, ${vuelve}.`);
+  });
+
   test("una tabla acertada con la ayuda abierta no es «tabla sabida»: ni arbolito, ni el camino, ni «Sin prisa»", async ({ page }) => {
     await alMenu(page);
     const r = await page.evaluate(() => {

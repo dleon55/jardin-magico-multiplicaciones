@@ -2174,23 +2174,24 @@
                 // El volumen se oye al momento, mientras se desliza.
                 document.getElementById("volumen-musica").addEventListener("input", (ev) => cambiarVolumenMusica(Number(ev.target.value)));
 
-                elegirVoz();
+                buildSelectorGrid();
+                setupMagicParticles();
+
+                // La voz al final: si el navegador falla al dar las voces, lo demás ya está.
                 // Si en 3 s el navegador no ha entregado ninguna voz, no la va a
                 // entregar: mejor saberlo y avisar que intentar leer a ciegas.
                 setTimeout(() => { if (hayVozEspanol === null) elegirVoz(); }, 1500);
                 setTimeout(() => {
                     if (hayVozEspanol === null) marcarSinVoz("Este aparato no tiene voces para leer en voz alta.");
                 }, 3000);
-
-                buildSelectorGrid();
-                setupMagicParticles();
+                elegirVoz();
             } finally {
                 // Listo: se encienden la bienvenida, la guía y Ajustes; lo escrito se queda.
                 document.getElementById("preparando").remove();
                 document.querySelectorAll("[aria-busy], [aria-busy] [disabled]").forEach((e) => e.removeAttribute(e.disabled ? "disabled" : "aria-busy"));
+                if (debeGuiar()) mostrarGuia();   // el saludo espera al primer toque: ver decirPasoGuia
+                if (escrito) nombre.value = document.getElementById("guia-nombre").value = escrito;
             }
-            if (debeGuiar()) mostrarGuia();   // el saludo espera al primer toque: ver decirPasoGuia
-            if (escrito) nombre.value = document.getElementById("guia-nombre").value = escrito;
         };
 
         function saveNameAndGo() {
@@ -3150,7 +3151,7 @@
             // Solo la multiplicación cuenta para el mapa y el jardín (ver
             // «DIVIDIR Y PROBLEMAS CORTOS»).
             const multiplica = pregunta.tipo === "mult";
-            const estadoAntes = estadoHecho(numA, numB);
+            const estadoAntes = estadoHecho(numA, numB), marchitaAntes = multiplica && estaMarchita(numA, numB);
             if (multiplica) registrarIntento(numA, numB, acierto, { modo: modoEscrito ? "e" : "o", ms, dada: Number(chosenVal), ayuda: ayudaUsada });
             else if (claseOtro(pregunta)) registrarOtro(claseOtro(pregunta), acierto);
             const florecio = multiplica && estadoAntes !== "florecida" && estadoHecho(numA, numB) === "florecida";
@@ -3183,11 +3184,13 @@
                     : felicitaciones[Math.floor(Math.random() * felicitaciones.length)];
                 // Escrita pero lenta: cuenta como acierto y no reinicia nada,
                 // pero así no florece. Se dice, sin regañar, qué falta.
-                // Con la ayuda abierta no cuenta (ver registrarIntento): también se
-                // dice, o quien la deja abierta jugaría sin avanzar y sin saber por qué.
-                const consejo = !multiplica ? ""
-                    : ayudaUsada ? (estadoAntes === "florecida" ? "" : `. Cuando te salga sin la ayuda, ${mundo().dice.sera}.`)
-                    : modoEscrito && ms > RAPIDO_MS ? `. Cuando te salga sin pensar, ${mundo().dice.sera}.` : "";
+                // Si se abrió la ayuda no cuenta (ver registrarIntento): se dice, también
+                // por voz y con tiempo para leerlo, o quien la deja abierta jugaría sin
+                // avanzar y sin saber por qué. Lo florecido y regado no espera nada.
+                const sinAyuda = multiplica && ayudaUsada && (marchitaAntes || estadoAntes !== "florecida")
+                    ? `Cuando te salga sin la ayuda, ${marchitaAntes ? mundo().dice.vuelve : mundo().dice.sera}.` : "";
+                const consejo = sinAyuda || (multiplica && modoEscrito && ms > RAPIDO_MS && estadoAntes !== "florecida"
+                    ? `Cuando te salga sin pensar, ${mundo().dice.sera}.` : "");
                 // Florecer vale más que acertar: es lo que de verdad se aprendió.
                 const bono = florecio ? ` +${BONO_FLOR} ⭐` : "";
                 // «Escribe bien 5 respuestas» se cumple a mitad de partida: se
@@ -3197,7 +3200,7 @@
                 if (misionCumplida) metaEnEstaPartida = true;
                 const avisoMision = misionCumplida ? ` ☀️ ¡Meta de hoy cumplida! +${BONO_MISION} estrellas.` : "";
 
-                feedback.innerText = `${rFrase}  ${pregunta.explicacion}${consejo}${bono}${avisoMision}${fraseRacha ? ` ${fraseRacha}` : ""}`;
+                feedback.innerText = `${rFrase}  ${pregunta.explicacion}${consejo && `. ${consejo}`}${bono}${avisoMision}${fraseRacha ? ` ${fraseRacha}` : ""}`;
                 feedback.classList.add("text-green-800", "scale-110");
 
                 // La voz ya no solo celebra: también ENSEÑA. Oír el hecho
@@ -3206,7 +3209,7 @@
                 speak(florecio
                     ? `¡${numA} por ${numB} ${mundo().dice.ya}! ${numA} por ${numB}, ${correctAnswer}.`
                     : multiplica
-                        ? `${rFrase} ${numA} por ${numB}, ${correctAnswer}.`
+                        ? `${rFrase} ${numA} por ${numB}, ${correctAnswer}.${sinAyuda && ` ${sinAyuda}`}`
                         : `${rFrase} ${textoParaVoz(pregunta.explicacion)}`);
                 if (misionCumplida) {
                     speak("¡Meta de hoy cumplida!");
@@ -3232,7 +3235,7 @@
                 if (florecio) mostrarBono(BONO_FLOR);
 
                 // Sin mínimo: quien acierta rápido puede seguir enseguida.
-                programarSiguiente(0, 1600, () => {
+                programarSiguiente(0, sinAyuda ? 4000 : 1600, () => {
                     if (score >= targetScore) {
                         endGameSuccess();
                     } else {

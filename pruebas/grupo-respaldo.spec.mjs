@@ -396,6 +396,9 @@ test.describe("la misma persona en dos renglones", () => {
     // El orden en la lista no importa: gana el avance más nuevo.
     expect(await page.evaluate(([n, v]) => { guardarGrupo([{ nombre: "Sofía", codigo: n, grupo: "3.º A" }, { nombre: "sofía", codigo: v, grupo: "3.º A", med: "11.60" }]); juntarTocayos("Sofía"); return leerGrupo(); }, [nueva, vieja]))
       .toEqual([{ nombre: "Sofía", codigo: nueva, grupo: "3.º A", antes: vieja, med: "11.60" }]);
+    // Si en el jardín nuevo se hizo otra entrada, cuenta la primera: la del renglón más viejo.
+    expect(await page.evaluate(([n, v]) => { guardarGrupo([{ nombre: "Sofía", codigo: n, grupo: "3.º A", med: "14.30" }, { nombre: "sofía", codigo: v, grupo: "3.º A", med: "11.60" }]); juntarTocayos("Sofía"); return leerGrupo()[0].med; }, [nueva, vieja]))
+      .toBe("11.60");
   });
 });
 

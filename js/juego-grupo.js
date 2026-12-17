@@ -123,7 +123,8 @@ function agregarAlGrupo(nombre, codigo, med = "", lista, { grupo = grupoEnUso(),
 function juntarRenglones(gana, otro, nombre) {
     const f = fechaDe(gana.codigo), completa = (m) => (m ? 1 + m.includes("-") : 0);
     const antes = [gana.antes, otro.codigo, otro.antes].reduce((a, k) => (fechaDe(k) < f && fechaDe(k) > fechaDe(a) ? k : a), "");
-    const med = completa(otro.med) > completa(gana.med) ? otro.med : gana.med;
+    // A igual, la del renglón más viejo: si cambió de jardín, cuenta su primera entrada.
+    const med = completa(otro.med) >= completa(gana.med) ? otro.med : gana.med;
     return { nombre, codigo: codigoDeAvance({ marca: marcaDe(otro), ...leerCodigoDeAvance(gana.codigo) }), grupo: gana.grupo, ...(antes && { antes }), ...(med && { med }) };
 }
 

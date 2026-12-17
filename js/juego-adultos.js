@@ -571,7 +571,7 @@ function cajaDeMedicion(perfil) {
     // Repetir la salida, o hacerla antes de 7 días de la entrada, pide un segundo toque.
     const primera = leerMedicion(perfil.id, "salida-anterior");
     let aviso = [entrada && salida && `Ya hay una de salida ${textoDeMedicion(salida)}. Si la repites, ${primera ? `esta se borra; la primera (${fechaLarga(primera.fecha)}) sigue anotada` : "esta queda anotada como la primera"} y es la que cuenta.`,
-        entrada && diasEntreFechas(entrada.fecha, hoy()) < 7 && `La salida va al final del piloto, unos 10 días después de la entrada (${fechaLarga(entrada.fecha)}).`].filter(Boolean).join(" ");
+        entrada && diasEntreFechas(entrada.fecha, hoy()) < 7 && `La salida va al final del piloto, unos 10 días después de la entrada (${fechaLarga(entrada.fecha)}). Si la haces ahora, es la que cuenta aunque la repitas después.`].filter(Boolean).join(" ");
     b.onclick = () => {
         if (!aviso) return empezarMedicion(cual);
         avisoAdultos(b, aviso);

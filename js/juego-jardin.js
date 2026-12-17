@@ -223,8 +223,11 @@ function diasDesde(fecha) {
     return Math.round((Date.parse(hoy()) - Date.parse(fecha)) / 86400000);
 }
 
+/** El último intento que cuenta: lo acertado con la ayuda no riega ni refresca (ver recortarIntentos). */
+const ultimoQueCuenta = (a, b) => intentosDe(a, b).filter((i) => !(i.a && i.ok)).at(-1);
+
 function estaMarchita(a, b) {
-    return estadoHecho(a, b) === "florecida" && diasDesde(intentosDe(a, b).at(-1).d) >= RIEGO_DIAS;
+    return estadoHecho(a, b) === "florecida" && diasDesde(ultimoQueCuenta(a, b)?.d) >= RIEGO_DIAS;
 }
 
 // --- ESTATUS DE CADA TABLA (issue #64) ---
@@ -259,7 +262,7 @@ function estatusTabla(n, sinPrisa = sinPrisaActiva()) {
     const bs = Array.from({ length: MULTIPLICADORES }, (_, i) => i + 1);
     if (bs.every((b) => intentosDe(n, b).length === 0)) return null;
     const dias = bs.map((b) => diasConSoltura(n, b, sinPrisa));
-    const fresca = bs.every((b) => diasDesde(intentosDe(n, b).at(-1)?.d) < RIEGO_DIAS);
+    const fresca = bs.every((b) => diasDesde(ultimoQueCuenta(n, b)?.d) < RIEGO_DIAS);
     if (fresca && dias.every((d) => d >= DIAS_ESTATUS.frutos)) return "frutos";
     if (dias.every((d) => d >= DIAS_ESTATUS.arbol)) return "arbol";
     const sabe = (b) => ["casi", "florecida"].includes(estadoHecho(n, b)) || dias[b - 1] >= 1;
