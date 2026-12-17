@@ -122,6 +122,16 @@ Una sola palabra para cada cosa, en todo lo que lee quien juega o enseña:
 Los nombres propios no cambian: el mundo «Jardín de flores», el lugar «Jardín
 de las partes» y los problemas que ocurren en un jardín.
 
+En las hojas para imprimir (el kit del piloto, la carta, la ficha):
+
+- Lo que debe saber quien recibe el papel va impreso. La etiqueta BORRADOR es solo
+  para quien llena lo amarillo, y no sale en el papel.
+- Los botones del juego van entre «» tal como se ven en la pantalla;
+  `pruebas/kit-piloto.spec.mjs` lo vigila en el kit.
+- Las comillas dentro de comillas van así: «Juntar “Mi grupo”».
+- Para hablar de alguien del grupo sin dar su nombre se escribe «una persona», no
+  «una niña» o «un niño».
+
 ### Los verbos de cada mundo
 
 Lo que le pasa a una multiplicación se dice con las palabras del mundo de quien

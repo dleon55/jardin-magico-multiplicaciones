@@ -85,6 +85,7 @@ cuál es la buena, y Lumi lo entiende con la explicación de ese error.
 - **Diploma** imprimible por jardín, cuando ya se sabe al menos una tabla.
 - Para docentes: `docs/guia-docente.html`, una **guía de cuatro semanas** (con la competencia por equipos para el salón), con un piloto de dos semanas y la medición de entrada y salida.
 - Para presentar el piloto: `docs/ficha-piloto.html`, una hoja carta (se genera con `node herramientas/ficha-piloto.cjs`).
+- Para hacer el piloto por escrito: `docs/kit-piloto.html`, el **kit en papel** (permisos, guion, asistencia, bitácora, observación, cuestionario y cómo entregar los resultados sin nombres; se genera con `node herramientas/kit-piloto.cjs`).
 - Para compartirlo: `docs/comparte.html`, con mensajes listos para WhatsApp y una imagen para estados (se generan con `node herramientas/comparte.cjs`).
 - Para compartir: `presentacion.html`, una **página de presentación** con un
   video de un minuto (`medios/`). Hay también un video horizontal y uno de veinte
