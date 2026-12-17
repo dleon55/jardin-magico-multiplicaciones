@@ -21,7 +21,7 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
 **Cifras al día:**
 - Hasta el PR #188 (17 de diciembre de 2026), cada cambio fusionado y verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **2334 pruebas en 93 archivos** (de 25 a 35 minutos con 4 procesos), en escritorio y tableta.
+- La compuerta de calidad (`npm run comprobar`) tiene **2338 pruebas en 93 archivos** (de 25 a 35 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
 - El juego, en varios archivos desde #96: `index.html` pesa 267 KB (61 KB comprimido, como lo sirve el sitio; antes de partirlo en #154 y #162, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 299 KB de texto comprimido en total en la primera carga, con tope de 305 en una prueba (`pruebas/archivos.spec.mjs`). Sin dependencias externas, y funciona sin internet.
 

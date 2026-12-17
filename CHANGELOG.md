@@ -45,7 +45,7 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 - La guía docente, la ficha del piloto, la carta a escuelas, el aviso de privacidad
   (la medición, el distintivo, la copia con Mi grupo y el CSV), el README, el plan y
   la guía de estilo, al día.
-- La compuerta tiene **2334 pruebas en 93 archivos**.
+- La compuerta tiene **2338 pruebas en 93 archivos**.
 - **Peso:** la primera carga pasó de 292,8 a 298,9 KB comprimidos. El titular decidió
   subir el tope de `pruebas/archivos.spec.mjs` de 295 a 305, con margen para lo que pida
   el piloto antes de congelar la versión el 3 de enero.
