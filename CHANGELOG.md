@@ -7,7 +7,7 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
-## 2026-12-15
+## 2026-12-17
 
 - **Arreglos del bloque B para el piloto de enero** (#188), en cinco áreas, cada una
   con su revisión crítica independiente:
@@ -43,8 +43,9 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
   (la medición, el distintivo, la copia con Mi grupo y el CSV), el README, el plan y
   la guía de estilo, al día.
 - La compuerta tiene **2334 pruebas en 93 archivos**.
-- **Peso:** la primera carga pasó de 292,8 a 298,6 KB comprimidos, sobre el tope de
-  295 de `pruebas/archivos.spec.mjs`. Subir el tope es decisión del titular.
+- **Peso:** la primera carga pasó de 292,8 a 298,9 KB comprimidos. El titular decidió
+  subir el tope de `pruebas/archivos.spec.mjs` de 295 a 305, con margen para lo que pida
+  el piloto antes de congelar la versión el 3 de enero.
 
 ## 2026-12-12
 

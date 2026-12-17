@@ -106,7 +106,12 @@ test("cada archivo se queda en un tamaño razonable", async () => {
 // publicado: rendimiento 92 con 275 KB.
 // 8 de diciembre de 2026: el total sube a 295. La medición de entrada y salida y la competencia
 // por equipos (pedida por una niña tras probar el juego) suman unos 4 KB comprimidos.
-const TOPES_KB = { "index.html": 75, total: 295, fuentes: 50, iconos: 35 };
+// 17 de diciembre de 2026: el total sube a 305, por decisión del titular. Los arreglos del bloque B
+// para el piloto de enero (competencia en el proyector, medición segura, Mi grupo con distintivo,
+// copia y CSV, partida honesta, arranque y voz) suman unos 6 KB comprimidos y dejaron el total en
+// 298,9. El margen es para lo que pida el piloto antes de congelar la versión el 3 de enero. Lo de
+// fondo es un paso de compilación (fase 4 del plan), que quitaría unos 70 KB.
+const TOPES_KB = { "index.html": 75, total: 305, fuentes: 50, iconos: 35 };
 
 test("lo que se descarga la primera vez cabe en su presupuesto, comprimido como lo sirve el sitio", async () => {
   const { gzipSync } = await import("node:zlib");
