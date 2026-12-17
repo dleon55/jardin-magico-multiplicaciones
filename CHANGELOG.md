@@ -9,6 +9,34 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-17
 
+- **Kit del piloto en papel** (#189): `docs/kit-piloto.html`, lo arma
+  `herramientas/kit-piloto.cjs`. Son 11 hojas en 12 páginas carta. Cada hoja cabe en
+  una página, también con letras más anchas; la asistencia ocupa dos. Lo amarillo se
+  llena en la pantalla antes de imprimir.
+  - Las hojas, en orden:
+    - oficio a la dirección, con su recuadro de respuesta;
+    - aviso a las familias, con talón de Sí o No;
+    - guion para que cada niña y cada niño pueda decir que no o parar;
+    - lista del día 0;
+    - asistencia y mediciones, por número de lista;
+    - bitácora, con los criterios escritos antes de empezar;
+    - observación de la competencia, con la regla de las pizarras y sus metas;
+    - papelitos de caritas, para todo el grupo;
+    - hoja para juntar «Mi grupo»;
+    - cuestionario para la docente;
+    - cómo entregar los resultados sin nombres.
+  - Lion Systems no recibe nombres ni copias del juego. La docente entrega la bitácora,
+    sus dos hojas de observación, el cuestionario y una tabla con el número de lista,
+    solo de quienes tienen el permiso de su familia y dijeron que sí. Retirar el
+    permiso se explica en la parte del aviso que se queda en casa.
+  - La guía docente enlaza el kit. Su plan dice cuándo se lee el guion y que quien
+    falte a la salida la hace el día 11; en la competencia, la regla de las pizarras.
+  - La carta a las escuelas ahora dice «diez sesiones de 10 a 15 minutos» y que Lion
+    Systems no recibe nombres.
+  - El aviso de privacidad explica la tabla sin nombres de un piloto autorizado.
+  - Una prueba comprueba que cada botón que nombra el kit se llama igual en el juego,
+    y que lo que se entrega dice en el papel que va sin nombres.
+
 - **Arreglos del bloque B para el piloto de enero** (#188), en cinco áreas, cada una
   con su revisión crítica independiente:
   - **Competencia por equipos en el proyector:** a todo el ancho y sin desplazar en
