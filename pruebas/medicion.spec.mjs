@@ -38,14 +38,21 @@ test("entrada y salida: se guardan, se comparan y no se dice si estuvo bien", as
   await expect(page.locator("#med-titulo")).toHaveText("Medición de entrada");
   await responder(page, [0, 1, 2, 3, 4, 5]);
   await expect(page.locator("#med-resumen")).toHaveText("¡Listo! Gracias por responder.");
-  await expect(page.locator("#med-detalle")).toContainText("10 de 16 bien");
+  // Quien respondió no ve el resultado ni vuelve a la sección de adultos: va a su inicio.
+  await expect(page.locator("#screen-medicion")).not.toContainText("10 de 16", { useInnerText: true });
   await page.click("#med-seguir");
-  await expect(page.locator(".adulto-medicion")).toContainText("Medición de entrada");
+  await expect(page.locator("#screen-selector")).toBeVisible();
+  await page.evaluate(() => mostrarAdultos());
+  await expect(page.locator(".adulto-medicion")).toContainText("Medición de entrada (");
+  await expect(page.locator(".adulto-medicion")).toContainText("10 de 16 bien");
   await expect(page.locator(".btn-medir")).toHaveText("Hacer la medición de salida");
+  // La salida el mismo día que la entrada pide un segundo toque (ver medicion-segura.spec.mjs).
+  await page.click(".btn-medir");
   await page.click(".btn-medir");
   await expect(page.locator("#med-titulo")).toHaveText("Medición de salida");
   await responder(page, [0]);
   await page.click("#med-seguir");
+  await page.evaluate(() => mostrarAdultos());
   await expect(page.locator(".adulto-medicion")).toContainText("15 de 16 bien");
   await expect(page.locator(".adulto-medicion")).toContainText("Cambio: 5 más bien");
 });

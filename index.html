@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="estilos.css">
     <link rel="stylesheet" href="juego.css">
 </head>
-<body class="min-h-screen flex items-center justify-center p-4">
+<body class="min-h-screen flex items-center has-[#preparando]:items-start justify-center p-4">
 
     <!-- ICONOS DE LA INTERFAZ (docs/ESTILO.md): 24 × 24, contorno de 2 en
          --contorno, colores planos de la guía. Se usan con
@@ -177,14 +177,14 @@
             <summary class="cursor-pointer list-none bg-white border-2 border-sky-200 rounded-full px-3 py-1 min-h-11 inline-flex items-center gap-1 font-bold text-gray-700 shadow-sm hover:bg-sky-50">
                 <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-ajustes"/></svg> <span class="texto-ajustes">Ajustes</span>
             </summary>
-            <div class="mt-2 bg-white border-2 border-sky-200 rounded-2xl p-3 shadow-lg w-60 space-y-2">
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="voz" aria-pressed="true">
+            <div aria-busy="true" class="mt-2 bg-white border-2 border-sky-200 rounded-2xl p-3 shadow-lg w-60 space-y-2">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="voz" aria-pressed="true">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-habla"/></svg> Voz</span><span class="estado font-bold">Sí</span>
                 </button>
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="efectos" aria-pressed="true">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="efectos" aria-pressed="true">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-efectos"/></svg> Sonidos</span><span class="estado font-bold">Sí</span>
                 </button>
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="musica" aria-pressed="true">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="musica" aria-pressed="true">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-musica"/></svg> Música</span><span class="estado font-bold">Sí</span>
                 </button>
                 <!-- Volumen de la música: de 0 a 10; 5 es el de antes. -->
@@ -193,35 +193,36 @@
                         <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-voz"/></svg> Volumen de la música</span>
                         <span id="volumen-musica-valor" aria-hidden="true">5</span>
                     </label>
-                    <input type="range" id="volumen-musica" min="0" max="10" step="1" value="5"
+                    <input type="range" id="volumen-musica" disabled min="0" max="10" step="1" value="5"
                            class="deslizador-tactil w-full accent-green-700" style="touch-action: pan-y">
                 </div>
                 <!-- Tres posiciones: cada toque pasa a la siguiente. Sin aria-pressed:
                      no es un interruptor, y el nombre accesible ya incluye el valor. -->
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="velocidad">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="velocidad">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-velocidad"/></svg> Velocidad<span class="sr-only"> de la voz</span></span><span class="estado font-bold">Normal</span>
                 </button>
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="calma" aria-pressed="false">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="calma" aria-pressed="false">
                     <span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-calma"/></svg> Menos movimiento</span><span class="estado font-bold">No</span>
                 </button>
                 <!-- Para ver mejor (Hito 8): letra más grande y más contraste, en este aparato. -->
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="grande" aria-pressed="false">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="grande" aria-pressed="false">
                     <span><span class="icono-letra" aria-hidden="true">A</span> Letra grande</span><span class="estado font-bold">No</span>
                 </button>
-                <button type="button" class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50" data-ajuste="contraste" aria-pressed="false">
+                <button type="button" disabled class="ajuste w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50" data-ajuste="contraste" aria-pressed="false">
                     <span><span class="icono-letra icono-contraste" aria-hidden="true">◐</span> Alto contraste</span><span class="estado font-bold">No</span>
                 </button>
-                <p id="aviso-voz" class="hidden text-xs text-gray-700 px-1"></p>
+                <button type="button" onclick="probarVoz()" disabled class="w-full flex justify-between items-center px-3 py-2 min-h-11 rounded-xl border hover:bg-sky-50 disabled:opacity-50"><span><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-voz"/></svg> Probar la voz</span></button>
+                <p id="aviso-voz" role="status" class="hidden text-xs text-gray-700 px-1"></p>
             </div>
         </details>
         
         <!-- ================= BIENVENIDA GUIADA (la primera vez) ================= -->
         <!-- Al abrir el código de la clase (Hito 9.1): confirma lo que quedó puesto. -->
         <p id="aviso-clase" role="status" aria-live="polite" class="hidden max-w-md mx-auto mb-3 text-center font-bold text-green-900 bg-green-50 border-2 border-green-300 rounded-2xl px-3 py-2"></p>
-        <div id="screen-guia" class="hidden text-center space-y-4 py-2">
+        <div id="screen-guia" aria-busy="true" class="hidden text-center space-y-4 py-2">
             <div class="flex justify-between items-center gap-2">
                 <p id="guia-paso" class="text-sm font-bold text-gray-700"></p>
-                <button type="button" id="guia-saltar" onclick="saltarGuia()" class="enlace-tactil text-sm font-bold text-gray-700 underline hover:text-green-800">Saltar</button>
+                <button type="button" id="guia-saltar" onclick="saltarGuia()" disabled class="enlace-tactil text-sm font-bold text-gray-700 underline hover:text-green-800">Saltar</button>
             </div>
             <span id="lumi-guia" class="lumi-caja lumi-bienvenida" data-lumi="contenta"></span>
             <h1 id="guia-titulo" data-foco class="bubble-font text-3xl md:text-4xl text-sky-800 leading-tight"></h1>
@@ -267,12 +268,12 @@
                 </section>
             </div>
 
-            <button type="button" id="guia-seguir" onclick="seguirGuia()"
+            <button type="button" id="guia-seguir" onclick="seguirGuia()" disabled
                     class="w-full max-w-xs mx-auto block bubble-font bg-green-700 hover:bg-green-800 disabled:opacity-50 text-white text-xl px-8 py-4 rounded-2xl shadow-lg"></button>
         </div>
 
         <!-- ================= PANTALLA 1: BIENVENIDA ================= -->
-        <div id="screen-welcome" class="text-center space-y-6 py-4">
+        <div id="screen-welcome" aria-busy="true" class="text-center space-y-6 py-4">
             <span id="lumi-bienvenida" class="lumi-caja lumi-bienvenida" data-lumi="contenta"></span>
             
             <h1 data-foco class="bubble-font tracking-wide leading-none text-teal-700">
@@ -300,9 +301,9 @@
                 <input type="text" id="player-name" placeholder="Escríbelo aquí…" maxlength="20" autocomplete="off"
                        class="w-full max-w-xs mx-auto block px-5 py-3 rounded-2xl border-2 border-sky-500 text-center text-xl font-bold text-sky-900 focus:border-sky-700 focus:ring-4 focus:ring-sky-200 shadow-inner placeholder-gray-500">
                 
-                <button onclick="saveNameAndGo()" 
-                        class="w-full max-w-xs mx-auto block bubble-font bg-orange-700 hover:bg-orange-800 text-white text-2xl px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 active:translate-y-0 transition-all duration-200 animate-pulse-soft">
-                    ¡A jugar! <span aria-hidden="true">🌱</span>
+                <button onclick="saveNameAndGo()" disabled
+                        class="relative w-full max-w-xs mx-auto block bubble-font bg-orange-700 hover:bg-orange-800 text-white text-2xl px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 active:translate-y-0 transition-all duration-200 animate-pulse-soft">
+                    ¡A jugar! <span aria-hidden="true">🌱</span><span id="preparando" class="absolute inset-0 flex items-center justify-center rounded-2xl bg-amber-100 text-orange-700 text-xl">Preparando a Lumi…</span>
                 </button>
 
                 <!-- El botón va antes que las elecciones: en un teléfono quedaba fuera de la pantalla.
@@ -322,7 +323,7 @@
                 </fieldset>
 
             </div>
-            <button type="button" id="btn-adultos-bienvenida" class="entrada-adultos enlace-tactil text-sm font-bold text-gray-700 underline hover:text-green-800">
+            <button type="button" id="btn-adultos-bienvenida" disabled class="entrada-adultos enlace-tactil text-sm font-bold text-gray-700 underline hover:text-green-800">
                 <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-adultos"/></svg> Para las personas adultas
             </button>
         </div>
@@ -366,8 +367,7 @@
             </section>
             <section id="med-resultado" class="hidden space-y-3 max-w-md mx-auto">
                 <p id="med-resumen" class="text-lg font-bold text-green-900"></p>
-                <p id="med-detalle" class="text-gray-700"></p>
-                <button type="button" id="med-seguir" onclick="terminarMedicion()" class="w-full bubble-font bg-green-700 hover:bg-green-800 text-white text-xl px-8 py-3 rounded-2xl shadow-lg">Listo</button>
+                <button type="button" id="med-seguir" onclick="terminarMedicion()" class="w-full bubble-font bg-green-700 hover:bg-green-800 text-white text-xl px-8 py-3 rounded-2xl shadow-lg">Ir a mi inicio</button>
             </section>
         </div>
 
@@ -562,16 +562,11 @@
             </div>
 
             <!-- La pregunta y la respuesta van en dos bloques: uno debajo del
-                 otro en vertical, y lado a lado con el teléfono acostado. -->
+                 otro en vertical, y lado a lado con el teléfono acostado o en
+                 una laptop. -->
             <div id="partida-pregunta" class="grupo-partida space-y-6">
-            <!-- Cómo funciona el repaso: equivocarse no castiga, hace volver -->
             <!-- En equipo: de quién es el turno y cuánto llevan entre todos. -->
             <p id="turno-equipo" aria-live="polite" class="hidden bg-rose-50 border-2 border-rose-200 text-rose-900 rounded-xl px-3 py-1 text-center font-bold"></p>
-            <!-- Solo hasta la primera respuesta: después ya se sabe, y en cada
-                 pregunta ocupaba sitio y empujaba las opciones hacia abajo. -->
-            <div id="aviso-repaso" class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl px-4 py-2 text-xs md:text-sm text-center font-semibold">
-                🌱 Equivocarse no quita nada: la que falles <span class="font-bold">vuelve a aparecer</span> un poquito después, para que te la aprendas. ¡Usa la ayuda mágica si tienes dudas!
-            </div>
 
             <!-- Progreso visual (Camino del gusanito) -->
             <div id="progreso" role="progressbar" aria-label="Avance de la partida" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"
@@ -589,6 +584,7 @@
 
             <!-- Área de Pregunta (El Girasol Gigante) -->
             <div class="flex flex-col items-center justify-center py-2 relative">
+                <div class="relative">
                 <div id="girasol" class="relative w-40 h-40 md:w-48 md:h-48 flex items-center justify-center animate-sway">
                     <svg aria-hidden="true" class="absolute inset-0 w-full h-full text-yellow-400" fill="currentColor" viewBox="0 0 100 100">
                         <path d="M50 15 C45 2 55 2 50 15 Z" />
@@ -607,6 +603,8 @@
                              al empezar la partida. -->
                         <div id="question-text" data-foco aria-live="polite" class="bubble-font text-3xl md:text-4xl drop-shadow-md">3 × 4</div>
                     </div>
+                </div>
+                <button type="button" id="oir-otra-vez" onclick="callarVoz(); speak(pregunta.voz)" aria-label="Oír otra vez" class="absolute inset-y-0 my-auto left-full ml-1 w-11 h-11 bg-white hover:bg-sky-100 border-2 border-sky-200 rounded-full shadow-sm"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-voz"/></svg></button>
                 </div>
             </div>
 
@@ -668,6 +666,13 @@
                 </button>
             </div>
 
+            </div>
+
+            <!-- Cómo funciona el repaso: equivocarse no castiga, hace volver.
+                 Solo hasta la primera respuesta, y donde al quitarse no mueve
+                 las opciones: debajo, o a la izquierda si van lado a lado. -->
+            <div id="aviso-repaso" class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl px-4 py-2 text-xs md:text-sm text-center font-semibold">
+                🌱 Equivocarse no quita nada: la que falles <span class="font-bold">vuelve a aparecer</span> un poquito después, para que te la aprendas. ¡Usa la ayuda mágica si tienes dudas!
             </div>
 
             <!-- Panel de ayuda: la multiplicación como rectángulo de filas × columnas,
@@ -1123,8 +1128,10 @@
                 </div>
                 <p id="grupo-vacio" class="text-sm font-bold text-gray-900">Todavía no hay nadie en el grupo.</p>
                 <div id="grupo-lista" class="overflow-x-auto" tabindex="0" role="region" aria-label="Lista del grupo"></div>
+                <div id="grupo-juntar" class="flex flex-wrap gap-2 empty:hidden"></div>
                 <div id="grupo-acciones" class="hidden flex flex-wrap gap-2">
                     <button type="button" id="btn-imprimir-grupo" onclick="imprimirGrupo()" class="min-h-11 bg-green-700 hover:bg-green-800 text-white font-bold px-4 py-2 rounded-lg">Imprimir el grupo</button>
+                    <button type="button" id="btn-tabla-grupo" onclick="descargarTablaGrupo()" class="min-h-11 bg-white border-2 border-green-300 text-green-900 font-bold px-4 py-2 rounded-lg">Descargar la tabla del grupo</button>
                     <button type="button" id="btn-vaciar-grupo" onclick="vaciarGrupo()" data-seguro="0" class="min-h-11 bg-white border-2 border-red-300 text-red-800 font-bold px-3 py-2 rounded-lg">Vaciar el grupo</button>
                 </div>
                 <details class="ayuda-adulto">
@@ -1152,7 +1159,7 @@
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Cuándo florece una multiplicación?</summary>
-                    <p>Cuando se escribe bien y rápido (6 segundos o menos) en dos días distintos. Por eso un mundo no florece en una tarde: el juego espera a ver que se recuerda al día siguiente. Lo que se olvida se marchita y pide riego.</p>
+                    <p>Cuando se escribe bien y rápido (6 segundos o menos), sin abrir la ayuda, en dos días distintos. Por eso un mundo no florece en una tarde: el juego espera a ver que se recuerda al día siguiente. Lo que se olvida se marchita y pide riego.</p>
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Cómo se usa con un grupo?</summary>
@@ -1347,14 +1354,15 @@
         <div id="screen-competencia" class="hidden space-y-4">
             <div class="flex justify-between items-center">
                 <button type="button" onclick="backToSelector()" class="btn-volver text-sm font-bold text-gray-700 hover:text-green-800 transition flex items-center gap-1">
-                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span> <span class="solo-teclado text-xs font-normal">(Esc)</span>
+                    <svg class="icono" aria-hidden="true" focusable="false"><use href="#i-volver"/></svg> <span class="volver-a">Inicio</span>
                 </button>
             </div>
-            <div class="text-center space-y-1">
+            <div id="comp-titulo" class="text-center space-y-1">
                 <h2 data-foco class="bubble-font text-2xl text-amber-900">Competencia por equipos</h2>
                 <p id="comp-intro" class="text-gray-700 text-sm max-w-md mx-auto">Para proyectar en el salón. Cada equipo tiene su tabla: así compite parejo quien va empezando. El equipo dice la respuesta en voz alta y quien proyecta la toca.</p>
             </div>
             <section id="comp-armar" class="max-w-md mx-auto space-y-3">
+                <button type="button" id="comp-seguir" onclick="jugarCompetencia()" class="hidden w-full bubble-font btn-competencia text-xl px-8 py-3 rounded-2xl shadow-lg"></button>
                 <p id="comp-cuantos-titulo" class="font-bold text-gray-900 text-center">¿Cuántos equipos?</p>
                 <div id="comp-cuantos" role="group" aria-labelledby="comp-cuantos-titulo" class="flex justify-center gap-2"></div>
                 <p class="font-bold text-gray-900 text-center">Nombre y tabla de cada equipo</p>
@@ -1373,9 +1381,9 @@
                 <button type="button" id="comp-siguiente" onclick="siguienteCompetencia()" class="hidden w-full bubble-font btn-competencia text-xl px-8 py-3 rounded-2xl shadow-lg">Siguiente equipo</button>
             </section>
             <section id="comp-final" class="hidden max-w-md mx-auto space-y-3 text-center">
+                <p id="comp-todos" tabindex="-1" class="font-bold text-green-900"></p>
                 <h3 id="comp-ganador" class="bubble-font text-3xl text-amber-900"></h3>
                 <ol id="comp-podio" class="space-y-2"></ol>
-                <p id="comp-todos" class="font-bold text-green-900"></p>
                 <button type="button" id="comp-otra" onclick="mostrarCompetencia()" class="w-full bubble-font btn-competencia text-xl px-8 py-3 rounded-2xl shadow-lg">Otra competencia</button>
             </section>
         </div>
@@ -1576,7 +1584,7 @@
         // Lo que es de cada jardín y viaja en la copia de seguridad. «vistos»:
         // el estado de cada planta la última vez que se abrió «Mi jardín», para
         // animar lo que cambió desde entonces (también al pasar a otro equipo).
-        const DEL_PERFIL = ["nombre", "estrellas", "intentos", "hechos", "compras", "misiones", "descubiertas", "otros", "aventura", "letra", "vistos", "diagnostico", "estatus", "lumi", "marcas", "expediciones", "actividad", "repasos", "medicion-entrada", "medicion-salida", "dias-jugados"];
+        const DEL_PERFIL = ["nombre", "estrellas", "intentos", "hechos", "compras", "misiones", "descubiertas", "otros", "aventura", "letra", "vistos", "diagnostico", "estatus", "lumi", "marcas", "expediciones", "actividad", "repasos", "medicion-entrada", "medicion-salida", "medicion-entrada-anterior", "medicion-salida-anterior", "dias-jugados"];
         let perfilActual = "p1";
 
         const almacen = {
@@ -1621,7 +1629,7 @@
             } catch (e) { /* almacenamiento no disponible */ }
         })();
 
-        // Cada perfil: { id: "p1", nombre: "Ana" o "", emoji, iniciado }.
+        // Cada perfil: { id: "p1", nombre: "Ana" o "", emoji, iniciado, marca }.
         // `iniciado` es false mientras nadie ha tocado «Comenzar» con él: el
         // primer perfil existe desde que abre la página, para guardar lo que
         // pase antes, pero no se ofrece en «¿Quién juega?» hasta empezar.
@@ -1641,7 +1649,7 @@
             const usados = new Set(perfiles.map((p) => p.id));
             let n = 1;
             while (usados.has(`p${n}`)) n++;
-            const perfil = { id: `p${n}`, nombre, emoji, mundo, tono, iniciado };
+            const perfil = { id: `p${n}`, nombre, emoji, mundo, tono, iniciado, marca: marcaNueva() };
             perfiles.push(perfil);
             return perfil;
         }
@@ -1659,6 +1667,7 @@
                     // Los de antes de los tonos siguen como estaban: Explora.
                     tono: TONOS[p.tono] ? p.tono : TONO_INICIAL,
                     iniciado: Boolean(p.iniciado),
+                    marca: MARCA.test(p.marca) ? p.marca : marcaNueva(),   // la de su código de avance
                 }));
         }
 
@@ -1893,6 +1902,7 @@
                 boton.querySelector(".estado").textContent = activo ? "Sí" : "No";
                 boton.classList.toggle("bg-green-50", activo);
             });
+            pintarOir();
         }
 
         function cambiarAjuste(nombre) {
@@ -1969,33 +1979,39 @@
         const PREFERENCIA_VOZ = ["es-mx", "es-us", "es-419", "es-es"];
         let vozElegida = null;
         let hayVozEspanol = null;   // null = todavía no se sabe
+        let soloLocal = false;      // una voz de red se calló: solo las del aparato
 
         function elegirVoz() {
             if (!("speechSynthesis" in window)) {
                 marcarSinVoz("Este navegador no puede leer en voz alta.");
                 return;
             }
-            const voces = window.speechSynthesis.getVoices();
+            let voces = window.speechSynthesis.getVoices();
             if (voces.length === 0) return;   // Chrome las entrega más tarde
+            // En cada variante, primero la del aparato: las de red se callan sin internet.
+            voces = voces.filter((v) => v.localService || !soloLocal).sort((a, b) => b.localService - a.localService);
             const normal = (v) => v.lang.toLowerCase().replace("_", "-");
             vozElegida =
                 PREFERENCIA_VOZ.map((l) => voces.find((v) => normal(v) === l)).find(Boolean) ||
                 voces.find((v) => normal(v).startsWith("es")) || null;
             if (vozElegida) {
                 hayVozEspanol = true;
+                pintarOir();
                 document.getElementById("aviso-voz").classList.add("hidden");
             } else {
-                marcarSinVoz("Este aparato no tiene voz en español, así que la voz está apagada.");
+                marcarSinVoz(soloLocal ? "Este aparato no tiene voz en español sin internet. El juego funciona igual, sin voz." : "Este aparato no tiene voz en español, así que la voz está apagada.");
             }
         }
 
         function marcarSinVoz(motivo) {
             hayVozEspanol = false;
+            pintarOir();
             // Se supo tarde que no hay voz: si el inicio está a la vista, la señal de Brote sale ya.
             if (pantallaActual === "screen-selector") pintarExpedicion();
             const aviso = document.getElementById("aviso-voz");
             aviso.textContent = motivo;
             aviso.classList.remove("hidden");
+            aviso.scrollIntoView({ block: "nearest" });   // al fondo de Ajustes abierto; cerrado, nada
         }
 
         if ("speechSynthesis" in window) {
@@ -2013,9 +2029,12 @@
         // Lo último que se mandó decir: si se pide lo mismo mientras aún suena o espera turno, no se
         // repite. Tocar muchas veces el mismo botón ponía la frase en fila, una vez por toque.
         let ultimoDicho = "";
+        // Sin voz, Brote pide su flecha y no sale «Oír otra vez».
+        const sinVoz = () => !ajustes.voz || hayVozEspanol === false || !("speechSynthesis" in window);
+        function pintarOir() { document.getElementById("oir-otra-vez").hidden = sinVoz(); }
 
-        function speak(text) {
-            if (!ajustes.voz || hayVozEspanol === false || !("speechSynthesis" in window)) return;
+        function speak(text, vigilar) {
+            if (sinVoz()) return;
             const voz = window.speechSynthesis;
             if (text === ultimoDicho && (voz.speaking || voz.pending)) return;
             ultimoDicho = text;
@@ -2030,11 +2049,48 @@
             // se entiende peor, y 1.0 es rápido para quien empieza a leer.
             frase.rate = VELOCIDADES[ajustes.velocidad].rate;
             frase.pitch = 1.1;
-            window.speechSynthesis.speak(frase);
+            // Con voz de red (o al probarla), cada frase se vigila al llegar al frente de la fila (esperar
+            // turno es normal; la red puede caerse con frases esperando): si no empieza en 2.5 s o la voz
+            // falla, a una del aparato (o «sin voz»), diciendo lo que seguía y no lo viejo. Callar a propósito
+            // cambia el turno, y cancelar o no tener permiso no son fallas de la voz.
+            const turno = turnoVoz, vigila = vozElegida && (vigilar || vozElegida.localService === false);
+            let reloj = 0;
+            const falla = () => {
+                if (turno !== turnoVoz) return;   // callada a propósito, o ya se atendió
+                const resto = filaVoz.length > 1 ? filaVoz.slice(1) : [frase];
+                callarVoz();
+                if (frase.voice.localService) return marcarSinVoz("Este aparato no tiene voz en español sin internet. El juego funciona igual, sin voz.");
+                soloLocal = true;
+                elegirVoz();
+                resto.forEach((f) => speak(f.text, vigilar));
+            }, sigue = () => {   // dejó el frente: se vigila la siguiente
+                clearTimeout(reloj);
+                (filaVoz = filaVoz.filter((f) => f !== frase))[0]?.alFrente();
+            };
+            frase.alFrente = () => { if (vigila && !reloj) reloj = setTimeout(falla, 2500); };
+            frase.onstart = () => clearTimeout(reloj);
+            frase.onend = sigue;
+            frase.onerror = (e) => vigila && /net|synth|unav/.test(e.error) ? falla() : sigue();
+            if (!voz.speaking && !voz.pending) filaVoz = [];   // nada suena: ya pasó todo
+            if (filaVoz.push(frase) === 1) frase.alFrente();
+            voz.speak(frase);
         }
 
+        let turnoVoz = 0, filaVoz = [];   // filaVoz: lo dicho que no ha terminado
         function callarVoz() {
+            turnoVoz++;
+            filaVoz = [];
+            ultimoDicho = "";   // ya no suena nada: se puede volver a decir, aunque el navegador tarde
             if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        }
+
+        /** «Probar la voz»: con todas las voces otra vez, vigilada. */
+        function probarVoz() {
+            ajustes.voz || cambiarAjuste("voz");
+            soloLocal = false;
+            elegirVoz();
+            callarVoz();
+            speak("¡Hola! Soy Lumi.", true);
         }
 
         // --- INICIALIZAR Y CARGAR PANTALLAS ---
@@ -2064,14 +2120,15 @@
         }
 
         // La versión nueva, sin esperar a que se cierren todas las pestañas: se estrena al
-        // estar en el inicio o la bienvenida (nunca a mitad de una partida). Al volver al
-        // inicio se busca versión nueva, como mucho una vez por hora.
+        // estar en el inicio o la bienvenida (nunca a mitad de una partida ni de una
+        // competencia, que vive en memoria y se borraría). Al volver al inicio se busca
+        // versión nueva, como mucho una vez por hora.
         let registroSW = null, pidioEstrenar = false, ultimaBusquedaSW = Date.now();
         const PANTALLAS_PARA_ESTRENAR = ["screen-selector", "screen-welcome"];
         function estrenarVersionSiToca() {
             if (!registroSW) return;
             if (Date.now() - ultimaBusquedaSW > 3600000) { ultimaBusquedaSW = Date.now(); registroSW.update().catch(() => {}); }
-            if (registroSW.waiting && navigator.serviceWorker?.controller && PANTALLAS_PARA_ESTRENAR.includes(pantallaActual)) {
+            if (registroSW.waiting && navigator.serviceWorker?.controller && PANTALLAS_PARA_ESTRENAR.includes(pantallaActual) && !competencia) {
                 pidioEstrenar = true;
                 registroSW.waiting.postMessage("activar");
             }
@@ -2102,28 +2159,39 @@
                     setTimeout(recibirClasePendiente, 0);
                 }
             } catch (e) { /* sin dirección que leer */ }
-            cargarAjustes();
-            vigilarSesion();
-            cargarPerfilActual();
-            pintarBienvenida();
-            aplicarAjustes();
-            movimientoReducido.addEventListener("change", aplicarAjustes);
-            document.querySelectorAll(".ajuste").forEach((boton) =>
-                boton.addEventListener("click", () => cambiarAjuste(boton.dataset.ajuste)));
-            // El volumen se oye al momento, mientras se desliza.
-            document.getElementById("volumen-musica").addEventListener("input", (ev) => cambiarVolumenMusica(Number(ev.target.value)));
+            const nombre = document.getElementById("player-name"), escrito = nombre.value;   // mientras cargaba
+            // Pase lo que pase al preparar (datos dañados, un navegador raro), los
+            // botones se encienden: una bienvenida que espera para siempre es peor.
+            try {
+                cargarAjustes();
+                vigilarSesion();
+                cargarPerfilActual();
+                pintarBienvenida();
+                aplicarAjustes();
+                movimientoReducido.addEventListener("change", aplicarAjustes);
+                document.querySelectorAll(".ajuste").forEach((boton) =>
+                    boton.addEventListener("click", () => cambiarAjuste(boton.dataset.ajuste)));
+                // El volumen se oye al momento, mientras se desliza.
+                document.getElementById("volumen-musica").addEventListener("input", (ev) => cambiarVolumenMusica(Number(ev.target.value)));
 
-            elegirVoz();
-            // Si en 3 s el navegador no ha entregado ninguna voz, no la va a
-            // entregar: mejor saberlo y avisar que intentar leer a ciegas.
-            setTimeout(() => { if (hayVozEspanol === null) elegirVoz(); }, 1500);
-            setTimeout(() => {
-                if (hayVozEspanol === null) marcarSinVoz("Este aparato no tiene voces para leer en voz alta.");
-            }, 3000);
+                buildSelectorGrid();
+                setupMagicParticles();
 
-            buildSelectorGrid();
-            setupMagicParticles();
-            if (debeGuiar()) mostrarGuia();   // el saludo espera al primer toque: ver decirPasoGuia
+                // La voz al final: si el navegador falla al dar las voces, lo demás ya está.
+                // Si en 3 s el navegador no ha entregado ninguna voz, no la va a
+                // entregar: mejor saberlo y avisar que intentar leer a ciegas.
+                setTimeout(() => { if (hayVozEspanol === null) elegirVoz(); }, 1500);
+                setTimeout(() => {
+                    if (hayVozEspanol === null) marcarSinVoz("Este aparato no tiene voces para leer en voz alta.");
+                }, 3000);
+                elegirVoz();
+            } finally {
+                // Listo: se encienden la bienvenida, la guía y Ajustes; lo escrito se queda.
+                document.getElementById("preparando").remove();
+                document.querySelectorAll("[aria-busy], [aria-busy] [disabled]").forEach((e) => e.removeAttribute(e.disabled ? "disabled" : "aria-busy"));
+                if (debeGuiar()) mostrarGuia();   // el saludo espera al primer toque: ver decirPasoGuia
+                if (escrito) nombre.value = document.getElementById("guia-nombre").value = escrito;
+            }
         };
 
         function saveNameAndGo() {
@@ -2292,7 +2360,7 @@
         const decirEnBrote = (texto) => { if (esBrote() && texto) speak(texto); };
         // Brote se apoya en la voz. Si no hay (está apagada, o el aparato no tiene
         // voz en español), en su lugar una flecha señala el botón que toca.
-        const brotePideSenal = () => esBrote() && (!ajustes.voz || hayVozEspanol === false || !("speechSynthesis" in window));
+        const brotePideSenal = () => esBrote() && sinVoz();
 
         /** Lo que Lumi propone hoy, dicho: solo en Brote y con la expedición a la vista. */
         function fraseDeHoyBrote() {
@@ -3083,8 +3151,8 @@
             // Solo la multiplicación cuenta para el mapa y el jardín (ver
             // «DIVIDIR Y PROBLEMAS CORTOS»).
             const multiplica = pregunta.tipo === "mult";
-            const estadoAntes = estadoHecho(numA, numB);
-            if (multiplica) registrarIntento(numA, numB, acierto, { modo: modoEscrito ? "e" : "o", ms, dada: Number(chosenVal) });
+            const estadoAntes = estadoHecho(numA, numB), marchitaAntes = multiplica && estaMarchita(numA, numB);
+            if (multiplica) registrarIntento(numA, numB, acierto, { modo: modoEscrito ? "e" : "o", ms, dada: Number(chosenVal), ayuda: ayudaUsada });
             else if (claseOtro(pregunta)) registrarOtro(claseOtro(pregunta), acierto);
             const florecio = multiplica && estadoAntes !== "florecida" && estadoHecho(numA, numB) === "florecida";
 
@@ -3116,9 +3184,13 @@
                     : felicitaciones[Math.floor(Math.random() * felicitaciones.length)];
                 // Escrita pero lenta: cuenta como acierto y no reinicia nada,
                 // pero así no florece. Se dice, sin regañar, qué falta.
-                const consejo = multiplica && modoEscrito && ms !== null && ms > RAPIDO_MS
-                    ? ` Cuando te salga sin pensar, ${mundo().dice.sera}.`
-                    : "";
+                // Si se abrió la ayuda no cuenta (ver registrarIntento): se dice, también
+                // por voz y con tiempo para leerlo, o quien la deja abierta jugaría sin
+                // avanzar y sin saber por qué. Lo florecido y regado no espera nada.
+                const sinAyuda = multiplica && ayudaUsada && (marchitaAntes || estadoAntes !== "florecida")
+                    ? `Cuando te salga sin la ayuda, ${marchitaAntes ? mundo().dice.vuelve : mundo().dice.sera}.` : "";
+                const consejo = sinAyuda || (multiplica && modoEscrito && ms > RAPIDO_MS && estadoAntes !== "florecida"
+                    ? `Cuando te salga sin pensar, ${mundo().dice.sera}.` : "");
                 // Florecer vale más que acertar: es lo que de verdad se aprendió.
                 const bono = florecio ? ` +${BONO_FLOR} ⭐` : "";
                 // «Escribe bien 5 respuestas» se cumple a mitad de partida: se
@@ -3128,7 +3200,7 @@
                 if (misionCumplida) metaEnEstaPartida = true;
                 const avisoMision = misionCumplida ? ` ☀️ ¡Meta de hoy cumplida! +${BONO_MISION} estrellas.` : "";
 
-                feedback.innerText = `${rFrase}  ${pregunta.explicacion}${consejo}${bono}${avisoMision}${fraseRacha ? ` ${fraseRacha}` : ""}`;
+                feedback.innerText = `${rFrase}  ${pregunta.explicacion}${consejo && `. ${consejo}`}${bono}${avisoMision}${fraseRacha ? ` ${fraseRacha}` : ""}`;
                 feedback.classList.add("text-green-800", "scale-110");
 
                 // La voz ya no solo celebra: también ENSEÑA. Oír el hecho
@@ -3137,7 +3209,7 @@
                 speak(florecio
                     ? `¡${numA} por ${numB} ${mundo().dice.ya}! ${numA} por ${numB}, ${correctAnswer}.`
                     : multiplica
-                        ? `${rFrase} ${numA} por ${numB}, ${correctAnswer}.`
+                        ? `${rFrase} ${numA} por ${numB}, ${correctAnswer}.${sinAyuda && ` ${sinAyuda}`}`
                         : `${rFrase} ${textoParaVoz(pregunta.explicacion)}`);
                 if (misionCumplida) {
                     speak("¡Meta de hoy cumplida!");
@@ -3163,7 +3235,7 @@
                 if (florecio) mostrarBono(BONO_FLOR);
 
                 // Sin mínimo: quien acierta rápido puede seguir enseguida.
-                programarSiguiente(0, 1600, () => {
+                programarSiguiente(0, sinAyuda ? 4000 : 1600, () => {
                     if (score >= targetScore) {
                         endGameSuccess();
                     } else {

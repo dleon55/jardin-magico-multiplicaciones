@@ -21,7 +21,7 @@ function avanceDePerfil(id) {
         flores: cuentaPorEstado().florecida,
         dias: Array.from({ length: 14 }, (_, i) => fechaMenos(hoy(), i)).filter((d) => dias.has(d)).length,
         cuesta: loQueCuesta(h).slice(0, 2).map(({ a, b }) => [a, b]),
-        fecha: hoy(),
+        fecha: hoy(), marca: perfiles.find((p) => p.id === id)?.marca,
     }));
 }
 
@@ -48,73 +48,97 @@ function abrirQRDeAvance(id = perfilActual) {
 // ya había mostrado un avance otro día, ese avance anterior. El grupo en uso es
 // un ajuste del aparato: a él se suman los avances que llegan.
 const GRUPOS_TOTAL = 300;
-const grupoLimpio = (g) => String(g ?? "").replace(/\s+/g, " ").trim().slice(0, 20);
-const grupoEnUso = () => grupoLimpio(ajustes.grupo);
+const textoLimpio = (t) => String(t ?? "").replace(/\s+/g, " ").trim().slice(0, 20);   // un nombre o un grupo, como se guarda
+const grupoEnUso = () => textoLimpio(ajustes.grupo);
 const mismaPersona = (x, nombre, grupo) => x.grupo === grupo && x.nombre.toLowerCase() === String(nombre).toLowerCase();
+const marcaDe = (x) => leerCodigoDeAvance(x.codigo)?.marca;
+const fechaDe = (codigo) => leerCodigoDeAvance(codigo)?.fecha ?? "";
 
-/** Todo lo guardado en este aparato: [{ nombre, codigo, grupo, antes? }], limpio y sin repetir persona dentro de un grupo. */
-function leerGrupo() {
+/** Todo lo guardado en este aparato (o en una copia): [{ nombre, codigo, grupo, antes? }], limpio y sin repetir persona dentro de un grupo. */
+function leerGrupo(lista) {
     try {
-        const lista = JSON.parse(almacen.leer("grupo") || "[]");
+        lista ??= JSON.parse(almacen.leer("grupo") || "[]");
         if (!Array.isArray(lista)) return [];
         const vistos = new Set();
         return lista.filter((x) => x && typeof x.nombre === "string" && x.nombre.trim() && leerCodigoDeAvance(x.codigo))
-            .map((x) => ({ nombre: x.nombre.slice(0, 20), codigo: String(x.codigo), grupo: grupoLimpio(x.grupo), ...(leerCodigoDeAvance(x.antes) ? { antes: String(x.antes) } : {}), ...(leerMedicionDeEnlace(x.med) ? { med: String(x.med) } : {}) }))
-            .filter((x) => { const clave = `${x.grupo}\n${x.nombre.toLowerCase()}`; return !vistos.has(clave) && vistos.add(clave); })
+            .map((x) => ({ nombre: x.nombre.slice(0, 20), codigo: String(x.codigo), grupo: textoLimpio(x.grupo), ...(leerCodigoDeAvance(x.antes) ? { antes: String(x.antes) } : {}), ...(leerMedicionDeEnlace(x.med) ? { med: String(x.med) } : {}) }))
+            .filter((x) => { const clave = `${x.grupo}\n${x.nombre.toLowerCase()}\n${marcaDe(x)}`; return !vistos.has(clave) && vistos.add(clave); })
             .slice(0, GRUPOS_TOTAL);
     } catch (e) { return []; }
 }
 
 /** Las personas del grupo en uso. */
 const delGrupo = (grupo = grupoEnUso()) => leerGrupo().filter((x) => x.grupo === grupo);
-/** Los otros grupos guardados, con cuántas personas tiene cada uno, por nombre. */
-function otrosGrupos() {
+/** Los grupos de una lista, con cuántas personas tiene cada uno, por nombre: [["3.º A", 25], …]. */
+function contarGrupos(lista) {
     const cuenta = new Map();
-    for (const x of leerGrupo()) if (x.grupo !== grupoEnUso()) cuenta.set(x.grupo, (cuenta.get(x.grupo) ?? 0) + 1);
+    for (const x of lista) cuenta.set(x.grupo, (cuenta.get(x.grupo) ?? 0) + 1);
     return [...cuenta].sort(([a], [b]) => a.localeCompare(b, "es"));
 }
+/** Los otros grupos guardados en este aparato. */
+const otrosGrupos = () => contarGrupos(leerGrupo()).filter(([g]) => g !== grupoEnUso());
 
 const guardarGrupo = (lista) => almacen.guardar("grupo", JSON.stringify(lista));
 
 /** Cambia el grupo en uso (vacío: el grupo sin nombre). */
 function usarGrupo(nombre) {
-    ajustes.grupo = grupoLimpio(nombre);
+    ajustes.grupo = textoLimpio(nombre);
     almacen.guardar("ajustes", JSON.stringify(ajustes));
     pintarGrupo();
 }
 
 /**
  * Suma o pone al día a alguien en el grupo en uso. Si ya estaba y el avance es de un día
- * posterior, el que tenía queda como «antes», para decir cuánto cambió.
- * Devuelve "nuevo", "actualizado", "viejo" (no se cambió: ya había uno más reciente), "lleno" o "" si el código o el nombre no sirven.
+ * posterior, el que tenía queda como «antes», para decir cuánto cambió. Al recuperar una
+ * copia, cada renglón (`x`, con su grupo y su «antes») se junta en `lista`, sin guardar.
+ * Devuelve "nuevo", "doble" (otra persona con su nombre), "actualizado", "viejo" (no se cambió: ya había uno más reciente), "lleno" o "" si el código o el nombre no sirven.
  */
-function agregarAlGrupo(nombre, codigo, med = "") {
-    const limpio = String(nombre ?? "").replace(/\s+/g, " ").trim().slice(0, 20);
+function agregarAlGrupo(nombre, codigo, med = "", lista, { grupo = grupoEnUso(), antes } = {}) {
+    const limpio = textoLimpio(nombre);
     const avance = leerCodigoDeAvance(codigo);
     if (!limpio || !avance) return "";
-    const todo = leerGrupo();
-    const grupo = grupoEnUso();
-    const i = todo.findIndex((x) => mismaPersona(x, limpio, grupo));
+    const todo = lista || leerGrupo();
+    // La misma persona: mismo nombre y misma marca, o a uno le falta (los códigos de antes no la traen).
+    const tocayos = todo.filter((x) => mismaPersona(x, limpio, grupo));
+    const i = todo.indexOf(tocayos.find((x) => marcaDe(x) === avance.marca) || tocayos.find((x) => !avance.marca || !marcaDe(x)));
     if (i < 0 && (todo.filter((x) => x.grupo === grupo).length >= GRUPO_MAXIMO || todo.length >= GRUPOS_TOTAL)) return "lleno";
-    const entrada = { nombre: limpio, codigo: codigoDeAvance(avance), grupo };
+    let entrada = { nombre: limpio, codigo: codigoDeAvance(avance), grupo, ...(antes && { antes }), ...(leerMedicionDeEnlace(med) && { med }) };
     if (i >= 0) {
-        const anterior = leerCodigoDeAvance(todo[i].codigo);
+        const aqui = todo[i], f = fechaDe(aqui.codigo);
         // Un enlace o QR más viejo que lo guardado no lo pisa (antes bajaba a alguien de 30 a 3).
-        if (avance.fecha < anterior.fecha) return "viejo";
-        entrada.nombre = todo[i].nombre;   // como se escribió la primera vez, no como venga en el enlace
-        // De otro día: el de antes pasa a ser la referencia. Del mismo día: se conserva la que hubiera.
-        const antes = avance.fecha > anterior.fecha ? todo[i].codigo : todo[i].antes;
-        if (antes) entrada.antes = antes;
-        if (todo[i].med) entrada.med = todo[i].med;
+        if (!lista && avance.fecha < f) return "viejo";
+        // Gana el más nuevo; del mismo día, el del enlace o, si es de una copia, el de aquí. El nombre, como se escribió la primera vez.
+        entrada = juntarRenglones(...(lista && avance.fecha <= f ? [aqui, entrada] : [entrada, aqui]), aqui.nombre);
     }
-    if (leerMedicionDeEnlace(med)) entrada.med = med;
     if (i < 0) todo.push(entrada); else todo[i] = entrada;
-    guardarGrupo(todo);
-    return i < 0 ? "nuevo" : "actualizado";
+    if (!lista) guardarGrupo(todo);
+    return i >= 0 ? "actualizado" : tocayos[0] ? "doble" : "nuevo";
 }
 
-function quitarDelGrupo(nombre) {
-    guardarGrupo(leerGrupo().filter((x) => !mismaPersona(x, nombre, grupoEnUso())));
+/**
+ * Dos renglones de la misma persona en uno: el avance de `gana` (con la marca de `otro` si no trae),
+ * como «antes» el más reciente de otro día y la medición más completa. Así no se pierde la
+ * medición de entrada, sea cual sea el orden en que llegan.
+ */
+function juntarRenglones(gana, otro, nombre) {
+    const f = fechaDe(gana.codigo), completa = (m) => (m ? 1 + m.includes("-") : 0);
+    const antes = [gana.antes, otro.codigo, otro.antes].reduce((a, k) => (fechaDe(k) < f && fechaDe(k) > fechaDe(a) ? k : a), "");
+    // A igual, la del renglón más viejo: si cambió de jardín, cuenta su primera entrada.
+    const med = completa(otro.med) >= completa(gana.med) ? otro.med : gana.med;
+    return { nombre, codigo: codigoDeAvance({ marca: marcaDe(otro), ...leerCodigoDeAvance(gana.codigo) }), grupo: gana.grupo, ...(antes && { antes }), ...(med && { med }) };
+}
+
+/** «Juntar los dos renglones de Sofía»: es la misma persona con otro jardín (otra marca). Gana el avance más nuevo. */
+function juntarTocayos(nombre) {
+    const todo = leerGrupo(), [a, b] = todo.filter((x) => mismaPersona(x, nombre, grupoEnUso()));
+    todo[todo.indexOf(a)] = juntarRenglones(...(fechaDe(b.codigo) < fechaDe(a.codigo) ? [a, b] : [b, a]), a.nombre);
+    guardarGrupo(todo.filter((x) => x !== b));
+    pintarGrupo(`Se juntaron los dos renglones de ${a.nombre}.`);
+}
+
+/** Con su código, solo ese renglón: puede haber dos con el mismo nombre. */
+function quitarDelGrupo(nombre, codigo) {
+    guardarGrupo(leerGrupo().filter((x) => !mismaPersona(x, nombre, grupoEnUso()) || (codigo && x.codigo !== codigo)));
     pintarGrupo();
 }
 
@@ -125,13 +149,15 @@ function cambioDeAvance(ahora, antes) {
     return `${d > 0 ? `+${d}` : d === 0 ? "igual" : `−${-d}`} desde el ${fechaLarga(antes.fecha)}`;
 }
 
-/** El grupo, por nombre, con lo que dice cada código en palabras. */
+/** El grupo, por nombre, con lo que dice cada código en palabras; dos con el mismo nombre, con su marca. */
 function filasDeGrupo() {
-    return delGrupo().sort((x, y) => x.nombre.localeCompare(y.nombre, "es")).map(({ nombre, codigo, antes, med }) => {
-        const av = leerCodigoDeAvance(codigo);
+    const lista = delGrupo();
+    return lista.sort((x, y) => x.nombre.localeCompare(y.nombre, "es")).map((x) => {
+        const av = leerCodigoDeAvance(x.codigo);
         const cuales = (estado) => av.tablas.map((e, i) => (e === estado ? i + 1 : 0)).filter(Boolean).join(", ") || "—";
-        return { nombre, sabe: cuales(2), aprende: cuales(1), cuesta: av.cuesta.map(([a, b]) => `${a} × ${b}`).join(", ") || "—",
-            flores: `${av.flores} de 54`, dias: `${av.dias} de 14`, fecha: fechaLarga(av.fecha), cambio: cambioDeAvance(av, leerCodigoDeAvance(antes)), medicion: medicionEnGrupo(med) };
+        return { x, nombre: av.marca && lista.filter((y) => mismaPersona(y, x.nombre, x.grupo))[1] ? `${x.nombre} (${av.marca})` : x.nombre,
+            sabe: cuales(2), aprende: cuales(1), cuesta: av.cuesta.map(([a, b]) => `${a} × ${b}`).join(", ") || "—",
+            flores: `${av.flores} de 54`, dias: `${av.dias} de 14`, fecha: fechaLarga(av.fecha), cambio: cambioDeAvance(av, leerCodigoDeAvance(x.antes)), medicion: medicionEnGrupo(x.med) };
     });
 }
 
@@ -158,28 +184,33 @@ function tablaDeGrupo(conQuitar) {
             b.className = "btn-quitar-grupo min-w-11 min-h-11 rounded-lg border-2 border-gray-300 bg-white font-bold text-red-800";
             b.textContent = "×";
             b.setAttribute("aria-label", `Quitar a ${fila.nombre} del grupo`);
-            b.onclick = () => quitarDelGrupo(fila.nombre);
+            b.onclick = () => quitarDelGrupo(fila.x.nombre, fila.x.codigo);
             tr.insertCell().append(b);
         }
     }
     return tabla;
 }
 
+function botonDeGrupo(clase, texto, accion) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = `${clase} min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900`;
+    b.textContent = texto;
+    b.onclick = accion;
+    return b;
+}
+
 function pintarGrupo(aviso = "") {
-    const n = delGrupo().length;
+    const lista = delGrupo(), n = lista.length;
     const campo = document.getElementById("grupo-en-uso");
     if (document.activeElement !== campo) campo.value = grupoEnUso();
     // Los otros grupos de este aparato, a un toque.
     const otros = document.getElementById("grupo-otros");
-    otros.replaceChildren(...otrosGrupos().map(([nombre, cuantos]) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "btn-otro-grupo min-h-11 px-3 rounded-xl border-2 border-gray-300 bg-white font-bold text-gray-900";
-        b.textContent = `${nombre || "Sin nombre"} (${cuantos})`;
-        b.onclick = () => usarGrupo(nombre);
-        return b;
-    }));
+    otros.replaceChildren(...otrosGrupos().map(([nombre, cuantos]) => botonDeGrupo("btn-otro-grupo", `${nombre || "Sin nombre"} (${cuantos})`, () => usarGrupo(nombre))));
     document.getElementById("grupo-otros-caja").classList.toggle("hidden", otros.childElementCount === 0);
+    // Dos con el mismo nombre y otra marca: si es la misma persona, un toque los junta.
+    document.getElementById("grupo-juntar").replaceChildren(...lista.filter((x) => { const t = lista.filter((y) => mismaPersona(y, x.nombre, x.grupo)); return t.length === 2 && t[1] === x; })
+        .map((x) => botonDeGrupo("btn-juntar-grupo", `Juntar los dos renglones de ${x.nombre}`, () => juntarTocayos(x.nombre))));
     document.getElementById("grupo-vacio").textContent = grupoEnUso() ? `Todavía no hay nadie en el grupo «${grupoEnUso()}».` : "Todavía no hay nadie en el grupo.";
     document.getElementById("grupo-vacio").classList.toggle("hidden", n > 0);
     document.getElementById("grupo-lista").replaceChildren(...(n ? [tablaDeGrupo(true)] : []));
@@ -190,16 +221,17 @@ function pintarGrupo(aviso = "") {
     vaciar.dataset.seguro = "0";
 }
 
-const AVISOS_GRUPO = { nuevo: (n) => `Se sumó a ${n} al grupo.`, actualizado: (n) => `Se puso al día a ${n}.`, viejo: (n) => `Ese avance de ${n} es más viejo que el que ya está en el grupo: no se cambió.`, lleno: () => `El grupo ya tiene ${GRUPO_MAXIMO}: quita a alguien para sumar a otra persona.` };
+const AVISOS_GRUPO = { nuevo: (n) => `Se sumó a ${n} al grupo.`, actualizado: (n) => `Se puso al día a ${n}.`, viejo: (n) => `Ese avance de ${n} es más viejo que el que ya está en el grupo: no se cambió.`, lleno: () => `El grupo ya tiene ${GRUPO_MAXIMO}: quita a alguien para sumar a otra persona.`,
+    doble: (n) => `Ya había alguien con el nombre ${n}${grupoEnUso() ? ` en ${grupoEnUso()}` : ""}: quedaron en dos renglones. Si es la misma persona, toca «Juntar los dos renglones de ${n}»: no se pierde su medición.` };
 
 /** «Agregar» a mano: el nombre y el código que se ve bajo el QR. */
 function agregarAlGrupoAMano(evento) {
     evento.preventDefault();
     const [nombre, codigo] = [document.getElementById("grupo-nombre"), document.getElementById("grupo-codigo")];
     const que = agregarAlGrupo(nombre.value, codigo.value);
-    if (!que) { pintarGrupo("Revisa el nombre y el código: son 13 letras y números, como se ven bajo el código QR."); return; }
-    if (que !== "lleno") { nombre.value = ""; codigo.value = ""; }
-    pintarGrupo(AVISOS_GRUPO[que](nombre.value || delGrupo().at(-1)?.nombre));
+    // El nombre, antes de borrarlo (con el campo vacío, el aviso nombraba a otra persona).
+    pintarGrupo(que ? AVISOS_GRUPO[que](textoLimpio(nombre.value)) : "Revisa el nombre y el código: letras y números, como se ven bajo el código QR.");
+    if (que && que !== "lleno") nombre.value = codigo.value = "";
 }
 
 /** Pide confirmar con un segundo toque: no se puede deshacer. */
@@ -212,6 +244,19 @@ function vaciarGrupo() {
     }
     guardarGrupo(leerGrupo().filter((x) => x.grupo !== grupoEnUso()));   // solo el grupo en uso
     pintarGrupo("El grupo quedó vacío.");
+}
+
+/** «Descargar la tabla del grupo»: CSV con una columna por dato y BOM (por los acentos); lo que empieza
+ *  con =, +, - o @ lleva un apóstrofo delante, para que la hoja de cálculo no lo tome por fórmula. */
+function descargarTablaGrupo() {
+    const filas = filasDeGrupo().map(({ x, sabe, aprende, cuesta }) => {
+        const av = leerCodigoDeAvance(x.codigo), an = leerCodigoDeAvance(x.antes), m = leerMedicionDeEnlace(x.med);
+        return [x.grupo, x.nombre, av.marca, sabe, aprende, cuesta, av.flores, av.dias, av.fecha, m?.entrada.bien, m?.entrada.seg, m?.salida?.bien, m?.salida?.seg, an?.flores, an?.fecha];
+    });
+    const texto = [["Grupo", "Nombre", "Distintivo", "Tablas que sabe", "A medias", "Le cuestan", "Aprendidas (de 54)", "Días de práctica (de 14)", "Fecha del avance",
+        "Entrada: bien (de 16)", "Entrada: segundos por respuesta", "Salida: bien (de 16)", "Salida: segundos por respuesta", "Aprendidas antes", "Fecha de antes"], ...filas]
+        .map((f) => f.map((v) => String(v ?? "").replace(/^[=+\-@\t\r]/, "'$&").replace(/.*[",\n\r].*/s, (t) => `"${t.replace(/"/g, '""')}"`)).join(",")).join("\r\n");
+    pintarGrupo(`Se descargó ${descargar(`\uFEFF${texto}`, "text/csv", `jardin-magico-grupo-${hoy()}.csv`)}.`);
 }
 
 function imprimirGrupo() {

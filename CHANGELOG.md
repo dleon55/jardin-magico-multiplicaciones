@@ -7,6 +7,49 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-17
+
+- **Arreglos del bloque B para el piloto de enero** (#188), en cinco áreas, cada una
+  con su revisión crítica independiente:
+  - **Competencia por equipos en el proyector:** a todo el ancho y sin desplazar en
+    1280 × 720 y 1280 × 610 con cuatro equipos; marcador y turno de 32 px. El fallo
+    vuelve a sonar. «Inicio» ya no borra la partida: al volver se ofrece «Seguir la
+    competencia (ronda R de N)», y una versión nueva del juego no se estrena a media
+    competencia. Con la tabla de la clase puesta, se propone a todos los equipos. La
+    correcta lleva ✓ y la equivocada va tachada (también en Safari). Al final se dice
+    primero «Entre todos» y después el ganador, con la ráfaga de confeti completa.
+  - **Medición:** quien responde no ve cifras y al terminar (o al salir) vuelve a su
+    inicio, no a la sección de adultos. Repetirla pide confirmación y conserva la
+    primera, que es la que cuenta (la repetida ya conocía las preguntas): la tarjeta,
+    el código de avance, Mi grupo y la tabla del grupo llevan la primera. Una salida
+    antes de 7 días de la entrada se confirma.
+  - **Mi grupo:** un distintivo de 3 signos al azar separa a dos personas con el mismo
+    nombre; si resultan ser la misma, «Juntar los dos renglones de…» lo arregla sin
+    perder la medición (con dos entradas, cuenta la primera). Los códigos de antes siguen sirviendo. La copia de seguridad
+    lleva Mi grupo y, al recuperarla, lo junta con el de aquí sin borrar a nadie; una
+    copia con solo el grupo no cambia quién juega. «Descargar la tabla del grupo» lo
+    baja en CSV, con una columna por dato y protegido contra fórmulas.
+  - **Partida honesta y a la vista:** lo acertado en una pregunta en la que se abrió
+    la ayuda se guarda marcado y no cuenta para «casi», florecer, regar lo marchito,
+    «tabla sabida» ni «Seguir»; el juego lo dice al acertar, en voz y por escrito, y
+    deja tiempo para leerlo («Cuando te salga sin la ayuda, dará cosecha.»), sin
+    regañar. En una laptop o un proyector (hasta 820 px de alto, como 1366 × 768 o
+    1280 × 720) la partida va en dos columnas y, tras un error, «Siguiente» se ve
+    sin desplazarse.
+  - **Arranque y voz:** mientras carga, la bienvenida, la guía y Ajustes esperan
+    apagados con «Preparando a Lumi…», sin perder el nombre escrito, y se encienden
+    aunque algo falle, con las tablas listas. En cada variante de español (primero
+    la de México), la voz del aparato va antes que la de red; si una de red no
+    empieza en 2,5 s o falla, se pasa a la del aparato o se avisa. 🔊 «Oír otra vez»
+    junto a la pregunta y «Probar la voz» en Ajustes.
+- La guía docente, la ficha del piloto, la carta a escuelas, el aviso de privacidad
+  (la medición, el distintivo, la copia con Mi grupo y el CSV), el README, el plan y
+  la guía de estilo, al día.
+- La compuerta tiene **2338 pruebas en 93 archivos**.
+- **Peso:** la primera carga pasó de 292,8 a 298,9 KB comprimidos. El titular decidió
+  subir el tope de `pruebas/archivos.spec.mjs` de 295 a 305, con margen para lo que pida
+  el piloto antes de congelar la versión el 3 de enero.
+
 ## 2026-12-12
 
 - **Corregidos 17 de los 19 errores** que encontraron dos revisiones independientes del código:

@@ -49,7 +49,7 @@ test("se arma, se juega por turnos con su tabla y gana quien acierta más", asyn
   await expect(page.locator("#comp-turno")).toHaveText("Turno de Los Cometas · la del 8");
   const p = await responder(page, false);
   await expect(page.locator("#comp-eco")).toContainText(`= ${p}.`);
-  await expect(page.locator("#comp-opciones .comp-correcta")).toHaveText(String(p));
+  await expect(page.locator("#comp-opciones .comp-correcta")).toHaveText(`${p} ✓`);   // marcada también sin color
   await page.click("#comp-siguiente");
   await expect(page.locator("#comp-turno")).toHaveText("Turno de Las Ardillas · todas");
   await responder(page, true);

@@ -79,7 +79,7 @@ export function pareja(a, b) {
 export const rapida = (d) => ({ d, m: "e", ok: 1, ms: 2000 });
 export const lenta = (d) => ({ d, m: "e", ok: 1, ms: 15000 });
 export const elegida = (d) => ({ d, m: "o", ok: 1, ms: 1500 });
-export const conAyuda = (d) => ({ d, m: "e", ok: 1, ms: null });
+export const conAyuda = (d) => ({ d, m: "e", ok: 1, ms: null, a: 1 });
 export const fallo = (d) => ({ d, m: "e", ok: 0, ms: 3000 });
 
 /** Avanza a la siguiente pregunta en cuanto el juego lo permite. */

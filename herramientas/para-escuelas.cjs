@@ -112,7 +112,7 @@ td,th{border:1px solid #d1d5db;padding:6px 8px;text-align:left;vertical-align:to
 <ul>
 <li>El avance completo <strong>no pasa de un aparato a otro</strong> (solo el resumen de «Mi grupo»): conviene que cada estudiante use siempre el mismo.</li>
 <li>Si se borran los datos del navegador, se pierde el avance que no tenga copia.</li>
-<li>La voz depende de cada aparato; si no tiene voz en español, el juego funciona igual, en silencio.</li>
+<li>La voz depende de cada aparato: pruébela antes, sin internet, en «Ajustes», «Probar la voz». Si no tiene voz en español, el juego funciona igual, en silencio.</li>
 <li>Es un piloto: todavía no se ha probado de forma ordenada con niñas y niños. Sus observaciones son justo lo que se busca.</li>
 </ul>
 

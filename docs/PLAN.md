@@ -3,7 +3,7 @@
 El Jardín Mágico de las Multiplicaciones: de un buen juego de tablas a uno de
 calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
-**Actualizado: 12 de diciembre de 2026.**
+**Actualizado: 17 de diciembre de 2026.**
 - El estado del día a día está en el
   [issue de estado #20](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/20).
 - El detalle de cada cambio, con su PR, está en el [CHANGELOG](../CHANGELOG.md).
@@ -20,10 +20,10 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 | 6 · Enseñanza a la medida y uso real | [#145](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/145) | **8 de 8** | **Completo** el 23 de noviembre: seis partes hechas (#146 a #151) y dos descartadas con datos (la compuerta más corta y la carga tardía) |
 
 **Cifras al día:**
-- Hasta el PR #187 (12 de diciembre de 2026), cada cambio fusionado y verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **2136 pruebas en 88 archivos** (de 23 a 32 minutos con 4 procesos), en escritorio y tableta.
+- Hasta el PR #188 (17 de diciembre de 2026), cada cambio fusionado y verificado en el sitio publicado.
+- La compuerta de calidad (`npm run comprobar`) tiene **2338 pruebas en 93 archivos** (de 25 a 35 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
-- El juego, en varios archivos desde #96: `index.html` pesa 256 KB (57 KB comprimido, como lo sirve el sitio; antes de partirlo en #154 y #162, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 224 KB de texto comprimido en total, con tope de 270 en una prueba. Sin dependencias externas, y funciona sin internet.
+- El juego, en varios archivos desde #96: `index.html` pesa 267 KB (61 KB comprimido, como lo sirve el sitio; antes de partirlo en #154 y #162, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 299 KB de texto comprimido en total en la primera carga, con tope de 305 en una prueba (`pruebas/archivos.spec.mjs`). Sin dependencias externas, y funciona sin internet.
 
 ## Objetivos cumplidos
 
@@ -166,7 +166,7 @@ Sin dependencias externas.
 | 8.4 Hoja de práctica | **Hecho** (#155) | Practicar sin aparato lo que más falta | Veinte multiplicaciones por estudiante: lo que falló, lo que está a medias, lo que sigue; con respuestas al pie | Cabe en una hoja carta |
 | 8.5 Nota para la familia | **Hecho** (#155) | Decir cómo va, sin tecnicismos | Cinco frases llanas y cuatro consejos para casa, para imprimir | Se arma con lo guardado, sin enviar nada |
 | 8.6 Letra grande y alto contraste | **Hecho** (#155) | Que se vea bien | Dos ajustes: todo un 15 % más grande; texto negro y fondo liso | Sin desbordes en un teléfono de 360 px y con axe en verde |
-| 8.7 Ver al grupo en un solo aparato | **Hecho** (#156) | Que la docente vea a todos sin servidor | Cada jardín muestra su avance en un código QR (13 signos más el nombre, en la parte de la dirección que no viaja al servidor); el aparato de la docente lo abre con la cámara y lo suma a «Mi grupo». Es la opción B de #66, en su forma más simple | Tabla del grupo en pantalla e imprimible, hasta 60 |
+| 8.7 Ver al grupo en un solo aparato | **Hecho** (#156) | Que la docente vea a todos sin servidor | Cada jardín muestra su avance en un código QR (16 signos: 13 del avance y 3 de un distintivo al azar que separa a dos personas con el mismo nombre; más el nombre y, si la hay, la medición, en la parte de la dirección que no viaja al servidor); el aparato de la docente lo abre con la cámara y lo suma a «Mi grupo». Es la opción B de #66, en su forma más simple | Tabla del grupo en pantalla e imprimible, hasta 60 |
 
 ## Hito 9 · Lo que pida el salón
 
@@ -177,14 +177,15 @@ del Hito 8; lo demás conviene decidirlo después de la primera clase.
 |-------|--------|----------|--------------------|--------------|
 | 9.1 El código de la clase | **Hecho** (#157) | No poner la tabla y el tiempo aparato por aparato | La docente proyecta un QR con `#clase=TABLA.MINUTOS`; cada aparato que lo abre queda con esa tabla y empieza a contar ese tiempo | Un aparato que abre el código queda igual que el de la docente |
 | 9.2 Diploma imprimible | **Hecho** (#158) | Celebrar cada tabla aprendida | Una hoja con el nombre, las tablas que se sabe, una flor por tabla y la fecha. Solo se ofrece con al menos una tabla sabida | Se imprime desde la tarjeta de adulto y cabe en una hoja |
+| 9.32 Arreglos del bloque B para el piloto | **Hecho** (#188) | Lo que una revisión en ocho ángulos encontró antes del piloto de enero | Arranque sin botones muertos («Preparando a Lumi…») y que nunca se traba; en cada variante de español, la voz del aparato antes que la de red, con vigilancia, 🔊 «Oír otra vez» y «Probar la voz»; lo acertado tras abrir la ayuda no cuenta (tampoco riega) y se dice; la partida en dos columnas en una laptop o un proyector de hasta 820 px de alto; Mi grupo con distintivo, «Juntar los dos renglones», copia que lo lleva y «Descargar la tabla del grupo» (CSV). El tope de peso de la primera carga sube de 295 a 305 KB, por decisión del titular | `pruebas/arranque-voz.spec.mjs`, `pruebas/partida-honesta.spec.mjs`, `pruebas/grupo-respaldo.spec.mjs` |
 | 9.31 Errores de la revisión del 12 de diciembre | **Hecho** | Dos revisiones independientes encontraron 19 errores | 17 corregidos con pruebas; quedan el dominio propio (decisión del titular) y un candado técnico para el sello de versión | `pruebas/errores-juego.spec.mjs` y pruebas en copia, grupo, medición, dedo, equipo, perfiles y sin-internet |
 | 9.30 Comparte el juego | **Hecho** | El objetivo es llegar a más niñas y niños, no cobrar | Página con mensajes para WhatsApp, imagen de estados con QR y materiales; sin medir a nadie | `pruebas/comparte.spec.mjs`, `pruebas/qr.spec.mjs` |
 | 9.29 Tarjeta docente y pasos explicados | **Hecho** | La tarjeta era un muro de texto; los puntitos no se entendían | Tres datos a la vista y detalle plegado; explicación de los pasos arriba de las tablas | `pruebas/inicio-ordenado.spec.mjs` |
 | 9.28 Claridad para quien juega | **Hecho** | Lo que se vio al grabar recorridos reales | Un número principal, Mi progreso como resumen, tiempo para leer el error, victoria con un mensaje | `pruebas/claridad.spec.mjs`, `pruebas/progreso.spec.mjs` |
 | 9.27 Inicio con un solo diseño | **Hecho** | Que el juego se vea ordenado y fino al abrirlo | Tarjeta única de hoy, mosaicos, pestañas de «Mi avance», adultos en tres partes | `pruebas/inicio-ordenado.spec.mjs` |
 | 9.26 Presentación como propuesta y ficha del piloto | **Hecho** | Que la escuela entienda el producto y el piloto en un minuto | `presentacion.html` con índice y secciones; `docs/ficha-piloto.html` de una hoja | `pruebas/pagina-presentacion.spec.mjs` |
-| 9.25 Competencia por equipos | **Hecho** | Lo pidió una niña: competir por equipos como en su salón | De 2 a 4 equipos, cada uno con su tabla; turnos, marcador y ganador; sin tocar el avance | `pruebas/competencia.spec.mjs` |
-| 9.24 Medición de entrada y salida | **Hecho** | Que el piloto de dos semanas termine con evidencia | 16 multiplicaciones fijas al empezar y al terminar, en la tarjeta de adultos y en «Mi grupo»; plan de dos semanas en la guía docente | `pruebas/medicion.spec.mjs` |
+| 9.25 Competencia por equipos | **Hecho** | Lo pidió una niña: competir por equipos como en su salón | De 2 a 4 equipos, cada uno con su tabla (con la tabla de la clase, propuesta a todos); turnos, marcador y ganador; sin tocar el avance. Proyectada: a todo el ancho y sin desplazar en 1280 × 720 y 1280 × 610; «Inicio» no la borra («Seguir la competencia»); la correcta lleva ✓ y la equivocada va tachada; al final, primero «Entre todos» | `pruebas/competencia.spec.mjs`, `pruebas/salon-proyector.spec.mjs` |
+| 9.24 Medición de entrada y salida | **Hecho** | Que el piloto de dos semanas termine con evidencia | 16 multiplicaciones fijas al empezar y al terminar, en la tarjeta de adultos y en «Mi grupo»; plan de dos semanas en la guía docente. Quien responde no ve cifras y vuelve a su inicio; repetir conserva la primera, y cuenta la primera; una salida antes de 7 días se confirma | `pruebas/medicion.spec.mjs`, `pruebas/medicion-segura.spec.mjs` |
 | 9.3 Guía de cuatro semanas | **Hecho** (#158) | Dar la secuencia, no solo las piezas | `docs/guia-docente.html`: una sesión tipo de 15 minutos y qué hacer cada semana, con lo que ya existe. De paso, un reto nuevo es de la tabla de la clase cuando hay una | Cada botón que nombra existe en el juego |
 | 9.7 Página de presentación y video | **Hecho** (#159) | Que quien llega desde la carta vea qué es antes de que le pidan un nombre | `presentacion.html` con un video de un minuto (grabación real del juego con rótulos, sin sonido), qué es, para quién y los enlaces a la guía, la carta y el aviso de privacidad | No pide nada a otros sitios y pasa la revisión de accesibilidad |
 | 9.8 Pulido y material de promoción | **Hecho** (#160) | Que el primer contacto salga bien | Revisión completa de textos (24 correcciones), auditoría externa con Lighthouse (juego: rendimiento 93, accesibilidad 100; presentación: 100 en las cuatro), vista previa al compartir, video horizontal y de veinte segundos, y capturas en la carta | Lo que señaló la auditoría, corregido o explicado |

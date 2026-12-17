@@ -13,9 +13,10 @@
 //   - se pide al navegador que lo conserve (storage.persist);
 //   - en iPad o iPhone sin instalar, se avisa cómo instalarlo;
 //   - la copia de seguridad es un archivo que guarda el adulto: sin
-//     servidor ni cuentas, y se recupera aquí o en otro aparato.
+//     servidor ni cuentas, y se recupera aquí o en otro aparato. Desde la
+//     versión 2 lleva «Mi grupo», que se junta con el de aquí.
 const APP_COPIA = "jardin-magico-multiplicaciones";
-const VERSION_COPIA = 1;
+const VERSION_COPIA = 2;
 let conservado = null;   // true, false o null si el navegador no lo dice
 let copiaPendiente = null;
 
@@ -48,7 +49,7 @@ function pintarCuidar() {
         `${textoUltima}${textoConserva}`;
 }
 
-/** Todo lo de los jardines (no los ajustes del aparato), como objeto. */
+/** Todo lo de los jardines y el grupo (no los ajustes del aparato), como objeto. */
 function armarCopia() {
     const datos = {};
     for (const p of perfiles) {
@@ -58,27 +59,32 @@ function armarCopia() {
             if (valor !== null) datos[p.id][clave] = valor;
         }
     }
-    return { app: APP_COPIA, version: VERSION_COPIA, creada: hoy(), perfiles, datos };
+    return { app: APP_COPIA, version: VERSION_COPIA, creada: hoy(), perfiles, datos, grupo: leerGrupo() };
 }
 
-function guardarCopia() {
-    if (!perfiles.some((p) => p.iniciado)) {
-        document.getElementById("aviso-copia").textContent = "Aún no hay ningún avance que guardar.";
-        return;
-    }
-    const texto = JSON.stringify(armarCopia());
-    const url = URL.createObjectURL(new Blob([texto], { type: "application/json" }));
+/** Descarga un texto como archivo (la copia, la tabla del grupo); devuelve su nombre. */
+function descargar(texto, tipo, nombre) {
+    const url = URL.createObjectURL(new Blob([texto], { type: tipo }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = `jardin-magico-copia-${hoy()}.json`;
+    a.download = nombre;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return nombre;
+}
+
+function guardarCopia() {
+    if (!perfiles.some((p) => p.iniciado) && !leerGrupo()[0]) {
+        document.getElementById("aviso-copia").textContent = "Aún no hay ningún avance que guardar.";
+        return;
+    }
+    const nombre = descargar(JSON.stringify(armarCopia()), "application/json", `jardin-magico-copia-${hoy()}.json`);
     try { localStorage.setItem(PREFIJO + "ultima-copia", hoy()); } catch (e) { /* sin memoria */ }
     pintarCuidar();
     document.getElementById("aviso-copia").textContent =
-        `Se descargó la copia ${a.download}. Comprueba que quedó en tus descargas y guárdala en un lugar seguro.`;
+        `Se descargó la copia ${nombre}. Comprueba que quedó en tus descargas y guárdala en un lugar seguro.`;
 }
 
 /**
@@ -100,8 +106,9 @@ function revisarCopia(texto) {
     // Crear personas no tiene tope; una copia con más de COPIA_MAXIMO se rechaza con aviso.
     const lista = limpiarPerfiles(c.perfiles);
     if (lista.length > COPIA_MAXIMO) return `La copia tiene ${lista.length} personas y el juego recupera hasta ${COPIA_MAXIMO}. No se cambió nada.`;
-    // Recuperar una copia sin jardines empezados solo borraría todo.
-    if (!lista.some((p) => p.iniciado)) return "La copia no tiene a nadie.";
+    const grupo = leerGrupo(c.grupo || []);   // las de la versión 1 no lo traen; como en el aparato, hasta GRUPOS_TOTAL
+    // Recuperar una copia sin jardines empezados (ni grupo) solo borraría todo.
+    if (!lista.some((p) => p.iniciado) && !grupo[0]) return "La copia no tiene a nadie.";
     const datos = {};
     for (const p of lista) {
         datos[p.id] = {};
@@ -110,7 +117,7 @@ function revisarCopia(texto) {
             if (typeof suyos[clave] === "string") datos[p.id][clave] = suyos[clave];
         }
     }
-    return { perfiles: lista, datos, creada: typeof c.creada === "string" && fechaValida(c.creada) ? c.creada : null };
+    return { perfiles: lista, datos, grupo, creada: typeof c.creada === "string" && fechaValida(c.creada) ? c.creada : null };
 }
 
 function leerCopia(input) {
@@ -133,10 +140,9 @@ function mostrarCopia(texto) {
     aviso.textContent = "";
     const nombres = r.perfiles.filter((p) => p.iniciado).map(nombreDe);
     const deCuando = r.creada ? ` del ${fechaLarga(r.creada)}` : "";
-    document.getElementById("confirmar-copia-texto").textContent =
-        `La copia${deCuando} tiene ${nombres.length === 1 ? "a 1 persona" : `a ${nombres.length} personas`}` +
-        (nombres.length ? `: ${nombres.join(", ")}` : "") +
-        ". Reemplaza todo el avance guardado en este aparato. No se puede deshacer.";
+    document.getElementById("confirmar-copia-texto").textContent = `La copia${deCuando} ` +
+        (nombres.length ? `tiene ${nombres.length === 1 ? "a 1 persona" : `a ${nombres.length} personas`}: ${nombres.join(", ")}. Reemplaza el avance de quienes juegan en este aparato. ` : "trae solo Mi grupo. ") +
+        (r.grupo[0] ? `Mi grupo (${contarGrupos(r.grupo).map(([g, n]) => `${n} ${g ? `de ${g}` : "del grupo sin nombre"}`).join(", ")}) se junta con el de aquí, sin borrar a nadie. ` : "") + "No se puede deshacer.";
     document.getElementById("confirmar-copia").classList.remove("hidden");
     document.getElementById("btn-copia-no").focus();
 }
@@ -149,21 +155,29 @@ function cancelarCopia() {
 
 function aplicarCopia() {
     if (!copiaPendiente) return;
-    const { perfiles: lista, datos } = copiaPendiente;
+    const { perfiles: lista, datos, grupo } = copiaPendiente;
+    // Sin jardines empezados, la copia trae solo Mi grupo: los jardines de aquí y quién juega no se tocan.
+    const empezados = lista.some((p) => p.iniciado);
+    // El grupo se junta como si llegara cada avance; si alguien no cabe, no se cambia nada.
+    const todo = leerGrupo();
+    const lleno = grupo.find((x) => agregarAlGrupo(x.nombre, x.codigo, x.med, todo, x) === "lleno");
     // Se guarda lo de ahora para volver a dejarlo si algo falla a
     // medias (sin espacio, almacenamiento bloqueado): o se recupera
     // todo, o no se toca nada.
-    const esJardin = (k) => /^jardin:p\d+:/.test(k) || k === PREFIJO + "perfiles" || k === PREFIJO + "perfil";
+    const esJardin = (k) => empezados && (/^jardin:p\d+:/.test(k) || k === PREFIJO + "perfiles" || k === PREFIJO + "perfil");
     let antes = {};
     try {
         antes = Object.fromEntries(Object.keys(localStorage).filter(esJardin).map((k) => [k, localStorage.getItem(k)]));
+        if (lleno) throw 0;
         Object.keys(antes).forEach((k) => localStorage.removeItem(k));
-        for (const [id, claves] of Object.entries(datos)) {
-            for (const [clave, valor] of Object.entries(claves)) localStorage.setItem(`${PREFIJO}${id}:${clave}`, valor);
+        if (empezados) {
+            for (const [id, claves] of Object.entries(datos)) {
+                for (const [clave, valor] of Object.entries(claves)) localStorage.setItem(`${PREFIJO}${id}:${clave}`, valor);
+            }
+            localStorage.setItem(PREFIJO + "perfiles", JSON.stringify(lista));
+            localStorage.setItem(PREFIJO + "perfil", lista.find((p) => p.iniciado).id);
         }
-        const primero = (lista.find((p) => p.iniciado) || lista[0]).id;
-        localStorage.setItem(PREFIJO + "perfiles", JSON.stringify(lista));
-        localStorage.setItem(PREFIJO + "perfil", primero);
+        if (grupo[0]) localStorage.setItem(PREFIJO + "grupo", JSON.stringify(todo));   // lo último: si falla, no cambió
     } catch (e) {
         try {
             Object.keys(localStorage).filter(esJardin).forEach((k) => localStorage.removeItem(k));
@@ -171,16 +185,20 @@ function aplicarCopia() {
         } catch (e2) { /* nada más que hacer */ }
         copiaPendiente = null;
         document.getElementById("confirmar-copia").classList.add("hidden");
-        document.getElementById("aviso-copia").textContent =
-            "No se pudo recuperar la copia: este aparato no dejó guardarla (¿sin espacio?). No se cambió nada.";
+        document.getElementById("aviso-copia").textContent = lleno
+            ? `Con la copia, el grupo ${lleno.grupo || "sin nombre"} pasaría de ${GRUPO_MAXIMO} personas (o, entre todos los grupos, de ${GRUPOS_TOTAL}). Quita a alguien o vacía un grupo y vuelve a intentarlo. No se cambió nada.`
+            : "No se pudo recuperar la copia: este aparato no dejó guardarla (¿sin espacio?). No se cambió nada.";
         return;
     }
-    perfiles = lista;
-    perfilActual = (perfiles.find((p) => p.iniciado) || perfiles[0]).id;
-    cargarPerfilActual();
+    if (empezados) {
+        perfiles = lista;
+        perfilActual = perfiles.find((p) => p.iniciado).id;
+        cargarPerfilActual();
+        adultosDesde = "screen-welcome";   // a elegir quién juega con lo recuperado
+    }
     copiaPendiente = null;
     document.getElementById("confirmar-copia").classList.add("hidden");
-    adultosDesde = "screen-welcome";   // a elegir quién juega con lo recuperado
+    usarGrupo(grupo[0] && !delGrupo()[0] ? grupo[0].grupo : ajustes.grupo);   // sin grupo aquí, el de la copia
     pintarAdultos();
     document.getElementById("aviso-copia").textContent = "Copia recuperada.";
     document.querySelector("#screen-adultos [data-foco]").focus();
@@ -550,7 +568,17 @@ function cajaDeMedicion(perfil) {
     b.type = "button";
     b.className = "btn-medir min-h-11 bg-white hover:bg-sky-50 border-2 border-sky-300 text-sky-900 font-bold px-4 py-2 rounded-lg";
     b.textContent = salida ? "Repetir la medición de salida" : entrada ? "Hacer la medición de salida" : "Hacer la medición de entrada";
-    b.onclick = () => empezarMedicion(cual);
+    // Repetir la salida, o hacerla antes de 7 días de la entrada, pide un segundo toque.
+    const primera = leerMedicion(perfil.id, "salida-anterior");
+    let aviso = [entrada && salida && `Ya hay una de salida ${textoDeMedicion(salida)}. Si la repites, ${primera ? `esta se borra; la primera (${fechaLarga(primera.fecha)}) sigue anotada` : "esta queda anotada como la primera"} y es la que cuenta.`,
+        entrada && diasEntreFechas(entrada.fecha, hoy()) < 7 && `La salida va al final del piloto, unos 10 días después de la entrada (${fechaLarga(entrada.fecha)}). Si la haces ahora, es la que cuenta aunque la repitas después.`].filter(Boolean).join(" ");
+    b.onclick = () => {
+        if (!aviso) return empezarMedicion(cual);
+        avisoAdultos(b, aviso);
+        aviso = "";
+        b.textContent = "Sí, empezar";
+        bloquearUnMomento(".btn-medir");
+    };
     caja.appendChild(b);
     return caja;
 }

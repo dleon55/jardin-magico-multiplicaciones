@@ -22,14 +22,15 @@ const ORDEN_TABLAS = [2, 5, 3, 4, 9, 6, 7, 8, 1];
 
 /**
  * Cuántas multiplicaciones de la tabla `n` faltan por aprender: las que
- * nunca se han respondido y las que la última vez salieron mal. Las
- * demás ya se saben un poco; afianzarlas es cosa del repaso (paso 4).
+ * nunca se han respondido y las que la última vez salieron mal o con la
+ * ayuda abierta. Las demás ya se saben un poco; afianzarlas es cosa del
+ * repaso (paso 4).
  */
 function faltanEnTabla(n) {
     let faltan = 0;
     for (let b = 1; b <= MULTIPLICADORES; b++) {
         const ultimo = intentosDe(n, b).at(-1);
-        if (!ultimo || !ultimo.ok) faltan++;
+        if (!ultimo || !ultimo.ok || ultimo.a) faltan++;
     }
     return faltan;
 }
