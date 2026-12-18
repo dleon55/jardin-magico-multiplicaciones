@@ -311,8 +311,44 @@ function diasDePractica(h, o = {}, otrosDias = []) {
     return dias;
 }
 
+/** La versión que corre: el sello de sw.js, que solo el service worker conoce. */
+function pedirVersion() {
+    const sw = navigator.serviceWorker?.controller;
+    if (!sw) return Promise.resolve(null);
+    return new Promise((listo) => {
+        const canal = new MessageChannel();
+        // Un service worker dormido en una tableta vieja puede tardar en despertar.
+        const espera = setTimeout(() => listo(null), 5000);
+        canal.port1.onmessage = (e) => {
+            clearTimeout(espera);
+            canal.port1.close();
+            listo(/^[0-9a-f]{12}$/.test(e.data) ? e.data : null);
+        };
+        sw.postMessage("version", [canal.port2]);
+    });
+}
+
+/** Al pie de «Para las personas adultas»: la docente la compara con la anotada en el kit del piloto. */
+async function pintarVersion() {
+    const p = document.getElementById("version-juego");
+    let texto;
+    if (!("serviceWorker" in navigator) || location.protocol === "file:") {
+        texto = "Versión del juego: este navegador no lo guarda para usar sin internet.";
+    } else if (!navigator.serviceWorker.controller) {
+        texto = "Versión del juego: aún no se puede saber; el juego todavía no quedó guardado para usar sin internet.";
+    } else {
+        const version = await pedirVersion();
+        const nueva = typeof registroSW !== "undefined" && registroSW?.waiting
+            ? " Ya se descargó una más nueva: se estrena al volver al inicio (fuera de una competencia)." : "";
+        texto = `Versión del juego: ${version ?? "no se pudo saber"}.${nueva}`;
+    }
+    // Solo si cambió: es un dato que se consulta, no un aviso.
+    if (p.textContent !== texto) p.textContent = texto;
+}
+
 function pintarAdultos() {
     pintarCuidar();
+    pintarVersion();
     const contenedor = document.getElementById("adultos-perfiles");
     const iniciados = perfiles.filter((p) => p.iniciado);
     if (iniciados.length === 0) {

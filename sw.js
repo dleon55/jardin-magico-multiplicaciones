@@ -22,7 +22,7 @@
 // olvidara cambiarla, quien ya tuviera el juego instalado se quedaría para
 // siempre en la versión vieja, porque todo se sirve desde la caché.
 
-const VERSION = "118c25c93d7f";
+const VERSION = "d4a092494771";
 const CACHE = `jardin-${VERSION}`;
 
 const ARCHIVOS = [
@@ -92,6 +92,10 @@ self.addEventListener("install", (evento) => {
 // La página avisa cuando es buen momento (en el inicio) para estrenar la versión nueva.
 self.addEventListener("message", (evento) => {
   if (evento.data === "activar") self.skipWaiting();
+  // «Para las personas adultas» muestra la versión que corre, para compararla con la
+  // anotada en el kit del piloto (la página no puede llevarla escrita: el sello es el
+  // hash de su propio contenido).
+  else if (evento.data === "version") evento.ports[0]?.postMessage(VERSION);
 });
 
 self.addEventListener("activate", (evento) => {

@@ -1220,6 +1220,7 @@
                 <p id="aviso-copia" role="status" aria-live="polite" class="min-h-5 text-sm font-bold text-green-800"></p>
             </section>
             <p class="text-gray-600 text-xs text-center max-w-md mx-auto">Todo se guarda solo en este aparato y no se envía a ningún lado. Las flores miden la memoria de las tablas; las fracciones y los retos de lógica se muestran aparte, igual que «Enséñale a Lumi», las expediciones y los retos con código. Dividir y los problemas cortos no se registran.</p>
+            <p id="version-juego" class="text-gray-600 text-xs text-center max-w-md mx-auto"></p>
         </div>
 
         <!-- FIN DE LA SESIÓN (Hito 8): cuando se cumple el tiempo que puso la persona adulta. -->
@@ -2112,6 +2113,8 @@
                 // Cuando la versión nueva toma el relevo, se recarga una vez (solo pasa desde el inicio).
                 let recargando = false;
                 navigator.serviceWorker.addEventListener("controllerchange", () => {
+                    // En la primera visita toma el control sin recargar: la versión se pone al día.
+                    if (!document.getElementById("screen-adultos").classList.contains("hidden")) pintarVersion();
                     if (recargando || !pidioEstrenar) return;
                     recargando = true;
                     location.reload();
