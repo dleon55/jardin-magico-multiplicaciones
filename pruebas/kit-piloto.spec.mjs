@@ -110,6 +110,8 @@ const ARMADAS = {
   "Mejor con teclas": "} Mejor con teclas`",
   "jardin-magico-grupo-": "`jardin-magico-grupo-${",
   "En iPad o iPhone, instala el juego": "<strong>En iPad o iPhone, instala el juego:</strong>",
+  "Versión del juego": "`Versión del juego: ${",
+  "Ya se descargó una más nueva": "Ya se descargó una más nueva:",
 };
 
 test("cada botón o pantalla que nombra el kit se llama igual en el juego", async ({ page }) => {

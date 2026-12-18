@@ -94,6 +94,7 @@ cuál es la buena, y Lumi lo entiende con la explicación de ese error.
   `herramientas/para-escuelas.cjs`.
 - En Ajustes: **letra grande** y **alto contraste**.
 - **Aviso de privacidad** en `privacidad.html`.
+- Al pie de «Para las personas adultas», la **versión del juego** (el sello de `sw.js`), para comprobar que cada aparato está al día.
 - En «Para las personas adultas» hay **ayuda** (seis preguntas que se abren
   al tocarlas) y un botón **«Ver un ejemplo ya avanzado»**, que crea un jardín
   ya avanzado para conocer el juego sin tocar el de nadie.

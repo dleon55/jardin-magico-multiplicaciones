@@ -137,9 +137,10 @@ ${borrador("Para la docente y quien le ayude. Después del 3 de enero (cuando la
 <p class="sub">Preparar los aparatos antes del jueves 7 de enero · Juego: ${h("dirección del juego")} · Versión para el piloto: ${VERSION} (la escribe Lion Systems; cópiela en la bitácora)</p>
 <h3>En cada aparato, también el de la docente</h3>
 <ul class="casillas">
-<li>☐ Cargado la noche anterior, con su cargador a la mano, y con una etiqueta con su número (Aparato 1, 2, 3…), para la bitácora y la asistencia.</li>
+<li>☐ Cargado la noche anterior, con su cargador a la mano y una etiqueta con su número (Aparato 1, 2, 3…) para la bitácora y la asistencia.</li>
 <li>☐ Con buena red, abrir el juego y esperar a que desaparezca «Preparando a Lumi…» y salga Lumi con «¡Hola! Soy Lumi». Dejarlo abierto un minuto. En los de estudiantes, no tocar «Saltar» ni «¡Sí, vamos!»: la bienvenida es para cada quien, el día 1.</li>
 <li>☐ Apagar el wifi, cerrar el juego y volver a abrirlo: si abre, ya funciona sin internet.</li>
+<li>☐ Al pie de «Para las personas adultas», «Versión del juego» igual a la de arriba. Si no, volver al inicio y revisar otra vez; si sigue distinta, avisar por escrito.</li>
 <li>☐ Todavía sin wifi y con volumen alto: «Ajustes» › «Probar la voz» debe decir «¡Hola! Soy Lumi.». Si no se oye, el juego funciona igual, sin voz. Si solo se oye con wifi, es una voz en línea del navegador, que recibe lo que lee (como el saludo con el nombre); si no se quiere, apague «Voz» en «Ajustes». Aparatos sin voz: ____________</li>
 <li>☐ «Ajustes» › «Música» hasta que diga «No». No mover «Volumen de la música»: subirlo la vuelve a encender. Audífonos, si hay; si no, volumen bajo.</li>
 </ul>
@@ -519,7 +520,8 @@ tbody th{font-weight:700}
   .registro .claves p{margin:2px 0}
   #entrega,#cuestionario{font-size:12px;line-height:1.36}
   #asentimiento{font-size:12.5px;line-height:1.38}
-  #dia-0,#recoleccion-grupo{font-size:12px;line-height:1.36}
+  #recoleccion-grupo{font-size:12px;line-height:1.36}
+  #dia-0{font-size:11.5px;line-height:1.34}
   #observacion-competencia{font-size:11.5px}
   .hueco{border-bottom:none}
   .hueco[data-lleno]{background:none;padding:0}

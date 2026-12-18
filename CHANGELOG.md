@@ -7,6 +7,23 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-18
+
+- **La versión del juego, a la vista** (#191). Al pie de «Para las personas adultas»,
+  debajo de «Cuidar el progreso», se lee «Versión del juego: …», el mismo sello de
+  `sw.js`. La docente la compara con la que Lion Systems anota en el kit del piloto, y
+  así sabe que cada aparato quedó en la versión congelada.
+  - Si ya se descargó una versión más nueva, lo dice: se estrena al volver al inicio,
+    fuera de una competencia.
+  - Si el juego todavía no quedó guardado para usar sin internet, lo dice, y la línea
+    se pone al día sola cuando el service worker toma el control.
+  - Si el service worker no responde (uno de antes de este cambio), dice «no se pudo
+    saber» y no inventa una versión.
+  - La versión la responde el service worker, porque la página no puede llevarla
+    escrita: el sello es el hash de su propio contenido.
+  - En el kit, la lista del día 0 tiene una casilla para comprobarla en cada aparato.
+    Para que la hoja siga en una página, su letra impresa baja de 12 a 11,5 px.
+
 ## 2026-12-17
 
 - **Kit del piloto: segunda revisión independiente** (#190). Doce arreglos confirmados:
