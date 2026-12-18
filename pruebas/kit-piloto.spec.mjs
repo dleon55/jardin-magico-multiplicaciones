@@ -96,6 +96,8 @@ const PROPIOS = new Set([
   "Observación de la competencia por equipos", "Juntar “Mi grupo”", "Por equipo", "¿Fue justo?", "¿Otra vez?", "¿Ganó?", "No aplica",
   "¿Quieres hacerla ahora?", "¿Me lees en voz alta lo que dice la pantalla?", "una persona del grupo", "2 sin aparato", "Sofía M.", "Sofía R.",
   "Descargas", "En mi iPad", "En mi iPhone", "iCloud Drive", "Guardar como",
+  "Entrada", "Salida", "Febrero", "una persona", "sí",
+  "En este piloto, Lion Systems solo recibe…", "Si tu familia dio permiso…", "Cómo entregar los resultados",
 ]);
 // Frases que el juego arma con datos: se busca el pedazo fijo, tal como está en el código.
 const ARMADAS = {
@@ -104,6 +106,10 @@ const ARMADAS = {
   "La de salida se repitió…": "` La de ${cual} se repitió ${",
   "La de salida se repitió (fecha): … de 16 bien": "` La de ${cual} se repitió ${",
   "Medición de salida (fecha)…": "` Medición de salida ${textoDeMedicion(",
+  "Grupo en uso": ">Grupo en uso (",
+  "Mejor con teclas": "} Mejor con teclas`",
+  "jardin-magico-grupo-": "`jardin-magico-grupo-${",
+  "En iPad o iPhone, instala el juego": "<strong>En iPad o iPhone, instala el juego:</strong>",
 };
 
 test("cada botón o pantalla que nombra el kit se llama igual en el juego", async ({ page }) => {
@@ -111,10 +117,15 @@ test("cada botón o pantalla que nombra el kit se llama igual en el juego", asyn
   const texto = await page.locator("main").innerText();
   const raiz = (ruta) => new URL(`../${ruta}`, import.meta.url);
   const js = (await readdir(raiz("js"))).filter((a) => a.endsWith(".js"));
-  const juego = (await Promise.all(["index.html", ...js.map((a) => `js/${a}`)].map((a) => readFile(raiz(a), "utf8")))).join("\n");
+  const juego = (await Promise.all(["index.html", ...js.map((a) => `js/${a}`)].map((a) => readFile(raiz(a), "utf8")))).join("\n")
+    // Sin comentarios: un rótulo que solo queda en un comentario ya no está en el juego.
+    .replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`\\])\/\/[^\n]*/g, "$1");
+  const escapar = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // Texto completo: entre etiquetas, comillas o «», no como pedazo de otra palabra (porSalir).
+  const esta = (n) => (ARMADAS[n] ? juego.includes(ARMADAS[n]) : new RegExp(`[>"'\`«]\\s*${escapar(n)}\\s*[<"'\`»]`).test(juego));
   const nombrados = [...new Set([...texto.matchAll(/«([^«»]+)»/g)].map((m) => m[1]))];
   expect(nombrados.length).toBeGreaterThan(80);
-  const noEstan = nombrados.filter((n) => !PROPIOS.has(n) && !juego.includes(ARMADAS[n] ?? n));
+  const noEstan = nombrados.filter((n) => !PROPIOS.has(n) && !esta(n));
   expect(noEstan).toEqual([]);
   // Los que más importan, por si alguien los quita del kit.
   for (const n of ["Hacer la medición de entrada", "Repetir la medición de salida", "No la sé", "Salir", "Descargar la tabla del grupo", "Guardar una copia", "Sumar a alguien sin cámara", "Mostrar mi avance a mi docente", "Pedir mantener presionado", "Mostrar el código de la clase"]) {
@@ -129,13 +140,16 @@ test("lo que se entrega dice en el papel que va sin nombres; el talón sale sin 
     // Lo que se imprime: sin la etiqueta de borrador, que en el papel no sale.
     expect(await page.locator(`#${id}`).innerText(), id).toMatch(/se entrega[^.]*: sin nombres ni números de lista/i);
   }
-  expect(await page.locator("#bitacora th, #observacion-competencia th, #recoleccion-grupo th").evaluateAll((ths) => ths.filter((th) => /nombre|n\.º de lista/i.test(th.textContent)).map((th) => th.textContent))).toEqual([]);
+  expect(await page.locator("#bitacora th, #observacion-competencia th, #recoleccion-grupo th").evaluateAll((ths) => ths.filter((th) => /nombre|n\.º de lista|^integrantes$/i.test(th.textContent.trim())).map((th) => th.textContent))).toEqual([]);
   await expect(page.locator("#aviso-familias .talon .casillas li")).toHaveCount(2);
   expect(await page.locator("#aviso-familias").innerText()).not.toMatch(/[☑☒✔✓]/);
   // Retirar el permiso se dice en la parte que se queda en casa, no solo en el talón.
   expect(await page.locator("#aviso-familias").evaluate((h) => { const c = h.cloneNode(true); c.querySelector(".talon").remove(); return c.textContent; })).toContain("Si después cambia de opinión");
   // Todo el texto, también lo que solo se ve en la pantalla.
-  expect(await page.locator("main").textContent()).not.toMatch(/\b(los niños|los alumnos|alumn[oa]s?|maestr[oa]s?|padres de familia)\b/i);
+  expect(await page.locator("main").textContent()).not.toMatch(/\b(los niños|los alumnos|alumn[oa]s?|maestr[oa]s?|padres de familia|los papás|los compañeros)\b/i);
+  // Para alguien del grupo: «una persona», no «una niña» o «un niño» (docs/ESTILO.md).
+  expect(await page.locator("main").textContent()).not.toMatch(/escriba «un[ao]? ni[ñn][oa]»/i);
+  await expect(page.locator("#cuestionario")).toContainText("escriba «una persona del grupo»");
 });
 
 test("la guía docente enlaza el kit y la carta a las escuelas dice lo mismo que la ficha", async ({ page }) => {
