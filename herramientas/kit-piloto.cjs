@@ -75,7 +75,7 @@ ${borrador("Para Lion Systems: llenar lo amarillo, revisar y firmar. Va primero:
 // --- 2. Aviso a las familias, con talón ---
 
 const aviso = hoja("aviso-familias", "texto", "Aviso a las familias", `
-${borrador("Se reparte solo cuando la dirección ya respondió que sí en el oficio. Una hoja por familia: el aviso se queda en casa y el talón regresa a la escuela. Si se reparte al volver del receso, la fecha límite del talón es, como mínimo, el día siguiente, y la medición de entrada pasa al día 2. Si la dirección no autorizó la entrega de resultados, quite «Qué recibe Lion Systems» y el talón.")}
+${borrador("Se reparte solo cuando la dirección ya respondió que sí en el oficio. Una hoja por familia: el aviso se queda en casa y el talón regresa a la escuela. Si se reparte al volver del receso, la fecha límite del talón es, como mínimo, el día siguiente, y la medición de entrada pasa al día 2. Si la dirección no autorizó la entrega de resultados, quite «Qué recibe Lion Systems», el talón y la frase «En este piloto, Lion Systems solo recibe…»; en el guion no lea «Si tu familia dio permiso…» y no use «Cómo entregar los resultados».")}
 <h2>«Lumi y las tablas» en el salón de su hija o hijo</h2>
 <p class="sub">Aviso para las familias · ${ESCUELA} · Grupo ${GRUPO}</p>
 <p>Estimada familia: con autorización de la dirección, del jueves 7 al miércoles 20 de enero de 2027 el grupo usará «Lumi y las tablas» en 10 sesiones de clase de 10 a 15 minutos, una por día. Es un juego web gratuito y sin publicidad para aprender las tablas del 1 al 9. Lo hace sin fines de lucro Lion Systems, empresa mexicana de software, que quiere saber si ayuda y qué mejorar.</p>
@@ -120,14 +120,14 @@ ${borrador("Para la docente. Se lee en voz alta, con calma, a todo el grupo, tam
 <li>No se le insiste ni se le pregunta por qué: juega en su mundo, como el resto del grupo.</li>
 <li><strong>Quien dice que no, o empieza y para, no entra en la tabla para Lion Systems</strong>, aunque su familia haya dado permiso. En «Asistencia y mediciones», en su número de lista, escriba NQ (no quiso) o P (empezó y paró) en «Entrada», y N en «Asentimiento». No anote el motivo.</li>
 <li>Con «Salir» no se guarda nada y su tarjeta sigue diciendo «Hacer la medición de entrada». Si otro día la pide, que la haga antes de jugar ese día: anote la fecha en «Entrada» y cambie a S. Si ya jugó dos días o más, su entrada ya no es el punto de partida: la fecha lo dice y se informa aparte.</li>
-<li><strong>La tarjeta muestra resultados.</strong> En «Para las personas adultas», arriba del botón se ve el resultado de la entrada; en un aparato compartido, también el de las demás personas. Abra usted esa pantalla sin que nadie mire, toque el botón y entregue el aparato ya en la primera pregunta. Al dárselo, pregúntele en voz baja: «¿Quieres hacerla ahora?». Si dice que no o duda, toque «Salir», no insista y anote NQ.</li>
+<li><strong>La tarjeta muestra resultados.</strong> En «Para las personas adultas», arriba del botón se ve el resultado de la entrada; en un aparato compartido, también el de las demás personas. Primero, sin abrir esa pantalla, pregúntele en voz baja: «¿Quieres hacerla ahora?». Si dice que no o duda, no insista y anote NQ. Si dice que sí, abra usted esa pantalla sin que nadie mire, toque el botón y entréguele el aparato ya en la primera pregunta.</li>
 <li>No se le dice al grupo quién tiene el permiso de su familia: todas y todos hacen lo mismo.</li>
 </ul>
 <h3>Días 10 y 11 (y febrero, si se mide otra vez), antes de la medición de salida</h3>
 <div class="caja guion">
 <p>Hoy contestamos otra vez las 16 multiplicaciones, como el primer día. Tampoco es examen ni cuenta para la calificación. Si no quieres hacerlo, o quieres parar, levanta la mano o toca «Salir». No tienes que decir por qué, nadie se va a enojar y vas a jugar igual.</p>
 </div>
-<p class="nota-pie">Días 10 y 11: quien diga que no o pare, NQ o P en «Salida» y, si no la pide después, N en «Asentimiento». En febrero: NQ o P en la columna «Febrero»; lo de enero no cambia. En febrero el juego pide confirmar y muestra la salida anterior: toque «Sí, empezar» sin que nadie mire. La tarjeta de quien no tiene medición de entrada ofrece «Hacer la medición de entrada», no la de salida: ese día no se hace; en «Salida» escriba «sin entrada».</p>`);
+<p class="nota-pie">Días 10 y 11: quien diga que no o pare, NQ o P en «Salida» y, si no la pide después, N en «Asentimiento». En febrero: NQ o P en la columna «Febrero»; lo de enero no cambia. En febrero, si ya tenía salida, el juego pide confirmar y muestra la salida anterior: toque «Sí, empezar» sin que nadie mire; si no tenía, empieza al primer toque y se anota en «Febrero», no como salida. La tarjeta de quien no tiene medición de entrada ofrece «Hacer la medición de entrada», no la de salida: ese día no se hace; en «Salida» escriba «sin entrada».</p>`);
 
 // --- 4. Lista del día 0 ---
 
@@ -145,8 +145,8 @@ ${borrador("Para la docente y quien le ayude. Después del 3 de enero (cuando la
 </ul>
 <h3>iPad o iPhone</h3>
 <ul class="casillas">
-<li>☐ En todos, también el de la docente: el juego siempre en Safari, sin instalarlo (sin «Agregar a Inicio»). La cámara abre en Safari el código de la clase y los de «Mi grupo»; un juego instalado guarda en otro lugar y pediría el nombre otra vez.</li>
-<li>☐ En los ajustes del aparato, Safari › «Descargas»: elegir «En mi iPad» (o «En mi iPhone»), no «iCloud Drive». Así la tabla y las copias, que llevan nombres, no suben a la nube.</li>
+<li>☐ En todos, también el de la docente: el juego siempre en Safari, sin instalarlo (sin «Agregar a Inicio»), aunque «Cuidar el progreso» diga «En iPad o iPhone, instala el juego», y con Safari como navegador predeterminado. La cámara abre ahí el código de la clase y los de «Mi grupo»; otro navegador, o un juego instalado, guarda en otro lugar y pediría el nombre otra vez.</li>
+<li>☐ En Ajustes › Apps › Safari (en versiones anteriores, Ajustes › Safari) › «Descargas»: elegir «En mi iPad» (o «En mi iPhone»), no «iCloud Drive». Así la tabla y las copias, que llevan nombres, no suben a la nube.</li>
 <li>☐ Si habrá medición en febrero y el juego se usa en Safari sin instalar: del 21 de enero a esa fecha, abrirlo en cada aparato al menos una vez por semana (Safari borra lo guardado si el sitio pasa 7 días sin abrirse). Si aun así se borró: «Para las personas adultas» › «Cuidar el progreso» › «Recuperar una copia», con la copia del día 10.</li>
 </ul>
 <h3>Quién juega</h3>
@@ -158,7 +158,7 @@ ${borrador("Para la docente y quien le ayude. Después del 3 de enero (cuando la
 <ul class="casillas">
 <li>☐ Talones: pase S, N o NV a «Asistencia y mediciones». Si los avisos se repartieron al volver del receso, la medición de entrada es el día 2.</li>
 <li>☐ En su aparato (en este sí se puede tocar «Saltar»): «Para las personas adultas» (mantener presionado) › «Mi grupo» › «Grupo en uso»: escribir el grupo, por ejemplo 3.º A.</li>
-<li>☐ Cada día, al empezar: en su aparato, «En clase» › la tabla de la clase (se queda puesta; tabla: ______) y después «10 min» o «15 min» (el tiempo no se guarda de un día a otro). Luego, «Mostrar el código de la clase»: cada aparato lo abre con la cámara y queda con esa tabla y ese tiempo, que empieza a contar al abrirlo. Si en un aparato el código no deja la clase puesta, póngala a mano en su «En clase», o elija «Sin límite» y lleve el tiempo con un reloj. Si proyecta desde su aparato, quite la imagen mientras está en «Para las personas adultas» (ahí se ven nombres y mediciones) y vuelva a proyectar cuando el código ya esté en grande.</li>
+<li>☐ Cada día, al empezar: en su aparato, «En clase» › la tabla de la clase (se queda puesta; tabla: ______) y después «10 min» o «15 min» (el tiempo no se guarda de un día a otro). Luego, «Mostrar el código de la clase»: cada aparato lo abre con la cámara y queda con esa tabla y ese tiempo, que empieza a contar al abrirlo. Si en un aparato el código no deja la clase puesta, póngala a mano en su «En clase», o elija «Sin límite» y lleve el tiempo con un reloj. Si proyecta desde su aparato, quite la imagen antes de entrar a «Para las personas adultas» y no la vuelva a poner hasta salir de ahí: aun con el código en grande, detrás y al cerrarlo se ven nombres y mediciones. Esos días, los aparatos leen el código directo de su pantalla.</li>
 <li>☐ Días 5, 10 y 11 (si hay salidas pendientes), mientras junta avances: «Para las personas adultas» › «Ayuda y ajustes» › «Cómo se ve el inicio» › «Pedir mantener presionado» en «No», para que cada avance entre directo a «Mi grupo». Al terminar, otra vez en «Sí».</li>
 <li>☐ «Cuidar el progreso» › «Guardar una copia»: en cada aparato de estudiantes, los días 1, 5 y 10; en el de la docente, los días 5, 10 y 11. Lleva nombres: se queda en la escuela.</li>
 </ul>
@@ -168,7 +168,7 @@ ${borrador("Para la docente y quien le ayude. Después del 3 de enero (cuando la
 
 const RENGLONES = [[1, 19], [20, 44]];
 const cabezaAsistencia = `<colgroup><col class="c-num"><col class="c-ap"><col class="c-per"><col class="c-asen">${DIAS.map(() => `<col class="c-dia">`).join("")}<col class="c-med"><col class="c-med"><col class="c-feb"><col class="c-apoyo"></colgroup>
-<thead><tr><th scope="col">N.º</th><th scope="col">Aparato</th><th scope="col">Permiso</th><th scope="col">Asenti&shy;miento</th>${DIAS.map(([n, d]) => `<th scope="col" class="dia">${n}<br>${d}</th>`).join("")}<th scope="col">Entrada</th><th scope="col">Salida</th><th scope="col">Febrero: fecha y bien de 16</th><th scope="col">Apoyo que usa</th></tr></thead>`;
+<thead><tr><th scope="col">N.º</th><th scope="col">Apa&shy;rato</th><th scope="col">Per&shy;miso</th><th scope="col">Asenti&shy;miento</th>${DIAS.map(([n, d]) => `<th scope="col" class="dia">${n}<br>${d}</th>`).join("")}<th scope="col">Entrada</th><th scope="col">Salida</th><th scope="col">Febrero: fecha y bien de 16</th><th scope="col">Apoyo que usa</th></tr></thead>`;
 const tablaAsistencia = ([desde, hasta]) => `<div class="tabla" tabindex="0" role="region" aria-label="Asistencia y mediciones, renglones ${desde} a ${hasta} (se desliza de lado)">
 <table class="tabla-registro asistencia">${cabezaAsistencia}
 <tbody>${Array.from({ length: hasta - desde + 1 }, (_, i) => `<tr><th scope="row">${desde + i}</th>${"<td></td>".repeat(17)}</tr>`).join("\n")}</tbody>
@@ -246,10 +246,10 @@ ${borrador("Para la persona observadora o la docente. Un día entre el 6 y el 8.
 <tbody>${preguntas}</tbody>
 </table></div>
 <h3>Por equipo</h3>
-<p class="sub">Una rayita por cada persona del equipo que dice la respuesta por primera vez. Caritas: los papelitos se reparten a todo el grupo y aquí se cuentan solo los de los equipos que no ganaron (por el nombre del equipo). En «¿Ganó?», un empate cuenta como «sí».</p>
+<p class="sub">Una rayita por cada persona del equipo que dice la respuesta por primera vez. Cada equipo, por su nombre de equipo (sin nombres de estudiantes). Caritas: los papelitos se reparten a todo el grupo y aquí se cuentan solo los de los equipos que no ganaron (por el nombre del equipo). En «¿Ganó?», un empate cuenta como «sí».</p>
 <div class="tabla" tabindex="0" role="region" aria-label="Participación y caritas por equipo (se desliza de lado)">
 <table class="tabla-registro equipos">
-<thead><tr><th scope="col" rowspan="2">Equipo</th><th scope="col" rowspan="2">Integrantes</th><th scope="col" rowspan="2">Personas distintas que respondieron</th><th scope="col" rowspan="2">¿Ganó?</th><th scope="colgroup" colspan="3">¿Fue justo?</th><th scope="colgroup" colspan="3">¿Otra vez?</th></tr>
+<thead><tr><th scope="col" rowspan="2">Equipo</th><th scope="col" rowspan="2">Cuántos integrantes</th><th scope="col" rowspan="2">Personas distintas que respondieron</th><th scope="col" rowspan="2">¿Ganó?</th><th scope="colgroup" colspan="3">¿Fue justo?</th><th scope="colgroup" colspan="3">¿Otra vez?</th></tr>
 <tr>${[0, 1].map(() => TRES.map((t) => `<th scope="col" class="cara">${carita(t, false)}<span class="sr">${NOMBRES[t]}</span></th>`).join("")).join("")}</tr></thead>
 <tbody>${Array.from({ length: 4 }, () => `<tr><td></td><td></td><td></td><td>sí · no</td>${"<td></td>".repeat(6)}</tr>`).join("\n")}</tbody>
 </table></div>
@@ -352,7 +352,7 @@ ${borrador("Para la docente, el día 10, o el 11 si alguien hará ese día la sa
 <h3>Lo que lleva nombres no se manda</h3>
 <ul>
 <li>La tabla con nombres, los archivos de «Guardar una copia» y la hoja de «Imprimir el grupo» se guardan donde indique la dirección (una computadora o memoria USB de la escuela que use solo el personal). Si quedaron en un aparato personal, bórrelos de ahí en cuanto los pase.</li>
-<li><strong>Si una familia retira su permiso</strong> después de mandar la tabla: escriba al correo solo el número de lista. Lion Systems borra ese renglón y lo confirma por escrito.</li>
+<li><strong>Si una familia retira su permiso</strong> después de mandar la tabla: escriba al correo solo el número de lista. Lion Systems borra todo lo que lleve ese número (tabla, lista de febrero y cuestionario) y lo confirma por escrito.</li>
 <li><strong>La medición de febrero</strong> (si se hace): no llega a «Mi grupo». Cópiela de la tarjeta de cada quien («La de salida se repitió (fecha): … de 16 bien») a «Asistencia y mediciones» y mande en otro correo una lista solo con quienes tienen S y S: número de lista, fecha y cuántas de 16 salieron bien.</li>
 <li><strong>Al terminar</strong> (a más tardar el ${BORRADO_SALON}): «Mi grupo» › «Vaciar el grupo», y tóquelo otra vez cuando diga «¿Seguro? Tócalo otra vez para vaciarlo». En aparatos del salón, en la tarjeta de cada quien: «Borrar este avance» › «Sí, borrarlo». Borre también la tabla con nombres y las copias.</li>
 </ul>

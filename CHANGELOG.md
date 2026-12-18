@@ -9,6 +9,24 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-17
 
+- **Kit del piloto: segunda revisión independiente** (#190). Doce arreglos confirmados:
+  - iPad siempre en Safari y como navegador predeterminado, aunque «Cuidar el
+    progreso» diga «En iPad o iPhone, instala el juego».
+  - El ajuste de descargas, en Ajustes › Apps › Safari.
+  - Si se proyecta, la imagen se quita antes de entrar a la pantalla de adultos, que
+    sigue visible detrás del código.
+  - La pregunta en voz baja («¿Quieres hacerla ahora?») se hace antes de abrir la
+    medición: así no corre el cronómetro de la primera pregunta.
+  - Si una familia retira su permiso, se borra todo lo que lleve su número, también
+    lo de febrero y lo del cuestionario.
+  - Instrucciones completas por si la dirección no autoriza la entrega.
+  - Febrero, sin salida previa, empieza al primer toque.
+  - En la competencia, la columna dice «Cuántos integrantes» y cada equipo va por su
+    nombre de equipo.
+  - Los encabezados de la asistencia se parten con guion.
+  - La prueba busca cada rótulo como texto completo del juego, sin comentarios: antes
+    pasaba aunque se cambiara «Salir», porque existía `porSalir`.
+
 - **Kit del piloto en papel** (#189): `docs/kit-piloto.html`, lo arma
   `herramientas/kit-piloto.cjs`. Son 11 hojas en 12 páginas carta. Cada hoja cabe en
   una página, también con letras más anchas; la asistencia ocupa dos. Lo amarillo se
