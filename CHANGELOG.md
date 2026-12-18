@@ -9,6 +9,31 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-18
 
+- **La competencia cabe en el proyector también con «Letra grande»** (#192). Antes, a
+  1280 × 610 con «Letra grande», el marcador de cuatro equipos se partía en dos filas y
+  sacaba «Inicio» de la pantalla. Sin «Letra grande» pasaba lo mismo a 960 × 540, y con
+  nombres de equipo largos en más tamaños.
+  - **Lo normal no cambia.** El marcador va como siempre (en dos filas si hace falta) y
+    «Letra grande» lo agranda a 37 px. Con 2 o 3 equipos solo cambia en pantallas bajas
+    con «Letra grande» o con nombres largos.
+  - **Último recurso.** Al empezar cada turno, al cambiar «Letra grande» y al cambiar el
+    tamaño de la ventana se mide: solo si la pantalla no alcanza, el
+    marcador va en una fila, con el mismo ancho para cada equipo. La letra queda en
+    proporción a la pantalla, como se ve proyectado: 28 px a 1280 de ancho.
+  - **Nombres.** Un nombre que no cabe se acorta con «…»; los que vienen puestos se ven
+    completos. Los puntos se ven siempre, y el texto sigue siendo «Nombre: 3» para el
+    lector de pantalla.
+  - **Medido:** durante el juego cabe sin desplazar de 960 × 540 a 1920 × 1080 sin
+    «Letra grande», y desde 1024 × 576 con ella, con 2, 3 y 4 equipos y con nombres de 20
+    letras. Con «Letra grande», a 960 × 540 sobran 2 px (antes, de 45 a 156).
+  - **Límites que ya existían:**
+    - la pantalla del ganador, con «Letra grande», en pantallas bajas obliga a
+      desplazar;
+    - en navegadores sin `:has()` (Firefox ESR 115) no hay modo proyector.
+  - La guía docente ya no recomienda evitar «Letra grande» al proyectar.
+  - Tres revisiones independientes (7, 7 y 6 hallazgos confirmados) llevaron a este
+    diseño.
+
 - **La versión del juego, a la vista** (#191). Al pie de «Para las personas adultas»,
   debajo de «Cuidar el progreso», se lee «Versión del juego: …», el mismo sello de
   `sw.js`. La docente la compara con la que Lion Systems anota en el kit del piloto, y

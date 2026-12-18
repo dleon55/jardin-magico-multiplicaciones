@@ -120,7 +120,12 @@ function pintarMarcadorComp() {
     document.getElementById("comp-marcador").replaceChildren(...competencia.equipos.map((e) => {
         const li = document.createElement("li");
         li.className = `comp-marca ${e.color}${e === actual && competencia.turno < competencia.equipos.length * competencia.rondas ? " comp-actual" : ""}`;
-        li.textContent = `${e.nombre}: ${e.puntos}`;
+        // El nombre aparte de los puntos: si el marcador tiene que ir en una fila, se acorta
+        // el nombre con «…» y los puntos se ven siempre (el texto no cambia: «Nombre: 3»).
+        const nombre = document.createElement("span");
+        nombre.className = "comp-marca-nombre";
+        nombre.textContent = e.nombre;
+        li.replaceChildren(nombre, `: ${e.puntos}`);
         return li;
     }));
 }
@@ -145,7 +150,22 @@ function pintarTurnoComp() {
         boton.onclick = () => responderCompetencia(v);
         return boton;
     }));
+    ajustarMarcadorComp();
+    addEventListener("resize", ajustarMarcadorComp);   // la misma función no se registra dos veces
     speak(`Turno de ${e.nombre}. ${a} por ${b}.`);
+}
+
+/**
+ * Último recurso, solo en el proyector: si con el marcador en dos filas la pantalla no
+ * alcanza («Inicio» se salía a 1280 × 610 con «Letra grande», a 960 × 540 sin ella, o
+ * con nombres largos), va en una sola fila, con el mismo ancho para cada equipo. Si
+ * cabe, se queda como siempre.
+ */
+function ajustarMarcadorComp() {
+    const jugar = document.getElementById("comp-jugar");
+    jugar.classList.remove("comp-apretado");
+    if (pantallaActual !== "screen-competencia" || jugar.classList.contains("hidden") || !matchMedia("(min-width: 900px)").matches) return;
+    if (document.documentElement.scrollHeight > innerHeight + 1) jugar.classList.add("comp-apretado");
 }
 
 function responderCompetencia(valor) {
