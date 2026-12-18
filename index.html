@@ -1904,6 +1904,8 @@
                 boton.classList.toggle("bg-green-50", activo);
             });
             pintarOir();
+            // «Letra grande» a media competencia: el marcador se vuelve a medir ya, no al siguiente turno.
+            ajustarMarcadorComp();
         }
 
         function cambiarAjuste(nombre) {

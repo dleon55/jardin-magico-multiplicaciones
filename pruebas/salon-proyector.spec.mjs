@@ -15,11 +15,12 @@ async function alMenu(page) {
   await page.evaluate(() => { almacen.guardar("diagnostico", "saltado"); cargarPerfilActual(); backToSelector(); });
 }
 
-/** Abre la competencia y la empieza con `equipos` equipos y 3 preguntas por equipo. */
-async function empezar(page, equipos = 4) {
+/** Abre la competencia y la empieza con `equipos` equipos y 3 preguntas por equipo (y, si se dan, esos nombres). */
+async function empezar(page, equipos = 4, nombres = []) {
   await page.click("#btn-competencia");
   await page.click(`#comp-cuantos button:has-text("${equipos}")`);
   await page.click('#comp-rondas button:has-text("3 por equipo")');
+  for (const [i, n] of nombres.entries()) await page.locator(".comp-nombre").nth(i).fill(n);
   await page.click("#comp-empezar");
   await expect(page.locator("#comp-jugar")).toBeVisible();
 }
@@ -48,17 +49,58 @@ const medir = (page) => page.evaluate(() => {
   };
 });
 
-for (const [ancho, alto] of [[1280, 720], [1280, 610]]) {
-  test(`en el proyector (${ancho} × ${alto}) con cuatro equipos todo se lee de lejos y cabe sin desplazar, antes y después de responder`, async ({ page }) => {
+// En el proyector, el marcador va como siempre (en dos filas si hace falta) y solo si la
+// pantalla no alcanza pasa, como último recurso, a una fila con el mismo ancho por equipo
+// («comp-apretado»): antes, a 1280 × 610 con «Letra grande», a 960 × 540 sin ella o con
+// nombres largos, se partía y sacaba «Inicio» de la pantalla. Donde cabía, nada cambia:
+// «Letra grande» sigue agrandando y con 2 o 3 equipos no se toca.
+const LARGOS = ["Las Mariposas Azules", "Los Dinosaurios Rojo", "Los Cometas Veloces", "Las Estrellas de 3ºA"];
+const CASOS = [
+  // [ancho, alto, «Letra grande», equipos, nombres, ¿último recurso?]
+  [1280, 720, false, 4, [], false], [1280, 720, true, 4, [], false], [1280, 700, true, 4, [], false],
+  [1280, 610, false, 4, [], false], [1280, 600, false, 4, [], false], [1920, 1080, true, 4, LARGOS, false],
+  [1280, 610, true, 2, [], false], [1280, 610, true, 3, [], false], [1280, 610, false, 4, ["Las Mariposas Azules"], false],
+  [1024, 768, false, 4, [], false], [1024, 768, true, 4, [], false], [1024, 650, false, 4, [], false], [1138, 700, false, 4, [], false],
+  [1280, 610, true, 4, [], true], [1280, 610, true, 4, LARGOS, true], [1024, 768, true, 4, LARGOS, true],
+  [1280, 610, true, 4, ["Las Mariposas Azules"], true],   // un nombre largo no recorta a los cortos
+  [1024, 600, false, 4, [], true], [1024, 600, true, 4, [], true], [960, 540, false, 4, [], true], [960, 540, false, 4, LARGOS, true],
+];
+for (const [ancho, alto, grande, equipos, nombres, apretado] of CASOS) {
+  test(`en el proyector (${ancho} × ${alto}${grande ? ", «Letra grande»" : ""}, ${equipos} equipos${nombres.length ? `, ${nombres.length === 1 ? "un nombre largo" : "nombres largos"}` : ""}) todo se lee de lejos y cabe sin desplazar, antes y después de responder`, async ({ page }) => {
     await page.setViewportSize({ width: ancho, height: alto });
     await alMenu(page);
-    await empezar(page, 4);
+    if (grande) await page.evaluate(() => { ajustes.grande = true; aplicarAjustes(); });
+    await empezar(page, equipos, nombres);
     // El título grande se oculta mientras se juega; «Inicio» sigue a la vista para salir.
     await expect(page.locator("#comp-titulo")).toBeHidden();
     await expect(page.locator("#screen-competencia .btn-volver")).toBeVisible();
     const antes = await medir(page);
-    expect(antes.marcador).toBeGreaterThanOrEqual(32);
-    expect(antes.turno).toBeGreaterThanOrEqual(32);
+    expect(await page.evaluate(() => document.getElementById("comp-jugar").classList.contains("comp-apretado"))).toBe(apretado);
+    if (!apretado) {
+      // Donde cabe, como siempre: 32 px, y con «Letra grande», 2rem × 115 %.
+      expect(antes.marcador).toBeGreaterThanOrEqual(grande ? 36 : 32);
+      expect(antes.turno).toBeGreaterThanOrEqual(grande ? 36 : 32);
+    } else {
+      // Último recurso: en proporción a la pantalla, como se ve proyectado (28 px a 1280).
+      expect(antes.marcador).toBeGreaterThanOrEqual(ancho >= 1280 ? 28 : 20);
+    }
+    const marcas = await page.evaluate(() => [...document.querySelectorAll("#comp-marcador li")].map((li) => {
+      const caja = li.getBoundingClientRect(), rango = document.createRange();
+      rango.selectNodeContents(li.lastChild);   // los puntos
+      const puntos = rango.getBoundingClientRect(), nombre = li.querySelector(".comp-marca-nombre");
+      return { arriba: li.offsetTop,   // offsetTop: el del turno va con scale()
+        texto: li.innerText, nombre: nombre.textContent, cortado: nombre.scrollWidth > nombre.clientWidth + 1,
+        puntosAdentro: puntos.left >= caja.left - 1 && puntos.right <= caja.right + 1 && puntos.width > 0 };
+    }));
+    if (apretado) expect(new Set(marcas.map((m) => m.arriba)).size).toBe(1);
+    // El texto no cambia («Nombre: 0», en una línea) y los puntos se ven dentro de su recuadro.
+    for (const m of marcas) {
+      expect(m.texto).toBe(`${m.nombre}: 0`);
+      expect(m.puntosAdentro, m.nombre).toBe(true);
+      // Los nombres que vienen puestos no se acortan; uno largo, solo si no queda de otra.
+      if (m.nombre.length <= 13) expect(m.cortado, m.nombre).toBe(false);
+    }
+    if (nombres.length) expect(marcas.map((m) => m.nombre).slice(0, nombres.length)).toEqual(nombres);
     expect(antes.op).toBeGreaterThan(60);   // la multiplicación, más grande que en el teléfono
     expect(antes.tarjeta).toBeGreaterThan(0.9);   // casi todo el ancho
     expect(antes.fuera).toEqual([]);
@@ -71,9 +113,43 @@ for (const [ancho, alto] of [[1280, 720], [1280, 610]]) {
     expect(despues.alto).toBeLessThanOrEqual(despues.ventana + 1);
     expect(despues.anchoDoc).toBeLessThanOrEqual(despues.anchoVentana);
     // Al responder nada brinca: «Siguiente equipo» ya tenía su lugar.
-    expect(despues.siguienteAbajo).toBe(antes.siguienteAbajo);
+    expect(Math.abs(despues.siguienteAbajo - antes.siguienteAbajo)).toBeLessThan(0.5);
   });
 }
+
+test("el marcador se vuelve a medir al cambiar «Letra grande» a media partida, al cambiar el tamaño de la ventana y en otra competencia", async ({ page }) => {
+  const estado = () => page.evaluate(() => ({
+    apretado: document.getElementById("comp-jugar").classList.contains("comp-apretado"),
+    letra: parseFloat(getComputedStyle(document.querySelector("#comp-marcador li")).fontSize),
+    cabe: document.documentElement.scrollHeight <= innerHeight + 1 }));
+  await page.setViewportSize({ width: 1280, height: 610 });
+  await alMenu(page);
+  await empezar(page, 4);
+  expect(await estado()).toEqual({ apretado: false, letra: 32, cabe: true });
+  // «Letra grande» desde Ajustes, sin esperar al siguiente turno.
+  await page.evaluate(() => cambiarAjuste("grande"));
+  expect(await estado()).toMatchObject({ apretado: true, cabe: true });
+  await page.evaluate(() => cambiarAjuste("grande"));
+  expect(await estado()).toEqual({ apretado: false, letra: 32, cabe: true });
+  // Con más pantalla, se quita; al volver, se pone.
+  await page.evaluate(() => cambiarAjuste("grande"));
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  await expect.poll(estado).toEqual({ apretado: false, letra: 36.8, cabe: true });
+  await page.setViewportSize({ width: 1280, height: 610 });
+  await expect.poll(estado).toMatchObject({ apretado: true, cabe: true });
+  // Fuera de la competencia no se toca; otra competencia, de 2 equipos, empieza sin apretar.
+  await page.click("#screen-competencia .btn-volver");
+  await page.setViewportSize({ width: 1280, height: 600 });
+  // (el evento de cambio de tamaño puede llegar un instante después)
+  await expect.poll(() => page.evaluate(() => document.getElementById("comp-jugar").classList.contains("comp-apretado"))).toBe(false);
+  await page.setViewportSize({ width: 1280, height: 610 });
+  await page.click("#btn-competencia");
+  await page.click('#comp-cuantos button:has-text("2")');
+  await page.click('#comp-rondas button:has-text("3 por equipo")');
+  await page.click("#comp-empezar");
+  await expect(page.locator("#comp-jugar")).toBeVisible();
+  expect(await estado()).toEqual({ apretado: false, letra: 36.8, cabe: true });
+});
 
 for (const [nombre, ancho, alto] of [["teléfono chico", 360, 640], ["teléfono", 390, 844], ["tableta", 712, 1138]]) {
   test(`en ${nombre} (${ancho} × ${alto}) la competencia no se sale de lado ni se agranda`, async ({ page }) => {

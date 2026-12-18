@@ -987,6 +987,18 @@ body[data-tono="brote"] .modulo-texto span { display: none; }
     .btn-comp { padding: 0.4rem 0; font-size: clamp(2.25rem, 8vh, 4.5rem); }
     #comp-siguiente.hidden { display: block; visibility: hidden; }   /* nada brinca al responder */
 }
+/* Último recurso en el proyector (lo decide ajustarMarcadorComp, solo si la pantalla no
+   alcanza): el marcador en una fila, con el mismo ancho para cada equipo, para que un
+   nombre largo no recorte a los cortos. Un nombre que no cabe se acorta con «…» y los
+   puntos se ven siempre. El nombre va en línea: el texto sigue siendo «Nombre: 3». */
+@media (min-width: 900px) {
+    #comp-jugar.comp-apretado #comp-marcador { flex-wrap: nowrap; column-gap: min(1.25rem, 1.2vw); }
+    #comp-jugar.comp-apretado #comp-marcador .comp-marca,
+    #comp-jugar.comp-apretado #comp-turno { font-size: min(2rem, 2.2vw); }
+    #comp-jugar.comp-apretado #comp-marcador .comp-marca { flex: 1 1 0; min-width: 0; white-space: nowrap; padding: 0.175em 0.4em; }
+    #comp-jugar.comp-apretado .comp-actual { transform: scale(1.03); }   /* en una fila, sin tocar a las vecinas */
+    #comp-jugar.comp-apretado .comp-marca-nombre { display: inline-block; max-width: calc(100% - 2.2em); overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+}
 
 /* ---- El inicio, con un solo sistema visual (diciembre de 2026) ----
    Mosaicos: misma forma para todo lo que se abre desde el inicio; cada uno con su
