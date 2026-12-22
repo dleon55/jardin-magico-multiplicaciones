@@ -3,7 +3,7 @@
 El Jardín Mágico de las Multiplicaciones: de un buen juego de tablas a uno de
 calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
-**Actualizado: 18 de diciembre de 2026.**
+**Actualizado: 22 de diciembre de 2026.**
 - El estado del día a día está en el
   [issue de estado #20](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/20).
 - El detalle de cada cambio, con su PR, está en el [CHANGELOG](../CHANGELOG.md).
@@ -20,8 +20,8 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 | 6 · Enseñanza a la medida y uso real | [#145](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/145) | **8 de 8** | **Completo** el 23 de noviembre: seis partes hechas (#146 a #151) y dos descartadas con datos (la compuerta más corta y la carga tardía) |
 
 **Cifras al día:**
-- Hasta el PR #192 (18 de diciembre de 2026), cada cambio fusionado y verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **2408 pruebas en 95 archivos** (de 25 a 35 minutos con 4 procesos), en escritorio y tableta.
+- Hasta el PR #193 (22 de diciembre de 2026), cada cambio fusionado y verificado en el sitio publicado.
+- La compuerta de calidad (`npm run comprobar`) tiene **2402 pruebas en 95 archivos** (de 25 a 35 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
 - El juego, en varios archivos desde #96: `index.html` pesa 267 KB (61 KB comprimido, como lo sirve el sitio; antes de partirlo en #154 y #162, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 299 KB de texto comprimido en total en la primera carga, con tope de 305 en una prueba (`pruebas/archivos.spec.mjs`). Sin dependencias externas, y funciona sin internet.
 
@@ -34,7 +34,7 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 | F1.1 Guía de estilo | #48 | #73 | [`ESTILO.md`](ESTILO.md): colores como variables, reglas medibles del dibujo, movimiento, iconos |
 | F1.2 Mascota | #52 | #74 | **Lumi**, con 6 caras, en la bienvenida, la partida y la victoria |
 | F1.8 Celebraciones | #49 | #75 | Racha con globo de Lumi, florecer con brillo y bono, victoria con ritmo, confeti propio |
-| F1.10 Bienvenida guiada | #58 | #76 | Pasos con Lumi hasta la primera tabla (5 al principio; 7 desde #140, con el tono y el mundo); se puede saltar |
+| F1.10 Bienvenida guiada | #58 | #76 | Pasos con Lumi hasta la primera tabla (5 al principio; 7 desde #140; 2 desde #193: el nombre y el mundo, y de ahí a la Aventura); se puede saltar |
 | Lumi en los temas nuevos | #45 | #111 | En los 8 temas nuevos, Lumi lleva un objeto del tema, lo presenta con una frase y da un truco al segundo fallo seguido |
 | F1.3 Héroes | #53 | #77 | 8 héroes SVG con tres poses (quieto, lanzando, golpeado) |
 | F1.4 Enemigos y jefes | #54 | #77 | 6 enemigos y sus jefes con corona; «pof» al vencer |
@@ -177,6 +177,7 @@ del Hito 8; lo demás conviene decidirlo después de la primera clase.
 |-------|--------|----------|--------------------|--------------|
 | 9.1 El código de la clase | **Hecho** (#157) | No poner la tabla y el tiempo aparato por aparato | La docente proyecta un QR con `#clase=TABLA.MINUTOS`; cada aparato que lo abre queda con esa tabla y empieza a contar ese tiempo | Un aparato que abre el código queda igual que el de la docente |
 | 9.2 Diploma imprimible | **Hecho** (#158) | Celebrar cada tabla aprendida | Una hoja con el nombre, las tablas que se sabe, una flor por tabla y la fecha. Solo se ofrece con al menos una tabla sabida | Se imprime desde la tarjeta de adulto y cabe en una hoja |
+| 9.36 Un arranque corto y primero se juega | **Hecho** (#193) | Que los primeros minutos enganchen: una niña de 8 años lo dejó por aburrido | La guía pasa de 7 pasos a 2 (nombre y mundo) y lleva al primer nivel de La Aventura, con la instrucción escrita y dicha una vez. «Seguir» propone después «¿Qué tablas ya sabes?». Se quitan los pasos de personaje, tono, práctica y lugares. Queda aparte acortar las rondas de práctica | `pruebas/guia.spec.mjs` |
 | 9.35 Proyector con «Letra grande» | **Hecho** (#192) | Que la competencia quepa sin desplazar con «Letra grande», con nombres largos y en pantallas angostas | El marcador va como siempre; al empezar cada turno, al cambiar Ajustes y al cambiar el tamaño de la ventana, `ajustarMarcadorComp` mide y, solo si la pantalla no alcanza, pone `comp-apretado`: una fila, mismo ancho por equipo, letra `min(2rem, 2.2vw)` y nombre en línea con «…». Donde cabía, nada cambia (37 px con «Letra grande»). Tres revisiones independientes. Quedan: con «Letra grande», pantallas menores de 1024 × 576; la pantalla del ganador con «Letra grande» en pantallas bajas y navegadores sin `:has()` | `pruebas/salon-proyector.spec.mjs`: 21 casos más la medición en vivo (dónde entra el último recurso y dónde no, 2 a 4 equipos, nombres largos y mixtos, texto «Nombre: puntos», puntos visibles) |
 | 9.34 La versión del juego, a la vista | **Hecho** (#191) | Que la docente sepa que cada aparato quedó en la versión congelada del piloto | El service worker responde su sello (`VERSION`) por mensaje; «Para las personas adultas» lo muestra al pie, dice si ya hay una más nueva descargada o si el juego aún no se guardó para usar sin internet (y se pone al día sola), y no inventa una versión si el service worker no responde. La lista del día 0 del kit tiene una casilla para comprobarla. Revisión independiente: 8 hallazgos confirmados y corregidos | `pruebas/version-visible.spec.mjs` |
 | 9.33 Kit del piloto en papel (bloque A) | **Hecho** (#189) | Hacer el piloto por escrito y sin que Lion Systems reciba nombres | `docs/kit-piloto.html` (lo arma `herramientas/kit-piloto.cjs`): oficio, aviso con talón, guion de asentimiento, lista del día 0, asistencia por número de lista, bitácora con criterios previos, observación de la competencia con metas, papelitos, juntar «Mi grupo», cuestionario y entrega sin nombres. Revisado por tres lectores críticos, uno final y una segunda revisión independiente de los arreglos (#190) | `pruebas/kit-piloto.spec.mjs`: cada hoja en una página carta, botones con el mismo nombre que en el juego, lo que se entrega dice en el papel que va sin nombres |

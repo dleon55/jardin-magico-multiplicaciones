@@ -39,9 +39,9 @@ test.describe("el saludo de la guía, en un aparato nuevo", () => {
   test("después del primer toque, cada paso se dice al momento, como siempre", async ({ page }) => {
     await instalarDobles(page, [{ lang: "es-MX" }]);
     await page.goto("./");
-    await page.locator("#guia-seguir").click();
-    const antes = await page.evaluate(() => window.__dicho.length);
+    await page.locator("#guia-titulo").click();   // el primer toque: ahí se dice el saludo guardado
     await page.fill("#guia-nombre", "Leo");
+    const antes = await page.evaluate(() => window.__dicho.length);
     await page.locator("#guia-seguir").click();
     expect(await page.evaluate(() => window.__dicho.length)).toBe(antes + 1);
   });

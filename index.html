@@ -240,32 +240,6 @@
                         <div class="elegir-mundo grid grid-cols-4 gap-2" data-nombre="guia-mundo"></div>
                     </fieldset>
                 </section>
-                <section data-paso="personaje" class="hidden">
-                    <fieldset class="text-left">
-                        <legend class="sr-only">Elige tu personaje</legend>
-                        <div class="elegir-personaje grid grid-cols-5 sm:grid-cols-7 gap-2" data-nombre="guia-personaje"></div>
-                    </fieldset>
-                </section>
-                <section data-paso="tono" class="hidden">
-                    <fieldset class="text-left">
-                        <legend class="sr-only">Elige cómo quieres jugar</legend>
-                        <div class="elegir-tono grid grid-cols-3 gap-2" data-nombre="guia-tono"></div>
-                    </fieldset>
-                </section>
-                <section data-paso="lugares" class="hidden">
-                    <div id="guia-lugares" class="guia-lugares mx-auto" role="img" aria-label="Tu mundo: el Huerto de las tablas, despierto, y el Bosque de dividir, dormido bajo la niebla"></div>
-                </section>
-                <section data-paso="practica" class="hidden space-y-3">
-                    <div class="puntos-practica mx-auto" role="img" aria-label="2 filas de 3 puntos">
-                        <span></span><span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                    <div id="guia-opciones" role="group" aria-label="Elige la respuesta" class="grid grid-cols-3 gap-3">
-                        <button type="button" class="btn-guia-op bg-white border-4 border-sky-200 rounded-2xl py-3 text-3xl font-bold text-gray-800 shadow-md" data-valor="5" onclick="responderGuia(this)">5</button>
-                        <button type="button" class="btn-guia-op bg-white border-4 border-sky-200 rounded-2xl py-3 text-3xl font-bold text-gray-800 shadow-md" data-valor="6" onclick="responderGuia(this)">6</button>
-                        <button type="button" class="btn-guia-op bg-white border-4 border-sky-200 rounded-2xl py-3 text-3xl font-bold text-gray-800 shadow-md" data-valor="8" onclick="responderGuia(this)">8</button>
-                    </div>
-                    <p id="guia-respuesta" role="status" aria-live="polite" class="min-h-7 font-bold text-lg"></p>
-                </section>
             </div>
 
             <button type="button" id="guia-seguir" onclick="seguirGuia()" disabled
@@ -2770,16 +2744,17 @@
         // --- BIENVENIDA GUIADA ---
         //
         // La primera vez, el niño caía en un formulario y luego en un menú
-        // lleno de opciones. Ahora Lumi lo guía, una cosa por pantalla: se
-        // presenta, pide el nombre (si quiere), el mundo, el personaje y el tono,
-        // le enseña a responder con 2 × 3, le muestra cómo es su mundo (los
-        // lugares que despiertan) y lo lleva a descubrir su primera tabla.
+        // lleno de opciones. Ahora Lumi lo guía, una cosa por pantalla.
+        // Eran siete pasos y después diez preguntas seguidas de la tabla del 2:
+        // una niña de 8 años lo dejó a los pocos minutos («es aburrido»). Ahora
+        // son dos (el nombre, si quiere, y el mundo) y lo primero que se juega es
+        // la Aventura. El personaje y el tono salen con los de siempre y se cambian
+        // en «Mi mundo y mi personaje»; al volver al inicio, «Seguir» propone
+        // «¿Qué tablas ya sabes?», para no empezar por lo que ya se sabe.
         // Solo sale en un aparato sin jardines que nunca la vio; se puede
         // saltar, y saltarla también cuenta como vista.
-        const PASOS_GUIA = ["hola", "nombre", "mundo", "personaje", "tono", "practica", "lugares"];
-        const PRIMERA_TABLA = 2;
+        const PASOS_GUIA = ["nombre", "mundo"];
         let pasoGuia = 0;
-        let guiaAcerto = false;
 
         function debeGuiar() {
             return !almacen.leer("guia") && !perfiles.some((p) => p.iniciado);
@@ -2787,19 +2762,9 @@
 
         function mostrarGuia() {
             pasoGuia = 0;
-            guiaAcerto = false;
             document.getElementById("guia-nombre").value = "";
             const raiz = document.getElementById("screen-guia");
-            pintarElecciones(raiz, MUNDO_INICIAL, PERSONAJE_INICIAL, TONO_INICIAL);
-            // El mundo en pequeño: el primer lugar despierto y el siguiente dormido.
-            const lugares = document.getElementById("guia-lugares");
-            lugares.innerHTML = svgMundo(new Set(LUGARES.slice(1).map((l) => l.id)), 0);
-            lugares.firstElementChild.setAttribute("viewBox", "0 95 370 440");
-            raiz.querySelectorAll(".btn-guia-op").forEach((b) => {
-                b.disabled = false;
-                b.className = b.className.replace(/ ?(border-green-600|bg-green-100|border-red-600|bg-red-100)/g, "");
-            });
-            document.getElementById("guia-respuesta").textContent = "";
+            pintarElecciones(raiz, MUNDO_INICIAL, PERSONAJE_INICIAL);
             mostrarPantalla("screen-guia");
             pintarPasoGuia();
         }
@@ -2807,15 +2772,9 @@
         /** Textos de cada paso: lo que dice Lumi, en pantalla y en voz. */
         function textosGuia(paso) {
             const nombre = document.getElementById("guia-nombre").value.trim();
-            const tu = nombre ? `${nombre}, ` : "";
             return {
-                hola: { titulo: "¡Hola! Soy Lumi", texto: "Soy una semilla mágica. ¿Me ayudas a hacer crecer un mundo con las tablas de multiplicar?", boton: "¡Sí, vamos!", cara: "contenta" },
-                nombre: { titulo: "¿Cómo te llamas?", texto: "Así sabré de quién es este mundo. Si no quieres, sigue sin escribirlo.", boton: "Seguir", cara: "contenta" },
-                mundo: { titulo: `${nombre ? `${nombre}, elige` : "Elige"} tu mundo`, texto: "Es el lugar donde vas a crecer conmigo. Puedes cambiarlo cuando quieras.", boton: "Seguir", cara: "sorprendida" },
-                personaje: { titulo: "Elige tu personaje", texto: "Te acompañará en tu mundo.", boton: "Seguir", cara: "contenta" },
-                tono: { titulo: "¿Cómo quieres jugar?", texto: "Elige el que más te guste. Puedes cambiarlo cuando quieras.", boton: "Seguir", cara: "contenta" },
-                practica: { titulo: "Vamos a practicar", texto: `${tu}2 × 3 son 2 filas de 3 puntos. ¿Cuántos puntos hay? Toca la respuesta.`, boton: "Seguir", cara: "pensando" },
-                lugares: { titulo: "Así es tu mundo", texto: "Cada lugar tiene juegos. Los que duermen despiertan con las tablas que aprendas.", boton: "¡A mi primera tabla!", cara: "sorprendida" },
+                nombre: { titulo: "¡Hola! Soy Lumi", texto: "Soy una semilla mágica. ¿Cómo te llamas? Si no quieres, sigue sin escribirlo.", boton: "Seguir", cara: "contenta" },
+                mundo: { titulo: `${nombre ? `${nombre}, elige` : "Elige"} tu mundo`, texto: "Puedes cambiarlo cuando quieras. ¡Y a jugar!", boton: "¡A la aventura!", cara: "sorprendida" },
             }[paso];
         }
 
@@ -2828,9 +2787,7 @@
             document.querySelectorAll("#screen-guia [data-paso]").forEach((s) => s.classList.toggle("hidden", s.dataset.paso !== paso));
             const seguir = document.getElementById("guia-seguir");
             seguir.textContent = t.boton;
-            // En la práctica, primero hay que dar con la respuesta.
-            seguir.disabled = paso === "practica" && !guiaAcerto;
-            lumi("lumi-guia", paso === "practica" && guiaAcerto ? "celebrando" : t.cara);
+            lumi("lumi-guia", t.cara);
             // El foco va al título del paso: el lector de pantalla lo lee y el
             // teclado sigue desde ahí.
             const titulo = document.getElementById("guia-titulo");
@@ -2869,29 +2826,6 @@
             }
         }
 
-        function responderGuia(boton) {
-            const raiz = document.getElementById("screen-guia");
-            const salida = document.getElementById("guia-respuesta");
-            if (Number(boton.dataset.valor) === 6) {
-                guiaAcerto = true;
-                boton.classList.add("border-green-600", "bg-green-100");
-                raiz.querySelectorAll(".btn-guia-op").forEach((b) => { b.disabled = true; });
-                salida.className = "min-h-7 font-bold text-lg text-green-800";
-                salida.textContent = "¡Eso es! 2 × 3 = 6. ¡Así se juega!";
-                lumi("lumi-guia", "celebrando");
-                playCorrectSound();
-                document.getElementById("guia-seguir").disabled = false;
-                speak("¡Eso es! 2 por 3, 6.");
-            } else {
-                boton.classList.add("border-red-600", "bg-red-100");
-                boton.disabled = true;
-                salida.className = "min-h-7 font-bold text-lg text-rose-800";
-                salida.textContent = "¡Casi! Cuenta los puntos: 3 y 3.";
-                lumi("lumi-guia", "animando");
-                speak("¡Casi! Cuenta los puntos: 3 y 3.");
-            }
-        }
-
         function marcarGuiaVista() {
             almacen.guardar("guia", "1");
         }
@@ -2903,13 +2837,17 @@
             mostrarPantalla("screen-welcome");
         }
 
-        /** Crea el jardín con lo elegido y lleva a descubrir la primera tabla. */
+        /** Crea el jardín con lo elegido y lleva a jugar: el primer nivel de la Aventura. */
         function terminarGuia() {
             const raiz = document.getElementById("screen-guia");
             marcarGuiaVista();
-            crearJugador(document.getElementById("guia-nombre").value, elegidoEn(raiz, "guia-mundo"), elegidoEn(raiz, "guia-personaje"), elegidoEn(raiz, "guia-tono"));
+            crearJugador(document.getElementById("guia-nombre").value, elegidoEn(raiz, "guia-mundo"), PERSONAJE_INICIAL, TONO_INICIAL);
             entrarAlJardin();
-            elegirTabla(PRIMERA_TABLA);
+            empezarNivel(0, 0);
+            // Es lo primero que se juega y nadie lo ha explicado: se dice una vez, aquí.
+            const como = "Escribe el resultado y toca «¡Lanzar!» antes de que llegue.";
+            mensajeAventura(como);
+            speak(como);
         }
 
         document.getElementById("guia-nombre").addEventListener("keydown", (e) => {
@@ -2918,7 +2856,7 @@
 
         // Un toque suave en los botones del menú y la navegación. Los de
         // responder ya tienen su sonido (acierto o fallo): ahí no.
-        const SIN_TOQUE = ".btn-option, .btn-tecla, #aventura-teclado button, #aventura-opciones button, .btn-guia-op, #pizarra-lanzar, #aventura-lanzar, .ajuste";
+        const SIN_TOQUE = ".btn-option, .btn-tecla, #aventura-teclado button, #aventura-opciones button, #pizarra-lanzar, #aventura-lanzar, .ajuste";
         document.addEventListener("pointerdown", (e) => {
             const b = e.target.closest?.("button, summary");
             if (b && !b.disabled && !b.matches(SIN_TOQUE)) sonar("toque");

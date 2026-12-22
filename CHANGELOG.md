@@ -7,6 +7,22 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-22
+
+- **Un arranque más corto, y primero se juega** (#193). Una niña de 8 años lo probó y lo
+  dejó a los pocos minutos: «es aburrido». Los primeros minutos eran una guía de siete
+  pasos y, después, diez preguntas seguidas de la tabla del 2.
+  - La guía queda en dos pasos: el nombre (si quiere) y el mundo.
+  - De ahí se va a jugar: el primer nivel de La Aventura, con qué hacer escrito y dicho
+    una vez («Escribe el resultado y toca «¡Lanzar!» antes de que llegue.»).
+  - Al volver al inicio, «Seguir» propone «¿Qué tablas ya sabes?». Ya existía, pero la
+    guía lo saltaba al mandar directo a la tabla del 2.
+  - El personaje y el tono salen con los de siempre y se cambian en «Mi mundo y mi
+    personaje». Se quitaron los pasos de personaje, tono, práctica y lugares.
+  - La guía docente y el kit del piloto describen el arranque nuevo.
+  - Pendiente, aparte: rondas más cortas en la práctica de tablas. Cambia cuánta
+    práctica recibe cada quien y toca 28 archivos de prueba.
+
 ## 2026-12-18
 
 - **La competencia cabe en el proyector también con «Letra grande»** (#192). Antes, a
