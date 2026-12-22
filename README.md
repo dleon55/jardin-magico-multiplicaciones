@@ -139,7 +139,7 @@ inicio propone diez preguntas de todas mezcladas. Al ganarlas, el sol del
 mundo brilla con rayos hasta el lunes siguiente y hay 5 estrellas.
 
 **Tres tonos.** El mismo juego para distintas edades. Lo elige quien juega,
-en la bienvenida o en «Mi mundo y mi personaje», y cada jardín tiene el suyo.
+al crear otro mundo o en «Mi mundo y mi personaje», y cada jardín tiene el suyo.
 
 | Tono | Para quién (orientación) | Qué cambia |
 |------|--------------------------|------------|
@@ -200,17 +200,17 @@ vuelve a proponer.
 
 Todo lo demás sigue abajo, en «Juego libre: elige tú».
 
-**La primera vez**, Lumi guía al niño, una cosa por pantalla:
-1. se presenta;
-2. le pide su nombre (si quiere);
-3. le pide que elija mundo;
-4. le pide que elija personaje;
-5. le pregunta cómo quiere jugar (Brote, Explora o Pro);
-6. le enseña a responder con 2 × 3, dibujado como 2 filas de 3 puntos (hay
-   que dar con la respuesta, y si falla, Lumi lo anima);
-7. le muestra su mundo en pequeño: el huerto despierto y el bosque dormido;
-8. lo lleva a descubrir la tabla del 2, de donde a la primera pregunta hay un
-   toque.
+**La primera vez**, Lumi guía a quien juega, una cosa por pantalla:
+1. se presenta y le pide su nombre (si quiere);
+2. le pide que elija mundo;
+3. lo lleva a jugar: el primer nivel de La Aventura, con qué hacer escrito y
+   dicho una vez.
+
+Eran siete pasos y, después, diez preguntas seguidas de la tabla del 2: una
+niña de 8 años lo dejó a los pocos minutos por aburrido. El personaje y el tono
+salen con los de siempre y se cambian en «Mi mundo y mi personaje». Al volver
+al inicio, «Seguir» propone «¿Qué tablas ya sabes?», para no empezar por lo que
+ya se sabe.
 
 Lumi dice cada paso en voz alta. La guía se puede saltar, y en un dispositivo
 que ya la vio, o que ya tiene jardines, no vuelve a salir. Cabe sin
