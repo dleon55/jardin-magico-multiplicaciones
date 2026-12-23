@@ -9,6 +9,19 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-22
 
+- **Las tablas se practican en rondas de 5** (#194). Diez preguntas seguidas de la misma
+  tabla aburrían: es lo que quedaba pendiente del arranque.
+  - Una tabla va en rondas de 5 aciertos, en todos los tonos. Los demás temas (dividir,
+    fracciones, dinero…) siguen en diez, porque arman su mazo con una mezcla fija; en
+    equipo son diez entre todos.
+  - En la victoria, «Otra ronda de la tabla del N» sigue donde quedó la anterior: entre
+    dos rondas sale la tabla entera, y lo fallado vuelve aunque la ronda se haya
+    acabado. Otra persona u otra tabla empiezan de cero.
+  - Cambia el ritmo de los premios: la meta de hoy (10 aciertos) se cumple a la segunda
+    ronda, no a la primera.
+  - No entró: subir la franja de «lo que creció» en la pantalla de práctica. El acomodo
+    en dos columnas (laptop y proyector) depende del orden de esa pantalla.
+
 - **Un arranque más corto, y primero se juega** (#193). Una niña de 8 años lo probó y lo
   dejó a los pocos minutos: «es aburrido». Los primeros minutos eran una guía de siete
   pasos y, después, diez preguntas seguidas de la tabla del 2.

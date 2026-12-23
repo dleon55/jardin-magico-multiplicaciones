@@ -15,7 +15,7 @@ frase sobre lo que pasó (lo que antes se resistía, los días seguidos); si se
 respondió más rápido que la primera vez, «Tú contra ti» lo dice; y las 10
 multiplicaciones más difíciles, «las rebeldes», se atrapan en un álbum.
 
-Se elige una tabla y se responden preguntas hasta juntar 10 aciertos.
+Se elige una tabla y se responden preguntas en rondas cortas, de 5 aciertos; «Otra ronda» sigue donde quedó la anterior, así que entre dos sale la tabla entera. Los demás temas van en partidas de 10.
 
 **Cómo está organizada.** Una sola pantalla de inicio, igual con el mundo y
 con la lista, en este orden:

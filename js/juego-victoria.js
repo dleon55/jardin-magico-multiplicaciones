@@ -248,6 +248,11 @@ function endGameSuccess() {
     }
     // En expedición, la victoria ofrece la segunda parada (entrar a «En equipo» ya la canceló).
     document.getElementById("victoria-expedicion").classList.toggle("hidden", expedicion?.paso !== 1);
+    // Las tablas van en rondas de 5: otra ronda sigue donde quedó esta (fuera de la expedición y del equipo).
+    const otra = document.getElementById("btn-otra-ronda");
+    const hayOtra = typeof currentTable === "number" && !equipo && !expedicion;
+    otra.classList.toggle("hidden", !hayOtra);
+    if (hayOtra) otra.textContent = `Otra ronda de la tabla del ${currentTable}`;
     ordenarVictoria();
     mostrarPantalla("screen-victory");
     celebrar(document.getElementById("estrellas-victoria"), "aparecen");

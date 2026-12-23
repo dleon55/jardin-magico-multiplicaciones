@@ -4,9 +4,9 @@ import { entrarATabla, preguntaActual, opciones, responder, siguiente, pasarDesc
 
 const conTeclado = (testInfo) => testInfo.project.name === "escritorio";
 
-test("una partida completa termina en victoria con 10 aciertos", async ({ page }) => {
+test("una ronda completa de una tabla termina en victoria con 5 aciertos", async ({ page }) => {
   await entrarATabla(page, 2);
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 5; i++) {
     await responder(page, true);
     await siguiente(page);
   }
@@ -203,4 +203,43 @@ test("los atajos de teclado solo se anuncian donde hay teclado", async ({ page }
   } else {
     await expect(atajo).toBeHidden();
   }
+});
+
+test("una tabla va en rondas de 5: «Otra ronda» sigue donde quedó, y entre dos sale la tabla entera", async ({ page }) => {
+  await entrarATabla(page, 7);
+  const vistas = [];
+  await expect(page.locator("#target-stars")).toHaveText("5");
+  for (let i = 0; i < 5; i++) { vistas.push((await preguntaActual(page)).b); await responder(page, true); await siguiente(page); }
+  await expect(page.locator("#screen-victory")).toBeVisible();
+  await expect(page.locator("#btn-otra-ronda")).toHaveText("Otra ronda de la tabla del 7");
+  await page.click("#btn-otra-ronda");
+  await expect(page.locator("#screen-game")).toBeVisible();
+  await expect(page.locator("#current-stars")).toHaveText("0");
+  for (let i = 0; i < 5; i++) { vistas.push((await preguntaActual(page)).b); await responder(page, true); await siguiente(page); }
+  expect([...vistas].sort((x, y) => x - y)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+});
+
+test("otra persona, u otra tabla, empieza su ronda de cero: no hereda lo pendiente", async ({ page }) => {
+  await entrarATabla(page, 7);
+  const fallada = (await preguntaActual(page)).texto;
+  await responder(page, false);   // deja un repaso pendiente
+  await siguiente(page);
+  expect(await page.evaluate(() => colaRepaso.length)).toBe(1);
+  // La misma persona sigue con la misma tabla: lo pendiente se conserva, y le toca ya.
+  await page.evaluate(() => startTable(7));
+  expect((await preguntaActual(page)).texto).toBe(fallada);
+  await page.evaluate(() => programarRepaso(7, 3, 4, 0));   // y queda otro pendiente, para ver que otra tabla no lo hereda
+  // Otra tabla: de cero.
+  await page.evaluate(() => startTable(3));
+  expect(await page.evaluate(() => [colaRepaso.length, bolsa.length])).toEqual([0, 9]);
+  // Otra persona con la misma tabla: de cero.
+  await page.evaluate(() => { colaRepaso.push({ a: 3, b: 4, enTurnos: 2, repasosHechos: 0 }); rondaDe = "otra-persona"; startTable(3); });
+  expect(await page.evaluate(() => colaRepaso.length)).toBe(0);
+});
+
+test("la victoria de otros temas y de la expedición no ofrece «Otra ronda»", async ({ page }) => {
+  await entrarATabla(page, 2);
+  await page.evaluate(() => { currentTable = "mix"; endGameSuccess(); });
+  await expect(page.locator("#screen-victory")).toBeVisible();
+  await expect(page.locator("#btn-otra-ronda")).toBeHidden();
 });

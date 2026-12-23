@@ -71,7 +71,7 @@ test("la expedición entera, tocando: la tabla, la victoria con la segunda parad
   await page.click("#btn-expedicion");
   await pasarDescubrir(page);
   expect(await page.evaluate(() => [currentTable, expedicion.paso])).toEqual([2, 1]);
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 5; i++) {
     await responder(page, true);
     await siguiente(page);
   }
@@ -88,7 +88,8 @@ test("la expedición entera, tocando: la tabla, la victoria con la segunda parad
   await rondaDeLumi(page);
   expect(await page.evaluate(() => window.__sonados.filter((n) => n === "nivel"))).toEqual(["nivel"]);   // la fanfarria del banderín
   await expect(page.locator("#ensenar-nota")).toHaveText("Ganaste 5 estrellas. ¡Expedición completa! Plantaste un banderín en tu mundo y ganaste 5 estrellas más.");
-  expect(await estrellas(page)).toBe(antes + 5 + 5);
+  // 5 de la ronda con Lumi, 5 del banderín y 10 de la meta de hoy: el décimo acierto del día cae aquí (la tabla dio 5).
+  expect(await estrellas(page)).toBe(antes + 5 + 5 + 10);
   expect(await guardadas(page)).toEqual([await dia(page, 0)]);
   expect(await page.evaluate(() => expedicion)).toBeNull();
   expect(await page.evaluate(() => window.__dicho.at(-1).texto)).toBe("Resolvimos 5 dudas de 5. ¡Qué bien enseñas! ¡Expedición completa! Plantaste un banderín en tu mundo y ganaste 5 estrellas más.");

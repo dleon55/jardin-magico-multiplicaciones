@@ -59,7 +59,7 @@ test("cada módulo tiene su frase de Lumi, distinta", async ({ page }) => {
   expect(frases[1]).toBe("¡Me encanta repartir! Dividir es multiplicar al revés.");
 });
 
-test("la victoria: sin «Diploma» en cada partida, un solo botón grande y lo demás como enlaces", async ({ page }) => {
+test("la victoria: sin «Diploma» en cada partida, un botón grande (y, en una tabla, «Otra ronda») y lo demás como enlaces", async ({ page }) => {
   await alInicio(page);
   await page.evaluate(() => { startTable(3); cancelarEspera(); endGameSuccess(); });
   const v = page.locator("#screen-victory");
@@ -67,7 +67,12 @@ test("la victoria: sin «Diploma» en cada partida, un solo botón grande y lo d
   await expect(v).not.toContainText("Premio especial");
   await expect(page.locator("#victory-table-name")).toHaveText("La tabla del 3");
   const grandes = await v.locator("button.bubble-font:visible").allTextContents();
-  expect(grandes.map((t) => t.replace(/\s+/g, " ").trim())).toEqual(["Sigue jugando 🌱"]);
+  // Con las rondas de 5, una tabla ofrece además seguir con ella; va en segundo plano (contorno, no relleno).
+  expect(grandes.map((t) => t.replace(/\s+/g, " ").trim())).toEqual(["Sigue jugando 🌱", "Otra ronda de la tabla del 3"]);
+  await expect(page.locator("#btn-otra-ronda")).toHaveClass(/\bbg-white\b/);
+  // En otros temas, un solo botón.
+  await page.evaluate(() => { startTable("mix"); cancelarEspera(); endGameSuccess(); });
+  expect((await v.locator("button.bubble-font:visible").allTextContents()).map((t) => t.replace(/\s+/g, " ").trim())).toEqual(["Sigue jugando 🌱"]);
   for (const t of ["Ver mi huerto", "Ver mi mapa de tablas", "¿Quién juega?"]) await expect(v.locator("button.enlace-tactil", { hasText: t })).toBeVisible();
 });
 

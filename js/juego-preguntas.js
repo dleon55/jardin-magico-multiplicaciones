@@ -5,18 +5,29 @@
 // se llaman cuando el principal ya cargó (ver pruebas/archivos.spec.mjs).
 
 // --- SISTEMA DE INICIO DE PARTIDA ---
+let rondaDe = null;   // de quién fue la última ronda (para seguirla o empezar de cero)
 function startTable(table) {
     initAudio();
     pintarTurno();
     document.getElementById("aviso-repaso").classList.remove("hidden");
+    // Otra ronda de la misma tabla, de la misma persona, sigue donde quedó la anterior: con
+    // rondas de 5, dos seguidas recorren la tabla entera y lo fallado vuelve aunque la
+    // ronda se haya acabado.
+    const sigue = !equipo && typeof table === "number" && table === currentTable && rondaDe === perfilActual;
+    rondaDe = equipo ? null : perfilActual;
     currentTable = table;
     score = 0;
-    // Meta fija: equivocarse ya no la mueve. En Brote, la mitad (en equipo no).
-    targetScore = esBrote() && !equipo ? PARTIDA_BROTE : 10;
-    colaRepaso = [];
+    // Meta fija: equivocarse ya no la mueve. Una tabla se practica en rondas cortas, de 5:
+    // diez seguidas de la misma tabla aburrían (una niña de 8 años lo dejó a los pocos
+    // minutos). Los demás temas arman su mazo de diez; en Brote, todo va a la mitad. En
+    // equipo son diez, entre todos.
+    targetScore = !equipo && (esBrote() || typeof table === "number") ? PARTIDA_CORTA : 10;
+    if (!sigue) {
+        colaRepaso = [];
+        bolsa = []; // la de otra tabla no sirve: se llena al pedir la primera
+        ultimoHecho = "";
+    }
     repasoActual = null;
-    ultimoHecho = "";
-    bolsa = []; // la de otra tabla no sirve: se llena al pedir la primera
     florecidasAlEmpezar = clavesEnEstado("florecida");
     anotarEstatus();
     marchitasAlEmpezar = new Set([...florecidasAlEmpezar].filter((k) => {
