@@ -70,11 +70,13 @@ test.describe("con el mundo a la vista", () => {
     await expect(page.locator("#btn-expedicion-sigue")).toBeVisible();
   });
 
-  test("en Explora la partida sigue siendo de diez, y en equipo también aunque sea Brote", async ({ page }) => {
+  test("en Explora, una tabla va en rondas de cinco y los demás temas siguen en diez; en equipo son diez aunque sea Brote", async ({ page }) => {
     await entrar(page, "explora");
     await page.evaluate(() => startTable(2));
+    expect(await page.evaluate(() => targetScore)).toBe(5);
+    expect(await ganar(page)).toBe(5);
+    await page.evaluate(() => startTable("mix"));
     expect(await page.evaluate(() => targetScore)).toBe(10);
-    expect(await ganar(page)).toBe(10);
     await page.evaluate(() => { perfilEnUso().tono = "brote"; equipo = { ids: [perfilActual, perfilActual], turno: -1, original: perfilActual }; startTable(2); });
     expect(await page.evaluate(() => targetScore)).toBe(10);
   });

@@ -90,7 +90,7 @@ test("al florecer una multiplicación, Lumi se sorprende", async ({ page }) => {
 
 test("en la victoria, Lumi celebra", async ({ page }) => {
   await entrarATabla(page, 2);
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 5; i++) {
     await responder(page, true);
     await siguiente(page);
   }

@@ -104,6 +104,8 @@ test.describe("tablas del 1 al 9", () => {
     await entrarATabla(page, 9);
     const vistas = new Set();
     for (let i = 0; i < 10; i++) {
+      // Dos rondas de 5: la segunda sigue donde quedó la primera, y entre las dos sale la tabla entera.
+      if (await page.isVisible("#screen-victory")) await page.click("#btn-otra-ronda");
       const { a, b } = await preguntaActual(page);
       expect(a).toBe(9);
       vistas.add(b);
@@ -144,6 +146,7 @@ test.describe("mapa de lo que ya se sabe", () => {
   test("la primera partida se elige y deja «practicando»; la segunda se escribe y deja «casi»", async ({ page }) => {
     await entrarATabla(page, 2);
     for (let i = 0; i < 10; i++) {
+      if (await page.isVisible("#screen-victory")) await page.click("#btn-otra-ronda");   // las tablas van en rondas de 5
       expect(await seEscribe(page), "lo nuevo se elige").toBe(false);
       await responder(page, true); await siguiente(page);
     }
@@ -156,6 +159,7 @@ test.describe("mapa de lo que ya se sabe", () => {
     await page.evaluate(() => abrirModulo("huerto"));
     await page.locator("#grid-tablas-container button").nth(1).click();
     for (let i = 0; i < 10; i++) {
+      if (await page.isVisible("#screen-victory")) await page.click("#btn-otra-ronda");   // las tablas van en rondas de 5
       expect(await seEscribe(page), "lo que ya salió bien se escribe").toBe(true);
       await responder(page, true); await siguiente(page);
     }
@@ -357,7 +361,10 @@ test.describe("la victoria dice lo aprendido", () => {
     await page.evaluate(() => abrirModulo("huerto"));
     await page.locator("#grid-tablas-container button").nth(tabla - 1).click();
     await pasarDescubrir(page);
-    for (let i = 0; i < 10; i++) { await responder(page, true); await siguiente(page); }
+    for (let i = 0; i < 10; i++) {
+      if (await page.isVisible("#screen-victory")) await page.click("#btn-otra-ronda");   // las tablas van en rondas de 5
+      await responder(page, true); await siguiente(page);
+    }
     await expect(page.locator("#screen-victory")).toBeVisible();
   }
 
@@ -366,12 +373,12 @@ test.describe("la victoria dice lo aprendido", () => {
     await page.click("#screen-welcome button");
     await partidaLimpia(page, 2);
     await expect(page.locator("#victoria-aprendido")).toHaveText(
-      "Llevas 10 multiplicaciones en camino. Sigue practicando y darán cosecha.");
+      "Llevas 5 multiplicaciones en camino. Sigue practicando y darán cosecha.");   // las de esta ronda, la segunda
     await page.click("text=Sigue jugando");
     await partidaLimpia(page, 2);
     // Escritas el mismo día: casi. Que florezcan es cosa de otro día.
     await expect(page.locator("#victoria-aprendido")).toHaveText(
-      "10 multiplicaciones están casi. Otro día, escríbelas rápido y darán cosecha.");
+      "5 multiplicaciones están casi. Otro día, escríbelas rápido y darán cosecha.");
   });
 
   test("lo que florece en la partida se nombra, y la voz lo dice con palabras", async ({ page }) => {
@@ -390,7 +397,7 @@ test.describe("la victoria dice lo aprendido", () => {
 
   test("desde la victoria se llega al mapa", async ({ page }) => {
     await entrarATabla(page, 3);
-    for (let i = 0; i < 10; i++) { await responder(page, true); await siguiente(page); }
+    for (let i = 0; i < 5; i++) { await responder(page, true); await siguiente(page); }
     await page.click("text=Ver mi mapa de tablas");
     await expect(page.locator("#screen-mapa")).toBeVisible();
   });

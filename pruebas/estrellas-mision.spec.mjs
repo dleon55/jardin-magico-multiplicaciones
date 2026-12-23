@@ -101,14 +101,15 @@ test.describe("la meta de hoy: acertar 10", () => {
     await preparar(page, { estrellas: 0, misiones: mision("meta") });
     await entrarATabla(page, 2);
     for (let i = 0; i < 10; i++) {
+      if (await page.isVisible("#screen-victory")) await page.click("#btn-otra-ronda");   // las tablas van en rondas de 5
       await responder(page, true);
       await siguiente(page);
     }
     await expect(page.locator("#screen-victory")).toBeVisible();
     await expect(page.locator("#victoria-mision")).not.toHaveClass(/\bhidden\b/);   // a la vista o en «Más de esta partida»
     await expect(page.locator("#victoria-mision")).toContainText("¡Meta de hoy cumplida!");
-    // 10 aciertos + 10 de la meta; con 20, ya alcanza para la mariposa.
-    await expect(page.locator("#victoria-estrellas")).toContainText("Ganaste 20 estrellas en esta partida");
+    // En la segunda ronda de 5: sus 5 aciertos + 10 de la meta; con las 5 de la primera, ya alcanza para la mariposa.
+    await expect(page.locator("#victoria-estrellas")).toContainText("Ganaste 15 estrellas en esta partida");
     await expect(page.locator("#victoria-estrellas")).toContainText("¡Ya te alcanza para la mariposa en la Tienda!");
 
     await page.click("text=Sigue jugando");

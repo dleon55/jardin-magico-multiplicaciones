@@ -54,7 +54,7 @@ test("tras un acierto y tras un error", async ({ page }) => {
 
 test("victoria", async ({ page }) => {
   await entrarATabla(page, 2);
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 5; i++) {
     await responder(page, true);
     await siguiente(page);
   }

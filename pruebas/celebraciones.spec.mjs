@@ -123,7 +123,7 @@ test.describe("con movimiento", () => {
 
   test("en la victoria, las estrellas salen una a una y cae confeti con formas propias", async ({ page }) => {
     await entrar(page, 2);
-    await responderVarias(page, Array(10).fill(true));
+    await responderVarias(page, Array(5).fill(true));
     await expect(page.locator("#screen-victory")).toBeVisible();
     const estrellas = await page.$$eval("#estrellas-victoria .estrella-victoria", (es) =>
       es.map((e) => [getComputedStyle(e).animationName, parseFloat(getComputedStyle(e).animationDelay)]));

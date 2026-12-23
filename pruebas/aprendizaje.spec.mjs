@@ -96,12 +96,13 @@ test("lo que se falla vuelve: a los 2 turnos y otra vez más tarde", async ({ pa
   await responder(page, false);
   await siguiente(page);
 
+  // La ronda es de 5: la segunda vuelta de repaso llega en la ronda siguiente de la misma tabla.
   const vistas = [];
   for (let i = 0; i < 9; i++) {
+    if (await page.isVisible("#screen-victory")) await page.click("#btn-otra-ronda");
     vistas.push((await preguntaActual(page)).texto);
     await responder(page, true);
     await siguiente(page);
-    if (await page.isVisible("#screen-victory")) break;
   }
   const apariciones = vistas.map((v, i) => (v === fallada ? i : -1)).filter((i) => i >= 0);
   expect(apariciones[0], "primera vuelta: en el segundo turno").toBe(1);
@@ -111,9 +112,9 @@ test("lo que se falla vuelve: a los 2 turnos y otra vez más tarde", async ({ pa
 test("equivocarse no alarga la partida ni hace retroceder el progreso", async ({ page }) => {
   await entrarATabla(page, 3);
   await responder(page, false);
-  await expect(page.locator("#target-stars")).toHaveText("10");
+  await expect(page.locator("#target-stars")).toHaveText("5");
   await siguiente(page);
   await responder(page, true);
   await expect(page.locator("#current-stars")).toHaveText("1");
-  await expect(page.locator("#target-stars")).toHaveText("10");
+  await expect(page.locator("#target-stars")).toHaveText("5");
 });
