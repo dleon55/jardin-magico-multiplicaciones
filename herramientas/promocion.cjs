@@ -19,7 +19,7 @@ const BASE = process.env.BASE || "http://localhost:4173/jardin-magico-multiplica
   const p = await c.newPage();
   await p.goto(BASE);
   await p.fill("#player-name", "Sofía");
-  await p.evaluate(() => { almacen.guardar("diagnostico", "saltado"); saveNameAndGo(); sembrarJardinDeEjemplo(); cargarPerfilActual(); mostrarPantalla("screen-selector"); });
+  await p.evaluate(() => { almacen.guardar("diagnostico", "saltado"); saveNameAndGo(); sembrarJardinDeEjemplo(); cargarPerfilActual(); mostrarPantalla("screen-selector"); document.getElementById("mas-temas").open = true; });
   const lumi = await p.evaluate(() => document.querySelector("#lumi-expedicion svg, .lumi-caja svg").outerHTML);
   await p.evaluate(() => window.scrollTo(0, 330));
   await p.waitForTimeout(300);

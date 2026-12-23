@@ -9,6 +9,23 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-23
 
+- **El inicio, simple** (#197). Al llegar había 18 botones y, en el teléfono, tres
+  pantallas y media para verlo todo. Ahora se ve:
+  - lo de hoy («Seguir» o la Expedición, y la meta del día);
+  - tres atajos en una fila: **La Aventura**, **Tablas** y **Duelo** (abre la competencia
+    por equipos, que conserva su nombre en su pantalla);
+  - tres secciones plegadas: **Más temas** (el mundo o la lista de módulos), **Más juegos**
+    (En equipo y Retos con código) y **Mi avance**.
+
+  No se quita nada: todo sigue ahí, a un toque más. Cada aparato recuerda qué secciones
+  dejó abiertas. En el teléfono (390 × 844) el inicio pasó de 3005 px de alto a 1130, y
+  los tres atajos se ven sin deslizar. En el encabezado, «Mi mundo y mi personaje» se
+  escribe «Mi mundo» en pantallas angostas (el lector de pantalla sigue diciendo el rótulo
+  entero). Con teclado, el inicio empieza por «Hoy» y de Tablas se vuelve a su atajo.
+  La guía docente, el kit del piloto y la hoja para escuelas dicen el camino nuevo
+  («Duelo», en el inicio; «Más juegos»; «Mi avance» › «Mi progreso»).
+  Las capturas y los videos de `medios/` son anteriores a este cambio.
+
 - **Se quita un enlace simbólico que impedía publicar** (#196). En #195 entró por error un
   enlace `node_modules` de una copia de trabajo; GitHub Pages no pudo construir el sitio y
   este se quedó en la versión de #194. Se quita, `.gitignore` ya no lo deja entrar y una

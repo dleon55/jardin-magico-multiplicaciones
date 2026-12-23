@@ -3,7 +3,7 @@
 // ganarlas, el sol del mundo brilla con rayos hasta el lunes siguiente.
 import { test, expect } from "@playwright/test";
 
-const MUNDO = { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }] }] };
+const MUNDO = { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }, { name: "jardin:ajustes", value: '{"secciones":{"temas":true,"juegos":true,"avance":true}}' }] }] };
 test.use({ storageState: MUNDO });
 
 // Un miércoles: 2026-11-18. Su semana empieza el lunes 16.

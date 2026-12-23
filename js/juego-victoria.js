@@ -91,7 +91,9 @@ function mostrarPantalla(id) {
     window.scrollTo(0, 0);
     elegirMusica();
     // El primero que se ve: el inicio tiene dos (el mundo y la lista).
-    const destino = [...document.querySelectorAll(`#${id} [data-foco]`)].find((e) => e.offsetParent !== null);
+    // Con «Más temas» plegado no se ve ninguno: el inicio empieza entonces por «Hoy».
+    const destino = [...document.querySelectorAll(`#${id} [data-foco]`)].find((e) => e.offsetParent !== null && !e.closest("details:not([open])"))
+        || (id === "screen-selector" ? document.getElementById("hoy-titulo") : null);
     if (destino) {
         destino.setAttribute("tabindex", "-1");
         destino.focus({ preventScroll: true });

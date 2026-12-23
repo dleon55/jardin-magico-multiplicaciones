@@ -21,12 +21,17 @@ Se elige una tabla y se responden preguntas en rondas cortas, de 5 aciertos; «O
 con la lista, en este orden:
 
 1. **Hoy:** la Expedición de hoy (lo que el juego recomienda) y la meta del día.
-2. **Aprender:** cinco módulos, uno por tema, siempre abiertos. Con el mundo a
-   la vista son sus cinco lugares; con la lista, cinco tarjetas en el mismo orden.
-3. **Jugar:** la Aventura, En equipo y Retos con código.
-4. **Mi avance:** Mi progreso, mi camino, mi lugar (las 54), el mapa de tablas
-   y la Tienda de Lumi.
-5. **Para las personas adultas**, al final.
+2. **Tres atajos:** La Aventura, Tablas y Duelo (la competencia por equipos).
+3. **Más temas** (plegado): cinco módulos, uno por tema, siempre abiertos. Con el
+   mundo a la vista son sus cinco lugares; con la lista, cinco tarjetas en el mismo orden.
+4. **Más juegos** (plegado): En equipo y Retos con código.
+5. **Mi avance** (plegado): Mi progreso, mi camino, mi lugar (las 54), el mapa de
+   tablas y la Tienda de Lumi.
+6. **Para las personas adultas**, al final.
+
+Las tres secciones plegadas se abren con un toque y cada aparato recuerda cuáles
+dejó abiertas. Así, al llegar se ven un botón grande y tres opciones, no 18 botones:
+en el teléfono el inicio pasó de tres pantallas y media a menos de una y media.
 
 | Módulo | Lugar en el mundo | Actividades | Te ayuda saber antes |
 |--------|-------------------|-------------|----------------------|

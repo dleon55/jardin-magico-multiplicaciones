@@ -44,8 +44,10 @@ test("«Ajustes» no tapa la cabecera de ninguna pantalla", async ({ page }) => 
 
 test("el menú está ordenado por secciones y los subtítulos usan la letra del juego", async ({ page }) => {
   await alMenu(page);
-  // Las secciones del inicio, en orden: lo de hoy, aprender (los módulos), jugar y mi avance.
-  await expect(page.locator("#screen-selector .seccion-menu")).toHaveText(["Hoy", "Jugar", "Mi avance"]);
+  // El inicio, en orden: lo de hoy, los tres atajos y, plegado, lo demás (más temas, más juegos y mi avance).
+  await expect(page.locator("#hoy-titulo")).toHaveText("Hoy");
+  await expect(page.locator("#atajos .mosaico-titulo")).toHaveText(["La Aventura", "Tablas", "Duelo"]);
+  await expect(page.locator("#screen-selector details.plegado > summary")).toHaveText([/^Más temas/, /^Más juegos/, /^Mi avance/]);
   await expect(page.locator("#modulos-titulo")).toHaveText("Aprender");
   const letra = await page.locator("#aventura-menu-resumen").evaluate((e) => getComputedStyle(e).fontFamily);
   expect(letra).toContain("Quicksand");

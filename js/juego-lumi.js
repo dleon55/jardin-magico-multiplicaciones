@@ -198,7 +198,9 @@ function irAlInicio() {
     moduloOrigen = null;
     backToSelector();
     // Con teclado, el foco vuelve a la puerta del módulo de donde se salió.
-    document.querySelector(`.lugar-mundo[data-lugar="${de}"], #modulos-lista [data-modulo="${de}"]`)?.focus();
+    // Si esa puerta está en una sección plegada del inicio, a Tablas se vuelve por su atajo.
+    const puerta = [...document.querySelectorAll(`.lugar-mundo[data-lugar="${de}"], #modulos-lista [data-modulo="${de}"]`)].find((e) => !e.closest("details:not([open])"));
+    (puerta || (de === "huerto" ? document.getElementById("btn-tablas") : null))?.focus();
 }
 
 function saltarDiagnostico() {

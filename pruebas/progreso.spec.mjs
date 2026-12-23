@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 // El inicio de serie: el mundo (las demás pruebas usan la lista).
-test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }] }] } });
+test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }, { name: "jardin:ajustes", value: '{"secciones":{"temas":true,"juegos":true,"avance":true}}' }] }] } });
 
 async function alMundo(page) {
   await page.goto("./");
@@ -215,7 +215,7 @@ test("cabe en el teléfono, con pestañas de 44 px, y pasa la revisión de acces
 });
 
 test.describe("con el menú en lista", () => {
-  test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }, { name: "jardin:ajustes", value: '{"lista":true}' }] }] } });
+  test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }, { name: "jardin:ajustes", value: '{"lista":true,"secciones":{"temas":true,"juegos":true,"avance":true}}' }] }] } });
   test("«Mi avance» es igual en la lista y en el mundo", async ({ page }) => {
     await page.goto("./");
     await page.fill("#player-name", "Ana");

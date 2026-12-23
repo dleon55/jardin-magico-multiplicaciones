@@ -289,7 +289,7 @@ test.describe("la voz de red que se calla", () => {
   });
 
   test.describe("con el mundo a la vista (sin «Menú en lista»)", () => {
-    test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }] }] } });
+    test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }, { name: "jardin:ajustes", value: '{"secciones":{"temas":true,"juegos":true,"avance":true}}' }] }] } });
 
     test("sin ninguna del aparato: «sin voz», con un aviso claro, y Brote recibe su flecha", async ({ page }) => {
       await vozDeMentira(page, [{ ...RED_MX, muda: true }, { name: "Inglés", lang: "en-US", localService: true }]);

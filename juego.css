@@ -1062,3 +1062,27 @@ html.contraste .mosaico, html.contraste .mosaico-titulo { color: #000; border-co
     #screen-game > div:first-child { order: -2; }
     #screen-game > #partida-huerto { order: -1; border-top: 0; padding-top: 0; }
 }
+
+/* ---- El inicio, simple (diciembre de 2026): «Seguir», tres atajos y lo demás plegado ----
+   Eran 18 botones en tres pantallas y media. Nada se quita: está a un toque más. */
+.atajos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.atajos .mosaico { align-items: center; text-align: center; min-height: 6rem; padding: 0.7rem 0.3rem; }
+.atajos .mosaico-titulo { font-size: 1rem; line-height: 1.15; }
+.atajos .mosaico-icono { font-size: 1.9rem; }
+/* El detalle de cada atajo no cabe en un tercio de pantalla: lo oye el lector de pantalla. */
+.atajos .mosaico-sub { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.plegado { background: #fff; border: 2px solid #d1d5db; border-radius: 1rem; }
+.plegado > summary { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.7rem 1rem; cursor: pointer; list-style: none; font-weight: 800; font-size: 1.05rem; color: #1f2937; border-radius: 1rem; }
+.plegado > summary::-webkit-details-marker { display: none; }
+.plegado > summary::after { content: "▾"; color: #4b5563; }
+.plegado[open] > summary::after { content: "▴"; }
+.plegado > summary:hover { background: #f9fafb; }
+.plegado-nota { font-size: 0.8rem; font-weight: 600; color: #4b5563; }
+.plegado-dentro { padding: 0 0.75rem 0.75rem; }
+.plegado-dentro > * + * { margin-top: 0.75rem; }
+html.contraste .plegado { border-color: #111827; }
+/* En el teléfono, «¿Quién juega?» y «Mi mundo» caben en un renglón: el resto del rótulo lo oye el lector de pantalla. */
+@media (max-width: 639px) {
+    .chip-cabecera { padding-left: 0.55rem; padding-right: 0.55rem; }
+    .chip-largo { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+}

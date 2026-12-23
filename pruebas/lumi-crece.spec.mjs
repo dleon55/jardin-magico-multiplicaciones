@@ -109,7 +109,7 @@ test("lo guardado dañado no rompe nada: Lumi vuelve a semilla y crece de nuevo"
 });
 
 test.describe("en el mundo vivo", () => {
-  test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }] }] } });
+  test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }, { name: "jardin:ajustes", value: '{"secciones":{"temas":true,"juegos":true,"avance":true}}' }] }] } });
 
   test("el mundo dice en qué etapa va y qué falta para la siguiente; Lumi se ve más grande", async ({ page }) => {
     await alMenu(page);

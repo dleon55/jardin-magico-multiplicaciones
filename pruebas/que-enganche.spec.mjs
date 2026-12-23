@@ -52,7 +52,8 @@ test("la competencia se presenta también para casa: un duelo de dos, cada quien
   await page.fill("#player-name", "Ana");
   await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => { almacen.guardar("diagnostico", "saltado"); cargarPerfilActual(); backToSelector(); });
-  await expect(page.locator("#btn-competencia")).toContainText("En casa o en el salón: de 2 a 4, cada quien con su tabla");
+  await expect(page.locator("#btn-competencia")).toContainText("en casa o en el salón: de 2 a 4, cada quien con su tabla");
+  await expect(page.locator("#btn-competencia .mosaico-titulo")).toHaveText("Duelo");
   await page.click("#btn-competencia");
   await expect(page.locator("#comp-intro")).toContainText("Para un duelo en casa (dos personas, cada una con su tabla) o para proyectar en el salón.");
   await page.click('#comp-cuantos button:has-text("2")');

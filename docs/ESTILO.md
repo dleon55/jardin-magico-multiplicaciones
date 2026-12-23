@@ -68,7 +68,11 @@ comprueba `pruebas/inicio-ordenado.spec.mjs`.
 
 - **Hoy es una sola tarjeta** (`#hoy`): lo que sigue o la expedición, el aviso de
   Lumi como globo y la meta del día. Nada de tarjetas sueltas una tras otra.
-- **Mosaicos** (`.mosaico`) para «Jugar» y «Mi avance»: fondo blanco, borde de 2 px,
+- **Atajos** (`.atajos`): los tres mosaicos del inicio (La Aventura, Tablas, Duelo), en una
+  fila de tres, con el título a la vista y el detalle solo para el lector de pantalla.
+- **Secciones plegadas** (`details.plegado`): «Más temas», «Más juegos» y «Mi avance».
+  Cerradas al empezar; cada aparato recuerda cuáles dejó abiertas (`ajustes.secciones`).
+- **Mosaicos** (`.mosaico`) para los atajos, «Más juegos» y «Mi avance»: fondo blanco, borde de 2 px,
   esquinas de 1.1 rem, un icono en un círculo de color claro, el título y una línea
   corta. Cada uno lleva su acento (`.m-aventura`, `.m-huerto`…) con tres valores: el
   fondo del icono, el borde y la tinta del título; la tinta siempre oscura (AA).

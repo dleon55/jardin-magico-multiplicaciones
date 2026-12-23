@@ -3,7 +3,16 @@
   "origins": [
     {
       "origin": "http://localhost:4173",
-      "localStorage": [{ "name": "jardin:guia", "value": "1" }, { "name": "jardin:ajustes", "value": "{\"lista\":true,\"candado\":false}" }]
+      "localStorage": [
+        {
+          "name": "jardin:guia",
+          "value": "1"
+        },
+        {
+          "name": "jardin:ajustes",
+          "value": "{\"lista\":true,\"candado\":false,\"secciones\":{\"temas\":true,\"juegos\":true,\"avance\":true}}"
+        }
+      ]
     }
   ]
 }
