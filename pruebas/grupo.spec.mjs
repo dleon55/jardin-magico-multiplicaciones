@@ -384,7 +384,7 @@ test("los otros grupos salen por orden alfabético, no por orden de llegada", as
 });
 
 test.describe("con el candado de adultos puesto", () => {
-  test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }, { name: "jardin:ajustes", value: '{"lista":true,"candado":true}' }] }] } });
+  test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }, { name: "jardin:ajustes", value: '{"lista":true,"candado":true,"secciones":{"temas":true,"juegos":true,"avance":true}}' }] }] } });
   test("un enlace de avance no abre la pantalla de adultos: avisa, y se suma cuando entra una persona adulta", async ({ page }) => {
     await page.goto("./");
     const k = await page.evaluate((av) => codigoDeAvance(av), AV);

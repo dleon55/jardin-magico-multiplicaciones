@@ -204,7 +204,7 @@ test("Escape vuelve al inicio", async ({ page }, testInfo) => {
 });
 
 test.describe("en el mundo vivo", () => {
-  test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }] }] } });
+  test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }, { name: "jardin:ajustes", value: '{"secciones":{"temas":true,"juegos":true,"avance":true}}' }] }] } });
   test("está bajo el mundo, a un toque; cabe en el teléfono y es accesible", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 640 });
     await alMenu(page);

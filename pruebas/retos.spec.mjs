@@ -450,7 +450,7 @@ test("cabe en el teléfono, con botones de 44 px, y pasa la revisión de accesib
 });
 
 test.describe("con el mundo a la vista", () => {
-  test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }] }] } });
+  test.use({ storageState: { cookies: [], origins: [{ origin: "http://localhost:4173", localStorage: [{ name: "jardin:guia", value: "1" }, { name: "jardin:ajustes", value: '{"secciones":{"temas":true,"juegos":true,"avance":true}}' }] }] } });
   test("se entra desde «Jugar», bajo el mundo, y un reto cancela la expedición en curso", async ({ page }) => {
     await alMenu(page);
     await expect(page.locator("#btn-reto")).toBeVisible();

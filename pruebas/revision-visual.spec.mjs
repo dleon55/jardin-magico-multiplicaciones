@@ -46,10 +46,13 @@ test("menú acostado: «La Aventura», el Desafío y «Tu progreso» ocupan su f
   await alMenu(page);
   const modulos = await caja(page, "#modulos-lista");
   // Ahora son mosaicos de dos en dos: cada uno ocupa su celda entera, no el ancho de su texto.
-  for (const id of ["btn-aventura", "btn-huerto"]) {
+  for (const id of ["btn-camino", "btn-huerto"]) {
     const [boton, rejilla] = await page.locator(`#${id}`).evaluate((b) => [b.getBoundingClientRect().width, b.closest(".mosaicos").getBoundingClientRect().width]);
     expect(boton, id).toBeGreaterThan(rejilla * 0.45);
   }
+  // Los tres atajos se reparten su fila a partes iguales.
+  const fila = (await caja(page, "#atajos")).width;
+  for (const w of await page.locator("#atajos .mosaico").evaluateAll((bs) => bs.map((b) => b.getBoundingClientRect().width))) expect(w).toBeGreaterThan(fila * 0.3);
   // Las puertas de los módulos ocupan su fila.
   for (const w of await page.locator("#modulos-lista button").evaluateAll((bs) => bs.map((b) => b.getBoundingClientRect().width))) expect(w).toBeGreaterThan(modulos.width * 0.9);
 });

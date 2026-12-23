@@ -209,6 +209,7 @@ function completarExpedicion() {
     if (primera) {
         almacen.guardar("expediciones", JSON.stringify([...dias, hoy()].slice(-400)));   // antes 60: «Llevas 60 banderines» no subía
         ganarEstrellas(BONO_EXPEDICION);
+        abrirSeccion("temas");   // el banderín nuevo se planta en el mundo: que se vea al volver
     }
     expedicion = null;
     return primera ? `¡Expedición completa! Plantaste un banderín en tu mundo y ganaste ${BONO_EXPEDICION} estrellas más.`

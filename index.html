@@ -363,14 +363,14 @@
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <button type="button" onclick="cambiarDeJugador()" class="chip-cabecera min-h-11 bg-white hover:bg-sky-100 border-2 border-sky-200 rounded-full px-3 py-1 text-sm font-bold text-sky-900 shadow-sm"><span aria-hidden="true">👥</span> ¿Quién juega?</button>
-                    <button type="button" onclick="mostrarMiMundo()" class="chip-cabecera min-h-11 bg-white hover:bg-sky-100 border-2 border-sky-200 rounded-full px-3 py-1 text-sm font-bold text-sky-900 shadow-sm"><span aria-hidden="true">🎨</span> Mi mundo y mi personaje</button>
+                    <button type="button" onclick="mostrarMiMundo()" class="chip-cabecera min-h-11 bg-white hover:bg-sky-100 border-2 border-sky-200 rounded-full px-3 py-1 text-sm font-bold text-sky-900 shadow-sm"><span aria-hidden="true">🎨</span> Mi mundo<span class="chip-largo"> y mi personaje</span></button>
                 </div>
             </div>
 
             <!-- SEGUIR: el camino principal. Lumi propone lo que toca (regar, seguir
                  una tabla, descubrir otra, repasar o un reto) y el niño solo toca.
-                 Todo lo demás queda abajo, en «Juego libre». -->
-            <h3 id="hoy-titulo" class="seccion-menu bubble-font text-xl text-teal-800 text-center">Hoy</h3>
+                 Debajo van tres atajos y, plegado, todo lo demás. -->
+            <h3 id="hoy-titulo" class="sr-only">Hoy</h3>
             <!-- Una sola tarjeta para hoy: lo que sigue (o la expedición), el aviso de Lumi y la meta. -->
             <div id="hoy" class="tarjeta-hoy max-w-lg mx-auto w-full">
             <section id="seguir" aria-label="Lo que sigue" class="max-w-lg mx-auto w-full">
@@ -429,6 +429,30 @@
             </section>
             </div>
 
+            <!-- TRES ATAJOS: lo que más se juega, a un toque. Antes el inicio traía 18 botones en tres
+                 pantallas y media, y quien llegaba no sabía por dónde empezar. Lo demás va plegado abajo;
+                 cada sección recuerda en este aparato si quedó abierta (ajustes.secciones). -->
+            <div id="atajos" class="atajos max-w-lg mx-auto w-full">
+                <button type="button" id="btn-aventura" onclick="mostrarAventura()" class="mosaico m-aventura">
+                    <span class="mosaico-icono" aria-hidden="true">🐾</span>
+                    <span class="mosaico-titulo bubble-font">La Aventura</span>
+                    <span id="aventura-menu-resumen" class="mosaico-sub subtitulo">Vence a los enemigos con tu varita mágica</span>
+                </button>
+                <button type="button" id="btn-tablas" onclick="abrirModulo('huerto')" class="mosaico m-huerto">
+                    <span class="mosaico-icono" aria-hidden="true">✖️</span>
+                    <span class="mosaico-titulo bubble-font">Tablas</span>
+                    <span class="mosaico-sub subtitulo">Las 9 tablas: elige cuál practicar</span>
+                </button>
+                <button type="button" id="btn-competencia" onclick="mostrarCompetencia()" class="mosaico m-competencia">
+                    <span class="mosaico-icono" aria-hidden="true">🏆</span>
+                    <span class="mosaico-titulo bubble-font">Duelo</span>
+                    <span class="mosaico-sub subtitulo">Competencia por equipos, en casa o en el salón: de 2 a 4, cada quien con su tabla</span>
+                </button>
+            </div>
+
+            <details id="mas-temas" class="plegado max-w-lg mx-auto w-full" data-seccion="temas">
+            <summary><span><span aria-hidden="true">🗺️</span> Más temas <span class="plegado-nota">· dividir, fracciones, medir…</span></span></summary>
+            <div class="plegado-dentro">
             <!-- EL MUNDO VIVO (Hito 4) -->
             <section id="mundo-vivo" aria-labelledby="mundo-titulo" class="hidden max-w-md mx-auto w-full space-y-2">
                 <h2 id="mundo-titulo" data-foco class="bubble-font text-2xl text-green-700 text-center">Aprender</h2>
@@ -446,20 +470,15 @@
                 <div id="modulos-lista" class="grid gap-2 max-w-lg mx-auto"></div>
             </section>
 
-            <!-- JUGAR: lo que se juega con todas las tablas, en las dos vistas. -->
+            </div>
+            </details>
+
+            <!-- MÁS JUEGOS: lo que se juega con otras personas o con un código. -->
+            <details id="mas-juegos" class="plegado max-w-lg mx-auto w-full" data-seccion="juegos">
+            <summary><span><span aria-hidden="true">🎲</span> <span id="jugar-titulo">Más juegos</span> <span class="plegado-nota">· en equipo<span class="no-brote">, con código</span></span></span></summary>
+            <div class="plegado-dentro">
             <section aria-labelledby="jugar-titulo" class="space-y-3">
-            <h3 id="jugar-titulo" class="seccion-menu bubble-font text-xl text-indigo-800 text-center pt-2">Jugar</h3>
             <div class="mosaicos max-w-lg mx-auto">
-                <button type="button" id="btn-aventura" onclick="mostrarAventura()" class="mosaico m-aventura">
-                    <span class="mosaico-icono" aria-hidden="true">🐾</span>
-                    <span class="mosaico-titulo bubble-font">La Aventura</span>
-                    <span id="aventura-menu-resumen" class="mosaico-sub subtitulo">Vence a los enemigos con tu varita mágica</span>
-                </button>
-                <button type="button" id="btn-competencia" onclick="mostrarCompetencia()" class="mosaico m-competencia">
-                    <span class="mosaico-icono" aria-hidden="true">🏆</span>
-                    <span class="mosaico-titulo bubble-font">Competencia por equipos</span>
-                    <span class="mosaico-sub subtitulo">En casa o en el salón: de 2 a 4, cada quien con su tabla</span>
-                </button>
                 <button type="button" id="btn-equipo" onclick="mostrarEquipo()" class="mosaico m-equipo">
                     <span class="mosaico-icono" aria-hidden="true">👫</span>
                     <span class="mosaico-titulo bubble-font">En equipo</span>
@@ -472,9 +491,13 @@
                 </button>
             </div>
             </section>
+            </div>
+            </details>
 
-            <h3 class="seccion-menu bubble-font text-xl text-green-800 text-center pt-2">Mi avance</h3>
-            <div class="mosaicos max-w-lg mx-auto">
+            <details id="mas-avance" class="plegado max-w-lg mx-auto w-full" data-seccion="avance">
+            <summary><span><span aria-hidden="true">📈</span> <span id="avance-titulo">Mi avance</span> <span class="plegado-nota">· progreso, mi <span class="nombre-lugar">huerto</span>, tienda</span></span></summary>
+            <div class="plegado-dentro">
+            <div class="mosaicos max-w-lg mx-auto" role="group" aria-labelledby="avance-titulo">
                 <!-- Mi avance: igual en las dos vistas. «Mi progreso» lo junta todo; debajo, cada parte. -->
                 <button type="button" id="btn-progreso" onclick="mostrarProgreso()" aria-describedby="progreso-resumen" class="mosaico mosaico-ancho m-progreso">
                     <span class="mosaico-icono" aria-hidden="true">📈</span>
@@ -504,6 +527,8 @@
                 </button>
                 </div>
             </div>
+            </div>
+            </details>
             <!-- Para las personas adultas: aparte, al final, como en la bienvenida. -->
             <p class="text-center pt-2 border-t border-dashed border-gray-200">
                 <button type="button" id="btn-adultos-menu" class="entrada-adultos enlace-tactil mt-1 text-sm font-bold text-gray-700 underline hover:text-green-800"><svg class="icono" aria-hidden="true" focusable="false"><use href="#i-adultos"/></svg> Para las personas adultas</button>
@@ -1143,7 +1168,7 @@
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Cómo se usa con un grupo?</summary>
-                    <p>En «Retos con código» se juega un reto y, al terminar, «Mostrar código QR» lo pone en grande para proyectarlo; «Imprimir la hoja» lo lleva al papel. Todo el grupo responde las mismas diez preguntas. El código no dice quién lo creó. Para poner la misma tabla y el mismo tiempo en todos los aparatos, en «En clase» está «Mostrar el código de la clase». Para ver cómo va cada quien, más abajo está «Mi grupo»: cada estudiante muestra su avance en un código QR y se suma a tu lista.</p>
+                    <p>En «Más juegos», «Retos con código», se juega un reto y, al terminar, «Mostrar código QR» lo pone en grande para proyectarlo; «Imprimir la hoja» lo lleva al papel. Todo el grupo responde las mismas diez preguntas. El código no dice quién lo creó. Para poner la misma tabla y el mismo tiempo en todos los aparatos, en «En clase» está «Mostrar el código de la clase». Para ver cómo va cada quien, más abajo está «Mi grupo»: cada estudiante muestra su avance en un código QR y se suma a tu lista.</p>
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Varias personas en un mismo aparato?</summary>
@@ -1768,6 +1793,9 @@
                 delete guardados.lenta;
                 Object.assign(ajustes, guardados);
             } catch (e) { /* ajustes corruptos: se quedan los de serie */ }
+            // Las secciones abiertas del inicio: solo «sí» o «no» por nombre; lo demás se descarta.
+            const s = ajustes.secciones;
+            ajustes.secciones = Object.fromEntries(["temas", "juegos", "avance"].map((n) => [n, s !== null && typeof s === "object" && s[n] === true]).filter(([, abierta]) => abierta));
             if (!(ajustes.velocidad in VELOCIDADES)) ajustes.velocidad = "normal";
             const v = Number(ajustes.volumenMusica);
             ajustes.volumenMusica = Number.isInteger(v) && v >= 0 && v <= 10 ? v : 5;
@@ -1883,6 +1911,8 @@
                 boton.querySelector(".estado").textContent = activo ? "Sí" : "No";
                 boton.classList.toggle("bg-green-50", activo);
             });
+            // Las secciones plegadas del inicio, como quedaron en este aparato (cerradas de entrada).
+            document.querySelectorAll("details.plegado").forEach((d) => { d.open = ajustes.secciones?.[d.dataset.seccion] === true; });
             pintarOir();
             // «Letra grande» a media competencia: el marcador se vuelve a medir ya, no al siguiente turno.
             ajustarMarcadorComp();
@@ -2859,6 +2889,21 @@
             callarVoz();
             speak(COMO_AVENTURA);
         }
+
+        /** Deja abierta una sección del inicio (y lo recuerda): para que se vea lo que acaba de pasar ahí. */
+        function abrirSeccion(nombre) {
+            if (ajustes.secciones?.[nombre] === true) return;
+            ajustes.secciones = { ...ajustes.secciones, [nombre]: true };
+            almacen.guardar("ajustes", JSON.stringify(ajustes));
+            aplicarAjustes();
+        }
+
+        // Las secciones plegadas del inicio recuerdan, en este aparato, si quedaron abiertas.
+        document.querySelectorAll("details.plegado").forEach((d) => d.addEventListener("toggle", () => {
+            if ((ajustes.secciones?.[d.dataset.seccion] === true) === d.open) return;
+            ajustes.secciones = { ...ajustes.secciones, [d.dataset.seccion]: d.open };
+            almacen.guardar("ajustes", JSON.stringify(ajustes));
+        }));
 
         document.getElementById("guia-nombre").addEventListener("keydown", (e) => {
             if (e.key === "Enter") { e.preventDefault(); seguirGuia(); }

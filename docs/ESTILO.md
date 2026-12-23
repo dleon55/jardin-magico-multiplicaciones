@@ -47,9 +47,10 @@ truco del día), una frase en cada módulo (`LUGARES[…].lumi`), su diario al g
 ## La organización
 
 Una sola pantalla de inicio, con las mismas secciones en el mismo orden en el
-mundo y en la lista: **Hoy** (Expedición y meta del día), **Aprender** (los cinco
-módulos), **Jugar** (Aventura, En equipo, Retos con código), **Mi avance** y, al
-final, **Para las personas adultas**. Reglas:
+mundo y en la lista: **Hoy** (Expedición y meta del día), **tres atajos** (La
+Aventura, Tablas, Duelo), y plegadas, **Más temas** (los cinco módulos), **Más
+juegos** (En equipo, Retos con código) y **Mi avance**; al final, **Para las
+personas adultas**. Reglas:
 
 - Cada actividad vive en un solo módulo (`LUGARES[…].juegos`, en `js/mundo.js`);
   la prueba `plataforma.spec` lo vigila y recorre las dieciséis.
@@ -68,7 +69,11 @@ comprueba `pruebas/inicio-ordenado.spec.mjs`.
 
 - **Hoy es una sola tarjeta** (`#hoy`): lo que sigue o la expedición, el aviso de
   Lumi como globo y la meta del día. Nada de tarjetas sueltas una tras otra.
-- **Mosaicos** (`.mosaico`) para «Jugar» y «Mi avance»: fondo blanco, borde de 2 px,
+- **Atajos** (`.atajos`): los tres mosaicos del inicio (La Aventura, Tablas, Duelo), en una
+  fila de tres, con el título a la vista y el detalle solo para el lector de pantalla.
+- **Secciones plegadas** (`details.plegado`): «Más temas», «Más juegos» y «Mi avance».
+  Cerradas al empezar; cada aparato recuerda cuáles dejó abiertas (`ajustes.secciones`).
+- **Mosaicos** (`.mosaico`) para los atajos, «Más juegos» y «Mi avance»: fondo blanco, borde de 2 px,
   esquinas de 1.1 rem, un icono en un círculo de color claro, el título y una línea
   corta. Cada uno lleva su acento (`.m-aventura`, `.m-huerto`…) con tres valores: el
   fondo del icono, el borde y la tinta del título; la tinta siempre oscura (AA).
