@@ -1,4 +1,5 @@
-node_modules/
+# Sin barra al final: así tampoco entra un enlace simbólico con ese nombre (pasó en #195 y rompió la publicación).
+node_modules
 test-results/
 playwright-report/
 ux*/
