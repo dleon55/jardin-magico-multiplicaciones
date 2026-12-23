@@ -369,7 +369,7 @@
 
             <!-- SEGUIR: el camino principal. Lumi propone lo que toca (regar, seguir
                  una tabla, descubrir otra, repasar o un reto) y el niño solo toca.
-                 Todo lo demás queda abajo, en «Juego libre». -->
+                 Debajo van tres atajos y, plegado, todo lo demás. -->
             <h3 id="hoy-titulo" class="sr-only">Hoy</h3>
             <!-- Una sola tarjeta para hoy: lo que sigue (o la expedición), el aviso de Lumi y la meta. -->
             <div id="hoy" class="tarjeta-hoy max-w-lg mx-auto w-full">
@@ -451,7 +451,7 @@
             </div>
 
             <details id="mas-temas" class="plegado max-w-lg mx-auto w-full" data-seccion="temas">
-            <summary><span>Más temas <span class="plegado-nota">· dividir, fracciones, medir…</span></span></summary>
+            <summary><span><span aria-hidden="true">🗺️</span> Más temas <span class="plegado-nota">· dividir, fracciones, medir…</span></span></summary>
             <div class="plegado-dentro">
             <!-- EL MUNDO VIVO (Hito 4) -->
             <section id="mundo-vivo" aria-labelledby="mundo-titulo" class="hidden max-w-md mx-auto w-full space-y-2">
@@ -475,7 +475,7 @@
 
             <!-- MÁS JUEGOS: lo que se juega con otras personas o con un código. -->
             <details id="mas-juegos" class="plegado max-w-lg mx-auto w-full" data-seccion="juegos">
-            <summary><span><span id="jugar-titulo">Más juegos</span> <span class="plegado-nota">· en equipo, con código</span></span></summary>
+            <summary><span><span aria-hidden="true">🎲</span> <span id="jugar-titulo">Más juegos</span> <span class="plegado-nota">· en equipo<span class="no-brote">, con código</span></span></span></summary>
             <div class="plegado-dentro">
             <section aria-labelledby="jugar-titulo" class="space-y-3">
             <div class="mosaicos max-w-lg mx-auto">
@@ -495,9 +495,9 @@
             </details>
 
             <details id="mas-avance" class="plegado max-w-lg mx-auto w-full" data-seccion="avance">
-            <summary><span><span id="avance-titulo">Mi avance</span> <span class="plegado-nota">· progreso, mi <span class="nombre-lugar">huerto</span>, tienda</span></span></summary>
+            <summary><span><span aria-hidden="true">📈</span> <span id="avance-titulo">Mi avance</span> <span class="plegado-nota">· progreso, mi <span class="nombre-lugar">huerto</span>, tienda</span></span></summary>
             <div class="plegado-dentro">
-            <div class="mosaicos max-w-lg mx-auto">
+            <div class="mosaicos max-w-lg mx-auto" role="group" aria-labelledby="avance-titulo">
                 <!-- Mi avance: igual en las dos vistas. «Mi progreso» lo junta todo; debajo, cada parte. -->
                 <button type="button" id="btn-progreso" onclick="mostrarProgreso()" aria-describedby="progreso-resumen" class="mosaico mosaico-ancho m-progreso">
                     <span class="mosaico-icono" aria-hidden="true">📈</span>
@@ -1168,7 +1168,7 @@
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Cómo se usa con un grupo?</summary>
-                    <p>En «Retos con código» se juega un reto y, al terminar, «Mostrar código QR» lo pone en grande para proyectarlo; «Imprimir la hoja» lo lleva al papel. Todo el grupo responde las mismas diez preguntas. El código no dice quién lo creó. Para poner la misma tabla y el mismo tiempo en todos los aparatos, en «En clase» está «Mostrar el código de la clase». Para ver cómo va cada quien, más abajo está «Mi grupo»: cada estudiante muestra su avance en un código QR y se suma a tu lista.</p>
+                    <p>En «Más juegos», «Retos con código», se juega un reto y, al terminar, «Mostrar código QR» lo pone en grande para proyectarlo; «Imprimir la hoja» lo lleva al papel. Todo el grupo responde las mismas diez preguntas. El código no dice quién lo creó. Para poner la misma tabla y el mismo tiempo en todos los aparatos, en «En clase» está «Mostrar el código de la clase». Para ver cómo va cada quien, más abajo está «Mi grupo»: cada estudiante muestra su avance en un código QR y se suma a tu lista.</p>
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Varias personas en un mismo aparato?</summary>
@@ -1793,6 +1793,9 @@
                 delete guardados.lenta;
                 Object.assign(ajustes, guardados);
             } catch (e) { /* ajustes corruptos: se quedan los de serie */ }
+            // Las secciones abiertas del inicio: solo «sí» o «no» por nombre; lo demás se descarta.
+            const s = ajustes.secciones;
+            ajustes.secciones = Object.fromEntries(["temas", "juegos", "avance"].map((n) => [n, s !== null && typeof s === "object" && s[n] === true]).filter(([, abierta]) => abierta));
             if (!(ajustes.velocidad in VELOCIDADES)) ajustes.velocidad = "normal";
             const v = Number(ajustes.volumenMusica);
             ajustes.volumenMusica = Number.isInteger(v) && v >= 0 && v <= 10 ? v : 5;
@@ -2885,6 +2888,14 @@
             // Lo que venía diciendo (el paso anterior y el saludo del mundo) se calla: ahora importa esto.
             callarVoz();
             speak(COMO_AVENTURA);
+        }
+
+        /** Deja abierta una sección del inicio (y lo recuerda): para que se vea lo que acaba de pasar ahí. */
+        function abrirSeccion(nombre) {
+            if (ajustes.secciones?.[nombre] === true) return;
+            ajustes.secciones = { ...ajustes.secciones, [nombre]: true };
+            almacen.guardar("ajustes", JSON.stringify(ajustes));
+            aplicarAjustes();
         }
 
         // Las secciones plegadas del inicio recuerdan, en este aparato, si quedaron abiertas.

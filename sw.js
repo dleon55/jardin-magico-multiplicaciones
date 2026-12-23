@@ -22,7 +22,7 @@
 // olvidara cambiarla, quien ya tuviera el juego instalado se quedaría para
 // siempre en la versión vieja, porque todo se sirve desde la caché.
 
-const VERSION = "c614fdc7cd78";
+const VERSION = "d0e05ae95f7d";
 const CACHE = `jardin-${VERSION}`;
 
 const ARCHIVOS = [

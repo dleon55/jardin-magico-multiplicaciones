@@ -103,6 +103,10 @@ Reglas para quien guía:
 
 ### Tareas, en este orden
 
+Desde el 23 de diciembre de 2026 el inicio muestra lo de hoy, tres atajos y tres secciones
+plegadas («Más temas», «Más juegos», «Mi avance»). El mundo, «Mi progreso», la Tienda y
+«Retos con código» están un toque más adentro: anote si cada quien los encuentra.
+
 Puestas al día el 27 de noviembre de 2026 (y el 4 de diciembre, con el nombre nuevo, la Tienda de Lumi y los pasos de cada tabla), con el inicio como un mundo, la
 Expedición de hoy, «Enséñale a Lumi», los retos con código y «Antes de
 multiplicar». Las diez no caben en una sesión de 20 minutos: de la 1 a la 6
@@ -111,7 +115,7 @@ son las que importan; de la 7 a la 10, si hay tiempo o en una segunda sesión.
 | # | Se le pide | Qué observar | Funciona si… |
 |---|------------|--------------|--------------|
 | 1 | «Empieza a jugar» (nada más) | ¿Sigue los dos pasos de la bienvenida de Lumi (nombre y mundo) o toca «Saltar»? ¿Escribe su nombre? En su primer nivel de La Aventura, ¿entiende que hay que tocar la respuesta? ¿Cuánto tarda en su primer acierto? | Vence a su primer enemigo sin ayuda, en menos de 2 minutos |
-| 2 | «¿Qué harías ahora?» | ¿Ve la tarjeta «Expedición de hoy»? ¿Entiende «Empezar la expedición»? ¿O toca un lugar del mundo? ¿Toca un lugar dormido y entiende por qué duerme? | Empieza algo con intención, no al azar |
+| 2 | «¿Qué harías ahora?» | ¿Ve la tarjeta «Expedición de hoy»? ¿Entiende «Empezar la expedición»? ¿O toca un atajo (La Aventura, Tablas, Duelo)? ¿Abre «Más temas» y encuentra el mundo? ¿Toca un lugar dormido y entiende por qué duerme? | Empieza algo con intención, no al azar |
 | 3 | «Termina la expedición» | ¿Entiende que son dos paradas? ¿Sabe seguir tras un error? ¿Nota el banderín al terminar? | Completa las dos paradas sin ayuda |
 | 4 | (Dentro de la expedición) «Enséñale a Lumi» | ¿Entiende que Lumi puede equivocarse? ¿Lee lo que Lumi dice? ¿Le divierte corregir o le confunde? | Corrige al menos un error de Lumi y dice con sus palabras qué pasó |
 | 5 | «Si una no te sale, ¿cómo pedirías ayuda?» | ¿Encuentra «¿Necesitas ayuda mágica?»? ¿Toca el rectángulo, pone filas o lo parte? | Abre la ayuda y la usa para contestar |

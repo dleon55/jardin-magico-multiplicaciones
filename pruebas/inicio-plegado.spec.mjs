@@ -26,7 +26,7 @@ test.describe("en un aparato nuevo, con el mundo", () => {
     await alInicio(page);
     await expect(page.locator("#atajos .mosaico-titulo")).toHaveText(["La Aventura", "Tablas", "Duelo"]);
     for (const id of SECCIONES) await expect(page.locator(`#${id}`)).not.toHaveAttribute("open", "");
-    await expect(page.locator("#screen-selector details.plegado > summary")).toHaveText([/^Más temas/, /^Más juegos/, /^Mi avance/]);
+    await expect(page.locator("#screen-selector details.plegado > summary")).toHaveText([/Más temas/, /Más juegos/, /Mi avance/]);
     for (const id of ["mundo-vivo", ...PLEGADOS]) await expect(page.locator(`#${id}`)).toBeHidden();
     // Botones a la vista: los del encabezado, lo de hoy y los tres atajos. Eran 18.
     const aLaVista = await page.locator("#screen-selector button:visible").count();
@@ -123,6 +123,40 @@ test.describe("en un aparato nuevo, con el mundo", () => {
     await expect(page.locator('.lugar-mundo[data-lugar="huerto"]')).toBeFocused();
   });
 
+  test("Escape desde otro módulo, con «Más temas» plegada, vuelve al inicio con el foco en «Hoy»", async ({ page }) => {
+    await alInicio(page);
+    await page.evaluate(() => abrirModulo("bosque"));
+    await expect(page.locator("#screen-modulo")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#screen-selector")).toBeVisible();
+    await expect(page.locator("#hoy-titulo")).toBeFocused();
+  });
+
+  test("al completar la Expedición, «Más temas» queda abierta: el banderín nuevo se ve en el mundo", async ({ page }) => {
+    await alInicio(page);
+    await expect(page.locator("#mundo-vivo")).toBeHidden();
+    await page.evaluate(() => { expedicion = { paso: 2 }; completarExpedicion(); mostrarPantalla("screen-selector"); });
+    await expect(page.locator("#mas-temas")).toHaveAttribute("open", "");
+    await expect(page.locator("#mundo-vivo .banderin-mundo")).toHaveCount(1);
+    await expect(page.locator("#mundo-vivo .banderin-mundo")).toBeVisible();
+    expect(await guardadas(page)).toEqual({ temas: true });
+    // Si después se pliega, repetir la expedición el mismo día no la vuelve a abrir.
+    await page.click("#mas-temas > summary");
+    await page.evaluate(() => { expedicion = { paso: 2 }; completarExpedicion(); mostrarPantalla("screen-selector"); });
+    await expect(page.locator("#mas-temas")).not.toHaveAttribute("open", "");
+  });
+
+  test("con «Letra grande» a 320 px, los atajos y los rótulos del mundo caben enteros", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await alInicio(page);
+    await page.evaluate(() => { ajustes.grande = true; aplicarAjustes(); });
+    for (const d of await page.locator("#atajos .mosaico").evaluateAll((es) => es.map((e) => e.scrollWidth - e.clientWidth))) expect(d).toBeLessThanOrEqual(0);
+    await page.click("#mas-temas > summary");
+    const rotulos = await page.locator("#mundo-vivo .lugar-mundo").evaluateAll((es) => es.map((e) => [e.textContent.trim().slice(0, 12), e.scrollWidth - e.clientWidth]));
+    for (const [nombre, sobra] of rotulos) expect(sobra, nombre).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
   test("lo guardado dañado no rompe nada: las secciones quedan plegadas", async ({ page }) => {
     await page.goto("./");
     for (const malo of ['{"secciones":"todas"}', '{"secciones":{"temas":"sí","juegos":1}}', '{"secciones":null}']) {
@@ -130,6 +164,9 @@ test.describe("en un aparato nuevo, con el mundo", () => {
       await page.reload();
       await page.evaluate(() => mostrarPantalla("screen-selector"));
       for (const id of SECCIONES) await expect(page.locator(`#${id}`), malo).not.toHaveAttribute("open", "");
+      // Y al tocar una sección se guarda limpio, sin arrastrar lo dañado.
+      await page.click("#mas-avance > summary");
+      await expect.poll(() => guardadas(page), malo).toEqual({ avance: true });
     }
   });
 
@@ -165,5 +202,11 @@ test.describe("en Brote (4 a 6 años)", () => {
     await expect(page.locator("#atajos .mosaico-titulo")).toHaveText(["La Aventura", "Tablas", "Duelo"]);
     for (const d of await page.locator("#atajos .mosaico").evaluateAll((es) => es.map((e) => e.scrollWidth - e.clientWidth))) expect(d).toBeLessThanOrEqual(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    // «Más juegos» no promete los retos con código (Brote no los tiene) y «En equipo» ocupa la fila.
+    await expect(page.locator("#mas-juegos > summary")).not.toContainText("con código", { useInnerText: true });
+    await page.click("#mas-juegos > summary");
+    await expect(page.locator("#btn-reto")).toBeHidden();
+    const [boton, fila] = await page.locator("#btn-equipo").evaluate((b) => [b.getBoundingClientRect().width, b.parentElement.getBoundingClientRect().width]);
+    expect(boton).toBeGreaterThan(fila * 0.9);
   });
 });

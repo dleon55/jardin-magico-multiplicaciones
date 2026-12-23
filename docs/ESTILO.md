@@ -47,9 +47,10 @@ truco del día), una frase en cada módulo (`LUGARES[…].lumi`), su diario al g
 ## La organización
 
 Una sola pantalla de inicio, con las mismas secciones en el mismo orden en el
-mundo y en la lista: **Hoy** (Expedición y meta del día), **Aprender** (los cinco
-módulos), **Jugar** (Aventura, En equipo, Retos con código), **Mi avance** y, al
-final, **Para las personas adultas**. Reglas:
+mundo y en la lista: **Hoy** (Expedición y meta del día), **tres atajos** (La
+Aventura, Tablas, Duelo), y plegadas, **Más temas** (los cinco módulos), **Más
+juegos** (En equipo, Retos con código) y **Mi avance**; al final, **Para las
+personas adultas**. Reglas:
 
 - Cada actividad vive en un solo módulo (`LUGARES[…].juegos`, en `js/mundo.js`);
   la prueba `plataforma.spec` lo vigila y recorre las dieciséis.

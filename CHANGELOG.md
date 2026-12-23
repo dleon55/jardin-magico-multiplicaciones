@@ -19,7 +19,10 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
   No se quita nada: todo sigue ahí, a un toque más. Cada aparato recuerda qué secciones
   dejó abiertas. En el teléfono (390 × 844) el inicio pasó de 3005 px de alto a 1130, y
-  los tres atajos se ven sin deslizar. En el encabezado, «Mi mundo y mi personaje» se
+  los tres atajos se ven sin deslizar. En teléfonos más bajos (360 × 640, 375 × 667) los
+  atajos quedan justo debajo de la tarjeta de hoy: hay que deslizar un poco.
+  Al completar la Expedición, «Más temas» queda abierta para que se vea el banderín nuevo.
+  En Brote, «Más juegos» no promete los retos con código, que ese tono no tiene. En el encabezado, «Mi mundo y mi personaje» se
   escribe «Mi mundo» en pantallas angostas (el lector de pantalla sigue diciendo el rótulo
   entero). Con teclado, el inicio empieza por «Hoy» y de Tablas se vuelve a su atajo.
   La guía docente, el kit del piloto y la hoja para escuelas dicen el camino nuevo
