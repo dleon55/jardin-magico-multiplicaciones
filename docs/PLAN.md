@@ -20,8 +20,8 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 | 6 · Enseñanza a la medida y uso real | [#145](https://github.com/dleon55/jardin-magico-multiplicaciones/issues/145) | **8 de 8** | **Completo** el 23 de noviembre: seis partes hechas (#146 a #151) y dos descartadas con datos (la compuerta más corta y la carga tardía) |
 
 **Cifras al día:**
-- Hasta el PR #195 (23 de diciembre de 2026), cada cambio fusionado y verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **2442 pruebas en 96 archivos** (de 25 a 35 minutos con 4 procesos), en escritorio y tableta.
+- Hasta el PR #196 (23 de diciembre de 2026), cada cambio fusionado y verificado en el sitio publicado.
+- La compuerta de calidad (`npm run comprobar`) tiene **2444 pruebas en 96 archivos** (de 25 a 35 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
 - El juego, en varios archivos desde #96: `index.html` pesa 267 KB (61 KB comprimido, como lo sirve el sitio; antes de partirlo en #154 y #162, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 299 KB de texto comprimido en total en la primera carga, con tope de 305 en una prueba (`pruebas/archivos.spec.mjs`). Sin dependencias externas, y funciona sin internet.
 

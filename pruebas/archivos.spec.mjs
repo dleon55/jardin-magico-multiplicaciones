@@ -144,3 +144,13 @@ test("en la raíz del repositorio no hay imágenes sueltas: se publicarían con 
   const raiz = await readdir(new URL("../", import.meta.url));
   expect(raiz.filter((a) => /\.(png|jpe?g|gif|webp)$/i.test(a))).toEqual([]);
 });
+
+test("el repositorio no lleva enlaces simbólicos: con uno, GitHub Pages no publica", async () => {
+  // Pasó en #195: un enlace «node_modules» de una copia de trabajo entró al commit, la
+  // publicación falló y el sitio se quedó en la versión anterior.
+  const { execFileSync } = await import("node:child_process");
+  const raiz = new URL("../", import.meta.url).pathname;
+  const enlaces = execFileSync("git", ["ls-files", "-s"], { cwd: raiz, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 })
+    .split("\n").filter((l) => l.startsWith("120000")).map((l) => l.split("\t")[1]);
+  expect(enlaces).toEqual([]);
+});

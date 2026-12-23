@@ -9,6 +9,11 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-23
 
+- **Se quita un enlace simbólico que impedía publicar** (#196). En #195 entró por error un
+  enlace `node_modules` de una copia de trabajo; GitHub Pages no pudo construir el sitio y
+  este se quedó en la versión de #194. Se quita, `.gitignore` ya no lo deja entrar y una
+  prueba falla si el repositorio lleva algún enlace simbólico.
+
 - **Para que enganche, y los cabos del arranque y las rondas** (#195). Una revisión
   independiente de #193 y #194 encontró dos fallos altos en el arranque nuevo; se corrigen
   aquí, junto con cinco mejoras.
