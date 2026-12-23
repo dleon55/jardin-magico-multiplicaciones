@@ -150,7 +150,6 @@
     #diag-opciones button { padding-top: 0.35rem; padding-bottom: 0.35rem; font-size: 1.5rem; }
 }
 
-/* La pregunta de práctica de la bienvenida guiada: 2 filas de 3. */
 
 .lumi-seguir { width: 3.5rem; height: 3.5rem; }
 .icono-seguir { width: 2rem; height: 2rem; }
@@ -345,7 +344,11 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; -
 @keyframes esperar { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -6px); } }
 html:not(.calma) .enemigo.esperando { animation: esperar 1.6s ease-in-out infinite; }
 .arena { position: relative; overflow: hidden; height: 20rem; border-radius: 1.5rem; touch-action: none; user-select: none; -webkit-user-select: none; }
-@media (min-width: 768px) { .arena { height: 24rem; } }
+/* En pantallas anchas, alta, pero sin sacar las respuestas de la ventana: en una laptop o
+   una tableta acostada (720 px de alto), con 24rem fijos no se veían al llegar. */
+@media (min-width: 768px) { .arena { height: min(24rem, max(12.5rem, calc(100vh - 29.5rem))); height: min(24rem, max(12.5rem, calc(100dvh - 29.5rem))); } }
+/* Y las cuatro respuestas, en una fila: ocupan la mitad de alto. */
+@media (min-width: 768px) { #aventura-opciones { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 /* En el teléfono, la arena y el teclado tienen que caber juntos: si
    hay que desplazarse para teclear, los enemigos avanzan sin verse. */
 @media (max-width: 640px) {
@@ -478,7 +481,7 @@ html:not(.calma) .enemigo.esperando { animation: esperar 1.6s ease-in-out infini
     #screen-game { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto auto 1fr; column-gap: 1rem; row-gap: 0.5rem; align-items: start; }
     #screen-game.hidden { display: none; }
     #screen-game > * { margin-top: 0 !important; }
-    #screen-game > div:first-child, #screen-game > #help-panel, #screen-game > div:last-child { grid-column: 1 / -1; }
+    #screen-game > div:first-child, #screen-game > #help-panel, #screen-game > #partida-huerto { grid-column: 1 / -1; }
     #screen-game > div:first-child { padding: 0.25rem 0.5rem; }
     #partida-respuesta { grid-row: span 2; }
     /* La ayuda, acostada: el rectángulo a la derecha y lo que se lee y
@@ -814,7 +817,6 @@ html.calma *, html.calma *::before, html.calma *::after {
 /* Brote sin leer (Hito 5.2): los retos con código piden leer y escribir. */
 body[data-tono="brote"] #btn-reto { display: none; }
 
-/* La bienvenida presenta el mundo (Hito 5.3): el mapa en pequeño. */
 
 /* El QR de un reto, en grande (Hito 5.5): tan grande como quepa sin desplazarse
    (el título, el texto y el código ocupan unos 13rem), siempre cuadrado. */
@@ -1045,3 +1047,18 @@ html.contraste .mosaico, html.contraste .mosaico-titulo { color: #000; border-co
 .pasos-explica-lista li { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: #fff; border: 2px solid #bfdbfe; font-weight: 700; color: #1e3a8a; }
 .pasos-explica-lista b { display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #1d4ed8; color: #fff; font-size: 0.8rem; }
 .pasos-explica-colores { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem; color: #1f2937; font-weight: 600; }
+
+/* La victoria muestra lo que creció en la ronda: una planta por acierto. */
+.victoria-plantas { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem; }
+.victoria-plantas.hidden { display: none; }
+.victoria-plantas > svg { width: 2.75rem; height: 2.75rem; }
+
+/* Lo que crece, arriba de la pregunta, solo donde hay alto de sobra: una pantalla vertical y
+   alta (un teléfono de 760 px o más, una tableta parada). En un teléfono bajo (360 × 640) el
+   teclado de escribir ya no cabría, y en dos columnas (laptop, proyector) sigue al final. */
+@media (orientation: portrait) and (max-width: 640px) and (min-height: 760px), (orientation: portrait) and (min-height: 821px) {
+    #screen-game { display: flex; flex-direction: column; }
+    #screen-game.hidden { display: none; }
+    #screen-game > div:first-child { order: -2; }
+    #screen-game > #partida-huerto { order: -1; border-top: 0; padding-top: 0; }
+}

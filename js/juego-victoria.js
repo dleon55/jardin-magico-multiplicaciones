@@ -248,9 +248,17 @@ function endGameSuccess() {
     }
     // En expedición, la victoria ofrece la segunda parada (entrar a «En equipo» ya la canceló).
     document.getElementById("victoria-expedicion").classList.toggle("hidden", expedicion?.paso !== 1);
+    // El premio de la ronda, a la vista: las plantas que crecieron con cada acierto (antes solo
+    // se veían en una franja al fondo de la partida).
+    const crecidas = equipo ? [] : [...document.querySelectorAll("#garden-plot .animate-bloom svg")];
+    const plantasVictoria = document.getElementById("victoria-plantas"), crecio = document.getElementById("victoria-crecio");
+    plantasVictoria.replaceChildren(...crecidas.map((s) => s.cloneNode(true)));
+    plantasVictoria.classList.toggle("hidden", crecidas.length === 0);
+    crecio.classList.toggle("hidden", crecidas.length === 0);
+    crecio.textContent = "Esto creció en esta ronda:";   // sin nombrarlo: en cada mundo es otra cosa (matas, huevos, estrellas…)
     // Las tablas van en rondas de 5: otra ronda sigue donde quedó esta (fuera de la expedición y del equipo).
     const otra = document.getElementById("btn-otra-ronda");
-    const hayOtra = typeof currentTable === "number" && !equipo && !expedicion;
+    const hayOtra = typeof currentTable === "number" && !equipo && !expedicion && !sesionVencida();   // con el tiempo cumplido, toca despedirse
     otra.classList.toggle("hidden", !hayOtra);
     if (hayOtra) otra.textContent = `Otra ronda de la tabla del ${currentTable}`;
     ordenarVictoria();

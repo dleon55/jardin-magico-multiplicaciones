@@ -242,7 +242,7 @@ function datosPro() {
     const intentos = Object.values(hechos).flat();
     const partes = [`${cuentaPorEstado().florecida} de ${plantas().length}`];
     if (intentos.length) partes.push(`precisión ${Math.round((intentos.filter((i) => i.ok).length / intentos.length) * 100)}%`);
-    const marcas = Object.keys(leerMarcas()).length;
+    const marcas = Object.keys(leerMarcas()).filter((k) => !/^\d+$/.test(k)).length;   // sin las de tablas de antes (partidas de diez), que ya no cuentan
     if (marcas) partes.push(marcas === 1 ? "1 marca" : `${marcas} marcas`);
     return partes.join(" · ");
 }
@@ -255,7 +255,9 @@ function marcarTiempo() {
     if (!medir) { linea.textContent = ""; return; }
     const ms = Math.max(0, Date.now() - inicioPartida);
     const marcas = leerMarcas();
-    const clave = String(currentTable);
+    // Las tablas van en rondas de 5 desde diciembre de 2026: su marca lleva otra clave, para no
+    // compararla con las de partidas de 10 (40 s contra 25 s parecía un récord y no lo era).
+    const clave = typeof currentTable === "number" ? `${currentTable}r5` : String(currentTable);
     const mejor = Number.isFinite(marcas[clave]) && marcas[clave] > 0 ? marcas[clave] : null;
     if (mejor === null || ms < mejor) {
         marcas[clave] = ms;

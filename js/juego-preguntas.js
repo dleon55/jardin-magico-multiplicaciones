@@ -597,6 +597,9 @@ function generateHelpVisual() {
 //   suma: sumar en lugar de multiplicar (6 × 8 → 14);
 //   cifras: las cifras al revés (7 × 9 → 36);
 //   tabla: otra de la misma tabla (6 × 8 → 30, que es 6 × 5).
+/** ¿Quedó cerca? A un paso de la tabla o menos (7 × 8: de 48 a 64). Decir «casi» a lo que quedó lejos no es cierto. */
+const quedoCerca = (a, b, dada) => Number.isFinite(dada) && Math.abs(dada - a * b) <= Math.max(a, b);
+
 function confusionDe(a, b, r) {
     if (!Number.isInteger(r) || r === a * b) return null;
     // Con un 1, sumar y la de al lado dan lo mismo (3 + 1 = 4 × 1): lo

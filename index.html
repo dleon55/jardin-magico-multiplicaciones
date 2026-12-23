@@ -458,7 +458,7 @@
                 <button type="button" id="btn-competencia" onclick="mostrarCompetencia()" class="mosaico m-competencia">
                     <span class="mosaico-icono" aria-hidden="true">🏆</span>
                     <span class="mosaico-titulo bubble-font">Competencia por equipos</span>
-                    <span class="mosaico-sub subtitulo">Para el salón: cada equipo con su tabla</span>
+                    <span class="mosaico-sub subtitulo">En casa o en el salón: de 2 a 4, cada quien con su tabla</span>
                 </button>
                 <button type="button" id="btn-equipo" onclick="mostrarEquipo()" class="mosaico m-equipo">
                     <span class="mosaico-icono" aria-hidden="true">👫</span>
@@ -671,8 +671,9 @@
             </div>
 
 
-            <!-- El jardín en la base del juego -->
-            <div class="border-t-4 border-dashed border-green-200 pt-4">
+            <!-- Lo que crece. En el marcado va al final; en una pantalla vertical y alta se muestra arriba
+                 de la pregunta (juego.css): al fondo, la partida parecía solo un examen. -->
+            <div id="partida-huerto" class="border-t-4 border-dashed border-green-200 pt-4">
                 <div class="flex justify-between items-center px-1 mb-2">
                     <span class="text-sm font-bold text-green-700">Lo que creció en esta partida:</span>
                     <span id="watering-can" class="text-2xl transition-all duration-500 inline-block" aria-hidden="true">💧🧑‍🌾</span>
@@ -695,6 +696,9 @@
                 <p class="text-amber-800 text-xs font-bold uppercase tracking-widest">Partida completa</p>
                 <h3 id="victory-table-name" class="bubble-font text-2xl text-amber-700">La tabla del X</h3>
                 <div id="estrellas-victoria" class="estrellas-victoria text-4xl" aria-hidden="true"><span class="estrella-victoria">🌟</span><span class="estrella-victoria">🌟</span><span class="estrella-victoria">🌟</span></div>
+                <!-- El premio de la ronda, a la vista: lo que creció con cada acierto. -->
+                <p id="victoria-crecio" class="hidden text-sm font-bold text-green-800"></p>
+                <div id="victoria-plantas" class="hidden victoria-plantas" aria-hidden="true"></div>
             </div>
 
             <!-- Un solo mensaje a la vista (el más importante, ordenarVictoria); el resto, plegado. -->
@@ -1131,7 +1135,7 @@
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Qué son Brote, Explora y Pro?</summary>
-                    <p>Tres maneras de acompañar. Brote da más ayuda, partidas más cortas y un juego para antes de las tablas. Explora es la normal. Pro mide el tiempo contra la mejor marca propia. Se cambia en «Mi mundo y mi personaje», sin perder nada.</p>
+                    <p>Tres maneras de acompañar. Brote da más ayuda, partidas más cortas en todos los temas y un juego para antes de las tablas. Explora es la normal. Pro mide el tiempo contra la mejor marca propia. Se cambia en «Mi mundo y mi personaje», sin perder nada.</p>
                 </details>
                 <details class="ayuda-adulto">
                     <summary>¿Cuándo florece una multiplicación?</summary>
@@ -1336,7 +1340,7 @@
             </div>
             <div id="comp-titulo" class="text-center space-y-1">
                 <h2 data-foco class="bubble-font text-2xl text-amber-900">Competencia por equipos</h2>
-                <p id="comp-intro" class="text-gray-700 text-sm max-w-md mx-auto">Para proyectar en el salón. Cada equipo tiene su tabla: así compite parejo quien va empezando. El equipo dice la respuesta en voz alta y quien proyecta la toca.</p>
+                <p id="comp-intro" class="text-gray-700 text-sm max-w-md mx-auto">Para un duelo en casa (dos personas, cada una con su tabla) o para proyectar en el salón. Cada equipo tiene su tabla: así compite parejo quien va empezando. Se dice la respuesta en voz alta y quien tiene el aparato la toca.</p>
             </div>
             <section id="comp-armar" class="max-w-md mx-auto space-y-3">
                 <button type="button" id="comp-seguir" onclick="jugarCompetencia()" class="hidden w-full bubble-font btn-competencia text-xl px-8 py-3 rounded-2xl shadow-lg"></button>
@@ -2394,6 +2398,7 @@
 
         /** Borra el jardín de un perfil, y solo el suyo. */
         function borrarPerfil(id) {
+            rondaDe = null;   // el id se reutiliza: quien llegue después no hereda la ronda de quien se fue
             almacen.borrarPerfil(id);
             perfiles = perfiles.filter((p) => p.id !== id);
             if (perfiles.length === 0) nuevoPerfil("", false);
@@ -2845,11 +2850,14 @@
             marcarGuiaVista();
             crearJugador(document.getElementById("guia-nombre").value, elegidoEn(raiz, "guia-mundo"), PERSONAJE_INICIAL, TONO_INICIAL);
             entrarAlJardin();
+            // La primera vez, eligiendo entre cuatro respuestas: escribir con prisa frustra a
+            // quien apenas empieza. El teclado y el dedo siguen a un toque.
+            cambiarModoAventura("elegir");
+            aprendizAventura = perfilActual;   // el enemigo espera y la instrucción queda hasta el primer acierto
             empezarNivel(0, 0);
-            // Es lo primero que se juega y nadie lo ha explicado: se dice una vez, aquí.
-            const como = "Escribe el resultado y toca «¡Lanzar!» antes de que llegue.";
-            mensajeAventura(como);
-            speak(como);
+            // Lo que venía diciendo (el paso anterior y el saludo del mundo) se calla: ahora importa esto.
+            callarVoz();
+            speak(COMO_AVENTURA);
         }
 
         document.getElementById("guia-nombre").addEventListener("keydown", (e) => {
@@ -3237,7 +3245,7 @@
                 }
                 const mensajeError = modoEscrito
                     ? `Escribiste ${chosenVal}.${nombreConfusion} ${explicacion} Te la vuelvo a preguntar en un ratito 🌱`
-                    : `¡Casi!${nombreConfusion} ${explicacion} Te la vuelvo a preguntar en un ratito 🌱`;
+                    : `${!multiplica || quedoCerca(numA, numB, Number(chosenVal)) ? "¡Casi!" : "Todavía no."}${nombreConfusion} ${explicacion} Te la vuelvo a preguntar en un ratito 🌱`;
                 // Dos seguidas mal en un tema nuevo: Lumi da el truco del tema.
                 fallosSeguidos++;
                 const truco = fallosSeguidos === 2 ? LUMI_TEMAS[currentTable]?.truco : null;

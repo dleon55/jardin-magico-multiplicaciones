@@ -12,7 +12,7 @@ test.use({ storageState: { cookies: [], origins: [] } });
 const paso = (page) => page.locator("#guia-paso");
 const seguir = (page) => page.locator("#guia-seguir");
 const caraLumi = (page) => page.locator("#lumi-guia > svg.lumi").getAttribute("data-expresion");
-const COMO_JUGAR = "Escribe el resultado y toca «¡Lanzar!» antes de que llegue.";
+const COMO_JUGAR = "Toca la respuesta antes de que llegue.";
 
 /** Recorre la guía entera: el nombre y el mundo. */
 async function recorrer(page, { nombre = "Leo", mundo = "espacio" } = {}) {
@@ -53,13 +53,19 @@ test("son dos pasos: el nombre y el mundo, y Lumi usa el nombre", async ({ page 
 test("al terminar, crea su mundo y lo lleva a jugar: el primer nivel de la Aventura, con qué hacer escrito y dicho", async ({ page }) => {
   await instalarDobles(page, [{ lang: "es-MX" }]);
   await page.goto("./");
+  // Para ver el orden: cada vez que se calla la voz queda anotado entre lo dicho.
+  await page.evaluate(() => { const callar = speechSynthesis.cancel.bind(speechSynthesis); speechSynthesis.cancel = () => { window.__dicho.push({ texto: "(calla)" }); callar(); }; });
   await recorrer(page);
   await expect(page.locator("#screen-aventura-juego")).toBeVisible();
   await expect(page.locator("#nivel-titulo")).toContainText("Nivel 1");
   expect(await page.evaluate(() => [aventura.activo, aventura.mundo, aventura.nivel])).toEqual([true, 0, 0]);
-  // Nadie ha explicado la Aventura: se dice una vez, aquí.
+  // Nadie ha explicado la Aventura: se dice aquí, y es lo último que se oye (lo anterior se calla).
   await expect(page.locator("#aventura-mensaje")).toHaveText(COMO_JUGAR);
   expect(await page.evaluate(() => window.__dicho.at(-1).texto)).toBe(COMO_JUGAR);
+  expect(await page.evaluate(() => window.__dicho.slice(-2).map((d) => d.texto)), "calla el paso anterior y el saludo del mundo, y entonces lo dice").toEqual(["(calla)", COMO_JUGAR]);
+  // La primera vez se elige entre cuatro respuestas, no se escribe.
+  expect(await page.evaluate(() => aventura.modo)).toBe("elegir");
+  await expect(page.locator("#aventura-opciones button")).toHaveCount(4);
   // El personaje y el tono, los de siempre: se cambian en «Mi mundo y mi personaje».
   expect(await page.evaluate(() => ({ nombre: perfilEnUso().nombre, mundo: perfilEnUso().mundo, emoji: perfilEnUso().emoji, tono: perfilEnUso().tono, iniciado: perfilEnUso().iniciado, inicial: [PERSONAJE_INICIAL, TONO_INICIAL] })))
     .toEqual({ nombre: "Leo", mundo: "espacio", emoji: "🧑‍🌾", tono: "explora", iniciado: true, inicial: ["🧑‍🌾", "explora"] });
@@ -158,5 +164,46 @@ for (const [nombre, tam] of [["teléfono en vertical", { width: 360, height: 640
       expect(saltar.height).toBeGreaterThanOrEqual(44);
       if (i < 1) await seguir(page).click();
     }
+  });
+}
+
+test("en su primera Aventura el enemigo espera hasta el primer acierto, y la instrucción no se pierde", async ({ page }) => {
+  await page.goto("./");
+  await recorrer(page);
+  const x = () => page.evaluate(() => aventura.enemigos[0]?.x);
+  const antes = await x();
+  await page.waitForTimeout(1500);
+  expect(await x(), "quieto mientras aprende").toBe(antes);
+  expect(await page.evaluate(() => aventura.corazones)).toBe(3);
+  // Un intento fallado no lo echa a andar, y «¡Otra vez!» repone la instrucción.
+  const { respuesta } = await page.evaluate(() => aventura.enemigos[0].op);
+  await page.locator(`#aventura-opciones button:not([data-valor="${respuesta}"])`).first().click();
+  expect(await x()).toBe(antes);
+  await page.evaluate(() => empezarNivel(0, 0));
+  await expect(page.locator("#aventura-mensaje")).toHaveText(COMO_JUGAR);
+  // Con el primer acierto, ya sabe: desde ahí los enemigos avanzan.
+  const op = await page.evaluate(() => aventura.enemigos[0].op);
+  await page.locator(`#aventura-opciones button[data-valor="${op.respuesta}"]`).click();
+  await expect(page.locator("#aventura-mensaje")).toHaveText("¡Bien!");
+  expect(await page.evaluate(() => aprendiendoAventura())).toBe(false);
+  await expect.poll(async () => { const e = await page.evaluate(() => aventura.enemigos[0] ? [aventura.enemigos[0].x] : null); if (!e) return true; await page.waitForTimeout(300); return (await page.evaluate(() => aventura.enemigos[0]?.x)) !== e[0]; }).toBe(true);
+});
+
+test("otra persona en el mismo aparato no hereda la espera de quien aprendía", async ({ page }) => {
+  await page.goto("./");
+  await recorrer(page);
+  expect(await page.evaluate(() => aprendiendoAventura())).toBe(true);
+  expect(await page.evaluate(() => { const yo = perfilActual; perfilActual = "otra-persona"; const r = aprendiendoAventura(); perfilActual = yo; return r; })).toBe(false);
+});
+
+for (const [ancho, alto] of [[360, 640], [390, 844], [1138, 712], [1280, 720], [1280, 610], [1024, 768]]) {
+  test(`al llegar a la primera Aventura, las cuatro respuestas se ven sin desplazarse (${ancho} × ${alto})`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: alto });
+    await page.goto("./");
+    await recorrer(page);
+    await expect(page.locator("#aventura-opciones button")).toHaveCount(4);
+    const fuera = await page.evaluate(() => [...document.querySelectorAll("#aventura-opciones button, #aventura-mensaje, #arena")]
+      .filter((e) => { const c = e.getBoundingClientRect(); return c.top < 0 || c.bottom > innerHeight + 1 || c.right > innerWidth + 1; }).map((e) => e.id || e.textContent));
+    expect(fuera).toEqual([]);
   });
 }

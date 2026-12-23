@@ -185,7 +185,7 @@ function responderCompetencia(valor) {
             boton.setAttribute("aria-label", `${v}, correcta`);
         } else if (v === valor) boton.classList.add("comp-fallo");
     });
-    const eco = bien ? `¡Bien, ${e.nombre}! Un punto.` : `Casi. ${a} × ${b} = ${a * b}.`;
+    const eco = bien ? `¡Bien, ${e.nombre}! Un punto.` : `${quedoCerca(a, b, valor) ? "Casi" : "Todavía no"}. ${a} × ${b} = ${a * b}.`;
     document.getElementById("comp-eco").textContent = eco;
     sonar(bien ? "acierto" : "fallo");
     speak(eco);

@@ -7,6 +7,38 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-23
+
+- **Para que enganche, y los cabos del arranque y las rondas** (#195). Una revisión
+  independiente de #193 y #194 encontró dos fallos altos en el arranque nuevo; se corrigen
+  aquí, junto con cinco mejoras.
+  - **La primera Aventura, sin prisa ni teclado.**
+    - Se elige entre cuatro respuestas («Elegir»), no se escribe.
+    - El enemigo espera quieto hasta el primer acierto. Antes, el primer corazón se
+      perdía a los 10 segundos, con Lumi todavía hablando.
+    - La instrucción («Toca la respuesta antes de que llegue.») queda escrita hasta
+      entonces, vuelve con «¡Otra vez!» y es lo último que se oye: el saludo y el paso
+      anterior se callan.
+    - Cabe sin desplazarse en laptop y tableta acostada: la arena se ajusta al alto de
+      la ventana y, en pantallas anchas, las cuatro respuestas van en una fila.
+  - **Lo que crece, a la vista.** En el teléfono, la franja de lo que crece va arriba de
+    la pregunta (en dos columnas sigue al final). La victoria muestra lo que creció en
+    la ronda: una planta por acierto.
+  - **«Casi» solo cuando quedó cerca** (a un paso de la tabla); si quedó lejos, «Todavía
+    no». También en la competencia.
+  - **La competencia, también para casa.** Se presenta como duelo de dos, cada quien con
+    su tabla, además de para el salón. El modo ya existía.
+  - **Cabos de las rondas de 5.**
+    - En Pro, la marca de tiempo de una tabla lleva clave nueva: ya no se compara con
+      las de partidas de diez.
+    - Con el tiempo de la sesión cumplido, la victoria no ofrece «Otra ronda».
+    - Borrar un perfil o recuperar una copia corta la continuidad de la ronda.
+  - **Documentos.** La guía docente, el kit, la carta a las escuelas y la guía de pruebas
+    con niños describen el arranque de hoy; el día 1 del piloto dice cómo llegar a la
+    medición después del primer nivel.
+  - Las multiplicaciones por 10 no se tocan: cada tabla del 1 al 9 incluye ×10 por
+    diseño.
+
 ## 2026-12-22
 
 - **Las tablas se practican en rondas de 5** (#194). Diez preguntas seguidas de la misma

@@ -110,7 +110,7 @@ son las que importan; de la 7 a la 10, si hay tiempo o en una segunda sesión.
 
 | # | Se le pide | Qué observar | Funciona si… |
 |---|------------|--------------|--------------|
-| 1 | «Empieza a jugar» (nada más) | ¿Sigue los pasos de la bienvenida de Lumi o toca «Saltar»? ¿Escribe su nombre? ¿Toca «¡A jugar!» directo o elige antes mundo, personaje y modo (Brote, Explora o Pro)? | Llega al mundo sin ayuda, en menos de 2 minutos |
+| 1 | «Empieza a jugar» (nada más) | ¿Sigue los dos pasos de la bienvenida de Lumi (nombre y mundo) o toca «Saltar»? ¿Escribe su nombre? En su primer nivel de La Aventura, ¿entiende que hay que tocar la respuesta? ¿Cuánto tarda en su primer acierto? | Vence a su primer enemigo sin ayuda, en menos de 2 minutos |
 | 2 | «¿Qué harías ahora?» | ¿Ve la tarjeta «Expedición de hoy»? ¿Entiende «Empezar la expedición»? ¿O toca un lugar del mundo? ¿Toca un lugar dormido y entiende por qué duerme? | Empieza algo con intención, no al azar |
 | 3 | «Termina la expedición» | ¿Entiende que son dos paradas? ¿Sabe seguir tras un error? ¿Nota el banderín al terminar? | Completa las dos paradas sin ayuda |
 | 4 | (Dentro de la expedición) «Enséñale a Lumi» | ¿Entiende que Lumi puede equivocarse? ¿Lee lo que Lumi dice? ¿Le divierte corregir o le confunde? | Corrige al menos un error de Lumi y dice con sus palabras qué pasó |
