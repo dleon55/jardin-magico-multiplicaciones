@@ -88,7 +88,7 @@ test("Pro mide el tiempo de la partida contra la mejor marca propia", async ({ p
   await ganar(page);
   await expect(page.locator("#victoria-tiempo")).toBeVisible();
   await expect(page.locator("#victoria-tiempo")).toHaveText("Tiempo: 1:12. Es tu primera marca aquí: a vencerla.");
-  expect(await page.evaluate(() => Math.round(leerMarcas()["3"] / 1000))).toBe(72);
+  expect(await page.evaluate(() => Math.round(leerMarcas()["3r5"] / 1000))).toBe(72);   // la marca de una tabla es de rondas de 5
   // Más lento: no cambia la marca.
   await page.evaluate(() => { backToSelector(); startTable(3); inicioPartida = Date.now() - 95000; });
   await ganar(page);
@@ -104,7 +104,7 @@ test("Pro mide el tiempo de la partida contra la mejor marca propia", async ({ p
   await page.evaluate(() => backToSelector());
   await expect(page.locator("#mundo-datos")).toContainText("2 marcas");
   // Y van en la copia de seguridad.
-  expect(await page.evaluate(() => Object.keys(JSON.parse(Object.values(armarCopia().datos)[0].marcas)).sort())).toEqual(["3", "tiempo"]);
+  expect(await page.evaluate(() => Object.keys(JSON.parse(Object.values(armarCopia().datos)[0].marcas)).sort())).toEqual(["3r5", "tiempo"]);
 });
 
 test("el tiempo no se mide con «Sin prisa», ni en Explora o Brote", async ({ page }) => {

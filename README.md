@@ -203,8 +203,9 @@ Todo lo demás sigue abajo, en «Juego libre: elige tú».
 **La primera vez**, Lumi guía a quien juega, una cosa por pantalla:
 1. se presenta y le pide su nombre (si quiere);
 2. le pide que elija mundo;
-3. lo lleva a jugar: el primer nivel de La Aventura, con qué hacer escrito y
-   dicho una vez.
+3. lo lleva a jugar: el primer nivel de La Aventura, eligiendo entre cuatro
+   respuestas. El enemigo espera quieto hasta el primer acierto y qué hacer queda
+   escrito y dicho.
 
 Eran siete pasos y, después, diez preguntas seguidas de la tabla del 2: una
 niña de 8 años lo dejó a los pocos minutos por aburrido. El personaje y el tono

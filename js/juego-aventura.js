@@ -262,6 +262,14 @@ function pintarSinPrisa() {
     b.querySelector(".estado").textContent = aventuraGuardada.sinPrisa ? "Sí" : "No";
 }
 
+// La primera vez (al terminar la bienvenida), nadie ha explicado la Aventura: hasta el
+// primer acierto el enemigo espera quieto y la instrucción queda escrita, también si se
+// toca «¡Otra vez!». Antes, el primer corazón se perdía a los 10 s, con Lumi aún hablando.
+const COMO_AVENTURA = "Toca la respuesta antes de que llegue.";
+// Quién está aprendiendo: otra persona en el mismo aparato no hereda la espera.
+let aprendizAventura = null;
+const aprendiendoAventura = () => aprendizAventura !== null && aprendizAventura === perfilActual;
+
 function empezarNivel(mi, n) {
     if (!nivelDisponible(mi, n)) return;
     initAudio();
@@ -287,6 +295,7 @@ function empezarNivel(mi, n) {
     pintarMarcador();
     mostrarPantalla("screen-aventura-juego");
     aparecerEnemigo();
+    if (aprendiendoAventura()) mensajeAventura(COMO_AVENTURA);
     if (!aventura.manual) {
         aventura.ultimo = performance.now();
         aventura.raf = requestAnimationFrame(bucleAventura);
@@ -314,7 +323,7 @@ function bucleAventura(t) {
 
 /** Avanza el nivel `dt` milisegundos: mueve enemigos, los hace aparecer y revisa choques. */
 function aventuraPaso(dt) {
-    if (!aventura.activo || aventura.terminado) return;
+    if (!aventura.activo || aventura.terminado || aprendiendoAventura()) return;
     const c = aventura.config;
     for (const e of [...aventura.enemigos]) {
         const velocidad = 0.5 / ((e.jefe ? c.cruce * 1.6 : c.cruce) * 1000);   // de la orilla al centro en `cruce` s
@@ -462,6 +471,7 @@ function responderAventura(valor, soloA = null) {
         return false;
     }
     const e = candidatos.reduce((m, x) => (Math.abs(x.x - 0.5) < Math.abs(m.x - 0.5) ? x : m));
+    if (aprendiendoAventura()) aprendizAventura = null;   // ya sabe cómo: desde aquí, los enemigos avanzan
     estadoHeroe("lanzando", 350);
     lanzarRayo(e);
     aventura.racha++;

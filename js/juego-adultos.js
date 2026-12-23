@@ -154,6 +154,7 @@ function cancelarCopia() {
 }
 
 function aplicarCopia() {
+    rondaDe = null;   // lo recuperado es otro avance: la ronda no continúa
     if (!copiaPendiente) return;
     const { perfiles: lista, datos, grupo } = copiaPendiente;
     // Sin jardines empezados, la copia trae solo Mi grupo: los jardines de aquí y quién juega no se tocan.
