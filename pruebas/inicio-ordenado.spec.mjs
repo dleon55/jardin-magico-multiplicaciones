@@ -39,7 +39,7 @@ test("las pestañas de Mi avance llevan de una pantalla a otra, con la abierta m
   await alMenu(page, false);
   await page.click("#btn-progreso");
   const barra = page.locator("#screen-progreso .pestanas-avance");
-  await expect(barra.locator("button")).toHaveText(["📈 Progreso", "🌱 Mi huerto", "🧭 Mapa", "🚩 Camino", "🛍️ Tienda"]);
+  await expect(barra.locator("button")).toHaveText(["📈 Progreso", "🥕 Mi huerto", "🧭 Mapa", "🚩 Camino", "🛍️ Tienda"]);
   await expect(barra.locator('[aria-current="page"]')).toHaveText("📈 Progreso");
   for (const [nombre, pantalla] of [["Mi huerto", "screen-jardin"], ["Mapa", "screen-mapa"], ["Camino", "screen-camino"], ["Tienda", "screen-vivero"], ["Progreso", "screen-progreso"]]) {
     await page.locator(`#${await page.evaluate(() => pantallaActual)} .pestana-avance`, { hasText: nombre }).click();
