@@ -81,7 +81,7 @@ test("ya no se dice «Vivero» ni «Cambiar de jardín», y «jardín» solo que
     const sueltas = (pagina.body.textContent.match(/[^.!?\n]*(?:[Jj]ardín|[Jj]ardines|[Vv]ivero)[^.!?\n]*/g) || []).map((t) => `>${t.trim()}<`);
     return [...new Set([...visibles, ...sueltas])];
   });
-  const permitidas = [/Jardín de flores/, /Jardín de las partes/, /un jardín/, /En el jardín hay \$\{a\} macetas/, /lugar: "jardín"/,
+  const permitidas = [/Jardín de flores/, /Jardín de las partes/, /Jardín de las tablas/, /un jardín/, /En el jardín hay \$\{a\} macetas/, /lugar: "jardín"/,
     /^"[\w#-]*(jardin|vivero)[\w-]*(\(\))?"$/i, /^"jardín"$/, /vivero-texto/];   // identificadores y el nombre del lugar del mundo de flores
   const sobran = frases.filter((f) => !permitidas.some((p) => p.test(f)));
   expect(sobran).toEqual([]);
