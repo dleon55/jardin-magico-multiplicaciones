@@ -20,10 +20,10 @@ const rotulos = (page) => page.locator(".lugar-mundo").evaluateAll((bs) => bs.ma
 
 test("los ocho mundos traen lo suyo: quién cuida, quién avanza, la meta, el verbo, el personaje y sus lugares", async ({ page }) => {
   await page.goto("./");
-  const mundos = await page.evaluate(() => Object.entries(MUNDOS).map(([k, m]) => ({ k, cuida: m.cuida, crecio: m.crecio, personaje: m.personaje, valido: personajeValido(m.personaje), lugares: m.lugares })));
+  const mundos = await page.evaluate(() => Object.entries(MUNDOS).map(([k, m]) => ({ k, crecio: m.crecio, personaje: m.personaje, valido: personajeValido(m.personaje), lugares: m.lugares })));
   expect(mundos).toHaveLength(8);
   for (const m of mundos) {
-    for (const campo of ["cuida", "crecio", "personaje"]) expect(m[campo], `${m.k}.${campo}`).toBeTruthy();
+    for (const campo of ["crecio", "personaje"]) expect(m[campo], `${m.k}.${campo}`).toBeTruthy();
     expect(m.valido, m.k).toBe(true);
     if (m.k === "huerto") expect(m.lugares).toBeNull();
     else {
@@ -61,7 +61,8 @@ test("en el espacio: cohete, planeta, base y estrellas; nada de huerto", async (
   await expect(page.locator('#progress-bug svg.andante-arte[data-mundo="espacio"]')).toBeVisible();
   await expect(page.locator('#progress-meta svg.planta-arte[data-mundo="espacio"][data-estado="florecida"]')).toBeVisible();
   for (const id of ["progress-bug", "progress-meta"]) await expect(page.locator(`#${id}`)).toHaveText("");   // sin emojis
-  await expect(page.locator("#watering-can")).toHaveText("✨🚀");
+  await expect(page.locator('#watering-can svg.personaje-arte[data-personaje="🚀"]')).toBeVisible();
+  await expect(page.locator("#watering-can")).toHaveText("");
   await expect(page.locator("#partida-crecio")).toHaveText("Lo que apareció en esta partida:");
   // La pregunta no va en un girasol amarillo y café.
   const centro = await page.locator("#girasol > svg circle").last().evaluate((c) => getComputedStyle(c).color);
@@ -90,7 +91,7 @@ test("en el huerto todo sigue igual: gusano, fresa, bancal y «Huerto de las tab
   await page.evaluate(() => startTable(3));
   await expect(page.locator('#progress-bug svg.andante-arte[data-mundo="huerto"]')).toBeVisible();
   await expect(page.locator('#progress-meta svg.planta-arte[data-mundo="huerto"]')).toBeVisible();
-  await expect(page.locator("#watering-can")).toHaveText("💧🧑‍🌾");
+  await expect(page.locator('#watering-can svg.personaje-arte[data-personaje="🧑‍🌾"]')).toBeVisible();
   await expect(page.locator("#partida-crecio")).toHaveText("Lo que creció en esta partida:");
 });
 
@@ -163,8 +164,10 @@ for (const [mundo, emoji] of [["espacio", "🚀"], ["granja", "🐄"], ["bosque"
     const lado = await page.locator(".emoji-tabla > svg").first().evaluate((s) => s.getBoundingClientRect().width);
     expect(lado).toBeGreaterThanOrEqual(40);
     await page.evaluate(() => { backToSelector(); mostrarJardin(); });
-    await expect(page.locator('.pestana-avance[data-pantalla="screen-jardin"]')).toContainText(emoji);
-    await expect(page.locator('.pestana-avance[data-pantalla="screen-jardin"]')).not.toContainText("🌱");
+    // La pestaña del mundo lleva dibujado lo que crece ahí; ningún emoji.
+    await expect(page.locator(`.pestana-avance[data-pantalla="screen-jardin"] > svg.planta-arte[data-mundo="${mundo}"]`)).toBeVisible();
+    expect((await page.locator(".pestana-avance").allTextContents()).join("")).not.toMatch(/\p{Extended_Pictographic}/u);
+    expect(emoji).toBeTruthy();
   });
 }
 
@@ -207,4 +210,36 @@ test("el mapa de tablas va dibujado: cada casilla con el dibujo de su estado en 
   const [celda, dibujo] = await page.locator('td.celda-mapa[data-hecho="2x5"]').evaluate((td) => [td.getBoundingClientRect().width, td.querySelector("svg").getBoundingClientRect().width]);
   expect(dibujo).toBeLessThanOrEqual(celda);
   expect((await new AxeBuilder({ page }).include("#screen-mapa").analyze()).violations).toEqual([]);
+});
+
+test("los trece personajes van dibujados: en el encabezado, al elegir y en «¿Quién juega?»; los de flor antiguos siguen", async ({ page }) => {
+  await entrarCon(page, "huerto");
+  const r = await page.evaluate(() => {
+    const todos = [PERSONAJE_INICIAL, ...PERSONAJES];
+    const dibujos = todos.map((e) => svgPersonaje(e));
+    return { n: todos.length, distintos: new Set(dibujos).size, svg: dibujos.every((d) => d.startsWith("<svg") && !/NaN|undefined/.test(d)), antiguos: EMOJIS_PERFIL.map((e) => svgPersonaje(e) === e) };
+  });
+  expect(r).toEqual({ n: 13, distintos: 13, svg: true, antiguos: Array(8).fill(true) });
+  await expect(page.locator("#display-personaje svg.personaje-arte")).toBeVisible();
+  await page.evaluate(() => mostrarMiMundo());
+  await expect(page.locator("#screen-mundo .elegir-personaje svg.personaje-arte")).toHaveCount(13);
+  expect((await page.locator("#screen-mundo .elegir-personaje label").allTextContents()).join("")).not.toMatch(/\p{Extended_Pictographic}/u);
+  // Cada personaje sigue teniendo su nombre para el lector de pantalla.
+  expect(await page.locator("#screen-mundo .elegir-personaje input").evaluateAll((is) => is.every((i) => (i.getAttribute("aria-label") || i.closest("label").textContent).trim().length > 0))).toBe(true);
+  expect((await new AxeBuilder({ page }).include("#screen-mundo").analyze()).violations).toEqual([]);
+  await page.evaluate(() => cambiarDeJugador());
+  await expect(page.locator(".btn-perfil svg.personaje-arte").first()).toBeVisible();
+});
+
+test("los botones del inicio llevan iconos dibujados, no emojis", async ({ page }) => {
+  await entrarCon(page, "huerto");
+  await page.evaluate(() => { abrirSeccion("juegos"); abrirSeccion("avance"); });
+  const usos = await page.locator("#screen-selector .mosaico-icono use, #screen-selector details.plegado > summary use, #cabecera-menu .chip-cabecera use").evaluateAll((us) => us.map((u) => u.getAttribute("href")));
+  expect(usos.length).toBeGreaterThanOrEqual(14);
+  // Cada icono existe en la lámina.
+  for (const h of new Set(usos)) expect(await page.locator(`symbol${h}`).count(), h).toBe(1);
+  const textos = await page.locator("#atajos .mosaico-titulo, #mas-juegos .mosaico-titulo, #mas-avance .mosaico-titulo, #screen-selector .mosaico-icono, details.plegado > summary, .chip-cabecera").allTextContents();   // los subtítulos pueden llevar ⭐ (lo que falta para un premio)
+  expect(textos.join(" ")).not.toMatch(/\p{Extended_Pictographic}/u);
+  // Los dibujos se ven (no miden cero) y caben en su círculo.
+  for (const lado of await page.locator("#atajos .mosaico-icono > svg").evaluateAll((ss) => ss.map((s) => s.getBoundingClientRect().width))) expect(lado).toBeGreaterThanOrEqual(18);
 });

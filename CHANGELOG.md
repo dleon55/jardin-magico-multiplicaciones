@@ -16,6 +16,19 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
     placas, volador), bosque (roble, pino, hongo, bellota, búho) y desierto (cactus, nopal,
     palmera, biznaga, camello). Como en el huerto y las flores, la misma multiplicación da
     siempre el mismo dibujo y las vecinas salen distintas.
+  - **Los trece personajes, dibujados** (el del huerto y los doce de «Mi mundo y mi
+    personaje»): en el encabezado, en la partida, al elegir y en «¿Quién juega?». Los
+    perfiles antiguos con una flor de emoji la conservan.
+  - **Iconos dibujados** en los botones del inicio (La Aventura, Tablas, Duelo, En equipo,
+    Retos, Mi progreso, Mi camino, mapa y tienda), en las tres secciones plegadas, en
+    «¿Quién juega?» y «Mi mundo», y en las pestañas de «Mi avance».
+  - Donde iba el emoji del mundo («Mi huerto», «Sigue jugando», «¡A practicar!») va ahora
+    el dibujo de lo que crece ahí. En la partida ya no sale la gota, la chispa ni la lupa
+    junto al personaje.
+  - Siguen siendo emojis: los de elegir mundo y tono, los de los cinco módulos (✖️ ➗ 🔢 🍕
+    📏), el personaje en los nombres de «En equipo» y en el informe para adultos, y los que
+    van dentro de frases.
+  - El total queda en 313,8 KB (tope 315).
 
 - **Dibujos propios en lugar de emojis** (#201). Lo que crece en la partida y en «Mi mundo»
   ya era dibujo propio; quedaban emojis, que cada teléfono pinta a su modo, en tres sitios:

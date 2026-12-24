@@ -337,6 +337,32 @@ function svgAndante(clave) {
     return `<svg class="arte andante-arte" data-mundo="${clave}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${(ANDANTES[clave] || ANDANTES.huerto)()}</svg>`;
 }
 
+// LOS PERSONAJES de quien juega (el del huerto y los doce de «Mi mundo y mi personaje»), dibujados:
+// eran emojis, que en cada teléfono salen distintos. Una cara redonda con lo que distingue a cada uno.
+const BOCA = (y) => `<path d="M27 ${y} Q32 ${y + 4} 37 ${y}" fill="none" ${TRAZO_P} stroke-width="2"/>`;
+const CARA = (c, y = 34, rx = 19, ry = 17, sep = 7) => `${EL(32, y, rx, ry, c)}${OJOS(32 - sep, 32 + sep, y - 2)}${BOCA(y + 6)}`;
+const OREJAS = (c, d = "M17 26 L13 8 L28 19 Z M47 26 L51 8 L36 19 Z") => `<path d="${d}" fill="${c}" ${TRAZO_P}/>`;
+const PERSONAJES_ARTE = {
+    "🧑‍🌾": () => `${CARA("#fcd9b6", 37)}${EL(32, 25, 27, 6, "#facc15")}<path d="M19 24 Q20 8 32 8 Q44 8 45 24 Z" fill="#fde047" ${TRAZO_P}/><path d="M20 20 H44" stroke="#dc2626" stroke-width="3.4"/>`,
+    "🦊": () => `${OREJAS("#fb923c")}${CARA("#fb923c")}<path d="M17 38 Q24 52 32 46 Q40 52 47 38 Q40 46 32 40 Q24 46 17 38 Z" fill="#fff7ed"/><circle cx="32" cy="38" r="2.6" fill="var(--contorno)"/>`,
+    "🐸": () => `${EL(21, 17, 8, 8, "#4ade80")}${EL(43, 17, 8, 8, "#4ade80")}${EL(32, 36, 20, 15, "#4ade80")}${OJOS(21, 43, 17)}<path d="M21 39 Q32 48 43 39" fill="none" ${TRAZO_P} stroke-width="2"/>`,
+    "🦖": () => `<path d="M20 20 L24 8 L30 17 L36 6 L41 18 Z" fill="#facc15" ${TRAZO_P}/>${EL(32, 34, 19, 17, "#4ade80")}${OJOS(25, 39, 30)}<path d="M21 40 L25 45 L28 40 L32 45 L36 40 L39 45 L43 40 Z" fill="#fff" ${TRAZO_P} stroke-width="1.6"/>`,
+    "🐢": () => `${EL(32, 41, 23, 13, "#16a34a")}<path d="M14 41 H50 M32 30 V53" stroke="var(--contorno)" stroke-width="1.6"/>${CARA("#86efac", 22, 13, 12, 5)}`,
+    "🦉": () => `${OREJAS("#a16207")}${EL(32, 34, 19, 18, "#a16207")}${EL(24, 30, 7, 7, "#fff")}${EL(40, 30, 7, 7, "#fff")}${OJOS(24, 40, 30)}<path d="M29 37 L32 43 L35 37 Z" fill="#f97316" ${TRAZO_P} stroke-width="1.6"/>`,
+    "🐝": () => `<path d="M24 18 Q20 8 15 9 M40 18 Q44 8 49 9" fill="none" ${TRAZO_P}/>${CARA("#facc15")}<path d="M15 26 Q32 18 49 26" fill="none" stroke="var(--contorno)" stroke-width="4.6" stroke-linecap="round"/>`,
+    "🚀": () => `<g transform="translate(0 1)">${VARIEDADES.espacio[3][1]("#38bdf8")}</g>`,
+    "🦁": () => `${EL(32, 33, 23, 22, "#d97706")}${CARA("#fcd34d", 35, 16, 15, 6)}<circle cx="32" cy="38" r="2.2" fill="var(--contorno)"/>`,
+    "🐼": () => `${EL(16, 18, 7, 7, "#27272a")}${EL(48, 18, 7, 7, "#27272a")}${EL(32, 34, 19, 17, "#fff")}${EL(24, 32, 5, 6, "#27272a")}${EL(40, 32, 5, 6, "#27272a")}<circle cx="24" cy="32" r="1.8" fill="#fff"/><circle cx="40" cy="32" r="1.8" fill="#fff"/>${BOCA(41)}`,
+    "🐙": () => `<g transform="translate(0 2)">${VARIEDADES.mar[1][1]("#f472b6")}</g>`,
+    "🦄": () => `<path d="M32 2 L27 20 H37 Z" fill="#facc15" ${TRAZO_P}/>${OREJAS("#fff", "M19 26 L16 12 L27 20 Z M45 26 L48 12 L37 20 Z")}${CARA("#fff")}<path d="M13 36 Q8 22 20 17 Q16 26 20 30 Z" fill="#f472b6" ${TRAZO_P}/>`,
+    "🐱": () => `${OREJAS("#fbbf77")}${CARA("#fbbf77")}<path d="M30 36.5 L32 39 L34 36.5 Z" fill="#f472b6"/><path d="M11 35 H19 M11 40 L19 38 M53 35 H45 M53 40 L45 38" stroke="var(--contorno)" stroke-width="1.4" stroke-linecap="round"/>`,
+};
+/** El personaje de quien juega, dibujado; los emojis de flor de los perfiles más antiguos siguen como estaban. */
+function svgPersonaje(emoji) {
+    const dibujo = PERSONAJES_ARTE[emoji];
+    return dibujo ? `<svg class="arte personaje-arte" data-personaje="${emoji}" viewBox="5 1 54 54" aria-hidden="true" focusable="false">${dibujo()}</svg>` : emoji;
+}
+
 // --- ARTE DE LA AVENTURA (docs/ESTILO.md) ---
 //
 // Héroes y enemigos dibujados en SVG propio, en lugar de emojis que

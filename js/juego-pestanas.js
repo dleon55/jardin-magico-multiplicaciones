@@ -5,11 +5,11 @@
 // Es un script clásico que solo declara.
 
 const PESTANAS_AVANCE = [
-    ["screen-progreso", "📈", "Progreso", () => mostrarProgreso()],
-    ["screen-jardin", "🌱", "Mi mundo", () => mostrarJardin()],
-    ["screen-mapa", "🧭", "Mapa", () => mostrarMapa()],
-    ["screen-camino", "🚩", "Camino", () => mostrarCamino()],
-    ["screen-vivero", "🛍️", "Tienda", () => mostrarVivero()],
+    ["screen-progreso", "avance", "Progreso", () => mostrarProgreso()],
+    ["screen-jardin", "jardin", "Mi mundo", () => mostrarJardin()],
+    ["screen-mapa", "mapa", "Mapa", () => mostrarMapa()],
+    ["screen-camino", "camino", "Camino", () => mostrarCamino()],
+    ["screen-vivero", "tienda", "Tienda", () => mostrarVivero()],
 ];
 
 /** Pone (o pone al día) la barra de pestañas en la pantalla de «Mi avance» que se abre. */
@@ -30,7 +30,8 @@ function pintarPestanasAvance(id) {
         b.dataset.pantalla = p;
         // El mundo se llama como el de quien juega: Mi huerto, Mi selva…
         const texto = p === "screen-jardin" ? `Mi ${document.querySelector(".nombre-lugar")?.textContent || "mundo"}` : nombre;
-        b.innerHTML = `<span aria-hidden="true">${p === "screen-jardin" ? mundo().emoji : icono}</span> ${texto}`;
+        // El icono es un dibujo de la lámina; el del mundo, lo que crece ahí.
+        b.innerHTML = `${p === "screen-jardin" ? svgPlanta("florecida", perfilEnUso().mundo, 5, 5) : `<svg class="icono" aria-hidden="true" focusable="false"><use href="#i-${icono}"/></svg>`} ${texto}`;
         if (p === id) b.setAttribute("aria-current", "page");
         b.onclick = () => { if (p !== id) abrir(); };
         return b;

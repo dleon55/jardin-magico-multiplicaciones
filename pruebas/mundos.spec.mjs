@@ -31,7 +31,7 @@ test("elegir la selva de dinosaurios cambia el ambiente, el personaje y lo que c
   await page.goto("./");
   await crear(page, "Leo", { mundo: "dinos", personaje: "🦖" });
   expect(await page.evaluate(() => document.body.dataset.mundo)).toBe("dinos");
-  await expect(page.locator("#display-personaje")).toHaveText("🦖");
+  await expect(page.locator('#display-personaje svg.personaje-arte[data-personaje="🦖"]')).toBeVisible();
   await ponerIntentos(page, "3x4", flor);
   await ponerIntentos(page, "5x6", [rapida("2026-11-02")]);
   await page.click('#screen-selector button[onclick="mostrarJardin()"]');
@@ -67,7 +67,7 @@ test("cambiar de mundo desde el menú no borra nada y se recuerda", async ({ pag
   await page.click('#screen-mundo label:has(input[value="🦉"])');
   await page.click("#screen-mundo >> text=Listo");
   await expect(page.locator("#screen-selector")).toBeVisible();
-  await expect(page.locator("#display-personaje")).toHaveText("🦉");
+  await expect(page.locator('#display-personaje svg.personaje-arte[data-personaje="🦉"]')).toBeVisible();
   await page.reload();
   await page.click(".btn-perfil");
   expect(await page.evaluate(() => [document.body.dataset.mundo, estadoHecho(2, 2), plantaDe(2, 2).emoji])).toEqual(["bosque", "florecida", "🌳"]);
