@@ -9,6 +9,24 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-24
 
+- **Los ocho mundos, cada uno con su estilo** (#200). Tras #199 quedaban seis mundos con el
+  mismo mapa en otro color. Se revisaron los ocho en seis pantallas (inicio, mapa, partida,
+  victoria, «Mi mundo» y el módulo de Tablas) y ahora:
+  - **Cada mapa es distinto.** El lugar de las tablas es un bancal (huerto), un claro con
+    hongos (bosque), un nido con huevos (dinosaurios), un granero con su cerca (granja), un
+    oasis (desierto), un bancal de flores (flores), una base con cohete (espacio) o un
+    arrecife (mar). Los árboles de «Dividir» son pinos, palmas, cactus o árboles en flor.
+    En el camino brotan flores, hongos, huellas, cactus, estrellas o estrellas de mar. Los
+    dinosaurios miden junto a un volcán. Cada mundo tiene su suelo y su cielo.
+  - **Las tarjetas de las tablas** llevan lo que cada tabla da en ese mundo (un planeta, una
+    gallina, un pino), no las frutas del huerto en todos.
+  - **El color del mundo** en títulos y botón principal donde el verde no es lo suyo:
+    añil en el espacio, azul en el mar, terracota en el desierto y rosa en las flores.
+  - La pestaña «Mi cielo / Mi mar…», «Sigue jugando» y «¡A practicar!» llevan el dibujo del
+    mundo en vez de un brote.
+  - Lo que no cambia: Lumi (la mascota, una semilla que crece) y los nombres de los mundos
+    de La Aventura («El huerto de los brócolis»…), que son otra historia.
+
 - **Cada mundo, congruente** (#199). Quien elegía el espacio seguía viendo un huerto en el
   mapa, un granjero, una gota de agua, un gusano rumbo a una fresa y «lo que creció».
   Ahora todo sigue al mundo elegido:

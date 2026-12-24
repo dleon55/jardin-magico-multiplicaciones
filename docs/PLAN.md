@@ -21,7 +21,7 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
 **Cifras al día:**
 - Hasta el PR #196 (23 de diciembre de 2026), cada cambio fusionado y verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **2498 pruebas en 98 archivos** (de 25 a 35 minutos con 4 procesos), en escritorio y tableta.
+- La compuerta de calidad (`npm run comprobar`) tiene **2516 pruebas en 98 archivos** (de 25 a 35 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
 - El juego, en varios archivos desde #96: `index.html` pesa 267 KB (61 KB comprimido, como lo sirve el sitio; antes de partirlo en #154 y #162, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 299 KB de texto comprimido en total en la primera carga, con tope de 305 en una prueba (`pruebas/archivos.spec.mjs`). Sin dependencias externas, y funciona sin internet.
 
@@ -177,6 +177,7 @@ del Hito 8; lo demás conviene decidirlo después de la primera clase.
 |-------|--------|----------|--------------------|--------------|
 | 9.1 El código de la clase | **Hecho** (#157) | No poner la tabla y el tiempo aparato por aparato | La docente proyecta un QR con `#clase=TABLA.MINUTOS`; cada aparato que lo abre queda con esa tabla y empieza a contar ese tiempo | Un aparato que abre el código queda igual que el de la docente |
 | 9.2 Diploma imprimible | **Hecho** (#158) | Celebrar cada tabla aprendida | Una hoja con el nombre, las tablas que se sabe, una flor por tabla y la fecha. Solo se ofrece con al menos una tabla sabida | Se imprime desde la tarjeta de adulto y cabe en una hoja |
+| 9.42 Los ocho mundos, cada uno con su estilo | **Hecho** (#200) | Que elegir un mundo cambie de verdad lo que se ve, con buena presentación | Mapa propio en los ocho (lugar de las tablas, árboles, camino, suelo y cielo), tarjetas de las tablas con lo del mundo y color propio en espacio, mar, desierto y flores | `pruebas/mundo-congruente.spec.mjs` (16 casos) y 7 mutaciones |
 | 9.41 Cada mundo, congruente | **Hecho** (#199) | Que quien elige el espacio no vea un huerto ni un granjero | Personaje de serie, barra de avance, palabras de la partida y nombres de los cinco lugares por mundo; dibujos propios del mapa en el espacio y el mar. Falta dibujar los lugares de los otros cinco mundos y revisar la calidad visual general | `pruebas/mundo-congruente.spec.mjs` (7 casos) y 13 mutaciones |
 | 9.40 Lo de hoy, compacto en el teléfono | **Hecho** (#198) | Que los tres atajos se vean sin deslizar también en teléfonos bajos | Estrellas en el renglón del nombre, menos aire en el encabezado y la tarjeta de hoy, y atajos más chicos en pantallas bajas; nada se quita. En 320 × 568 aún no caben | `pruebas/inicio-plegado.spec.mjs` (360 × 640, 375 × 667, 412 × 915 y nombre largo) |
 | 9.39 El inicio, simple | **Hecho** (#197) | Que al llegar se entienda qué tocar: había 18 botones en tres pantallas y media | «Seguir», tres atajos (La Aventura, Tablas, Duelo) y lo demás plegado en «Más temas», «Más juegos» y «Mi avance»; nada se quita y cada aparato recuerda lo que dejó abierto | `pruebas/inicio-plegado.spec.mjs` (16 casos), 10 mutaciones y una revisión independiente |

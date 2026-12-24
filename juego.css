@@ -636,7 +636,11 @@ main button:is(.shadow-sm, .shadow-md, .shadow-lg, .shadow-xl):active:not(:disab
 body[data-mundo="espacio"] { --mundo-pasto: #2b2a5e; --mundo-pasto-2: #232252; --mundo-agua: #4f46b8; --mundo-sendero: #a5b4fc; --mundo-niebla: #6366a8; --mundo-zzz: #eef2ff; --mundo-cielo: linear-gradient(#17143a, #3a2a6e); }
 body[data-mundo="mar"] { --mundo-pasto: #7dd3c8; --mundo-pasto-2: #5ec4b8; --mundo-agua: #2563eb; --mundo-cielo: linear-gradient(#bae6fd, #e0f2fe); }
 body[data-mundo="desierto"] { --mundo-pasto: #f5d48a; --mundo-pasto-2: #ecc56f; --mundo-sendero: #fff3d1; --mundo-cielo: linear-gradient(#fde68a, #fff7ed); }
-body[data-mundo="bosque"], body[data-mundo="dinos"] { --mundo-pasto: #8fd37a; --mundo-pasto-2: #77c463; }
+/* Cada mundo de tierra, con su suelo y su cielo: antes cuatro compartían el mismo verde. */
+body[data-mundo="bosque"] { --mundo-pasto: #6fbf73; --mundo-pasto-2: #57a85c; --mundo-sendero: #e7d3a8; --mundo-cielo: linear-gradient(#bfe3d0, #e8f7e4); }
+body[data-mundo="dinos"] { --mundo-pasto: #b5d96a; --mundo-pasto-2: #9cc653; --mundo-sendero: #f6e0a6; --mundo-cielo: linear-gradient(#fdc98a, #fff1c9); }
+body[data-mundo="granja"] { --mundo-pasto: #cfe58a; --mundo-pasto-2: #b9d56f; --mundo-sendero: #f3d9a4; --mundo-cielo: linear-gradient(#a9e1ff, #fff6cf); }
+body[data-mundo="flores"] { --mundo-pasto: #b8ecc4; --mundo-pasto-2: #9fe0b0; --mundo-sendero: #fde2ef; --mundo-cielo: linear-gradient(#fbd3e6, #fff3f8); }
 .mundo-mapa { position: relative; width: 100%; aspect-ratio: 370 / 1240; border-radius: 1.5rem; overflow: hidden; background: var(--mundo-cielo); border: 3px solid var(--contorno); }
 .mundo-mapa > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .mundo-mapa text { font-family: 'Quicksand', system-ui, sans-serif; }
@@ -1141,3 +1145,17 @@ body[data-mundo="espacio"] #partida-crecio { color: #3730a3; }
 body[data-mundo="mar"] #partida-crecio { color: #075985; }
 body[data-mundo="espacio"] #partida-huerto { border-color: #c7d2fe; }
 body[data-mundo="mar"] #partida-huerto { border-color: #bae6fd; }
+
+/* ---- Cada mundo con su color (diciembre de 2026) ----
+   Los títulos y botones verdes del huerto toman el color del mundo donde el verde no es lo suyo.
+   Todos son tonos oscuros: contraste de 7:1 o más sobre los fondos claros del juego. */
+body[data-mundo="espacio"] { --acento: #3730a3; }
+body[data-mundo="mar"] { --acento: #075985; }
+body[data-mundo="desierto"] { --acento: #9a3412; }
+body[data-mundo="flores"] { --acento: #9d174d; }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"], [data-mundo="flores"]) main :is(.text-green-700, .text-green-800) { color: var(--acento); }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"], [data-mundo="flores"]) main :is(button, a).bg-green-700 { background-color: var(--acento); }
+/* La pregunta, en una flor rosa en el jardín de flores. */
+body[data-mundo="flores"] #girasol > svg { color: #f9a8d4; }
+body[data-mundo="flores"] #girasol > svg circle:first-of-type { color: #ec4899; }
+body[data-mundo="flores"] #girasol > svg circle:last-of-type { color: #831843; }

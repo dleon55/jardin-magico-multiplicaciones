@@ -159,12 +159,68 @@ function escenaMar(lugar) {
         [[-66, 40], [-78, 30], [68, 38]].map(([dx, dy]) => `<circle cx="${x + dx}" cy="${y + dy}" r="8" fill="#facc15" ${T}/>`).join("") + relojLugar(x, y - 54);
 }
 
+// Los mundos de tierra comparten el río, el entero en partes y el mercado; cambian el lugar de
+// las tablas y los árboles de dividir. Antes los seis mundos tenían el mismo mapa con otro color.
+/** Un árbol de «Dividir»: redondo, pino, cactus o palma, según el mundo. */
+function arbolLugar(x, y, r, forma, copa) {
+    const T = TRAZO_MUNDO;
+    const tronco = `<rect x="${x - 5}" y="${y + r - 8}" width="10" height="26" rx="3" fill="#92400e" ${T}/>`;
+    if (forma === "pino") return tronco + `<path d="M${x} ${y - r - 8}l${r} ${r * 1.9}h${-2 * r}z" fill="${copa}" ${T}/><path d="M${x} ${y - r - 8}l${r * 0.6} ${r}h${-r * 1.2}z" fill="var(--brillo)"/>`;
+    if (forma === "cactus") return `<path d="M${x - r * 0.6} ${y + 4}v-${r * 0.4}M${x + r * 0.6} ${y}v-${r * 0.5}M${x - r * 0.6} ${y + 4}h${r * 1.2}" fill="none" stroke="var(--contorno)" stroke-width="${r * 0.55 + 6}" stroke-linecap="round"/>` +
+        `<rect x="${x - r * 0.32}" y="${y - r}" width="${r * 0.64}" height="${r * 2 + 18}" rx="${r * 0.32}" fill="${copa}" ${T}/>` +
+        `<path d="M${x - r * 0.6} ${y + 4}v-${r * 0.4}M${x + r * 0.6} ${y}v-${r * 0.5}M${x - r * 0.6} ${y + 4}h${r * 1.2}" fill="none" stroke="${copa}" stroke-width="${r * 0.55}" stroke-linecap="round"/>`;
+    if (forma === "palma") return `<path d="M${x} ${y + r + 18}q-6-${r} 0-${r * 1.6}" fill="none" stroke="var(--contorno)" stroke-width="13" stroke-linecap="round"/><path d="M${x} ${y + r + 18}q-6-${r} 0-${r * 1.6}" fill="none" stroke="#b45309" stroke-width="7" stroke-linecap="round"/>` +
+        [-1, 1].map((s) => `<path d="M${x} ${y - r * 0.6}q${s * r * 0.9}-${r * 0.9} ${s * r * 1.3} ${r * 0.1}q${-s * r * 0.7}-${r * 0.3} ${-s * r * 1.3}-${r * 0.1}z" fill="${copa}" ${T}/>`).join("") +
+        `<path d="M${x} ${y - r * 0.6}q-${r * 0.2}-${r} ${r * 0.1}-${r * 1.1}q${r * 0.3} ${r * 0.5}-${r * 0.1} ${r * 1.1}z" fill="${copa}" ${T}/>`;
+    return tronco + `<circle cx="${x}" cy="${y}" r="${r}" fill="${copa}" ${T}/><circle cx="${x - r / 3}" cy="${y - r / 3}" r="${r / 4}" fill="var(--brillo)"/>`;
+}
+// Por mundo: [forma del árbol, color de la copa].
+const ARBOLES_MUNDO = { bosque: ["pino", "#15803d"], dinos: ["palma", "#16a34a"], desierto: ["cactus", "#4ade80"], flores: ["redondo", "#f9a8d4"], granja: ["redondo", "#84cc16"] };
+
+/** El lugar de las tablas en cada mundo de tierra (el del huerto es el bancal de siempre). */
+function tablasDeMundo(x, y) {
+    const T = TRAZO_MUNDO, clave = claveMundo();
+    const base = (color) => `<ellipse cx="${x}" cy="${y + 4}" rx="92" ry="54" fill="${color}" ${T}/>`;
+    if (clave === "bosque") {
+        // Un claro con tocones y hongos.
+        return base("#86efac") + [[-48, 6], [44, 14]].map(([dx, dy]) => `<rect x="${x + dx - 13}" y="${y + dy - 8}" width="26" height="22" rx="4" fill="#a16207" ${T}/><ellipse cx="${x + dx}" cy="${y + dy - 8}" rx="13" ry="6" fill="#fde68a" ${T}/>`).join("") +
+            [[-4, 0, 15], [-22, 30, 9], [20, 34, 8]].map(([dx, dy, r]) => `<rect x="${x + dx - r * 0.3}" y="${y + dy}" width="${r * 0.6}" height="${r}" rx="2" fill="#fff7ed" ${T}/><path d="M${x + dx - r} ${y + dy + 1}a${r} ${r} 0 0 1 ${2 * r} 0z" fill="#ef4444" ${T}/><circle cx="${x + dx - r * 0.35}" cy="${y + dy - r * 0.45}" r="${r * 0.18}" fill="#fff"/><circle cx="${x + dx + r * 0.4}" cy="${y + dy - r * 0.3}" r="${r * 0.15}" fill="#fff"/>`).join("");
+    }
+    if (clave === "dinos") {
+        // Un nido con huevos.
+        return `<ellipse cx="${x}" cy="${y + 14}" rx="88" ry="40" fill="#a16207" ${T}/><ellipse cx="${x}" cy="${y + 6}" rx="70" ry="26" fill="#713f12" ${T}/>` +
+            [[-38, 0, "#fef9c3"], [0, -8, "#d9f99d"], [38, 0, "#fde68a"]].map(([dx, dy, c]) => `<ellipse cx="${x + dx}" cy="${y + dy}" rx="17" ry="23" fill="${c}" ${T}/><circle cx="${x + dx - 5}" cy="${y + dy - 6}" r="3" fill="#84cc16"/><circle cx="${x + dx + 6}" cy="${y + dy + 4}" r="2.5" fill="#84cc16"/>`).join("") +
+            `<path d="M${x - 86} ${y + 18}q86 44 172 0" fill="none" stroke="#ca8a04" stroke-width="7" stroke-linecap="round"/>`;
+    }
+    if (clave === "granja") {
+        // El granero, con su cerca.
+        return base("#bef264") + `<rect x="${x - 40}" y="${y - 18}" width="80" height="52" fill="#dc2626" ${T}/><path d="M${x - 48} ${y - 16}l48-36l48 36z" fill="#991b1b" ${T}/>` +
+            `<rect x="${x - 14}" y="${y + 2}" width="28" height="32" fill="#fef3c7" ${T}/><path d="M${x - 14} ${y + 2}l28 32M${x + 14} ${y + 2}l-28 32" stroke="var(--contorno)" stroke-width="2.5"/><circle cx="${x}" cy="${y - 24}" r="7" fill="#fef3c7" ${T}/>` +
+            [-78, -62, 62, 78].map((dx) => `<rect x="${x + dx - 4}" y="${y + 14}" width="8" height="26" rx="2" fill="#fef3c7" ${T}/>`).join("") + `<path d="M${x - 82} ${y + 26}h24M${x + 58} ${y + 26}h24" stroke="var(--contorno)" stroke-width="3"/>`;
+    }
+    if (clave === "desierto") {
+        // Un oasis: agua y palmas.
+        return base("#fcd34d") + `<ellipse cx="${x - 6}" cy="${y + 14}" rx="54" ry="24" fill="#38bdf8" ${T}/><path d="M${x - 36} ${y + 12}h22M${x + 2} ${y + 20}h18" stroke="var(--brillo)" stroke-width="4" stroke-linecap="round"/>` +
+            arbolLugar(x + 58, y - 28, 22, "palma", "#16a34a") + arbolLugar(x - 66, y - 20, 16, "palma", "#22c55e");
+    }
+    // El jardín de flores: el bancal, con flores en vez de brotes.
+    return `<ellipse cx="${x}" cy="${y}" rx="92" ry="58" fill="#d9f99d" ${T}/>` + [-26, -2, 22].map((dy, f) =>
+        `<rect x="${x - 62}" y="${y + dy - 7}" width="124" height="14" rx="7" fill="#65a30d"/>` + [-44, -15, 15, 44].map((dx, c) =>
+            `<path d="M${x + dx} ${y + dy - 4}v-9" stroke="#15803d" stroke-width="3" stroke-linecap="round"/><circle cx="${x + dx}" cy="${y + dy - 17}" r="7" fill="${COLORES_FLOR_MUNDO[(f + c) % COLORES_FLOR_MUNDO.length]}" stroke="var(--contorno)" stroke-width="1.8"/><circle cx="${x + dx}" cy="${y + dy - 17}" r="2.5" fill="#fff7d1"/>`).join("")).join("");
+}
+
 /** El dibujo de cada lugar, con pocas formas y el contorno del juego. */
 function escenaLugar(lugar) {
     if (claveMundo() === "espacio") return escenaEspacio(lugar);
     if (claveMundo() === "mar") return escenaMar(lugar);
     const { cx: x, cy: y } = lugar;
     const T = TRAZO_MUNDO;
+    if (lugar.id === "huerto" && claveMundo() !== "huerto") return tablasDeMundo(x, y);
+    if (lugar.id === "bosque" && ARBOLES_MUNDO[claveMundo()]) return [[-52, 8, 26], [0, -10, 34], [50, 10, 27]].map(([dx, dy, r]) => arbolLugar(x + dx, y + dy, r, ...ARBOLES_MUNDO[claveMundo()])).join("");
+    if (lugar.id === "mercado" && claveMundo() === "dinos") {
+        // El volcán, con su reloj.
+        return `<path d="M${x - 84} ${y + 42}l52-84h64l52 84z" fill="#a16207" ${T}/><path d="M${x - 32} ${y - 42}h64l-12 22l-10-10l-10 14l-10-12l-10 10z" fill="#f97316" ${T}/>` + relojLugar(x, y + 12);
+    }
     if (lugar.id === "huerto") {
         return `<ellipse cx="${x}" cy="${y}" rx="92" ry="58" fill="#e0a868" ${T}/>` + [-26, -2, 22].map((dy) =>
             `<rect x="${x - 62}" y="${y + dy - 7}" width="124" height="14" rx="7" fill="#9a5b2b"/>` + [-44, -15, 15, 44].map((dx) =>
@@ -206,6 +262,10 @@ function florDelMundo([x, y], i) {
     const color = COLORES_FLOR_MUNDO[i % COLORES_FLOR_MUNDO.length];
     if (claveMundo() === "espacio") return `<g class="flor-mundo">${estrellaDelMundo(x, y, 11, i % 3 ? "#fde047" : "#fff7d1")}</g>`;
     if (claveMundo() === "mar") return `<g class="flor-mundo">${estrellaDelMundo(x, y + 4, 11, i % 2 ? "#fb923c" : "#fb7185")}</g>`;
+    // En el bosque, hongos; en la selva, huellas; en el desierto, cactus chicos.
+    if (claveMundo() === "bosque") return `<g class="flor-mundo"><rect x="${x - 2.5}" y="${y + 2}" width="5" height="9" rx="2" fill="#fff7ed" stroke="var(--contorno)" stroke-width="1.5"/><path d="M${x - 9} ${y + 3}a9 9 0 0 1 18 0z" fill="${i % 2 ? "#ef4444" : "#f59e0b"}" stroke="var(--contorno)" stroke-width="1.8" stroke-linejoin="round"/></g>`;
+    if (claveMundo() === "dinos") return `<g class="flor-mundo" fill="#3f6212"><ellipse cx="${x}" cy="${y + 5}" rx="6" ry="7"/><ellipse cx="${x - 7}" cy="${y - 5}" rx="2.6" ry="4.5"/><ellipse cx="${x}" cy="${y - 8}" rx="2.6" ry="4.5"/><ellipse cx="${x + 7}" cy="${y - 5}" rx="2.6" ry="4.5"/></g>`;
+    if (claveMundo() === "desierto") return `<g class="flor-mundo"><path d="M${x} ${y + 11}v-18M${x - 6} ${y + 3}v-5M${x + 6} ${y}v-5M${x - 6} ${y + 3}h12" fill="none" stroke="var(--contorno)" stroke-width="8" stroke-linecap="round"/><path d="M${x} ${y + 11}v-18M${x - 6} ${y + 3}v-5M${x + 6} ${y}v-5M${x - 6} ${y + 3}h12" fill="none" stroke="#4ade80" stroke-width="4.5" stroke-linecap="round"/><circle cx="${x}" cy="${y - 9}" r="2.6" fill="${color}"/></g>`;
     const petalos = [0, 72, 144, 216, 288].map((g) =>
         `<circle cx="${(x + 6 * Math.sin((g * Math.PI) / 180)).toFixed(1)}" cy="${(y - 6 * Math.cos((g * Math.PI) / 180)).toFixed(1)}" r="4.6" fill="${color}" stroke="var(--contorno)" stroke-width="1.5"/>`).join("");
     return `<g class="flor-mundo"><path d="M${x} ${y}v12" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>${petalos}<circle cx="${x}" cy="${y}" r="3.4" fill="#fff7d1" stroke="var(--contorno)" stroke-width="1.5"/></g>`;
