@@ -89,6 +89,10 @@ test.describe("en un aparato nuevo, con el mundo", () => {
         expect(c[1]).toBeGreaterThanOrEqual(44);
         expect(c[2]).toBeLessThanOrEqual(0);   // el rótulo cabe entero
       }
+      // Los atajos solo se achican en teléfonos bajos y en vertical; en lo demás, dibujo de 40 px y rótulo centrado.
+      const [dibujo, alineado] = await page.locator("#btn-aventura").evaluate((b) => [b.querySelector(".mosaico-icono").getBoundingClientRect().width, getComputedStyle(b.querySelector(".mosaico-titulo")).textAlign]);
+      expect(alineado).toBe("center");
+      if (ancho === 360) expect(dibujo).toBeLessThan(30); else expect(dibujo).toBeGreaterThanOrEqual(40);
     });
   }
 

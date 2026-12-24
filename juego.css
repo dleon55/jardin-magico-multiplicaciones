@@ -1125,6 +1125,3 @@ body[data-tono="brote"] #btn-equipo { grid-column: 1 / -1; }
     .atajos .mosaico-icono { font-size: 1.15rem; width: 1.6rem; height: 1.6rem; }
     .atajos .mosaico-titulo { font-size: min(0.875rem, 4vw); line-height: 1.1; }
 }
-    .atajos .mosaico-icono { font-size: 1.15rem; width: 1.6rem; height: 1.6rem; flex: none; }
-    .atajos .mosaico-titulo { font-size: min(0.875rem, 3.8vw); text-align: left; }
-}
