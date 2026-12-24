@@ -9,6 +9,24 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-24
 
+- **Cada mundo, congruente** (#199). Quien elegía el espacio seguía viendo un huerto en el
+  mapa, un granjero, una gota de agua, un gusano rumbo a una fresa y «lo que creció».
+  Ahora todo sigue al mundo elegido:
+  - **El personaje de serie es el del mundo** (en el espacio, un cohete; en el mar, un
+    pulpo…). Quien elige otro personaje lo conserva al cambiar de mundo.
+  - **La partida:** quién avanza en la barra y hacia dónde (cohete → planeta, pez → concha,
+    lagartija → palmera…), el dibujo junto al personaje (regar, encender, alimentar) y el
+    verbo («lo que creció», «lo que apareció», «lo que llegó»). En el espacio y en el mar,
+    la pregunta y la barra llevan los colores del mundo en vez del girasol.
+  - **El mapa:** cada mundo nombra sus cinco lugares («Base de las tablas», «Luna de
+    dividir», «Arrecife de las tablas»…). El espacio y el fondo del mar tienen dibujos
+    propios para los cinco, y lo aprendido brota como estrellas o estrellas de mar.
+  - En los otros cinco mundos (bosque, dinosaurios, granja, desierto, flores) cambian los
+    nombres, la barra y el personaje; los dibujos del mapa siguen siendo los de siempre.
+  - Lumi sigue siendo una semilla que crece en todos los mundos: es la mascota del juego.
+  - El tope de peso sube de 305 a 310 KB, por decisión del titular: los dibujos nuevos
+    pesan unos 3 KB.
+
 - **Lo de hoy, compacto en el teléfono** (#198). En teléfonos bajos (360 × 640, 375 × 667)
   los tres atajos quedaban debajo de la primera pantalla. Ahora caben, sin quitar nada:
   - las estrellas suben al renglón del nombre (se ve la estrella y el número; el lector de

@@ -81,7 +81,7 @@ function pintarMundoVivo() {
         rotulo.append(nombre, detalle);
         b.appendChild(rotulo);
         // Todos abren: dormido solo quiere decir que aún no despierta en el mundo.
-        b.setAttribute("aria-label", `${lugar.corto}: ${lugar.nombre}. ${lugar.juegos.length} actividades${faltan.length ? `. Despierta cuando sepas ${listaTablas(faltan)}` : ""}`);
+        b.setAttribute("aria-label", `${lugar.corto}: ${nombreLugar(lugar)}. ${lugar.juegos.length} actividades${faltan.length ? `. Despierta cuando sepas ${listaTablas(faltan)}` : ""}`);
         b.onclick = () => abrirModulo(lugar.id);
         mapa.appendChild(b);
     }
@@ -150,7 +150,7 @@ function abrirModulo(id) {
     const titulo = document.getElementById("lugar-titulo");
     titulo.textContent = `${lugar.emoji} ${lugar.corto}`;
     titulo.style.color = lugar.tinta;
-    document.getElementById("modulo-lugar").textContent = `En tu mundo: ${lugar.nombre}`;
+    document.getElementById("modulo-lugar").textContent = `En tu mundo: ${nombreLugar(lugar)}`;
     document.getElementById("lugar-sub").textContent = lugar.sub;
     document.querySelector("#modulo-lumi span:last-child").textContent = lugar.lumi;
     // Abierto siempre; lo que conviene saber antes, como sugerencia.

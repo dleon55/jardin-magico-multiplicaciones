@@ -66,9 +66,9 @@ test("al terminar, crea su mundo y lo lleva a jugar: el primer nivel de la Avent
   // La primera vez se elige entre cuatro respuestas, no se escribe.
   expect(await page.evaluate(() => aventura.modo)).toBe("elegir");
   await expect(page.locator("#aventura-opciones button")).toHaveCount(4);
-  // El personaje y el tono, los de siempre: se cambian en «Mi mundo y mi personaje».
+  // El personaje es el de su mundo (en el espacio, un cohete) y el tono, el de siempre: se cambian en «Mi mundo y mi personaje».
   expect(await page.evaluate(() => ({ nombre: perfilEnUso().nombre, mundo: perfilEnUso().mundo, emoji: perfilEnUso().emoji, tono: perfilEnUso().tono, iniciado: perfilEnUso().iniciado, inicial: [PERSONAJE_INICIAL, TONO_INICIAL] })))
-    .toEqual({ nombre: "Leo", mundo: "espacio", emoji: "🧑‍🌾", tono: "explora", iniciado: true, inicial: ["🧑‍🌾", "explora"] });
+    .toEqual({ nombre: "Leo", mundo: "espacio", emoji: "🚀", tono: "explora", iniciado: true, inicial: ["🧑‍🌾", "explora"] });
   expect(await page.evaluate(() => localStorage.getItem("jardin:guia"))).toBe("1");
   // No se descubrió ni se jugó ninguna tabla todavía.
   expect(await page.evaluate(() => [descubiertas.length, ORDEN_TABLAS.some((n) => tablaYaJugada(n))])).toEqual([0, false]);

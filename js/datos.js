@@ -58,43 +58,57 @@ const ESCALERAS = {
 // Solo emojis de Unicode 13 o anteriores: en tabletas viejas, los más
 // nuevos salen como cuadros vacíos.
 // nombreFlores: lo que se cuenta en el jardín de ese mundo («3 de 54 dinosaurios»).
+// Lo que acompaña al mundo fuera de su jardín, para que nada quede «de huerto» en otro mundo:
+//   cuida: el dibujo junto al personaje en la partida (regar, encender, alimentar…)
+//   camina y meta: quién avanza en la barra de la partida y hacia dónde
+//   crecio: el verbo de «lo que … en esta partida»
+//   personaje: el personaje de serie de ese mundo (quien elige otro, lo conserva)
+//   lugares: cómo se llaman ahí los cinco lugares del mapa (null: los de serie, en js/mundo.js)
 const MUNDOS = {
     huerto: {
+        cuida: "💧", camina: "🐛", meta: "🍓", crecio: "creció", personaje: "🧑‍🌾", lugares: null,
         nombre: "Huerto", dice: PALABRAS_MUNDO.huerto, crece: PLANTA_CRECE, lugar: "huerto", emoji: "🥕", flor: "🍅", nombreFlor: "cosecha", nombreFlores: "cosechas", capullo: "🌿", nombreCapullo: "mata, casi",
         flora: ["🥕", "🍅", "🌽", "🥦", "🍆", "🥔", "🥬", "🍓", "🎃"],
         crecen: ["🥕", "🍅", "🌽", "🥦", "🍆", "🥔", "🥬", "🍓", "🎃", "🌱"],
     },
     bosque: {
+        cuida: "💧", camina: "🐿️", meta: "🌰", crecio: "creció", personaje: "🦊", lugares: ["Claro de las tablas", "Bosque de dividir", "Río de los números", "Prado de las partes", "Cabaña de medir"],
         nombre: "Bosque", dice: PALABRAS_MUNDO.bosque, crece: PLANTA_CRECE, lugar: "bosque", emoji: "🌲", flor: "🌳", nombreFlor: "árbol", nombreFlores: "árboles", capullo: "🌿", nombreCapullo: "arbolito, casi",
         flora: ["🌲", "🌳", "🍄", "🌰", "🍁", "🍂", "🦔", "🦉", "🦌"],
         crecen: ["🌲", "🌳", "🍄", "🌰", "🍁", "🍂", "🦔", "🦉", "🦌", "🐿️"],
     },
     dinos: {
+        cuida: "🌿", camina: "🦎", meta: "🌴", crecio: "llegó", personaje: "🦖", lugares: ["Nido de las tablas", "Selva de dividir", "Río de los números", "Valle de las partes", "Volcán de medir"],
         nombre: "Selva de dinosaurios", dice: PALABRAS_MUNDO.dinos, crece: ESCALERAS.dinos, lugar: "selva", emoji: "🦖", flor: "🦕", nombreFlor: "dinosaurio", nombreFlores: "dinosaurios", capullo: "🥚", nombreCapullo: "huevo, casi",
         flora: ["🦕", "🦖", "🐊", "🦎", "🐢", "🌴", "🌋", "🐉", "🦕"],
         crecen: ["🦕", "🦖", "🌴", "🐊", "🦎", "🐢", "🌋", "🥚", "🌿", "🐉"],
     },
     espacio: {
+        cuida: "✨", camina: "🚀", meta: "🪐", crecio: "apareció", personaje: "🚀", lugares: ["Base de las tablas", "Luna de dividir", "Cinturón de los números", "Planeta de las partes", "Estación de medir"],
         nombre: "Espacio", dice: PALABRAS_MUNDO.espacio, crece: ESCALERAS.espacio, lugar: "cielo", emoji: "🚀", flor: "🌍", nombreFlor: "planeta", nombreFlores: "planetas", capullo: "🌙", nombreCapullo: "luna, casi",
         flora: ["🌍", "🌙", "⭐", "☄️", "🛸", "🌌", "🛰️", "🌠", "🚀"],
         crecen: ["⭐", "🌟", "🌙", "☄️", "🛸", "🛰️", "🌠", "🌍", "🌌", "✨"],
     },
     mar: {
+        cuida: "🔍", camina: "🐠", meta: "🐚", crecio: "llegó", personaje: "🐙", lugares: ["Arrecife de las tablas", "Cueva de dividir", "Corriente de los números", "Concha de las partes", "Tesoro de medir"],
         nombre: "Fondo del mar", dice: PALABRAS_MUNDO.mar, crece: ESCALERAS.mar, lugar: "mar", emoji: "🐠", flor: "🐠", nombreFlor: "pez", nombreFlores: "peces", capullo: "🐚", nombreCapullo: "concha, casi",
         flora: ["🐟", "🐠", "🐡", "🐙", "🦀", "🐢", "🐬", "🐳", "🦈"],
         crecen: ["🐟", "🐠", "🐡", "🐙", "🦀", "🐢", "🐬", "🐳", "🐚", "🦐"],
     },
     granja: {
+        cuida: "🌾", camina: "🐥", meta: "🏡", crecio: "llegó", personaje: "🧑‍🌾", lugares: ["Granja de las tablas", "Bosque de dividir", "Río de los números", "Huerta de las partes", "Mercado y reloj"],
         nombre: "Granja", dice: PALABRAS_MUNDO.granja, crece: ESCALERAS.granja, lugar: "granja", emoji: "🐄", flor: "🐔", nombreFlor: "animal de la granja", nombreFlores: "animales", capullo: "🐣", nombreCapullo: "pollito, casi",
         flora: ["🐔", "🐄", "🐖", "🐑", "🐐", "🐴", "🦆", "🐇", "🐓"],
         crecen: ["🐔", "🐄", "🐖", "🐑", "🐐", "🐴", "🦆", "🐇", "🌾", "🚜"],
     },
     desierto: {
+        cuida: "💧", camina: "🐪", meta: "🌴", crecio: "creció", personaje: "🐢", lugares: ["Oasis de las tablas", "Palmar de dividir", "Río de los números", "Duna de las partes", "Mercado y reloj"],
         nombre: "Desierto", dice: PALABRAS_MUNDO.desierto, crece: PLANTA_CRECE, lugar: "desierto", emoji: "🌵", flor: "🌵", nombreFlor: "cactus", nombreFlores: "cactus", capullo: "🌾", nombreCapullo: "brote de cactus, casi",
         flora: ["🌵", "🌴", "🦎", "🦂", "🐪", "🌞", "🏜️", "🐫", "🦅"],
         crecen: ["🌵", "🌴", "🦎", "🦂", "🐪", "🌞", "🏜️", "🐫", "🦅", "🌾"],
     },
     flores: {
+        cuida: "💧", camina: "🐝", meta: "🌸", crecio: "creció", personaje: "🐝", lugares: ["Jardín de las tablas", "Bosque de dividir", "Río de los números", "Jardín de las partes", "Mercado y reloj"],
         nombre: "Jardín de flores", dice: PALABRAS_MUNDO.flores, crece: PLANTA_CRECE, lugar: "jardín", emoji: "🌸", flor: "🌸", nombreFlor: "flor", nombreFlores: "flores", capullo: "🌷", nombreCapullo: "capullo, casi",
         flora: ["🌼", "🌸", "🌺", "🌻", "🌹", "💐", "🏵️", "💮", "🌼"],
         crecen: ["🌸", "🌹", "🌺", "🌻", "🌼", "🌷", "🌱", "🍀", "🏵️", "💮"],
@@ -119,6 +133,8 @@ const PERSONAJE_INICIAL = "🧑‍🌾";
 // Los emojis de flor que se asignaban solos antes de elegir personaje.
 const EMOJIS_PERFIL = ["🌻", "🌷", "🌼", "🌹", "🌺", "🌸", "💐", "🏵️"];
 const personajeValido = (e) => e === PERSONAJE_INICIAL || PERSONAJES.includes(e) || EMOJIS_PERFIL.includes(e);
+/** El personaje de serie de un mundo. */
+const personajeDeMundo = (m) => MUNDOS[m]?.personaje ?? PERSONAJE_INICIAL;
 // --- TRUCOS POR TABLA ---
 //
 // El botón prometía "ver truco" y solo mostraba el conteo. Estos sí

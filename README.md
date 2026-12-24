@@ -383,6 +383,9 @@ mismo.
   jardín de flores rosa y a muchos niños eso les decía «no es para ti».
   Ahora la portada es neutra (verde, cielo y tierra) y, al entrar, se elige
   entre ocho mundos y doce personajes (🦊 🐸 🦖 🐢 🦉 🐝 🚀 🦁 🐼 🐙 🦄 🐱):
+  cada mundo trae su personaje de serie, sus palabras, su barra de avance (en el espacio,
+  un cohete rumbo a un planeta) y los nombres de sus cinco lugares; el espacio y el fondo
+  del mar tienen además dibujos propios en el mapa.
 
   | Mundo | Lo que crece al saberla (una cosa por tabla) | «Casi» |
   | --- | --- | --- |

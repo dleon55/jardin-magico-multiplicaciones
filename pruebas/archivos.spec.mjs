@@ -111,7 +111,9 @@ test("cada archivo se queda en un tamaño razonable", async () => {
 // copia y CSV, partida honesta, arranque y voz) suman unos 6 KB comprimidos y dejaron el total en
 // 298,9. El margen es para lo que pida el piloto antes de congelar la versión el 3 de enero. Lo de
 // fondo es un paso de compilación (fase 4 del plan), que quitaría unos 70 KB.
-const TOPES_KB = { "index.html": 75, total: 305, fuentes: 50, iconos: 35 };
+// 24 de diciembre de 2026: el total sube a 310, por decisión del titular: los dibujos propios del
+// espacio y del fondo del mar (antes salían el huerto y el mercado en todos los mundos) pesan 3 KB.
+const TOPES_KB = { "index.html": 75, total: 310, fuentes: 50, iconos: 35 };
 
 test("lo que se descarga la primera vez cabe en su presupuesto, comprimido como lo sirve el sitio", async () => {
   const { gzipSync } = await import("node:zlib");

@@ -573,7 +573,7 @@
                 <div id="progress-bar" class="h-full bg-gradient-to-r from-green-300 to-green-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
                 <!-- Caracolito/Gusanito de progreso -->
                 <div id="progress-bug" aria-hidden="true" class="absolute top-1/2 -translate-y-1/2 text-xl transition-all duration-500" style="left: 0%;">🐛</div>
-                <div aria-hidden="true" class="absolute right-0 top-1/2 -translate-y-1/2 text-xl">🍓</div>
+                <div id="progress-meta" aria-hidden="true" class="absolute right-0 top-1/2 -translate-y-1/2 text-xl">🍓</div>
             </div>
 
             <!-- Problema corto: no cabe en el girasol. Lo lee el lector de
@@ -700,7 +700,7 @@
                  de la pregunta (juego.css): al fondo, la partida parecía solo un examen. -->
             <div id="partida-huerto" class="border-t-4 border-dashed border-green-200 pt-4">
                 <div class="flex justify-between items-center px-1 mb-2">
-                    <span class="text-sm font-bold text-green-700">Lo que creció en esta partida:</span>
+                    <span id="partida-crecio" class="text-sm font-bold text-green-700">Lo que creció en esta partida:</span>
                     <span id="watering-can" class="text-2xl transition-all duration-500 inline-block" aria-hidden="true">💧🧑‍🌾</span>
                 </div>
                 <div id="garden-plot" class="w-full h-20 bg-gradient-to-t from-emerald-800 to-emerald-600 rounded-2xl p-2 relative flex items-end justify-around overflow-hidden shadow-inner border-b-8 border-amber-950">
@@ -2238,7 +2238,8 @@
             } else {
                 const elegido = {
                     mundo: mundo || MUNDO_INICIAL,
-                    emoji: personaje || PERSONAJE_INICIAL,
+                    // Sin elegir personaje, el de su mundo: en el espacio no llega alguien del huerto.
+                    emoji: !personaje || personaje === PERSONAJE_INICIAL ? personajeDeMundo(mundo) : personaje,
                     tono: TONOS[tono] ? tono : TONO_INICIAL,
                 };
                 if (!perfilEnUso().iniciado) {
@@ -2405,8 +2406,11 @@
         function guardarMiMundo() {
             const raiz = document.getElementById("screen-mundo");
             const p = perfilEnUso();
+            const antes = p.mundo;
             p.mundo = elegidoEn(raiz, "mundo-cambio") || p.mundo;
             p.emoji = elegidoEn(raiz, "personaje-cambio") || p.emoji;
+            // Quien cambia de mundo sin elegir personaje estrena el de ese mundo; quien eligió uno, lo conserva.
+            if (p.mundo !== antes && p.emoji === personajeDeMundo(antes)) p.emoji = personajeDeMundo(p.mundo);
             p.tono = elegidoEn(raiz, "tono-cambio") || p.tono;
             guardarPerfiles();
             aplicarMundo();
@@ -2878,7 +2882,7 @@
         function terminarGuia() {
             const raiz = document.getElementById("screen-guia");
             marcarGuiaVista();
-            crearJugador(document.getElementById("guia-nombre").value, elegidoEn(raiz, "guia-mundo"), PERSONAJE_INICIAL, TONO_INICIAL);
+            crearJugador(document.getElementById("guia-nombre").value, elegidoEn(raiz, "guia-mundo"), PERSONAJE_INICIAL, TONO_INICIAL);   // crearJugador pone el personaje de ese mundo
             entrarAlJardin();
             // La primera vez, eligiendo entre cuatro respuestas: escribir con prisa frustra a
             // quien apenas empieza. El teclado y el dedo siguen a un toque.
