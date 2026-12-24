@@ -7,6 +7,21 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-25
+
+- **Dibujos propios en lugar de emojis** (#201). Lo que crece en la partida y en «Mi mundo»
+  ya era dibujo propio; quedaban emojis, que cada teléfono pinta a su modo, en tres sitios:
+  - **Las tarjetas de las tablas:** ahora llevan el dibujo de lo que da cada tabla en ese
+    mundo, con el color de su tabla (antes, una fruta o un emoji del mundo).
+  - **El mapa de tablas:** cada casilla y la leyenda llevan el dibujo de su estado (sabida,
+    casi, practicando, olvidándose) en el mundo de quien juega.
+  - **La barra de avance:** quien avanza es un dibujo por mundo (gusano, erizo, dinosaurio,
+    cohete, pez, pollito, tortuga, abeja) y la meta, lo que crece en ese mundo.
+  - La frase de acierto ya no empieza con un emoji («¡7 × 8 ya es un planeta!»).
+  - El tope de peso sube de 310 a 315 KB, por decisión del titular; el total queda en 310,2.
+  - Siguen siendo emojis: el personaje de quien juega, los iconos de los botones del inicio
+    y de las pestañas, y los de elegir mundo.
+
 ## 2026-12-24
 
 - **Los ocho mundos, cada uno con su estilo** (#200). Tras #199 quedaban seis mundos con el

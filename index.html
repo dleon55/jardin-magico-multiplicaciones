@@ -1491,10 +1491,10 @@
                 </button>
             </div>
             <ul class="flex flex-wrap justify-center gap-3 text-sm text-gray-700" aria-label="Leyenda">
-                <li class="flex items-center gap-1"><span class="celda-mapa celda-florecida sim-flor" aria-hidden="true">🌸</span> Te la sabes de memoria</li>
-                <li class="flex items-center gap-1"><span class="celda-mapa celda-marchita dice-marca" aria-hidden="true">🥀</span> Se te está olvidando: repásala</li>
-                <li class="flex items-center gap-1"><span class="celda-mapa celda-casi sim-capullo" aria-hidden="true">🌷</span> Casi</li>
-                <li class="flex items-center gap-1"><span class="celda-mapa celda-practica" aria-hidden="true">🌱</span> Practicando</li>
+                <li class="flex items-center gap-1"><span class="celda-mapa celda-florecida" data-sim="florecida" aria-hidden="true"></span> Te la sabes de memoria</li>
+                <li class="flex items-center gap-1"><span class="celda-mapa celda-marchita" data-sim="marchita" aria-hidden="true"></span> Se te está olvidando: repásala</li>
+                <li class="flex items-center gap-1"><span class="celda-mapa celda-casi" data-sim="casi" aria-hidden="true"></span> Casi</li>
+                <li class="flex items-center gap-1"><span class="celda-mapa celda-practica" data-sim="practica" aria-hidden="true"></span> Practicando</li>
                 <li class="flex items-center gap-1"><span class="celda-mapa celda-nuevo" aria-hidden="true"></span> Sin jugar</li>
             </ul>
             <div class="overflow-x-auto">
@@ -3182,7 +3182,7 @@
 
                 const felicitaciones = tonoActual() === "pro" ? FELICITACIONES_PRO : ["¡Espectacular! 🎉", "¡Excelente trabajo! 👏", "¡Correcto! ⭐", "¡Súper bien hecho! 🌟", "¡Tu mundo va creciendo! 🌱"];
                 const rFrase = florecio
-                    ? `${mundo().flor} ¡${numA} × ${numB} ${mundo().dice.ya}!`
+                    ? `¡${numA} × ${numB} ${mundo().dice.ya}!`
                     : felicitaciones[Math.floor(Math.random() * felicitaciones.length)];
                 // Escrita pero lenta: cuenta como acierto y no reinicia nada,
                 // pero así no florece. Se dice, sin regañar, qué falta.

@@ -274,6 +274,23 @@ function svgPlanta(estado, clave = "flores", tabla = 1, variedad = tabla) {
     return `<svg class="arte planta-arte" data-estado="${estado}" data-mundo="${mundoDibujo}" data-tabla="${tabla}"${nombre ? ` data-variedad="${nombre}"` : ""} viewBox="0 0 64 60" aria-hidden="true" focusable="false">${SUELO(mundoDibujo)}${dibujo}</svg>`;
 }
 
+// QUIÉN AVANZA en la barra de la partida, uno por mundo, mirando a la derecha. Eran emojis
+// (un gusano, un cohete…), que cambian de forma con cada teléfono.
+const ANDANTES = {
+    huerto: () => [[14, 45, 7], [25, 41, 7], [36, 45, 7], [48, 38, 9]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#84cc16" ${TRAZO_P}/>`).join("") + `<path d="M50 29 Q52 22 57 22" fill="none" ${TRAZO_P}/>${OJOS(50, 50, 36)}`,
+    bosque: () => `<path d="M8 50 Q9 22 32 22 Q50 23 58 48 L58 50 Z" fill="#a16207" ${TRAZO_P}/><path d="M12 34 L15 22 L22 29 L27 17 L33 27 L40 18 L43 30" fill="#a16207" ${TRAZO_P}/><path d="M44 50 Q44 36 58 48 L58 50 Z" fill="#fde68a" ${TRAZO_P}/><circle cx="58" cy="48" r="2.6" fill="var(--contorno)"/><circle cx="50" cy="41" r="1.7" fill="var(--contorno)"/>`,
+    dinos: () => `<path d="M16 42 L3 33 L14 50 Z" fill="#4ade80" ${TRAZO_P}/><rect x="39" y="22" width="10" height="22" rx="5" fill="#4ade80" ${TRAZO_P}/><ellipse cx="29" cy="41" rx="17" ry="11" fill="#4ade80" ${TRAZO_P}/><rect x="19" y="48" width="7" height="9" rx="3" fill="#22c55e" ${TRAZO_P}/><rect x="32" y="48" width="7" height="9" rx="3" fill="#22c55e" ${TRAZO_P}/><ellipse cx="48" cy="20" rx="10" ry="8" fill="#4ade80" ${TRAZO_P}/><circle cx="51" cy="18" r="1.8" fill="var(--contorno)"/>`,
+    espacio: () => `<path d="M14 32 L2 27 L6 32 L2 37 Z" fill="#facc15" ${TRAZO_P}/><path d="M20 26 L9 17 L15 32 L9 47 L20 38 Z" fill="#fb7185" ${TRAZO_P}/><path d="M14 32 Q34 13 58 32 Q34 51 14 32 Z" fill="#f8fafc" ${TRAZO_P}/><path d="M46 23.5 Q54 27 58 32 Q54 37 46 40.5 Z" fill="#fb7185" ${TRAZO_P}/><circle cx="33" cy="32" r="5.5" fill="#38bdf8" ${TRAZO_P}/>`,
+    mar: () => `<path d="M20 32 L5 20 L5 44 Z" fill="#f97316" ${TRAZO_P}/><path d="M16 32 Q34 12 58 32 Q34 52 16 32 Z" fill="#fb923c" ${TRAZO_P}/><path d="M30 19 Q34 32 30 45" fill="none" stroke="#fff7ed" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="29" r="2" fill="var(--contorno)"/>`,
+    granja: () => `<path d="M26 50 v7 M36 50 v7" stroke="#f97316" stroke-width="3" stroke-linecap="round"/><circle cx="29" cy="38" r="14" fill="#fde047" ${TRAZO_P}/><circle cx="43" cy="23" r="10" fill="#fde047" ${TRAZO_P}/><path d="M52 20 L60 24 L52 27 Z" fill="#f97316" ${TRAZO_P}/><circle cx="46" cy="21" r="1.8" fill="var(--contorno)"/>`,
+    desierto: () => `<rect x="16" y="44" width="8" height="10" rx="3" fill="#86efac" ${TRAZO_P}/><rect x="36" y="44" width="8" height="10" rx="3" fill="#86efac" ${TRAZO_P}/><circle cx="54" cy="40" r="7" fill="#86efac" ${TRAZO_P}/><path d="M8 46 Q10 20 30 20 Q50 20 52 46 Z" fill="#16a34a" ${TRAZO_P}/><path d="M20 46 L26 22 M40 46 L34 22 M14 34 H46" stroke="var(--contorno)" stroke-width="1.8" fill="none"/><circle cx="57" cy="38" r="1.7" fill="var(--contorno)"/>`,
+    flores: () => `<ellipse cx="25" cy="19" rx="8" ry="11" fill="#e0f2fe" ${TRAZO_P}/><ellipse cx="37" cy="18" rx="8" ry="11" fill="#e0f2fe" ${TRAZO_P}/><path d="M14 38 L5 38" ${TRAZO_P}/><ellipse cx="32" cy="38" rx="18" ry="12" fill="#facc15" ${TRAZO_P}/><path d="M24 27.5 V48.5 M33 26 V50" stroke="var(--contorno)" stroke-width="4.5" stroke-linecap="round"/><circle cx="44" cy="35" r="1.9" fill="var(--contorno)"/>`,
+};
+/** Quien avanza en la barra de la partida, en el mundo `clave`. */
+function svgAndante(clave) {
+    return `<svg class="arte andante-arte" data-mundo="${clave}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${(ANDANTES[clave] || ANDANTES.huerto)()}</svg>`;
+}
+
 // --- ARTE DE LA AVENTURA (docs/ESTILO.md) ---
 //
 // Héroes y enemigos dibujados en SVG propio, en lugar de emojis que

@@ -113,7 +113,9 @@ test("cada archivo se queda en un tamaño razonable", async () => {
 // fondo es un paso de compilación (fase 4 del plan), que quitaría unos 70 KB.
 // 24 de diciembre de 2026: el total sube a 310, por decisión del titular: los dibujos propios del
 // espacio y del fondo del mar (antes salían el huerto y el mercado en todos los mundos) pesan 3 KB.
-const TOPES_KB = { "index.html": 75, total: 310, fuentes: 50, iconos: 35 };
+// 25 de diciembre de 2026: el total sube a 315, por decisión del titular: los ocho mapas propios y
+// los dibujos que reemplazan a los emojis (quién avanza en la barra, uno por mundo) dejan el total en 310,2.
+const TOPES_KB = { "index.html": 75, total: 315, fuentes: 50, iconos: 35 };
 
 test("lo que se descarga la primera vez cabe en su presupuesto, comprimido como lo sirve el sitio", async () => {
   const { gzipSync } = await import("node:zlib");

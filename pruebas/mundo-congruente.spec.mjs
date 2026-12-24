@@ -20,10 +20,10 @@ const rotulos = (page) => page.locator(".lugar-mundo").evaluateAll((bs) => bs.ma
 
 test("los ocho mundos traen lo suyo: quién cuida, quién avanza, la meta, el verbo, el personaje y sus lugares", async ({ page }) => {
   await page.goto("./");
-  const mundos = await page.evaluate(() => Object.entries(MUNDOS).map(([k, m]) => ({ k, cuida: m.cuida, camina: m.camina, meta: m.meta, crecio: m.crecio, personaje: m.personaje, valido: personajeValido(m.personaje), lugares: m.lugares })));
+  const mundos = await page.evaluate(() => Object.entries(MUNDOS).map(([k, m]) => ({ k, cuida: m.cuida, crecio: m.crecio, personaje: m.personaje, valido: personajeValido(m.personaje), lugares: m.lugares })));
   expect(mundos).toHaveLength(8);
   for (const m of mundos) {
-    for (const campo of ["cuida", "camina", "meta", "crecio", "personaje"]) expect(m[campo], `${m.k}.${campo}`).toBeTruthy();
+    for (const campo of ["cuida", "crecio", "personaje"]) expect(m[campo], `${m.k}.${campo}`).toBeTruthy();
     expect(m.valido, m.k).toBe(true);
     if (m.k === "huerto") expect(m.lugares).toBeNull();
     else {
@@ -32,9 +32,12 @@ test("los ocho mundos traen lo suyo: quién cuida, quién avanza, la meta, el ve
       for (const [i, tema] of ["tablas", "dividir", "números", "partes", /medir|reloj/].entries()) expect(m.lugares[i].toLowerCase(), m.k).toMatch(tema);
     }
   }
-  // Solo el huerto y la granja se quedan con quien cuida el huerto; nadie más repite el gusano ni la fresa.
+  // Solo el huerto y la granja se quedan con quien cuida el huerto.
   expect(mundos.filter((m) => m.personaje === "🧑‍🌾").map((m) => m.k)).toEqual(["huerto", "granja"]);
-  expect(mundos.filter((m) => m.camina === "🐛" || m.meta === "🍓").map((m) => m.k)).toEqual(["huerto"]);
+  // Quien avanza en la barra es un dibujo propio, distinto en cada mundo (antes, un emoji).
+  const andantes = await page.evaluate(() => Object.keys(MUNDOS).map((k) => svgAndante(k)));
+  expect(new Set(andantes).size).toBe(8);
+  for (const a of andantes) expect(a).toMatch(/^<svg class="arte andante-arte"/);
 });
 
 test("en el espacio: cohete, planeta, base y estrellas; nada de huerto", async ({ page }) => {
@@ -55,8 +58,9 @@ test("en el espacio: cohete, planeta, base y estrellas; nada de huerto", async (
   await expect(page.locator("#modulo-lugar")).toHaveText("En tu mundo: Base de las tablas");
   // La partida.
   await page.evaluate(() => startTable(7));
-  await expect(page.locator("#progress-bug")).toHaveText("🚀");
-  await expect(page.locator("#progress-meta")).toHaveText("🪐");
+  await expect(page.locator('#progress-bug svg.andante-arte[data-mundo="espacio"]')).toBeVisible();
+  await expect(page.locator('#progress-meta svg.planta-arte[data-mundo="espacio"][data-estado="florecida"]')).toBeVisible();
+  for (const id of ["progress-bug", "progress-meta"]) await expect(page.locator(`#${id}`)).toHaveText("");   // sin emojis
   await expect(page.locator("#watering-can")).toHaveText("✨🚀");
   await expect(page.locator("#partida-crecio")).toHaveText("Lo que apareció en esta partida:");
   // La pregunta no va en un girasol amarillo y café.
@@ -72,8 +76,8 @@ test("en el fondo del mar: pez, concha, arrecife y estrellas de mar", async ({ p
   expect((await rotulos(page))[0]).toBe("Tablas: Arrecife de las tablas");
   expect(await page.locator('.escena-lugar[data-lugar="huerto"]').innerHTML()).not.toContain("#9a5b2b");
   await page.evaluate(() => startTable(3));
-  await expect(page.locator("#progress-bug")).toHaveText("🐠");
-  await expect(page.locator("#progress-meta")).toHaveText("🐚");
+  await expect(page.locator('#progress-bug svg.andante-arte[data-mundo="mar"]')).toBeVisible();
+  await expect(page.locator('#progress-meta svg.planta-arte[data-mundo="mar"]')).toBeVisible();
   await expect(page.locator("#partida-crecio")).toHaveText("Lo que llegó en esta partida:");
 });
 
@@ -84,8 +88,8 @@ test("en el huerto todo sigue igual: gusano, fresa, bancal y «Huerto de las tab
   expect(await page.locator('.escena-lugar[data-lugar="huerto"]').innerHTML()).toContain("#9a5b2b");
   await expect(page.locator(".ambiente-mundo")).toHaveCount(0);
   await page.evaluate(() => startTable(3));
-  await expect(page.locator("#progress-bug")).toHaveText("🐛");
-  await expect(page.locator("#progress-meta")).toHaveText("🍓");
+  await expect(page.locator('#progress-bug svg.andante-arte[data-mundo="huerto"]')).toBeVisible();
+  await expect(page.locator('#progress-meta svg.planta-arte[data-mundo="huerto"]')).toBeVisible();
   await expect(page.locator("#watering-can")).toHaveText("💧🧑‍🌾");
   await expect(page.locator("#partida-crecio")).toHaveText("Lo que creció en esta partida:");
 });
@@ -148,12 +152,16 @@ test("los ocho mapas son distintos: cada mundo dibuja a su modo el lugar de las 
   expect(new Set(Object.values(vistos).map((v) => v.flores.replace(/[\d. -]+/g, "").slice(0, 60))).size).toBeGreaterThanOrEqual(5);
 });
 
-for (const [mundo, emoji, primera] of [["espacio", "🚀", "🌍"], ["granja", "🐄", "🐔"], ["bosque", "🌲", "🌲"]]) {
+for (const [mundo, emoji] of [["espacio", "🚀"], ["granja", "🐄"], ["bosque", "🌲"]]) {
   test(`en ${mundo}: las tarjetas de las tablas, la pestaña de «Mi avance» y los botones llevan lo del mundo`, async ({ page }) => {
     await entrarCon(page, mundo);
     await page.click("#btn-tablas");
-    await expect(page.locator(".emoji-tabla").first()).toHaveText(primera);
-    expect(await page.locator(".emoji-tabla").allTextContents()).toEqual(await page.evaluate(() => mundo().flora));
+    // Nueve dibujos de lo que da cada tabla en este mundo, cada uno con el color de su tabla; ningún emoji.
+    await expect(page.locator(`.emoji-tabla > svg.planta-arte[data-mundo="${mundo}"][data-estado="florecida"]`)).toHaveCount(9);
+    expect((await page.locator(".emoji-tabla").allTextContents()).join("").trim()).toBe("");
+    expect(await page.locator(".emoji-tabla > svg").evaluateAll((ss) => new Set(ss.map((s) => s.innerHTML)).size)).toBe(9);
+    const lado = await page.locator(".emoji-tabla > svg").first().evaluate((s) => s.getBoundingClientRect().width);
+    expect(lado).toBeGreaterThanOrEqual(40);
     await page.evaluate(() => { backToSelector(); mostrarJardin(); });
     await expect(page.locator('.pestana-avance[data-pantalla="screen-jardin"]')).toContainText(emoji);
     await expect(page.locator('.pestana-avance[data-pantalla="screen-jardin"]')).not.toContainText("🌱");
@@ -178,4 +186,25 @@ test("en el huerto los títulos siguen verdes", async ({ page }) => {
   await entrarCon(page, "huerto");
   await page.evaluate(() => mostrarJardin());
   expect(await page.locator("#screen-jardin h2[data-foco]").evaluate((h) => getComputedStyle(h).color)).toBe("rgb(21, 128, 61)");
+});
+
+test("el mapa de tablas va dibujado: cada casilla con el dibujo de su estado en ese mundo, y la leyenda igual", async ({ page }) => {
+  await entrarCon(page, "espacio");
+  await page.evaluate(() => {
+    const dia = (k) => fechaMenos(hoy(), k);
+    for (let k = 1; k <= 10; k++) hechos[claveHecho(2, k)] = [{ d: dia(1), m: "e", ok: 1, ms: 2000 }, { d: dia(0), m: "e", ok: 1, ms: 2000 }];
+    hechos[claveHecho(3, 4)] = [{ d: dia(0), m: "e", ok: 1, ms: 2000 }];
+    guardarHechos(); mostrarMapa();
+  });
+  await expect(page.locator('td.celda-mapa[data-hecho="2x5"] svg.planta-arte[data-estado="florecida"][data-mundo="espacio"]')).toBeVisible();
+  await expect(page.locator('td.celda-mapa[data-hecho="3x4"] svg.planta-arte')).toHaveCount(1);
+  await expect(page.locator('td.celda-mapa[data-hecho="9x9"] svg')).toHaveCount(0);   // lo nuevo, vacío
+  // Ninguna casilla lleva emoji: solo el texto para el lector de pantalla.
+  const visibles = await page.locator("td.celda-mapa > span[aria-hidden]").evaluateAll((ss) => ss.map((s) => s.textContent.trim()).join(""));
+  expect(visibles).toBe("");
+  for (const estado of ["florecida", "marchita", "casi", "practica"]) await expect(page.locator(`#screen-mapa [data-sim="${estado}"] svg[data-estado="${estado}"]`)).toBeVisible();
+  // El dibujo cabe en su casilla.
+  const [celda, dibujo] = await page.locator('td.celda-mapa[data-hecho="2x5"]').evaluate((td) => [td.getBoundingClientRect().width, td.querySelector("svg").getBoundingClientRect().width]);
+  expect(dibujo).toBeLessThanOrEqual(celda);
+  expect((await new AxeBuilder({ page }).include("#screen-mapa").analyze()).violations).toEqual([]);
 });
