@@ -1159,3 +1159,11 @@ body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"], [da
 body[data-mundo="flores"] #girasol > svg { color: #f9a8d4; }
 body[data-mundo="flores"] #girasol > svg circle:first-of-type { color: #ec4899; }
 body[data-mundo="flores"] #girasol > svg circle:last-of-type { color: #831843; }
+
+/* ---- Dibujos propios en lugar de emojis (diciembre de 2026) ----
+   Las tarjetas de las tablas, el mapa de tablas y la barra de avance llevaban emojis, que cada
+   teléfono pinta a su modo. Ahora son los mismos dibujos que crecen en la partida. */
+.emoji-tabla { background: rgba(255, 255, 255, 0.75); border-radius: 50%; padding: 0.15rem; }
+.emoji-tabla > svg { display: block; width: 2.75rem; height: 2.75rem; }
+#progress-bug > svg, #progress-meta > svg { display: block; width: 1.5rem; height: 1.5rem; }
+.celda-mapa svg { display: block; width: 1.45rem; height: 1.45rem; margin: auto; }

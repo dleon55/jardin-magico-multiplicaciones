@@ -482,7 +482,6 @@ function fraseDeLoAprendido() {
 }
 
 const NOMBRES_ESTADO = { florecida: "ya te la sabes", marchita: "se te está olvidando, toca repasarla", casi: "casi", practica: "practicando", nuevo: "sin jugar" };
-const simboloEstado = (estado) => ({ florecida: mundo().flor, marchita: mundo().dice.marca, casi: mundo().capullo, practica: "🌱", nuevo: "" })[estado];
 
 // --- MI JARDÍN ---
 //
@@ -514,7 +513,6 @@ function actualizarCuentaFlores() {
     document.querySelectorAll(".nombre-lugar").forEach((e) => { e.textContent = mundo().lugar; });
     // La leyenda, con las palabras del mundo: «Por encontrar», «Dormido: despiértalo repasándolo».
     document.querySelectorAll(".dice-estatus2").forEach((e) => { e.textContent = nombreEstatus("arbolito"); });
-    document.querySelectorAll(".dice-marca").forEach((e) => { e.textContent = mundo().dice.marca; });
     document.querySelectorAll(".dice-nuevo").forEach((e) => { e.textContent = mayuscula(mundo().dice.nuevo); });
     document.querySelectorAll(".dice-olvidado").forEach((e) => { e.textContent = `${mayuscula(mundo().dice.olvidado)}: ${mundo().dice.cuidalo}`; });
 }

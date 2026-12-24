@@ -41,12 +41,14 @@ test("en la selva, el cielo, el mar y la granja los estados tienen dibujos propi
   expect(Object.fromEntries(Object.entries(r).map(([m, v]) => [m, v.suelo]))).toMatchObject({ flores: "#a16207", dinos: "#a16207", espacio: "#94a3b8", mar: "#fcd34d", granja: "#65a30d" });
 });
 
-test("la marca de lo que se olvida es de cada mundo: en la selva duerme, en el cielo se apaga", async ({ page }) => {
+test("la marca de lo que se olvida es de cada mundo y va dibujada: en la selva duerme, en el cielo se apaga", async ({ page }) => {
   await alMenu(page);
-  const marca = (m) => page.evaluate((c) => { perfilEnUso().mundo = c; aplicarMundo(); actualizarCuentaFlores(); return [document.querySelector(".dice-marca").textContent, simboloEstado("marchita")]; }, m);
-  expect(await marca("dinos")).toEqual(["💤", "💤"]);
-  expect(await marca("espacio")).toEqual(["🌑", "🌑"]);
-  expect(await marca("flores")).toEqual(["🥀", "🥀"]);
+  // En la leyenda del mapa de tablas va el mismo dibujo que en el mapa, no un emoji.
+  const marca = (m) => page.evaluate((c) => { perfilEnUso().mundo = c; aplicarMundo(); const e = document.querySelector('[data-sim="marchita"]'); return [e.textContent.trim(), e.querySelector("svg").dataset.estado, e.querySelectorAll("svg").length]; }, m);
+  for (const m of ["dinos", "espacio", "flores"]) expect(await marca(m), m).toEqual(["", "marchita", 1]);
+  // Y cada mundo dibuja lo olvidado a su modo.
+  const dibujos = await page.evaluate(() => ["dinos", "espacio", "flores"].map((c) => svgPlanta("marchita", c, 3, 3)));
+  expect(new Set(dibujos).size).toBe(3);
 });
 
 test("lo florecido es propio de cada mundo y cambia de color con la tabla", async ({ page }) => {
