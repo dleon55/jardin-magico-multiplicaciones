@@ -85,8 +85,84 @@ function faltanParaLugar(lugar) {
     return lugar.pide.filter((n) => !tablaSabida(n));
 }
 
+/** El mundo de quien juega (su clave en MUNDOS); sin nadie, el de serie. */
+const claveMundo = () => (typeof perfilEnUso === "function" && perfilEnUso()?.mundo) || MUNDO_INICIAL;
+
+/** Cómo se llama un lugar en el mundo de quien juega: en el espacio, el huerto es una base. */
+function nombreLugar(lugar) {
+    return MUNDOS[claveMundo()]?.lugares?.[LUGARES.indexOf(lugar)] ?? lugar.nombre;
+}
+
+/** El reloj de «Medir», el mismo en todos los mundos. */
+const relojLugar = (x, y) => `<circle cx="${x}" cy="${y}" r="20" fill="#fff" ${TRAZO_MUNDO}/><path d="M${x} ${y}v-11M${x} ${y}l8 4" stroke="var(--contorno)" stroke-width="3" stroke-linecap="round"/>`;
+/** Tres piedras (o asteroides) con múltiplos de 6. */
+const piedrasLugar = (x, y, relleno) => [[-58, -4, 6], [0, 4, 12], [58, -6, 18]].map(([dx, dy, n]) =>
+    `<ellipse cx="${x + dx}" cy="${y + dy}" rx="24" ry="17" fill="${relleno}" ${TRAZO_MUNDO}/>` +
+    `<text x="${x + dx}" y="${y + dy + 1}" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="800" fill="#92400e">${n}</text>`).join("");
+/** Un entero en cuatro partes, tres de color. */
+function partesLugar(x, y, R, fondo) {
+    const punto = (g) => [x + R * Math.sin((g * Math.PI) / 180), y - R * Math.cos((g * Math.PI) / 180)].map((v) => v.toFixed(1));
+    const gajo = (g0, g1, color) => `<path d="M${x} ${y}L${punto(g0)}A${R} ${R} 0 0 1 ${punto(g1)}Z" fill="${color}" ${TRAZO_MUNDO}/>`;
+    return `<circle cx="${x}" cy="${y}" r="${R}" fill="${fondo}" ${TRAZO_MUNDO}/>` + gajo(0, 90, "#fb7185") + gajo(90, 180, "#fdba74") + gajo(180, 270, "#fde68a") +
+        `<circle cx="${x}" cy="${y}" r="9" fill="#facc15" ${TRAZO_MUNDO}/>`;
+}
+
+// Los lugares del ESPACIO: una base con su cohete, la Luna, un cinturón de asteroides,
+// un planeta con anillo y una estación. Antes, en el espacio salían el huerto y el mercado.
+function escenaEspacio(lugar) {
+    const { cx: x, cy: y } = lugar;
+    const T = TRAZO_MUNDO;
+    if (lugar.id === "huerto") {
+        return `<ellipse cx="${x}" cy="${y + 22}" rx="92" ry="36" fill="#8286c4" ${T}/>` +
+            [[-60, 30, 12, 5], [-8, 42, 16, 6], [58, 34, 10, 4]].map(([dx, dy, rx, ry]) => `<ellipse cx="${x + dx}" cy="${y + dy}" rx="${rx}" ry="${ry}" fill="#6366a8"/>`).join("") +
+            `<path d="M${x - 70} ${y + 18}a32 32 0 0 1 64 0z" fill="#bfdbfe" ${T}/><path d="M${x - 46} ${y + 18}v-12a8 8 0 0 1 16 0v12z" fill="#1e3a8a" ${T}/>` +
+            `<path d="M${x + 22} ${y + 6}l-14 18h14zM${x + 50} ${y + 6}l14 18h-14z" fill="#fb7185" ${T}/><path d="M${x + 28} ${y + 14}h16l-8 18z" fill="#facc15" ${T}/>` +
+            `<path d="M${x + 36} ${y - 54}q20 26 12 68h-24q-8-42 12-68z" fill="#f8fafc" ${T}/><circle cx="${x + 36}" cy="${y - 18}" r="7" fill="#38bdf8" ${T}/>`;
+    }
+    if (lugar.id === "bosque") {
+        // La Luna, partida en dos mitades: dividir.
+        return `<circle cx="${x}" cy="${y}" r="50" fill="#f1f5f9" ${T}/><path d="M${x} ${y - 50}a50 50 0 0 1 0 100z" fill="#cbd5e1" ${T}/>` +
+            [[-22, -16, 9], [-12, 20, 6], [22, -8, 8], [16, 24, 5]].map(([dx, dy, r]) => `<circle cx="${x + dx}" cy="${y + dy}" r="${r}" fill="#94a3b8" opacity=".7"/>`).join("");
+    }
+    if (lugar.id === "rio") return piedrasLugar(x, y, "#cbd5e1");
+    if (lugar.id === "partes") {
+        const anillo = (d, ancho, color) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${ancho}" stroke-linecap="round"/>`;
+        const atras = `M${x - 78} ${y + 6}a78 20 0 0 1 156 0`, frente = `M${x - 78} ${y + 6}a78 20 0 0 0 156 0`;
+        return anillo(atras, 11, "var(--contorno)") + anillo(atras, 6, "#fde68a") + partesLugar(x, y, 46, "#e0e7ff") + anillo(frente, 11, "var(--contorno)") + anillo(frente, 6, "#fde68a");
+    }
+    return [-1, 1].map((s) => `<rect x="${x + (s < 0 ? -84 : 30)}" y="${y - 8}" width="54" height="30" rx="4" fill="#60a5fa" ${T}/>` +
+            `<path d="M${x + s * 57 - 9} ${y - 8}v30M${x + s * 57 + 9} ${y - 8}v30" stroke="var(--contorno)" stroke-width="2"/>`).join("") +
+        `<rect x="${x - 32}" y="${y - 22}" width="64" height="58" rx="14" fill="#e2e8f0" ${T}/><circle cx="${x - 12}" cy="${y + 16}" r="7" fill="#38bdf8" ${T}/><circle cx="${x + 12}" cy="${y + 16}" r="7" fill="#38bdf8" ${T}/>` +
+        relojLugar(x, y - 40);
+}
+
+// Los lugares del FONDO DEL MAR: un arrecife, una cueva, conchas numeradas, una concha en partes y un tesoro.
+function escenaMar(lugar) {
+    const { cx: x, cy: y } = lugar;
+    const T = TRAZO_MUNDO;
+    if (lugar.id === "huerto") {
+        const coral = (cx, cy, color, k) => [["var(--contorno)", 13], [color, 8]].map(([c, w]) =>
+            `<path d="M${cx} ${cy}v${-34 * k}M${cx} ${cy - 12 * k}l${-13 * k} ${-14 * k}M${cx} ${cy - 20 * k}l${13 * k} ${-14 * k}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+        return `<ellipse cx="${x}" cy="${y + 22}" rx="92" ry="34" fill="#f5d79b" ${T}/>` + coral(x - 52, y + 22, "#fb7185", 1) + coral(x - 8, y + 30, "#fb923c", 1.25) + coral(x + 40, y + 24, "#c084fc", 1) +
+            `<path d="M${x + 66} ${y + 26}q-10-16 0-30q10-14 0-28" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>` +
+            `<path d="M${x + 4} ${y - 44}q14-12 28 0q-14 12-28 0zM${x + 4} ${y - 44}l-10-8v16z" fill="#facc15" ${T}/><circle cx="${x + 24}" cy="${y - 46}" r="2" fill="var(--contorno)"/>`;
+    }
+    if (lugar.id === "bosque") {
+        return `<path d="M${x - 78} ${y + 42}q-4-88 78-90t78 90z" fill="#94a3b8" ${T}/><path d="M${x - 32} ${y + 42}q0-52 32-52t32 52z" fill="#0c4a6e" ${T}/>` +
+            [[-50, -4, 7], [52, 6, 5], [40, -22, 4]].map(([dx, dy, r]) => `<circle cx="${x + dx}" cy="${y + dy}" r="${r}" fill="#cbd5e1" opacity=".8"/>`).join("") +
+            [[-6, 16, 5], [8, 2, 4], [-2, -8, 3]].map(([dx, dy, r]) => `<circle cx="${x + dx}" cy="${y + dy}" r="${r}" fill="none" stroke="#bae6fd" stroke-width="2"/>`).join("");
+    }
+    if (lugar.id === "rio") return piedrasLugar(x, y, "#fef3c7");
+    if (lugar.id === "partes") return partesLugar(x, y, 50, "#fff1f2");
+    return `<rect x="${x - 50}" y="${y - 2}" width="100" height="44" rx="6" fill="#b45309" ${T}/><path d="M${x - 50} ${y + 2}q0-34 50-34t50 34z" fill="#d97706" ${T}/>` +
+        `<rect x="${x - 9}" y="${y - 30}" width="18" height="72" fill="#facc15" ${T}/><circle cx="${x}" cy="${y + 12}" r="7" fill="#fef9c3" ${T}/>` +
+        [[-66, 40], [-78, 30], [68, 38]].map(([dx, dy]) => `<circle cx="${x + dx}" cy="${y + dy}" r="8" fill="#facc15" ${T}/>`).join("") + relojLugar(x, y - 54);
+}
+
 /** El dibujo de cada lugar, con pocas formas y el contorno del juego. */
 function escenaLugar(lugar) {
+    if (claveMundo() === "espacio") return escenaEspacio(lugar);
+    if (claveMundo() === "mar") return escenaMar(lugar);
     const { cx: x, cy: y } = lugar;
     const T = TRAZO_MUNDO;
     if (lugar.id === "huerto") {
@@ -119,9 +195,17 @@ function escenaLugar(lugar) {
         `<circle cx="${x - 30}" cy="${y + 18}" r="10" fill="#facc15" ${T}/><rect x="${x + 12}" y="${y + 6}" width="30" height="24" rx="4" fill="#fff" ${T}/><path d="M${x + 12} ${y + 14}h30" stroke="#ef4444" stroke-width="5"/>`;
 }
 
-/** Una flor del camino. */
+/** Una estrella de cinco puntas (en el espacio, del cielo; en el mar, de mar). */
+function estrellaDelMundo(x, y, R, color) {
+    const puntas = Array.from({ length: 10 }, (_, k) => { const r = k % 2 ? R * 0.45 : R, g = (k * 36 * Math.PI) / 180; return `${(x + r * Math.sin(g)).toFixed(1)} ${(y - r * Math.cos(g)).toFixed(1)}`; });
+    return `<path d="M${puntas.join("L")}Z" fill="${color}" stroke="var(--contorno)" stroke-width="1.8" stroke-linejoin="round"/>`;
+}
+
+/** Lo que brota en el camino con lo aprendido: flores; en el espacio, estrellas; en el mar, estrellas de mar. */
 function florDelMundo([x, y], i) {
     const color = COLORES_FLOR_MUNDO[i % COLORES_FLOR_MUNDO.length];
+    if (claveMundo() === "espacio") return `<g class="flor-mundo">${estrellaDelMundo(x, y, 11, i % 3 ? "#fde047" : "#fff7d1")}</g>`;
+    if (claveMundo() === "mar") return `<g class="flor-mundo">${estrellaDelMundo(x, y + 4, 11, i % 2 ? "#fb923c" : "#fb7185")}</g>`;
     const petalos = [0, 72, 144, 216, 288].map((g) =>
         `<circle cx="${(x + 6 * Math.sin((g * Math.PI) / 180)).toFixed(1)}" cy="${(y - 6 * Math.cos((g * Math.PI) / 180)).toFixed(1)}" r="4.6" fill="${color}" stroke="var(--contorno)" stroke-width="1.5"/>`).join("");
     return `<g class="flor-mundo"><path d="M${x} ${y}v12" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>${petalos}<circle cx="${x}" cy="${y}" r="3.4" fill="#fff7d1" stroke="var(--contorno)" stroke-width="1.5"/></g>`;
@@ -147,6 +231,14 @@ function svgMundo(dormidos, flores, banderines = 0, racha = 0, solConRayos = fal
         s += `<g class="rayos-sol" stroke="var(--sol)" stroke-width="5" stroke-linecap="round">` + [0, 45, 90, 135, 180, 225, 270, 315].map((g) => {
             const [c, n] = [Math.cos((g * Math.PI) / 180), Math.sin((g * Math.PI) / 180)];
             return `<path d="M${(318 + 29 * c).toFixed(1)} ${(46 + 29 * n).toFixed(1)}L${(318 + 38 * c).toFixed(1)} ${(46 + 38 * n).toFixed(1)}"/>`;
+        }).join("") + `</g>`;
+    }
+    // El ambiente: en el espacio, estrellas lejanas; en el mar, burbujas.
+    if (claveMundo() === "espacio" || claveMundo() === "mar") {
+        const mar = claveMundo() === "mar";
+        s += `<g class="ambiente-mundo">` + Array.from({ length: 46 }, (_, k) => {
+            const [x, y, r] = [(k * 97 + 31) % MUNDO_ANCHO, 20 + ((k * 211 + 57) % (MUNDO_ALTO - 40)), mar ? 3 + (k % 3) * 1.5 : 1.2 + (k % 3) * 0.7];
+            return mar ? `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#e0f2fe" stroke-width="1.5" opacity=".6"/>` : `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${0.5 + (k % 4) * 0.12}"/>`;
         }).join("") + `</g>`;
     }
     s += `<circle class="mundo-sol" cx="318" cy="46" r="22" fill="var(--sol)" stroke="var(--contorno)" stroke-width="3"/>`;

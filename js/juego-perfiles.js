@@ -40,7 +40,11 @@ function aplicarMundo() {
     // Lumi, con lo que ha crecido quien juega; en la bienvenida, semilla.
     ponerEtapaLumi(pantallaActual === "screen-welcome" ? 0 : etapaGuardadaLumi());
     // Quien riega el bancal de la partida es el personaje de quien juega.
-    document.getElementById("watering-can").textContent = `💧${perfilEnUso().emoji}`;
+    document.getElementById("watering-can").textContent = `${m.cuida}${perfilEnUso().emoji}`;
+    // La barra de avance y «lo que creció» también son del mundo: en el espacio, un cohete rumbo a un planeta.
+    document.getElementById("progress-bug").textContent = m.camina;
+    document.getElementById("progress-meta").textContent = m.meta;
+    document.getElementById("partida-crecio").textContent = `Lo que ${m.crecio} en esta partida:`;
     document.querySelectorAll(".sim-flor").forEach((e) => { e.textContent = m.flor; });
     document.querySelectorAll(".sim-capullo").forEach((e) => { e.textContent = m.capullo; });
     document.querySelectorAll(".sim-mundo").forEach((e) => { e.textContent = m.emoji; });

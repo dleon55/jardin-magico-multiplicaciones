@@ -1,0 +1,120 @@
+// Cada mundo, congruente: quien elige el espacio no ve un huerto, un granjero ni una fresa.
+// El mapa (sus lugares y lo que brota en el camino), la partida (quién avanza, hacia dónde y
+// qué se dice de lo ganado) y el personaje de serie siguen al mundo elegido.
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test.use({ storageState: { cookies: [], origins: [] } });
+
+/** Entra por la guía eligiendo un mundo y deja el inicio con «Más temas» abierta. */
+async function entrarCon(page, mundo) {
+  await page.goto("./");
+  await page.fill("#guia-nombre", "Ana");
+  await page.click("#guia-seguir");
+  await page.click(`#screen-guia label:has(input[value="${mundo}"])`);
+  await page.click("#guia-seguir");
+  await page.evaluate(() => { almacen.guardar("diagnostico", "saltado"); backToSelector(); abrirSeccion("temas"); });
+  await expect(page.locator("#mundo-mapa svg.mundo-arte")).toBeVisible();
+}
+const rotulos = (page) => page.locator(".lugar-mundo").evaluateAll((bs) => bs.map((b) => b.getAttribute("aria-label").split(".")[0]));
+
+test("los ocho mundos traen lo suyo: quién cuida, quién avanza, la meta, el verbo, el personaje y sus lugares", async ({ page }) => {
+  await page.goto("./");
+  const mundos = await page.evaluate(() => Object.entries(MUNDOS).map(([k, m]) => ({ k, cuida: m.cuida, camina: m.camina, meta: m.meta, crecio: m.crecio, personaje: m.personaje, valido: personajeValido(m.personaje), lugares: m.lugares })));
+  expect(mundos).toHaveLength(8);
+  for (const m of mundos) {
+    for (const campo of ["cuida", "camina", "meta", "crecio", "personaje"]) expect(m[campo], `${m.k}.${campo}`).toBeTruthy();
+    expect(m.valido, m.k).toBe(true);
+    if (m.k === "huerto") expect(m.lugares).toBeNull();
+    else {
+      expect(m.lugares, m.k).toHaveLength(5);
+      expect(m.lugares[0], m.k).not.toContain("Huerto");
+      for (const [i, tema] of ["tablas", "dividir", "números", "partes", /medir|reloj/].entries()) expect(m.lugares[i].toLowerCase(), m.k).toMatch(tema);
+    }
+  }
+  // Solo el huerto y la granja se quedan con quien cuida el huerto; nadie más repite el gusano ni la fresa.
+  expect(mundos.filter((m) => m.personaje === "🧑‍🌾").map((m) => m.k)).toEqual(["huerto", "granja"]);
+  expect(mundos.filter((m) => m.camina === "🐛" || m.meta === "🍓").map((m) => m.k)).toEqual(["huerto"]);
+});
+
+test("en el espacio: cohete, planeta, base y estrellas; nada de huerto", async ({ page }) => {
+  await entrarCon(page, "espacio");
+  expect(await page.evaluate(() => perfilEnUso().emoji)).toBe("🚀");
+  expect(await rotulos(page)).toEqual(["Tablas: Base de las tablas", "Dividir: Luna de dividir", "Números: Cinturón de los números", "Fracciones: Planeta de las partes", "Medir: Estación de medir"]);
+  // El dibujo de Tablas ya no es el bancal con brotes (tierra #9a5b2b, brotes #4ade80).
+  const tablas = await page.locator('.escena-lugar[data-lugar="huerto"]').innerHTML();
+  expect(tablas).not.toContain("#9a5b2b");
+  expect(tablas).not.toContain("#4ade80");
+  await expect(page.locator(".ambiente-mundo circle")).toHaveCount(46);
+  // Lo aprendido brota como estrellas, sin tallo.
+  await page.evaluate(() => { for (let k = 1; k <= 10; k++) hechos[claveHecho(2, k)] = [{ d: fechaMenos(hoy(), 1), m: "e", ok: 1, ms: 2000 }, { d: hoy(), m: "e", ok: 1, ms: 2000 }]; guardarHechos(); mostrarPantalla("screen-selector"); });
+  expect(await page.locator(".flor-mundo").count()).toBeGreaterThan(0);
+  expect(await page.locator(".flor-mundo").first().innerHTML()).not.toContain("#15803d");
+  // El módulo dice el nombre del lugar en este mundo.
+  await page.click("#btn-tablas");
+  await expect(page.locator("#modulo-lugar")).toHaveText("En tu mundo: Base de las tablas");
+  // La partida.
+  await page.evaluate(() => startTable(7));
+  await expect(page.locator("#progress-bug")).toHaveText("🚀");
+  await expect(page.locator("#progress-meta")).toHaveText("🪐");
+  await expect(page.locator("#watering-can")).toHaveText("✨🚀");
+  await expect(page.locator("#partida-crecio")).toHaveText("Lo que apareció en esta partida:");
+  // La pregunta no va en un girasol amarillo y café.
+  const centro = await page.locator("#girasol > svg circle").last().evaluate((c) => getComputedStyle(c).color);
+  expect(centro).toBe("rgb(30, 27, 75)");
+  await page.evaluate(() => { for (let i = 0; i < 5; i++) { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); } endGameSuccess(); });
+  await expect(page.locator("#victoria-crecio")).toHaveText("Esto apareció en esta ronda:");
+});
+
+test("en el fondo del mar: pez, concha, arrecife y estrellas de mar", async ({ page }) => {
+  await entrarCon(page, "mar");
+  expect(await page.evaluate(() => perfilEnUso().emoji)).toBe("🐙");
+  expect((await rotulos(page))[0]).toBe("Tablas: Arrecife de las tablas");
+  expect(await page.locator('.escena-lugar[data-lugar="huerto"]').innerHTML()).not.toContain("#9a5b2b");
+  await page.evaluate(() => startTable(3));
+  await expect(page.locator("#progress-bug")).toHaveText("🐠");
+  await expect(page.locator("#progress-meta")).toHaveText("🐚");
+  await expect(page.locator("#partida-crecio")).toHaveText("Lo que llegó en esta partida:");
+});
+
+test("en el huerto todo sigue igual: gusano, fresa, bancal y «Huerto de las tablas»", async ({ page }) => {
+  await entrarCon(page, "huerto");
+  expect(await page.evaluate(() => perfilEnUso().emoji)).toBe("🧑‍🌾");
+  expect((await rotulos(page))[0]).toBe("Tablas: Huerto de las tablas");
+  expect(await page.locator('.escena-lugar[data-lugar="huerto"]').innerHTML()).toContain("#9a5b2b");
+  await expect(page.locator(".ambiente-mundo")).toHaveCount(0);
+  await page.evaluate(() => startTable(3));
+  await expect(page.locator("#progress-bug")).toHaveText("🐛");
+  await expect(page.locator("#progress-meta")).toHaveText("🍓");
+  await expect(page.locator("#watering-can")).toHaveText("💧🧑‍🌾");
+  await expect(page.locator("#partida-crecio")).toHaveText("Lo que creció en esta partida:");
+});
+
+test("al cambiar de mundo, el personaje de serie cambia con él; el que se eligió, se conserva", async ({ page }) => {
+  await entrarCon(page, "huerto");
+  const cambiar = async (mundo, personaje) => {
+    await page.evaluate(() => mostrarMiMundo());
+    await page.click(`#screen-mundo label:has(input[name="mundo-cambio"][value="${mundo}"])`);
+    if (personaje) await page.click(`#screen-mundo label:has(input[name="personaje-cambio"][value="${personaje}"])`);
+    await page.evaluate(() => guardarMiMundo());
+    return page.evaluate(() => [perfilEnUso().mundo, perfilEnUso().emoji]);
+  };
+  expect(await cambiar("espacio")).toEqual(["espacio", "🚀"]);
+  expect(await cambiar("mar")).toEqual(["mar", "🐙"]);
+  expect(await cambiar("dinos", "🦉")).toEqual(["dinos", "🦉"]);   // lo eligió
+  expect(await cambiar("espacio")).toEqual(["espacio", "🦉"]);     // y lo conserva
+  // El mapa y la partida se repintan con el mundo nuevo.
+  await page.evaluate(() => abrirSeccion("temas"));
+  expect((await rotulos(page))[0]).toBe("Tablas: Base de las tablas");
+});
+
+for (const mundo of ["espacio", "mar"]) {
+  test(`el mapa de ${mundo} cabe en el teléfono y pasa la revisión de accesibilidad`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await entrarCon(page, mundo);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    expect((await new AxeBuilder({ page }).include("#screen-selector").analyze()).violations).toEqual([]);
+    await page.evaluate(() => startTable(4));
+    expect((await new AxeBuilder({ page }).include("#screen-game").analyze()).violations).toEqual([]);
+  });
+}

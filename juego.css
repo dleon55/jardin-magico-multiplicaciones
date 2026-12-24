@@ -633,7 +633,7 @@ main button:is(.shadow-sm, .shadow-md, .shadow-lg, .shadow-xl):active:not(:disab
 
 /* EL MUNDO VIVO: el dibujo ocupa la caja y los lugares son botones encima. */
 :root { --mundo-pasto: #a5e08f; --mundo-pasto-2: #8fd27a; --mundo-agua: #5cc8f5; --mundo-sendero: #f3d9a4; --mundo-niebla: #ffffff; --mundo-zzz: #57534e; --mundo-cielo: linear-gradient(#a9e1ff, #ffeec2); }
-body[data-mundo="espacio"] { --mundo-pasto: #2b2a5e; --mundo-pasto-2: #232252; --mundo-agua: #3b82f6; --mundo-sendero: #a5b4fc; --mundo-niebla: #6366a8; --mundo-zzz: #eef2ff; --mundo-cielo: linear-gradient(#17143a, #3a2a6e); }
+body[data-mundo="espacio"] { --mundo-pasto: #2b2a5e; --mundo-pasto-2: #232252; --mundo-agua: #4f46b8; --mundo-sendero: #a5b4fc; --mundo-niebla: #6366a8; --mundo-zzz: #eef2ff; --mundo-cielo: linear-gradient(#17143a, #3a2a6e); }
 body[data-mundo="mar"] { --mundo-pasto: #7dd3c8; --mundo-pasto-2: #5ec4b8; --mundo-agua: #2563eb; --mundo-cielo: linear-gradient(#bae6fd, #e0f2fe); }
 body[data-mundo="desierto"] { --mundo-pasto: #f5d48a; --mundo-pasto-2: #ecc56f; --mundo-sendero: #fff3d1; --mundo-cielo: linear-gradient(#fde68a, #fff7ed); }
 body[data-mundo="bosque"], body[data-mundo="dinos"] { --mundo-pasto: #8fd37a; --mundo-pasto-2: #77c463; }
@@ -1125,3 +1125,19 @@ body[data-tono="brote"] #btn-equipo { grid-column: 1 / -1; }
     .atajos .mosaico-icono { font-size: 1.15rem; width: 1.6rem; height: 1.6rem; }
     .atajos .mosaico-titulo { font-size: min(0.875rem, 4vw); line-height: 1.1; }
 }
+
+/* ---- Cada mundo, congruente (diciembre de 2026) ----
+   La pregunta va en un girasol; en el espacio es un astro y en el mar, una burbuja: sin flores de huerto. */
+body[data-mundo="espacio"] #girasol > svg { color: #a5b4fc; }
+body[data-mundo="espacio"] #girasol > svg circle:first-of-type { color: #818cf8; }
+body[data-mundo="espacio"] #girasol > svg circle:last-of-type { color: #1e1b4b; }
+body[data-mundo="mar"] #girasol > svg { color: #7dd3fc; }
+body[data-mundo="mar"] #girasol > svg circle:first-of-type { color: #38bdf8; }
+body[data-mundo="mar"] #girasol > svg circle:last-of-type { color: #0c4a6e; }
+/* La barra de avance y el rótulo de lo ganado, del color del mundo. */
+body[data-mundo="espacio"] #progress-bar { background-image: linear-gradient(to right, #a5b4fc, #6366f1); }
+body[data-mundo="mar"] #progress-bar { background-image: linear-gradient(to right, #7dd3fc, #0ea5e9); }
+body[data-mundo="espacio"] #partida-crecio { color: #3730a3; }
+body[data-mundo="mar"] #partida-crecio { color: #075985; }
+body[data-mundo="espacio"] #partida-huerto { border-color: #c7d2fe; }
+body[data-mundo="mar"] #partida-huerto { border-color: #bae6fd; }

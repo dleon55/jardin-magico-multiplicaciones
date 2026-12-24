@@ -257,7 +257,7 @@ function endGameSuccess() {
     plantasVictoria.replaceChildren(...crecidas.map((s) => s.cloneNode(true)));
     plantasVictoria.classList.toggle("hidden", crecidas.length === 0);
     crecio.classList.toggle("hidden", crecidas.length === 0);
-    crecio.textContent = "Esto creció en esta ronda:";   // sin nombrarlo: en cada mundo es otra cosa (matas, huevos, estrellas…)
+    crecio.textContent = `Esto ${mundo().crecio} en esta ronda:`;   // sin nombrarlo: en cada mundo es otra cosa (matas, huevos, estrellas…)
     // Las tablas van en rondas de 5: otra ronda sigue donde quedó esta (fuera de la expedición y del equipo).
     const otra = document.getElementById("btn-otra-ronda");
     const hayOtra = typeof currentTable === "number" && !equipo && !expedicion && !sesionVencida();   // con el tiempo cumplido, toca despedirse
