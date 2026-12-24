@@ -1166,4 +1166,5 @@ body[data-mundo="flores"] #girasol > svg circle:last-of-type { color: #831843; }
 .emoji-tabla { background: rgba(255, 255, 255, 0.75); border-radius: 50%; padding: 0.15rem; }
 .emoji-tabla > svg { display: block; width: 2.75rem; height: 2.75rem; }
 #progress-bug > svg, #progress-meta > svg { display: block; width: 1.5rem; height: 1.5rem; }
-.celda-mapa svg { display: block; width: 1.45rem; height: 1.45rem; margin: auto; }
+/* El dibujo no ensancha la casilla: a 320 px el mapa entero debe caber. */
+.celda-mapa svg { display: block; width: 1.05rem; height: 1.05rem; margin: auto; }
