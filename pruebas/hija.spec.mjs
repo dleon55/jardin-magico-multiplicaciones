@@ -97,11 +97,48 @@ test.describe("lo que florece no es todo igual", () => {
     expect(r.fueraDeRango).toEqual(["rosa", "rosa", "girasol"]);   // cualquier número cae en una variedad
   });
 
-  test("solo cambia lo florecido: el capullo, el brote y lo marchito siguen igual; los demás mundos, también", async ({ page }) => {
+  test("los otros seis mundos tienen cinco variedades cada uno, con nombre y dibujo propios", async ({ page }) => {
+    await page.goto("./");
+    const r = await page.evaluate(() => Object.fromEntries(["espacio", "mar", "granja", "dinos", "bosque", "desierto"].map((m) => {
+      const dibujos = VARIEDADES[m].map((_, i) => svgPlanta("florecida", m, 3, i));
+      return [m, { nombres: VARIEDADES[m].map(([n]) => n), distintos: new Set(dibujos).size, marcados: dibujos.map((d) => d.match(/data-variedad="([^"]+)"/)?.[1]),
+        primera: svgPlanta("florecida", m, 3, 0).includes(FLORECIDA[m](TONOS_TABLA[2])),   // la primera es la de siempre: nadie pierde su dibujo
+        conColor: VARIEDADES[m].every((_, i) => svgPlanta("florecida", m, 2, i) !== svgPlanta("florecida", m, 7, i)),   // todas cambian con la tabla
+        validos: dibujos.every((d) => { const caja = document.createElement("div"); caja.innerHTML = d; const svg = caja.querySelector("svg.planta-arte"); return svg && svg.childElementCount >= 4 && !/NaN|undefined|null/.test(d); }) }];
+    })));
+    expect(Object.fromEntries(Object.entries(r).map(([m, v]) => [m, v.nombres]))).toEqual({
+      espacio: ["planeta", "luna", "estrella", "cohete", "platillo"], mar: ["pez", "pulpo", "medusa", "estrella de mar", "cangrejo"],
+      granja: ["gallina", "cerdito", "vaca", "oveja", "pato"], dinos: ["cría", "cuellilargo", "tres cuernos", "con placas", "volador"],
+      bosque: ["roble", "pino", "hongo", "bellota", "búho"], desierto: ["cactus", "nopal", "palmera", "biznaga", "camello"],
+    });
+    for (const [m, v] of Object.entries(r)) {
+      expect(v.distintos, m).toBe(5);
+      expect(v.marcados, m).toEqual(v.nombres);
+      expect([v.primera, v.conColor, v.validos], m).toEqual([true, true, true]);
+    }
+  });
+
+  test("en esos mundos, las nueve tarjetas de las tablas y un bancal del jardín ya no repiten un solo dibujo", async ({ page }) => {
+    await page.goto("./");
+    await page.fill("#player-name", "Ana");
+    await page.click("#screen-welcome button:has-text('A jugar')");
+    for (const m of ["espacio", "mar", "granja", "dinos", "bosque", "desierto"]) {
+      const [tarjetas, bancal] = await page.evaluate((c) => {
+        perfilEnUso().mundo = c; aplicarMundo();
+        const de = (s) => s.match(/data-variedad="([^"]+)"/)[1];
+        return [[...document.querySelectorAll(".emoji-tabla > svg")].map((s) => s.dataset.variedad), Array.from({ length: 10 }, (_, k) => de(svgPlanta("florecida", c, 7, variedadDePlanta(7, k + 1))))];
+      }, m);
+      expect(new Set(tarjetas).size, m).toBe(5);
+      expect(new Set(bancal).size, m).toBeGreaterThanOrEqual(4);
+      for (let k = 1; k < tarjetas.length; k++) expect(tarjetas[k], `${m}: tarjetas vecinas`).not.toBe(tarjetas[k - 1]);
+    }
+  });
+
+  test("solo cambia lo florecido: el capullo, el brote y lo marchito siguen igual en todos los mundos", async ({ page }) => {
     await page.goto("./");
     const r = await page.evaluate(() => ({
       estados: ["nuevo", "practica", "casi", "marchita"].map((e) => svgPlanta(e, "flores", 3, 1) === svgPlanta(e, "flores", 3, 5) && !svgPlanta(e, "flores", 3, 5).includes("data-variedad")),
-      otros: ["bosque", "dinos", "espacio", "mar", "granja", "desierto"].map((m) => svgPlanta("florecida", m, 3, 1) === svgPlanta("florecida", m, 3, 5) && !svgPlanta("florecida", m, 3, 5).includes("data-variedad")),
+      otros: ["bosque", "dinos", "espacio", "mar", "granja", "desierto"].map((m) => ["nuevo", "practica", "casi", "marchita"].every((e) => svgPlanta(e, m, 3, 1) === svgPlanta(e, m, 3, 4) && !svgPlanta(e, m, 3, 4).includes("data-variedad"))),
       porDefecto: svgPlanta("florecida", "flores", 4).match(/data-variedad="([^"]+)"/)[1],   // sin variedad, la de la tabla
       colorDeTabla: svgPlanta("florecida", "flores", 2, 1) !== svgPlanta("florecida", "flores", 7, 1),   // el tulipán cambia de color con la tabla
     }));

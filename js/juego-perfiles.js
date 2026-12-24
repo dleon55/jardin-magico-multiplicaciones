@@ -33,14 +33,14 @@ function aplicarMundo() {
     if (pantallaActual === "screen-welcome") delete document.body.dataset.mundo;
     else document.body.dataset.mundo = perfilEnUso().mundo;
     pintarFondo(pantallaActual === "screen-welcome" ? null : perfilEnUso().mundo);
-    document.getElementById("display-personaje").textContent = perfilEnUso().emoji;
+    document.getElementById("display-personaje").innerHTML = svgPersonaje(perfilEnUso().emoji);
     // El tono de quien juega; en la bienvenida, ninguno.
     if (pantallaActual === "screen-welcome") delete document.body.dataset.tono;
     else document.body.dataset.tono = tonoActual();
     // Lumi, con lo que ha crecido quien juega; en la bienvenida, semilla.
     ponerEtapaLumi(pantallaActual === "screen-welcome" ? 0 : etapaGuardadaLumi());
     // Quien riega el bancal de la partida es el personaje de quien juega.
-    document.getElementById("watering-can").textContent = `${m.cuida}${perfilEnUso().emoji}`;
+    document.getElementById("watering-can").innerHTML = svgPersonaje(perfilEnUso().emoji);
     // La barra de avance y «lo que creció» también son del mundo: en el espacio, un cohete rumbo a un planeta.
     const clave = perfilEnUso().mundo;
     document.getElementById("progress-bug").innerHTML = svgAndante(clave);
@@ -48,7 +48,8 @@ function aplicarMundo() {
     document.getElementById("partida-crecio").textContent = `Lo que ${m.crecio} en esta partida:`;
     // La leyenda del mapa de tablas, con los mismos dibujos que el mapa.
     document.querySelectorAll("[data-sim]").forEach((e) => { e.innerHTML = svgPlanta(e.dataset.sim, clave, 3, 3); });
-    document.querySelectorAll(".sim-mundo").forEach((e) => { e.textContent = m.emoji; });
+    // El dibujo del mundo (lo que crece ahí), donde antes iba su emoji.
+    document.querySelectorAll(".sim-mundo").forEach((e) => { e.innerHTML = svgPlanta("florecida", perfilEnUso().mundo, 5, 5); });
     // Cada tabla lleva el dibujo de lo que da en este mundo (en el espacio, un planeta; no una fresa).
     document.querySelectorAll(".emoji-tabla").forEach((e, k) => { e.innerHTML = svgPlanta("florecida", clave, k + 1, k + 1); });
     elegirMusica();   // al cambiar de mundo, cambia la música

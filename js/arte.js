@@ -202,6 +202,8 @@ const FLORECIDA = {
 // (7 × 8 y 8 × 7 son una sola planta), y las vecinas de un bancal salen distintas.
 const TALLO_HOJAS = (alto = 22) => `${TALLO(alto)}${HOJA(32, 42, -1)}${HOJA(32, 37, 1)}`;
 const PETALOS = (n, color, rx, ry, cy, extra = "") => `<g fill="${color}" ${TRAZO_P} stroke-width="1.8"${extra}>${Array.from({ length: n }, (_, i) => `<ellipse cx="32" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(${(360 / n) * i} 32 18)"/>`).join("")}</g>`;
+/** Un óvalo con el contorno del juego: la pieza de casi todos los dibujos de abajo. */
+const EL = (cx, cy, rx, ry, f) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${f}" ${TRAZO_P}/>`;
 const VARIEDADES = {
     flores: [
         ["margarita", (c) => FLORECIDA.flores(c)],
@@ -220,6 +222,50 @@ const VARIEDADES = {
         ["calabaza", () => `<path d="M32 22 Q30 16 34 13" stroke="#16a34a" stroke-width="3.6" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="34" rx="17" ry="13" fill="#fb923c" ${TRAZO_P}/><path d="M32 21 Q26 34 32 47 M32 21 Q38 34 32 47 M22 25 Q17 34 22 43 M42 25 Q47 34 42 43" fill="none" stroke="#c2410c" stroke-width="1.6" stroke-linecap="round"/>`],
         ["berenjena", () => `<path d="M32 14 Q33 9 37 8" stroke="#16a34a" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M32 16 Q44 20 44 33 Q44 46 32 46 Q20 46 20 33 Q20 20 32 16 Z" fill="#7c3aed" ${TRAZO_P}/><path d="M24 20 L28 17 L32 22 L36 17 L40 20 Q32 12 24 20 Z" fill="#22c55e" ${TRAZO_P} stroke-width="1.6"/><ellipse cx="26.5" cy="30" rx="2.2" ry="5" fill="#fff" opacity=".35"/>`],
         ["maíz", () => `<ellipse cx="32" cy="26" rx="8.5" ry="16" fill="#facc15" ${TRAZO_P}/><path d="M26 18 L38 18 M24.5 24 L39.5 24 M24.5 30 L39.5 30 M26 36 L38 36 M32 11 L32 41" stroke="#ca8a04" stroke-width="1.4" stroke-linecap="round"/><path d="M32 47 Q19 42 21 26 Q26 34 32 47 Z" fill="#4ade80" ${TRAZO_P} stroke-width="2"/><path d="M32 47 Q45 42 43 26 Q38 34 32 47 Z" fill="#4ade80" ${TRAZO_P} stroke-width="2"/>`],
+    ],
+    // Los otros seis mundos (diciembre de 2026): cinco dibujos cada uno. Antes, las 54 de un mundo
+    // eran el mismo dibujo en otro color: nueve planetas iguales, nueve gallinas iguales.
+    espacio: [
+        ["planeta", (c) => FLORECIDA.espacio(c)],
+        ["luna", (c) => `${EL(32, 26, 15, 15, c)}<g fill="#fff" opacity=".4"><circle cx="25" cy="19" r="4"/><circle cx="40" cy="31" r="3"/><circle cx="27" cy="34" r="2.2"/></g>${OJOS(29, 37, 25)}`],
+        ["estrella", (c) => `<path d="M32.0 7.0 L37.0 18.1 L49.1 19.4 L40.1 27.6 L42.6 39.6 L32.0 33.5 L21.4 39.6 L23.9 27.6 L14.9 19.4 L27.0 18.1 Z" fill="${c}" ${TRAZO_P}/>${OJOS(29, 35, 25)}`],
+        ["cohete", (c) => `<path d="M27 40 H37 L32 51 Z" fill="#facc15" ${TRAZO_P}/><path d="M25 30 L16 44 H25 Z M39 30 L48 44 H39 Z" fill="${c}" ${TRAZO_P}/><path d="M32 4 Q45 20 40 41 H24 Q19 20 32 4 Z" fill="#f8fafc" ${TRAZO_P}/>${EL(32, 22, 5.5, 5.5, c)}`],
+        ["platillo", (c) => `<path d="M21 26 A11 12 0 0 1 43 26 Z" fill="#bae6fd" ${TRAZO_P}/>${EL(32, 29, 21, 8, c)}<g fill="#fde047"><circle cx="20" cy="30" r="2.2"/><circle cx="32" cy="32" r="2.2"/><circle cx="44" cy="30" r="2.2"/></g>${OJOS(29, 35, 20)}`],
+    ],
+    mar: [
+        ["pez", (c) => FLORECIDA.mar(c)],
+        ["pulpo", (c) => [["var(--contorno)", 8], [c, 4.6]].map(([f, w]) => `<path d="M22 28 Q16 38 21 46 M28 31 Q25 41 29 47 M36 31 Q39 41 35 47 M42 28 Q48 38 43 46" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round"/>`).join("") + EL(32, 21, 13, 12, c) + OJOS(28, 36, 22)],
+        ["medusa", (c) => `<path d="M24 28 Q21 36 25 44 M32 28 Q35 37 31 46 M40 28 Q43 36 39 44" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/><path d="M17 29 A15 16 0 0 1 47 29 Z" fill="${c}" ${TRAZO_P}/>${OJOS(28, 36, 22)}`],
+        ["estrella de mar", (c) => `<path d="M32.0 12.0 L37.3 22.7 L49.1 24.4 L40.6 32.8 L42.6 44.6 L32.0 39.0 L21.4 44.6 L23.4 32.8 L14.9 24.4 L26.7 22.7 Z" fill="${c}" ${TRAZO_P}/>${OJOS(29, 35, 29)}`],
+        ["cangrejo", (c) => `<path d="M21 30 L14 23 M43 30 L50 23 M28 26 V18 M36 26 V18" fill="none" ${TRAZO_P}/>${EL(13, 20, 6, 6, c)}${EL(51, 20, 6, 6, c)}${EL(32, 36, 15, 10, c)}<circle cx="28" cy="17" r="2.4" fill="var(--contorno)"/><circle cx="36" cy="17" r="2.4" fill="var(--contorno)"/>`],
+    ],
+    granja: [
+        ["gallina", (c) => FLORECIDA.granja(c)],
+        ["cerdito", (c) => `<path d="M19 20 L17 9 L27 14 Z M45 20 L47 9 L37 14 Z" fill="${c}" ${TRAZO_P}/>${EL(32, 29, 16, 15, c)}${EL(32, 34, 7.5, 5.5, "#fff")}<circle cx="29.5" cy="34" r="1.5" fill="var(--contorno)"/><circle cx="34.5" cy="34" r="1.5" fill="var(--contorno)"/>${OJOS(26, 38, 24)}`],
+        ["vaca", (c) => `<path d="M21 14 Q17 8 15 13 M43 14 Q47 8 49 13" fill="none" ${TRAZO_P}/>${EL(16, 20, 5, 3.5, c)}${EL(48, 20, 5, 3.5, c)}<rect x="19" y="12" width="26" height="30" rx="12" fill="#fff" ${TRAZO_P}/><path d="M33 13 Q44 14 44 25 Q36 26 33 13 Z" fill="${c}"/>${EL(32, 37, 10.5, 6.5, "#fecdd3")}${OJOS(27, 37, 25)}`],
+        ["oveja", (c) => [[20, 22], [32, 16], [44, 22], [46, 35], [32, 41], [18, 35]].map(([x, y]) => EL(x, y, 9, 9, "#f8fafc")).join("") + EL(32, 29, 9, 11, c) + OJOS(29, 35, 27)],
+        ["pato", (c) => `${EL(29, 37, 15, 10, c)}${EL(41, 20, 8.5, 8.5, c)}<path d="M48 18 L58 22 L48 25 Z" fill="#f97316" ${TRAZO_P}/><circle cx="43" cy="18" r="1.8" fill="var(--contorno)"/>`],
+    ],
+    dinos: [
+        ["cría", (c) => FLORECIDA.dinos(c)],
+        ["cuellilargo", (c) => `<path d="M17 36 L4 29 L15 45 Z" fill="${c}" ${TRAZO_P}/><rect x="36" y="9" width="9" height="28" rx="4.5" fill="${c}" ${TRAZO_P}/>${EL(27, 38, 15, 9.5, c)}${EL(44, 10, 9, 6.5, c)}<circle cx="47" cy="9" r="1.8" fill="var(--contorno)"/>`],
+        ["tres cuernos", (c) => `${EL(32, 22, 20, 17, "#fde68a")}<path d="M20 20 L15 5 L27 15 Z M44 20 L49 5 L37 15 Z M29 33 L32 22 L35 33 Z" fill="#fff" ${TRAZO_P}/>${EL(32, 31, 13, 13, c)}${OJOS(27, 37, 28)}`],
+        ["con placas", (c) => `<path d="M15 28 L20 14 L26 24 L32 9 L38 24 L44 14 L49 28 Z" fill="#fde047" ${TRAZO_P}/><path d="M8 48 Q10 24 32 24 Q54 24 56 48 Z" fill="${c}" ${TRAZO_P}/>${OJOS(46, 51, 37)}`],
+        ["volador", (c) => `<path d="M32 28 L4 12 L17 36 Z M32 28 L60 12 L47 36 Z" fill="${c}" ${TRAZO_P}/><path d="M36 16 L50 11 L40 23 Z" fill="#fde047" ${TRAZO_P}/>${EL(32, 30, 8, 13, c)}${OJOS(30, 35, 23)}`],
+    ],
+    bosque: [
+        ["roble", (c) => FLORECIDA.bosque(c)],
+        ["pino", (c) => `<rect x="29" y="38" width="6" height="11" rx="2" fill="#a16207" ${TRAZO_P}/><path d="M32 4 L45 22 H19 Z M32 14 L48 32 H16 Z M32 24 L51 42 H13 Z" fill="${c}" ${TRAZO_P}/>`],
+        ["hongo", (c) => `<rect x="26" y="28" width="12" height="21" rx="5" fill="#fff7ed" ${TRAZO_P}/><path d="M10 31 A22 21 0 0 1 54 31 Z" fill="${c}" ${TRAZO_P}/><g fill="#fff"><circle cx="24" cy="21" r="3.5"/><circle cx="37" cy="16" r="4"/><circle cx="44" cy="26" r="2.5"/></g>`],
+        ["bellota", (c) => `<path d="M32 9 Q33 4 37 3" fill="none" ${TRAZO_P}/>${EL(32, 32, 12, 15, "#d97706")}<path d="M17 26 A15 13 0 0 1 47 26 Z" fill="${c}" ${TRAZO_P}/>${OJOS(28, 36, 33)}`],
+        ["búho", (c) => `<path d="M20 14 L17 4 L27 10 Z M44 14 L47 4 L37 10 Z" fill="${c}" ${TRAZO_P}/>${EL(32, 30, 15, 18, c)}${EL(32, 37, 8, 9, "#fff7ed")}${EL(26, 22, 6, 6, "#fff")}${EL(38, 22, 6, 6, "#fff")}${OJOS(26, 38, 22)}<path d="M30 27 L32 31 L34 27 Z" fill="#f97316" ${TRAZO_P} stroke-width="1.6"/>`],
+    ],
+    desierto: [
+        ["cactus", (c) => FLORECIDA.desierto(c)],
+        ["nopal", (c) => `${EL(32, 36, 10, 13, "#22c55e")}${EL(21, 21, 7.5, 9.5, "#22c55e")}${EL(43, 20, 7.5, 9.5, "#22c55e")}${EL(21, 10, 3.6, 3.6, c)}${EL(43, 9, 3.6, 3.6, c)}${EL(32, 22, 3.6, 3.6, c)}`],
+        ["palmera", (c) => [["var(--contorno)", 9], ["#b45309", 5]].map(([f, w]) => `<path d="M32 49 Q27 34 33 22" fill="none" stroke="${f}" stroke-width="${w}" stroke-linecap="round"/>`).join("") + `<path d="M33 22 Q16 10 7 22 Q20 18 33 22 Z M33 22 Q50 10 59 22 Q46 18 33 22 Z M33 22 Q26 5 15 8 Q27 11 33 22 Z M33 22 Q40 5 51 8 Q39 11 33 22 Z" fill="#22c55e" ${TRAZO_P}/>${EL(29, 25, 3.6, 3.6, c)}${EL(37, 25, 3.6, 3.6, c)}`],
+        ["biznaga", (c) => `${EL(32, 36, 15, 14, "#22c55e")}<path d="M32 22 V50 M24 24 Q21 36 24 48 M40 24 Q43 36 40 48" fill="none" stroke="var(--contorno)" stroke-width="1.6"/>${EL(32, 19, 6, 5, c)}`],
+        ["camello", (c) => `<rect x="19" y="40" width="6" height="11" rx="2.5" fill="${c}" ${TRAZO_P}/><rect x="35" y="40" width="6" height="11" rx="2.5" fill="${c}" ${TRAZO_P}/><rect x="42" y="14" width="8" height="24" rx="4" fill="${c}" ${TRAZO_P}/>${EL(28, 26, 9, 9, c)}${EL(30, 36, 16, 9, c)}${EL(49, 13, 8, 5.5, c)}<circle cx="51" cy="12" r="1.7" fill="var(--contorno)"/>`],
     ],
 };
 /** Qué variedad le toca a una multiplicación: la misma para a × b que para b × a, y distinta de sus vecinas. */
@@ -289,6 +335,32 @@ const ANDANTES = {
 /** Quien avanza en la barra de la partida, en el mundo `clave`. */
 function svgAndante(clave) {
     return `<svg class="arte andante-arte" data-mundo="${clave}" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${(ANDANTES[clave] || ANDANTES.huerto)()}</svg>`;
+}
+
+// LOS PERSONAJES de quien juega (el del huerto y los doce de «Mi mundo y mi personaje»), dibujados:
+// eran emojis, que en cada teléfono salen distintos. Una cara redonda con lo que distingue a cada uno.
+const BOCA = (y) => `<path d="M27 ${y} Q32 ${y + 4} 37 ${y}" fill="none" ${TRAZO_P} stroke-width="2"/>`;
+const CARA = (c, y = 34, rx = 19, ry = 17, sep = 7) => `${EL(32, y, rx, ry, c)}${OJOS(32 - sep, 32 + sep, y - 2)}${BOCA(y + 6)}`;
+const OREJAS = (c, d = "M17 26 L13 8 L28 19 Z M47 26 L51 8 L36 19 Z") => `<path d="${d}" fill="${c}" ${TRAZO_P}/>`;
+const PERSONAJES_ARTE = {
+    "🧑‍🌾": () => `${CARA("#fcd9b6", 37)}${EL(32, 25, 27, 6, "#facc15")}<path d="M19 24 Q20 8 32 8 Q44 8 45 24 Z" fill="#fde047" ${TRAZO_P}/><path d="M20 20 H44" stroke="#dc2626" stroke-width="3.4"/>`,
+    "🦊": () => `${OREJAS("#fb923c")}${CARA("#fb923c")}<path d="M17 38 Q24 52 32 46 Q40 52 47 38 Q40 46 32 40 Q24 46 17 38 Z" fill="#fff7ed"/><circle cx="32" cy="38" r="2.6" fill="var(--contorno)"/>`,
+    "🐸": () => `${EL(21, 17, 8, 8, "#4ade80")}${EL(43, 17, 8, 8, "#4ade80")}${EL(32, 36, 20, 15, "#4ade80")}${OJOS(21, 43, 17)}<path d="M21 39 Q32 48 43 39" fill="none" ${TRAZO_P} stroke-width="2"/>`,
+    "🦖": () => `<path d="M20 20 L24 8 L30 17 L36 6 L41 18 Z" fill="#facc15" ${TRAZO_P}/>${EL(32, 34, 19, 17, "#4ade80")}${OJOS(25, 39, 30)}<path d="M21 40 L25 45 L28 40 L32 45 L36 40 L39 45 L43 40 Z" fill="#fff" ${TRAZO_P} stroke-width="1.6"/>`,
+    "🐢": () => `${EL(32, 41, 23, 13, "#16a34a")}<path d="M14 41 H50 M32 30 V53" stroke="var(--contorno)" stroke-width="1.6"/>${CARA("#86efac", 22, 13, 12, 5)}`,
+    "🦉": () => `${OREJAS("#a16207")}${EL(32, 34, 19, 18, "#a16207")}${EL(24, 30, 7, 7, "#fff")}${EL(40, 30, 7, 7, "#fff")}${OJOS(24, 40, 30)}<path d="M29 37 L32 43 L35 37 Z" fill="#f97316" ${TRAZO_P} stroke-width="1.6"/>`,
+    "🐝": () => `<path d="M24 18 Q20 8 15 9 M40 18 Q44 8 49 9" fill="none" ${TRAZO_P}/>${CARA("#facc15")}<path d="M15 26 Q32 18 49 26" fill="none" stroke="var(--contorno)" stroke-width="4.6" stroke-linecap="round"/>`,
+    "🚀": () => `<g transform="translate(0 1)">${VARIEDADES.espacio[3][1]("#38bdf8")}</g>`,
+    "🦁": () => `${EL(32, 33, 23, 22, "#d97706")}${CARA("#fcd34d", 35, 16, 15, 6)}<circle cx="32" cy="38" r="2.2" fill="var(--contorno)"/>`,
+    "🐼": () => `${EL(16, 18, 7, 7, "#27272a")}${EL(48, 18, 7, 7, "#27272a")}${EL(32, 34, 19, 17, "#fff")}${EL(24, 32, 5, 6, "#27272a")}${EL(40, 32, 5, 6, "#27272a")}<circle cx="24" cy="32" r="1.8" fill="#fff"/><circle cx="40" cy="32" r="1.8" fill="#fff"/>${BOCA(41)}`,
+    "🐙": () => `<g transform="translate(0 2)">${VARIEDADES.mar[1][1]("#f472b6")}</g>`,
+    "🦄": () => `<path d="M32 2 L27 20 H37 Z" fill="#facc15" ${TRAZO_P}/>${OREJAS("#fff", "M19 26 L16 12 L27 20 Z M45 26 L48 12 L37 20 Z")}${CARA("#fff")}<path d="M13 36 Q8 22 20 17 Q16 26 20 30 Z" fill="#f472b6" ${TRAZO_P}/>`,
+    "🐱": () => `${OREJAS("#fbbf77")}${CARA("#fbbf77")}<path d="M30 36.5 L32 39 L34 36.5 Z" fill="#f472b6"/><path d="M11 35 H19 M11 40 L19 38 M53 35 H45 M53 40 L45 38" stroke="var(--contorno)" stroke-width="1.4" stroke-linecap="round"/>`,
+};
+/** El personaje de quien juega, dibujado; los emojis de flor de los perfiles más antiguos siguen como estaban. */
+function svgPersonaje(emoji) {
+    const dibujo = PERSONAJES_ARTE[emoji];
+    return dibujo ? `<svg class="arte personaje-arte" data-personaje="${emoji}" viewBox="5 1 54 54" aria-hidden="true" focusable="false">${dibujo()}</svg>` : emoji;
 }
 
 // --- ARTE DE LA AVENTURA (docs/ESTILO.md) ---

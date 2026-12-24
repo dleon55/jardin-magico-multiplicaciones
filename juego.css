@@ -1128,6 +1128,7 @@ body[data-tono="brote"] #btn-equipo { grid-column: 1 / -1; }
     .atajos .mosaico { min-height: 2.75rem; padding: 0.35rem 0.2rem; gap: 0.1rem; }
     .atajos .mosaico-icono { font-size: 1.15rem; width: 1.6rem; height: 1.6rem; }
     .atajos .mosaico-titulo { font-size: min(0.875rem, 4vw); line-height: 1.1; }
+    .atajos .mosaico-icono > .icono { width: 1.15rem; height: 1.15rem; }
 }
 
 /* ---- Cada mundo, congruente (diciembre de 2026) ----
@@ -1168,3 +1169,14 @@ body[data-mundo="flores"] #girasol > svg circle:last-of-type { color: #831843; }
 #progress-bug > svg, #progress-meta > svg { display: block; width: 1.5rem; height: 1.5rem; }
 /* El dibujo no ensancha la casilla: a 320 px el mapa entero debe caber. */
 .celda-mapa svg { display: block; width: 1.05rem; height: 1.05rem; margin: auto; }
+
+/* ---- Personajes e iconos dibujados (diciembre de 2026) ---- */
+.personaje-arte { display: inline-block; width: 1.4em; height: 1.4em; vertical-align: -0.32em; }
+#display-personaje { line-height: 1; }
+.elegir-personaje .personaje-arte, .btn-perfil .personaje-arte { width: 2.4rem; height: 2.4rem; }
+#watering-can .personaje-arte { width: 2.25rem; height: 2.25rem; }
+.mosaico-icono > .icono { width: 1.7rem; height: 1.7rem; vertical-align: 0; }
+.atajos .mosaico-icono > .icono { width: 2rem; height: 2rem; }
+.pestana-avance > svg { display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -0.28em; }
+.sim-mundo > svg { display: inline-block; width: 1.5em; height: 1.4em; vertical-align: -0.3em; }
+.mosaico-icono.sim-mundo > svg { width: 1.9rem; height: 1.8rem; vertical-align: 0; }
