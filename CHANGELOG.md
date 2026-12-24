@@ -7,6 +7,18 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-24
+
+- **Lo de hoy, compacto en el teléfono** (#198). En teléfonos bajos (360 × 640, 375 × 667)
+  los tres atajos quedaban debajo de la primera pantalla. Ahora caben, sin quitar nada:
+  - las estrellas suben al renglón del nombre (se ve la estrella y el número; el lector de
+    pantalla sigue diciendo «Tus estrellas»);
+  - el encabezado, la Expedición y la meta del día llevan menos aire entre renglones;
+  - en pantallas bajas, los atajos son más chicos (siguen midiendo al menos 44 px).
+
+  Solo cambia en teléfonos en vertical (menos de 640 px de ancho); tableta, laptop y
+  teléfono acostado quedan igual. En 320 × 568 los atajos siguen debajo del pliegue.
+
 ## 2026-12-23
 
 - **El inicio, simple** (#197). Al llegar había 18 botones y, en el teléfono, tres
