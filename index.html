@@ -756,7 +756,7 @@
             <div class="max-w-xs mx-auto space-y-2">
                 <button onclick="backToSelector()" 
                         class="bubble-font bg-green-700 hover:bg-green-800 text-white text-xl px-6 py-3 rounded-2xl shadow-md transition w-full">
-                    Sigue jugando&nbsp;🌱
+                    Sigue jugando&nbsp;<span class="sim-mundo" aria-hidden="true">🌱</span>
                 </button>
                 <button type="button" id="btn-otra-ronda" onclick="startTable(currentTable)"
                         class="hidden bubble-font bg-white hover:bg-green-50 border-2 border-green-700 text-green-800 text-lg px-6 py-2 rounded-2xl min-h-11 w-full"></button>
@@ -928,7 +928,7 @@
             </section>
             <div class="text-center">
                 <button id="descubrir-practicar" type="button" onclick="practicarDescubierta()" class="bubble-font bg-gradient-to-r from-green-300 to-emerald-300 hover:from-green-400 hover:to-emerald-400 text-gray-900 px-6 py-3 rounded-2xl shadow-md transition text-lg">
-                    <span aria-hidden="true">🌱</span> ¡A practicar la tabla del&nbsp;<span class="descubrir-n">2</span>!
+                    <span class="sim-mundo" aria-hidden="true">🌱</span> ¡A practicar la tabla del&nbsp;<span class="descubrir-n">2</span>!
                 </button>
             </div>
         </div>
@@ -2285,7 +2285,7 @@
                 btn.onclick = () => elegirTabla(i);
 
                 btn.innerHTML = `
-                    <span aria-hidden="true" class="text-3xl group-hover:scale-125 transition-transform duration-200">${emojisTablas[i-1]}</span>
+                    <span aria-hidden="true" class="text-3xl group-hover:scale-125 transition-transform duration-200 emoji-tabla">${emojisTablas[i-1]}</span>
                     <span class="bubble-font text-xl mt-1">Tabla del ${i}</span>
                     <span class="pasos-de-tabla" data-tabla="${i}"></span>
                     <span class="solo-teclado absolute top-1 left-2 text-xs font-bold">${i}</span>

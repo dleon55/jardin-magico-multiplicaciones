@@ -118,3 +118,64 @@ for (const mundo of ["espacio", "mar"]) {
     expect((await new AxeBuilder({ page }).include("#screen-game").analyze()).violations).toEqual([]);
   });
 }
+
+// --- Cada mundo con su mapa, sus dibujos y su color (los ocho) ---
+const SELLOS = {   // algo que solo tiene el lugar de las tablas de ese mundo: [color propio, lo que no debe llevar]
+  huerto: "#9a5b2b", bosque: "#ef4444", dinos: "#713f12", granja: "#dc2626", desierto: "#38bdf8", flores: "#65a30d", espacio: "#8286c4", mar: "#f5d79b",
+};
+
+test("los ocho mapas son distintos: cada mundo dibuja a su modo el lugar de las tablas, los árboles y el camino", async ({ page }) => {
+  await entrarCon(page, "huerto");
+  const vistos = {};
+  for (const mundo of Object.keys(SELLOS)) {
+    const [tablas, dividir, flores, pasto] = await page.evaluate((m) => {
+      perfilEnUso().mundo = m; aplicarMundo();
+      for (const a of [2, 5]) for (let k = 1; k <= 10; k++) hechos[claveHecho(a, k)] = [{ d: fechaMenos(hoy(), 1), m: "e", ok: 1, ms: 2000 }, { d: hoy(), m: "e", ok: 1, ms: 2000 }];
+      mostrarPantalla("screen-selector");
+      const q = (s) => document.querySelector(s)?.innerHTML ?? "";
+      return [q('.escena-lugar[data-lugar="huerto"]'), q('.escena-lugar[data-lugar="bosque"]'), q(".flor-mundo"), getComputedStyle(document.body).getPropertyValue("--mundo-pasto").trim()];
+    }, mundo);
+    expect(tablas, mundo).toContain(SELLOS[mundo]);
+    if (mundo !== "huerto") expect(tablas, mundo).not.toContain("#9a5b2b");
+    expect(flores.length, mundo).toBeGreaterThan(0);
+    vistos[mundo] = { tablas, dividir, flores, pasto };
+  }
+  // Ningún par de mundos comparte el dibujo de las tablas ni el color del suelo.
+  for (const campo of ["tablas", "pasto"]) expect(new Set(Object.values(vistos).map((v) => v[campo])).size, campo).toBe(8);
+  // Los árboles de dividir: al menos seis formas o colores distintos (huerto y granja se parecen: redondos).
+  expect(new Set(Object.values(vistos).map((v) => v.dividir.replace(/[\d. -]+/g, ""))).size).toBeGreaterThanOrEqual(6);
+  // Lo que brota en el camino: flores (huerto, granja, flores), hongos, huellas, cactus, estrellas y estrellas de mar.
+  expect(new Set(Object.values(vistos).map((v) => v.flores.replace(/[\d. -]+/g, "").slice(0, 60))).size).toBeGreaterThanOrEqual(5);
+});
+
+for (const [mundo, emoji, primera] of [["espacio", "🚀", "🌍"], ["granja", "🐄", "🐔"], ["bosque", "🌲", "🌲"]]) {
+  test(`en ${mundo}: las tarjetas de las tablas, la pestaña de «Mi avance» y los botones llevan lo del mundo`, async ({ page }) => {
+    await entrarCon(page, mundo);
+    await page.click("#btn-tablas");
+    await expect(page.locator(".emoji-tabla").first()).toHaveText(primera);
+    expect(await page.locator(".emoji-tabla").allTextContents()).toEqual(await page.evaluate(() => mundo().flora));
+    await page.evaluate(() => { backToSelector(); mostrarJardin(); });
+    await expect(page.locator('.pestana-avance[data-pantalla="screen-jardin"]')).toContainText(emoji);
+    await expect(page.locator('.pestana-avance[data-pantalla="screen-jardin"]')).not.toContainText("🌱");
+  });
+}
+
+for (const [mundo, acento] of [["espacio", "rgb(55, 48, 163)"], ["mar", "rgb(7, 89, 133)"], ["desierto", "rgb(154, 52, 18)"], ["flores", "rgb(157, 23, 77)"]]) {
+  test(`en ${mundo}, los títulos y el botón principal toman el color del mundo, con buen contraste`, async ({ page }) => {
+    await entrarCon(page, mundo);
+    await page.evaluate(() => mostrarJardin());
+    expect(await page.locator("#screen-jardin h2[data-foco]").evaluate((h) => getComputedStyle(h).color)).toBe(acento);
+    expect((await new AxeBuilder({ page }).include("#screen-jardin").analyze()).violations).toEqual([]);
+    await page.evaluate(() => { startTable(2); for (let i = 0; i < 5; i++) { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); if (score < targetScore) nextQuestion(); } endGameSuccess(); });
+    await expect(page.locator("#screen-victory")).toBeVisible();
+    expect((await new AxeBuilder({ page }).include("#screen-victory").analyze()).violations).toEqual([]);
+    await page.evaluate(() => { backToSelector(); abrirModulo("huerto"); });
+    expect((await new AxeBuilder({ page }).include("#screen-modulo").analyze()).violations).toEqual([]);
+  });
+}
+
+test("en el huerto los títulos siguen verdes", async ({ page }) => {
+  await entrarCon(page, "huerto");
+  await page.evaluate(() => mostrarJardin());
+  expect(await page.locator("#screen-jardin h2[data-foco]").evaluate((h) => getComputedStyle(h).color)).toBe("rgb(21, 128, 61)");
+});

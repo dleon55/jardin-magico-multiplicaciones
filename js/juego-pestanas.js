@@ -30,7 +30,7 @@ function pintarPestanasAvance(id) {
         b.dataset.pantalla = p;
         // El mundo se llama como el de quien juega: Mi huerto, Mi selva…
         const texto = p === "screen-jardin" ? `Mi ${document.querySelector(".nombre-lugar")?.textContent || "mundo"}` : nombre;
-        b.innerHTML = `<span aria-hidden="true">${icono}</span> ${texto}`;
+        b.innerHTML = `<span aria-hidden="true">${p === "screen-jardin" ? mundo().emoji : icono}</span> ${texto}`;
         if (p === id) b.setAttribute("aria-current", "page");
         b.onclick = () => { if (p !== id) abrir(); };
         return b;

@@ -68,11 +68,11 @@ test("la victoria: sin «Diploma» en cada partida, un botón grande (y, en una 
   await expect(page.locator("#victory-table-name")).toHaveText("La tabla del 3");
   const grandes = await v.locator("button.bubble-font:visible").allTextContents();
   // Con las rondas de 5, una tabla ofrece además seguir con ella; va en segundo plano (contorno, no relleno).
-  expect(grandes.map((t) => t.replace(/\s+/g, " ").trim())).toEqual(["Sigue jugando 🌱", "Otra ronda de la tabla del 3"]);
+  expect(grandes.map((t) => t.replace(/\s+/g, " ").trim())).toEqual(["Sigue jugando 🥕", "Otra ronda de la tabla del 3"]);
   await expect(page.locator("#btn-otra-ronda")).toHaveClass(/\bbg-white\b/);
   // En otros temas, un solo botón.
   await page.evaluate(() => { startTable("mix"); cancelarEspera(); endGameSuccess(); });
-  expect((await v.locator("button.bubble-font:visible").allTextContents()).map((t) => t.replace(/\s+/g, " ").trim())).toEqual(["Sigue jugando 🌱"]);
+  expect((await v.locator("button.bubble-font:visible").allTextContents()).map((t) => t.replace(/\s+/g, " ").trim())).toEqual(["Sigue jugando 🥕"]);
   for (const t of ["Ver mi huerto", "Ver mi mapa de tablas", "¿Quién juega?"]) await expect(v.locator("button.enlace-tactil", { hasText: t })).toBeVisible();
 });
 

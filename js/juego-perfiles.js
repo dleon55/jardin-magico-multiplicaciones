@@ -48,6 +48,8 @@ function aplicarMundo() {
     document.querySelectorAll(".sim-flor").forEach((e) => { e.textContent = m.flor; });
     document.querySelectorAll(".sim-capullo").forEach((e) => { e.textContent = m.capullo; });
     document.querySelectorAll(".sim-mundo").forEach((e) => { e.textContent = m.emoji; });
+    // Cada tabla lleva el dibujo de lo que da en este mundo (en el espacio, un planeta; no una fresa).
+    document.querySelectorAll(".emoji-tabla").forEach((e, k) => { e.textContent = m.flora[k]; });
     elegirMusica();   // al cambiar de mundo, cambia la música
 }
 
