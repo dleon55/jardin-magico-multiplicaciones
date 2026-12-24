@@ -9,6 +9,14 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-25
 
+- **Variedades por mundo, y personajes e iconos dibujados** (#202).
+  - **Cinco dibujos por mundo** en los seis que repetían uno solo: espacio (planeta, luna,
+    estrella, cohete, platillo), mar (pez, pulpo, medusa, estrella de mar, cangrejo), granja
+    (gallina, cerdito, vaca, oveja, pato), dinosaurios (cría, cuellilargo, tres cuernos, con
+    placas, volador), bosque (roble, pino, hongo, bellota, búho) y desierto (cactus, nopal,
+    palmera, biznaga, camello). Como en el huerto y las flores, la misma multiplicación da
+    siempre el mismo dibujo y las vecinas salen distintas.
+
 - **Dibujos propios en lugar de emojis** (#201). Lo que crece en la partida y en «Mi mundo»
   ya era dibujo propio; quedaban emojis, que cada teléfono pinta a su modo, en tres sitios:
   - **Las tarjetas de las tablas:** ahora llevan el dibujo de lo que da cada tabla en ese
