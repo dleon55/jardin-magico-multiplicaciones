@@ -46,6 +46,39 @@ test.describe("en un aparato nuevo, con el mundo", () => {
     await expect(page.getByRole("button", { name: "Mi mundo y mi personaje" })).toBeVisible();
   });
 
+  // Lo de hoy, compacto: también en teléfonos bajos caben el encabezado, la Expedición, la meta y los atajos.
+  for (const [ancho, alto] of [[360, 640], [375, 667], [412, 915]]) {
+    test(`a ${ancho} × ${alto}, con la Expedición a la vista, los tres atajos se ven sin deslizar`, async ({ page }) => {
+      await page.setViewportSize({ width: ancho, height: alto });
+      await alInicio(page);
+      await expect(page.locator("#expedicion")).toBeVisible();
+      await expect.poll(() => page.locator("#atajos").evaluate((a) => a.getBoundingClientRect().bottom)).toBeLessThanOrEqual(alto);
+      // Nada se quitó para caber: el saludo, las estrellas (con su rótulo para quien no ve), la meta y su barra.
+      for (const s of ["#cabecera-lema", "#global-stars", "#expedicion-estado", "#btn-expedicion", "#mision-texto", "#mision-progreso"]) await expect(page.locator(s)).toBeVisible();
+      expect(await page.locator(".pastilla-estrellas").ariaSnapshot()).toContain("Tus estrellas:");   // lo dice el lector de pantalla
+      // Las estrellas van en el renglón del nombre, sin taparlo.
+      const [nombre, pastilla] = await page.evaluate(() => ["#display-name", ".pastilla-estrellas"].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; }));
+      expect(pastilla[0]).toBeGreaterThanOrEqual(nombre[1]);
+      expect(pastilla[2]).toBeLessThan(nombre[3]);
+      for (const c of await page.locator("#atajos .mosaico, .chip-cabecera, #btn-expedicion").evaluateAll((es) => es.map((e) => [e.getBoundingClientRect().height, e.scrollWidth - e.clientWidth]))) {
+        expect(c[0]).toBeGreaterThanOrEqual(44);
+        expect(c[1]).toBeLessThanOrEqual(0);
+      }
+    });
+  }
+
+  test("un nombre largo no empuja las estrellas fuera ni desborda el encabezado", async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto("./");
+    await page.fill("#player-name", "Maximiliano José");
+    await page.click("#screen-welcome button:has-text('A jugar')");
+    await page.evaluate(() => { almacen.guardar("diagnostico", "saltado"); mostrarPantalla("screen-selector"); });
+    const [caja, pastilla, sobra] = await page.evaluate(() => { const c = document.getElementById("cabecera-menu"), p = document.querySelector(".pastilla-estrellas"); return [c.getBoundingClientRect().right, p.getBoundingClientRect().right, c.scrollWidth - c.clientWidth]; });
+    expect(pastilla).toBeLessThanOrEqual(caja);
+    expect(sobra).toBeLessThanOrEqual(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  });
+
   for (const [ancho, alto] of [[360, 640], [1280, 720], [740, 360]]) {
     test(`a ${ancho} × ${alto}: nada se desborda, y los atajos y las secciones son de dedo`, async ({ page }) => {
       await page.setViewportSize({ width: ancho, height: alto });

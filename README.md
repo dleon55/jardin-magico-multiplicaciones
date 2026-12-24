@@ -31,8 +31,8 @@ con la lista, en este orden:
 
 Las tres secciones plegadas se abren con un toque y cada aparato recuerda cuáles
 dejó abiertas. Así, al llegar se ven un botón grande y tres opciones, no 18 botones:
-en un teléfono alto el inicio pasó de tres pantallas y media a menos de una y media
-(en uno bajo, los atajos quedan justo debajo de la tarjeta de hoy).
+en el teléfono el inicio pasó de tres pantallas y media a menos de una y media, y los
+tres atajos se ven sin deslizar desde 360 × 640.
 
 | Módulo | Lugar en el mundo | Actividades | Te ayuda saber antes |
 |--------|-------------------|-------------|----------------------|
