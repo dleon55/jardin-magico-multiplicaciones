@@ -33,14 +33,14 @@ function aplicarMundo() {
     if (pantallaActual === "screen-welcome") delete document.body.dataset.mundo;
     else document.body.dataset.mundo = perfilEnUso().mundo;
     pintarFondo(pantallaActual === "screen-welcome" ? null : perfilEnUso().mundo);
-    document.getElementById("display-personaje").innerHTML = svgPersonaje(perfilEnUso().emoji);
+    document.getElementById("display-personaje").textContent = perfilEnUso().emoji;
     // El tono de quien juega; en la bienvenida, ninguno.
     if (pantallaActual === "screen-welcome") delete document.body.dataset.tono;
     else document.body.dataset.tono = tonoActual();
     // Lumi, con lo que ha crecido quien juega; en la bienvenida, semilla.
     ponerEtapaLumi(pantallaActual === "screen-welcome" ? 0 : etapaGuardadaLumi());
     // Quien riega el bancal de la partida es el personaje de quien juega.
-    document.getElementById("watering-can").innerHTML = svgPersonaje(perfilEnUso().emoji);
+    document.getElementById("watering-can").textContent = perfilEnUso().emoji;
     // La barra de avance y «lo que creció» también son del mundo: en el espacio, un cohete rumbo a un planeta.
     const clave = perfilEnUso().mundo;
     document.getElementById("progress-bug").innerHTML = svgAndante(clave);

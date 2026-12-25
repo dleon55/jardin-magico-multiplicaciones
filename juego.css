@@ -1170,11 +1170,7 @@ body[data-mundo="flores"] #girasol > svg circle:last-of-type { color: #831843; }
 /* El dibujo no ensancha la casilla: a 320 px el mapa entero debe caber. */
 .celda-mapa svg { display: block; width: 1.05rem; height: 1.05rem; margin: auto; }
 
-/* ---- Personajes e iconos dibujados (diciembre de 2026) ---- */
-.personaje-arte { display: inline-block; width: 1.4em; height: 1.4em; vertical-align: -0.32em; }
-#display-personaje { line-height: 1; }
-.elegir-personaje .personaje-arte, .btn-perfil .personaje-arte { width: 2.4rem; height: 2.4rem; }
-#watering-can .personaje-arte { width: 2.25rem; height: 2.25rem; }
+/* ---- Iconos dibujados (diciembre de 2026) ---- */
 .mosaico-icono > .icono { width: 1.7rem; height: 1.7rem; vertical-align: 0; }
 .atajos .mosaico-icono > .icono { width: 2rem; height: 2rem; }
 .pestana-avance > svg { display: inline-block; width: 1.3em; height: 1.3em; vertical-align: -0.28em; }
