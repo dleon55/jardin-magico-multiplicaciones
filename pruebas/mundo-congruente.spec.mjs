@@ -61,8 +61,7 @@ test("en el espacio: cohete, planeta, base y estrellas; nada de huerto", async (
   await expect(page.locator('#progress-bug svg.andante-arte[data-mundo="espacio"]')).toBeVisible();
   await expect(page.locator('#progress-meta svg.planta-arte[data-mundo="espacio"][data-estado="florecida"]')).toBeVisible();
   for (const id of ["progress-bug", "progress-meta"]) await expect(page.locator(`#${id}`)).toHaveText("");   // sin emojis
-  await expect(page.locator('#watering-can svg.personaje-arte[data-personaje="🚀"]')).toBeVisible();
-  await expect(page.locator("#watering-can")).toHaveText("");
+  await expect(page.locator("#watering-can")).toHaveText("🚀");
   await expect(page.locator("#partida-crecio")).toHaveText("Lo que apareció en esta partida:");
   // La pregunta no va en un girasol amarillo y café.
   const centro = await page.locator("#girasol > svg circle").last().evaluate((c) => getComputedStyle(c).color);
@@ -91,7 +90,7 @@ test("en el huerto todo sigue igual: gusano, fresa, bancal y «Huerto de las tab
   await page.evaluate(() => startTable(3));
   await expect(page.locator('#progress-bug svg.andante-arte[data-mundo="huerto"]')).toBeVisible();
   await expect(page.locator('#progress-meta svg.planta-arte[data-mundo="huerto"]')).toBeVisible();
-  await expect(page.locator('#watering-can svg.personaje-arte[data-personaje="🧑‍🌾"]')).toBeVisible();
+  await expect(page.locator("#watering-can")).toHaveText("🧑‍🌾");
   await expect(page.locator("#partida-crecio")).toHaveText("Lo que creció en esta partida:");
 });
 
@@ -212,23 +211,16 @@ test("el mapa de tablas va dibujado: cada casilla con el dibujo de su estado en 
   expect((await new AxeBuilder({ page }).include("#screen-mapa").analyze()).violations).toEqual([]);
 });
 
-test("los trece personajes van dibujados: en el encabezado, al elegir y en «¿Quién juega?»; los de flor antiguos siguen", async ({ page }) => {
-  await entrarCon(page, "huerto");
-  const r = await page.evaluate(() => {
-    const todos = [PERSONAJE_INICIAL, ...PERSONAJES];
-    const dibujos = todos.map((e) => svgPersonaje(e));
-    return { n: todos.length, distintos: new Set(dibujos).size, svg: dibujos.every((d) => d.startsWith("<svg") && !/NaN|undefined/.test(d)), antiguos: EMOJIS_PERFIL.map((e) => svgPersonaje(e) === e) };
-  });
-  expect(r).toEqual({ n: 13, distintos: 13, svg: true, antiguos: Array(8).fill(true) });
-  await expect(page.locator("#display-personaje svg.personaje-arte")).toBeVisible();
+test("el personaje se ve con su emoji de siempre: en el encabezado, en la partida, al elegir y en «¿Quién juega?»", async ({ page }) => {
+  // Se probó dibujarlos (#202) y quedaron peor que los emojis: se regresó.
+  await entrarCon(page, "espacio");
+  await expect(page.locator("#display-personaje")).toHaveText("🚀");
   await page.evaluate(() => mostrarMiMundo());
-  await expect(page.locator("#screen-mundo .elegir-personaje svg.personaje-arte")).toHaveCount(13);
-  expect((await page.locator("#screen-mundo .elegir-personaje label").allTextContents()).join("")).not.toMatch(/\p{Extended_Pictographic}/u);
-  // Cada personaje sigue teniendo su nombre para el lector de pantalla.
-  expect(await page.locator("#screen-mundo .elegir-personaje input").evaluateAll((is) => is.every((i) => (i.getAttribute("aria-label") || i.closest("label").textContent).trim().length > 0))).toBe(true);
-  expect((await new AxeBuilder({ page }).include("#screen-mundo").analyze()).violations).toEqual([]);
+  await expect(page.locator("#screen-mundo .elegir-personaje label")).toHaveCount(13);
+  await expect(page.locator("#screen-mundo .elegir-personaje svg")).toHaveCount(0);
+  expect((await page.locator("#screen-mundo .elegir-personaje label").allTextContents()).join("")).toContain("🦊");
   await page.evaluate(() => cambiarDeJugador());
-  await expect(page.locator(".btn-perfil svg.personaje-arte").first()).toBeVisible();
+  await expect(page.locator(".btn-perfil").first()).toContainText("🚀");
 });
 
 test("los botones del inicio llevan iconos dibujados, no emojis", async ({ page }) => {

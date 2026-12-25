@@ -9,6 +9,11 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-25
 
+- **Los personajes vuelven a ser emojis** (#203). En #202 se dibujaron los trece personajes
+  y quedaron más pobres que los emojis que reemplazaban: el titular lo señaló al verlos en
+  su teléfono. Se regresan como estaban (encabezado, partida, elegir y «¿Quién juega?»).
+  Lo demás de #202 se queda: las variedades por mundo y los iconos de los botones.
+
 - **Variedades por mundo, y personajes e iconos dibujados** (#202).
   - **Cinco dibujos por mundo** en los seis que repetían uno solo: espacio (planeta, luna,
     estrella, cohete, platillo), mar (pez, pulpo, medusa, estrella de mar, cangrejo), granja

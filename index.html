@@ -2403,7 +2403,7 @@
                 Object.entries(MUNDOS).map(([valor, m]) => ({ valor, emoji: m.emoji, texto: { visible: true, valor: m.nombre } })), mundoElegido));
             raiz.querySelectorAll(".elegir-personaje").forEach((c) => pintarFichas(c,
                 // El del principio va primero: así quien no ha elegido lo ve marcado.
-                [PERSONAJE_INICIAL, ...PERSONAJES].map((e) => ({ valor: e, emoji: svgPersonaje(e), texto: { visible: false, valor: NOMBRES_PERSONAJE[e] } })), personajeElegido));
+                [PERSONAJE_INICIAL, ...PERSONAJES].map((e) => ({ valor: e, emoji: e, texto: { visible: false, valor: NOMBRES_PERSONAJE[e] } })), personajeElegido));
         }
 
         const elegidoEn = (raiz, nombre) => raiz.querySelector(`input[name="${nombre}"]:checked`)?.value ?? null;
@@ -2653,7 +2653,7 @@
                 const emoji = document.createElement("span");
                 emoji.className = "text-3xl";
                 emoji.setAttribute("aria-hidden", "true");
-                emoji.innerHTML = svgPersonaje(p.emoji);   // dibujo fijo o un emoji de la lista de siempre: nunca texto de quien juega
+                emoji.textContent = p.emoji;
                 const nombre = document.createElement("span");
                 nombre.className = "bubble-font text-lg text-gray-900";
                 nombre.textContent = nombreDe(p);   // texto, nunca HTML: lo escribió quien juega
