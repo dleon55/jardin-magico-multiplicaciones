@@ -7,6 +7,21 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-26
+
+- **De vuelta a los emojis donde ya se veía bien** (#204). Los dibujos propios de #201 y
+  #202 que reemplazaron emojis eran más pobres que lo que quitaban. Se regresan a emojis:
+  - los iconos de los botones del inicio, de las secciones plegadas y de las pestañas;
+  - quien avanza en la barra de la partida y su meta, y el dibujo junto al personaje;
+  - las tarjetas de las tablas, las casillas y la leyenda del mapa de tablas;
+  - el emoji del mundo en «Mi huerto», «Sigue jugando» y «¡A practicar!».
+
+  Se quedan las cinco variedades por mundo de #202 (luna, pulpo, vaca, búho, camello…):
+  no reemplazaron ningún emoji; antes era un solo dibujo repetido en el jardín de cada mundo.
+  También se queda todo lo de #199 y #200 (mapas, nombres, colores y personaje por mundo).
+  Regla nueva para el proyecto: un cambio visual se muestra antes y después, y se publica
+  con el visto bueno del titular.
+
 ## 2026-12-25
 
 - **Los personajes vuelven a ser emojis** (#203). En #202 se dibujaron los trece personajes
