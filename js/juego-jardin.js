@@ -482,7 +482,7 @@ function fraseDeLoAprendido() {
 }
 
 const NOMBRES_ESTADO = { florecida: "ya te la sabes", marchita: "se te está olvidando, toca repasarla", casi: "casi", practica: "practicando", nuevo: "sin jugar" };
-const simboloEstado = (estado) => ({ florecida: mundo().flor, marchita: mundo().dice.marca, casi: mundo().capullo, practica: "🌱", nuevo: "" })[estado];
+const simboloEstado = (estado) => ({ florecida: mundo().flor, marchita: mundo().dice.marca, casi: mundo().capullo, practica: mundo().brote, nuevo: "" })[estado];
 
 // --- MI JARDÍN ---
 //
@@ -492,7 +492,7 @@ const simboloEstado = (estado) => ({ florecida: mundo().flor, marchita: mundo().
 // verlo es ver lo que se sabe, y repasar es regarlo.
 const PLANTA = {
     nuevo: { emoji: "🟫", get nombre() { return mundo().dice.nuevo; } },
-    practica: { emoji: "🌱", nombre: "practicando" },
+    practica: { get emoji() { return mundo().brote; }, nombre: "practicando" },
     casi: { emoji: "🌷", nombre: "capullo, casi" },
     marchita: { get emoji() { return mundo().dice.marca; }, get nombre() { return `${mundo().dice.olvidado}, ${mundo().dice.cuidalo}`; } },
 };

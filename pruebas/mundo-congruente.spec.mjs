@@ -194,3 +194,34 @@ test("lo que ya se veía bien sigue con emojis: botones del inicio, pestañas, b
   await page.evaluate(() => { backToSelector(); mostrarProgreso(); });
   await expect(page.locator(".pestana-avance svg")).toHaveCount(0);
 });
+
+// --- Lo que apenas empieza («practicando») y el mapa de tablas, del mundo ---
+test("cada mundo marca «practicando» con lo suyo: brote, chispa, huella, gota o huevo", async ({ page }) => {
+  await page.goto("./");
+  expect(await page.evaluate(() => Object.fromEntries(Object.entries(MUNDOS).map(([k, m]) => [k, m.brote])))).toEqual({
+    huerto: "🌱", bosque: "🌱", dinos: "🐾", espacio: "✨", mar: "💧", granja: "🥚", desierto: "🌱", flores: "🌱" });
+});
+
+for (const [mundo, brote, sabida] of [["espacio", "✨", "rgb(199, 210, 254)"], ["mar", "💧", "rgb(186, 230, 253)"], ["huerto", "🌱", "rgb(187, 247, 208)"]]) {
+  test(`en ${mundo}, el mapa de tablas y los avisos de la partida usan ${brote}, y lo sabido lleva el color del mundo`, async ({ page }) => {
+    await entrarCon(page, mundo);
+    await page.evaluate(() => {
+      const dia = (k) => fechaMenos(hoy(), k);
+      for (let k = 1; k <= 10; k++) hechos[claveHecho(2, k)] = [{ d: dia(1), m: "e", ok: 1, ms: 2000 }, { d: dia(0), m: "e", ok: 1, ms: 2000 }];
+      hechos[claveHecho(3, 4)] = [{ d: dia(0), m: "o", ok: 1, ms: 2000 }];
+      guardarHechos(); mostrarMapa();
+    });
+    await expect(page.locator('td.celda-mapa[data-hecho="3x4"]')).toContainText(brote);
+    await expect(page.locator("#screen-mapa .celda-practica.sim-brote")).toHaveText(brote);
+    if (brote !== "🌱") await expect(page.locator("#screen-mapa")).not.toContainText("🌱");
+    expect(await page.locator('td.celda-mapa[data-hecho="2x5"]').evaluate((c) => getComputedStyle(c).backgroundColor)).toBe(sabida);
+    // Los botones de cada tabla, a la izquierda: verdes solo donde el verde es del mundo.
+    const fila = await page.locator(".mapa-fila").first().evaluate((b) => getComputedStyle(b).backgroundColor);
+    if (mundo === "huerto") expect(fila).toBe("rgb(240, 253, 244)"); else expect(fila).not.toBe("rgb(240, 253, 244)");
+    expect((await new AxeBuilder({ page }).include("#screen-mapa").analyze()).violations).toEqual([]);
+    // En la partida: el aviso de que equivocarse no quita nada y el de «te la vuelvo a preguntar».
+    await page.evaluate(() => { startTable(7); cancelarEspera(); evaluar(correctAnswer + 1, null); });
+    await expect(page.locator("#game-feedback")).toContainText(`en un ratito ${brote}`);
+    expect(await page.locator("#screen-game .sim-brote").allTextContents()).toEqual([brote]);
+  });
+}
