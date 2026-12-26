@@ -9,6 +9,17 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-26
 
+- **El mapa de tablas y los avisos, del mundo** (#205). En el espacio, «practicando» se
+  marcaba con un brote de planta y las tablas iban en verde huerto. Ahora:
+  - lo que apenas empieza lleva lo del mundo: ✨ en el espacio, 💧 en el mar, 🐾 con los
+    dinosaurios, 🥚 en la granja y 🌱 donde hay plantas;
+  - ese mismo emoji va en el aviso al fallar («Te la vuelvo a preguntar en un ratito») y
+    en «Equivocarse no quita nada»;
+  - en espacio, mar y desierto, los botones de cada tabla y las casillas sabidas toman el
+    color del mundo. Amarillo (practicando), rosa (casi) y gris (olvidándose) no cambian.
+
+  Aprobado por el titular con la comparación antes y después.
+
 - **De vuelta a los emojis donde ya se veía bien** (#204). Los dibujos propios de #201 y
   #202 que reemplazaron emojis eran más pobres que lo que quitaban. Se regresan a emojis:
   - los iconos de los botones del inicio, de las secciones plegadas y de las pestañas;

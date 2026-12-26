@@ -671,7 +671,7 @@
                  Solo hasta la primera respuesta, y donde al quitarse no mueve
                  las opciones: debajo, o a la izquierda si van lado a lado. -->
             <div id="aviso-repaso" class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl px-4 py-2 text-xs md:text-sm text-center font-semibold">
-                🌱 Equivocarse no quita nada: la que falles <span class="font-bold">vuelve a aparecer</span> un poquito después, para que te la aprendas. ¡Usa la ayuda mágica si tienes dudas!
+                <span class="sim-brote" aria-hidden="true">🌱</span> Equivocarse no quita nada: la que falles <span class="font-bold">vuelve a aparecer</span> un poquito después, para que te la aprendas. ¡Usa la ayuda mágica si tienes dudas!
             </div>
 
             <!-- Panel de ayuda: la multiplicación como rectángulo de filas × columnas,
@@ -1494,7 +1494,7 @@
                 <li class="flex items-center gap-1"><span class="celda-mapa celda-florecida sim-flor" aria-hidden="true">🌸</span> Te la sabes de memoria</li>
                 <li class="flex items-center gap-1"><span class="celda-mapa celda-marchita dice-marca" aria-hidden="true">🥀</span> Se te está olvidando: repásala</li>
                 <li class="flex items-center gap-1"><span class="celda-mapa celda-casi sim-capullo" aria-hidden="true">🌷</span> Casi</li>
-                <li class="flex items-center gap-1"><span class="celda-mapa celda-practica" aria-hidden="true">🌱</span> Practicando</li>
+                <li class="flex items-center gap-1"><span class="celda-mapa celda-practica sim-brote" aria-hidden="true">🌱</span> Practicando</li>
                 <li class="flex items-center gap-1"><span class="celda-mapa celda-nuevo" aria-hidden="true"></span> Sin jugar</li>
             </ul>
             <div class="overflow-x-auto">
@@ -3293,8 +3293,8 @@
                     nombreConfusion += " Recuerda: «×» es «veces», no «más».";
                 }
                 const mensajeError = modoEscrito
-                    ? `Escribiste ${chosenVal}.${nombreConfusion} ${explicacion} Te la vuelvo a preguntar en un ratito 🌱`
-                    : `${!multiplica || quedoCerca(numA, numB, Number(chosenVal)) ? "¡Casi!" : "Todavía no."}${nombreConfusion} ${explicacion} Te la vuelvo a preguntar en un ratito 🌱`;
+                    ? `Escribiste ${chosenVal}.${nombreConfusion} ${explicacion} Te la vuelvo a preguntar en un ratito ${mundo().brote}`
+                    : `${!multiplica || quedoCerca(numA, numB, Number(chosenVal)) ? "¡Casi!" : "Todavía no."}${nombreConfusion} ${explicacion} Te la vuelvo a preguntar en un ratito ${mundo().brote}`;
                 // Dos seguidas mal en un tema nuevo: Lumi da el truco del tema.
                 fallosSeguidos++;
                 const truco = fallosSeguidos === 2 ? LUMI_TEMAS[currentTable]?.truco : null;

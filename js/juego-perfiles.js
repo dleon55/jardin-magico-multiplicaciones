@@ -47,6 +47,8 @@ function aplicarMundo() {
     document.getElementById("partida-crecio").textContent = `Lo que ${m.crecio} en esta partida:`;
     document.querySelectorAll(".sim-flor").forEach((e) => { e.textContent = m.flor; });
     document.querySelectorAll(".sim-capullo").forEach((e) => { e.textContent = m.capullo; });
+    // Lo que apenas empieza también es del mundo: en el espacio, una chispa; no un brote.
+    document.querySelectorAll(".sim-brote").forEach((e) => { e.textContent = m.brote; });
     document.querySelectorAll(".sim-mundo").forEach((e) => { e.textContent = m.emoji; });
     // Cada tabla lleva el dibujo de lo que da en este mundo (en el espacio, un planeta; no una fresa).
     document.querySelectorAll(".emoji-tabla").forEach((e, k) => { e.textContent = m.flora[k]; });

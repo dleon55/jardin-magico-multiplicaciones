@@ -1159,3 +1159,13 @@ body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"], [da
 body[data-mundo="flores"] #girasol > svg { color: #f9a8d4; }
 body[data-mundo="flores"] #girasol > svg circle:first-of-type { color: #ec4899; }
 body[data-mundo="flores"] #girasol > svg circle:last-of-type { color: #831843; }
+
+/* ---- El mapa de tablas, del color del mundo (diciembre de 2026) ----
+   Las tablas (los botones de la izquierda) y lo sabido llevaban el verde del huerto en todos
+   los mundos. Donde el verde no es lo suyo, toman el color del mundo; lo demás no cambia
+   (amarillo: practicando; rosa: casi; gris: olvidándose). */
+body[data-mundo="espacio"] { --mapa-suave: #e0e7ff; --mapa-borde: #a5b4fc; --mapa-sabida: #c7d2fe; }
+body[data-mundo="mar"] { --mapa-suave: #e0f2fe; --mapa-borde: #7dd3fc; --mapa-sabida: #bae6fd; }
+body[data-mundo="desierto"] { --mapa-suave: #ffedd5; --mapa-borde: #fdba74; --mapa-sabida: #fed7aa; }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) .mapa-fila { background-color: var(--mapa-suave); border-color: var(--mapa-borde); }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) .celda-florecida { background: var(--mapa-sabida); color: var(--acento); }
