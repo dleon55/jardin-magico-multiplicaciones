@@ -9,6 +9,12 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-26
 
+- **En la Tienda, el precio vuelve a leerse** (#206). Desde #200, en espacio, mar, desierto y
+  flores el botón apagado de lo que aún no alcanza salía del color del mundo con letra gris
+  oscura: no se leía. Vuelve a ser gris claro. Lo halló un recorrido de las 39 pantallas del
+  espacio; las pruebas de accesibilidad no lo veían porque axe no mide el contraste de los
+  botones apagados.
+
 - **El mapa de tablas y los avisos, del mundo** (#205). En el espacio, «practicando» se
   marcaba con un brote de planta y las tablas iban en verde huerto. Ahora:
   - lo que apenas empieza lleva lo del mundo: ✨ en el espacio, 💧 en el mar, 🐾 con los

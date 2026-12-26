@@ -1154,7 +1154,7 @@ body[data-mundo="mar"] { --acento: #075985; }
 body[data-mundo="desierto"] { --acento: #9a3412; }
 body[data-mundo="flores"] { --acento: #9d174d; }
 body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"], [data-mundo="flores"]) main :is(.text-green-700, .text-green-800) { color: var(--acento); }
-body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"], [data-mundo="flores"]) main :is(button, a).bg-green-700 { background-color: var(--acento); }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"], [data-mundo="flores"]) main :is(button, a).bg-green-700:not(:disabled) { background-color: var(--acento); }   /* apagado sigue gris: si no, el precio de la Tienda no se leía */
 /* La pregunta, en una flor rosa en el jardín de flores. */
 body[data-mundo="flores"] #girasol > svg { color: #f9a8d4; }
 body[data-mundo="flores"] #girasol > svg circle:first-of-type { color: #ec4899; }

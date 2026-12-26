@@ -225,3 +225,17 @@ for (const [mundo, brote, sabida] of [["espacio", "✨", "rgb(199, 210, 254)"], 
     expect(await page.locator("#screen-game .sim-brote").allTextContents()).toEqual([brote]);
   });
 }
+
+test("en la Tienda, el precio de lo que aún no alcanza se lee en todos los mundos (botón apagado: gris, no del color del mundo)", async ({ page }) => {
+  await entrarCon(page, "huerto");
+  for (const mundo of ["huerto", "espacio", "mar", "desierto", "flores"]) {
+    await page.evaluate((m) => { perfilEnUso().mundo = m; aplicarMundo(); mostrarVivero(); }, mundo);
+    const apagado = page.locator("#screen-vivero button:disabled").first();
+    await expect(apagado).toBeVisible();
+    expect(await apagado.evaluate((b) => [getComputedStyle(b).backgroundColor, getComputedStyle(b).color]), mundo).toEqual(["rgb(229, 231, 235)", "rgb(55, 65, 81)"]);
+    expect((await new AxeBuilder({ page }).include("#screen-vivero").analyze()).violations, mundo).toEqual([]);
+  }
+  // Con estrellas de sobra, «Comprar» sí lleva el color del mundo.
+  await page.evaluate(() => { perfilEnUso().mundo = "espacio"; aplicarMundo(); ganarEstrellas(500); mostrarVivero(); });
+  expect(await page.locator("#screen-vivero button:not(:disabled)", { hasText: "Comprar" }).first().evaluate((b) => getComputedStyle(b).backgroundColor)).toBe("rgb(55, 48, 163)");
+});
