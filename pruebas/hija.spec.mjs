@@ -118,19 +118,17 @@ test.describe("lo que florece no es todo igual", () => {
     }
   });
 
-  test("en esos mundos, las nueve tarjetas de las tablas y un bancal del jardín ya no repiten un solo dibujo", async ({ page }) => {
+  test("en esos mundos, un bancal del jardín ya no repite un solo dibujo", async ({ page }) => {
     await page.goto("./");
     await page.fill("#player-name", "Ana");
     await page.click("#screen-welcome button:has-text('A jugar')");
     for (const m of ["espacio", "mar", "granja", "dinos", "bosque", "desierto"]) {
-      const [tarjetas, bancal] = await page.evaluate((c) => {
-        perfilEnUso().mundo = c; aplicarMundo();
+      const bancal = await page.evaluate((c) => {
         const de = (s) => s.match(/data-variedad="([^"]+)"/)[1];
-        return [[...document.querySelectorAll(".emoji-tabla > svg")].map((s) => s.dataset.variedad), Array.from({ length: 10 }, (_, k) => de(svgPlanta("florecida", c, 7, variedadDePlanta(7, k + 1))))];
+        return Array.from({ length: 10 }, (_, k) => de(svgPlanta("florecida", c, 7, variedadDePlanta(7, k + 1))));
       }, m);
-      expect(new Set(tarjetas).size, m).toBe(5);
       expect(new Set(bancal).size, m).toBeGreaterThanOrEqual(4);
-      for (let k = 1; k < tarjetas.length; k++) expect(tarjetas[k], `${m}: tarjetas vecinas`).not.toBe(tarjetas[k - 1]);
+      for (let k = 1; k < bancal.length; k++) expect(bancal[k], `${m}: vecinas`).not.toBe(bancal[k - 1]);
     }
   });
 

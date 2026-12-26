@@ -183,7 +183,7 @@ test("el bancal de la partida: dice qué va a pasar mientras está vacío, se pi
   await page.click("#screen-welcome button:has-text('A jugar')");
   await page.evaluate(() => startTable(3));
   await expect(page.locator("#garden-vacio")).toHaveText("Aquí crece lo que aciertes");
-  await expect(page.locator("#watering-can")).toHaveText("🦊");
+  await expect(page.locator("#watering-can")).toHaveText("✨🦊");   // en el espacio se enciende, no se riega
   const fondo = await page.locator("#garden-plot").evaluate((e) => getComputedStyle(e).backgroundImage);
   expect(fondo).toContain("rgb(30, 27, 75)");   // el azul noche del espacio, no el pasto
   await page.evaluate(() => { cancelarEspera(); evaluar(correctAnswer, null); cancelarEspera(); });

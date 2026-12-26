@@ -40,18 +40,16 @@ function aplicarMundo() {
     // Lumi, con lo que ha crecido quien juega; en la bienvenida, semilla.
     ponerEtapaLumi(pantallaActual === "screen-welcome" ? 0 : etapaGuardadaLumi());
     // Quien riega el bancal de la partida es el personaje de quien juega.
-    document.getElementById("watering-can").textContent = perfilEnUso().emoji;
+    document.getElementById("watering-can").textContent = `${m.cuida}${perfilEnUso().emoji}`;
     // La barra de avance y «lo que creció» también son del mundo: en el espacio, un cohete rumbo a un planeta.
-    const clave = perfilEnUso().mundo;
-    document.getElementById("progress-bug").innerHTML = svgAndante(clave);
-    document.getElementById("progress-meta").innerHTML = svgPlanta("florecida", clave, 5, 5);
+    document.getElementById("progress-bug").textContent = m.camina;
+    document.getElementById("progress-meta").textContent = m.meta;
     document.getElementById("partida-crecio").textContent = `Lo que ${m.crecio} en esta partida:`;
-    // La leyenda del mapa de tablas, con los mismos dibujos que el mapa.
-    document.querySelectorAll("[data-sim]").forEach((e) => { e.innerHTML = svgPlanta(e.dataset.sim, clave, 3, 3); });
-    // El dibujo del mundo (lo que crece ahí), donde antes iba su emoji.
-    document.querySelectorAll(".sim-mundo").forEach((e) => { e.innerHTML = svgPlanta("florecida", perfilEnUso().mundo, 5, 5); });
+    document.querySelectorAll(".sim-flor").forEach((e) => { e.textContent = m.flor; });
+    document.querySelectorAll(".sim-capullo").forEach((e) => { e.textContent = m.capullo; });
+    document.querySelectorAll(".sim-mundo").forEach((e) => { e.textContent = m.emoji; });
     // Cada tabla lleva el dibujo de lo que da en este mundo (en el espacio, un planeta; no una fresa).
-    document.querySelectorAll(".emoji-tabla").forEach((e, k) => { e.innerHTML = svgPlanta("florecida", clave, k + 1, k + 1); });
+    document.querySelectorAll(".emoji-tabla").forEach((e, k) => { e.textContent = m.flora[k]; });
     elegirMusica();   // al cambiar de mundo, cambia la música
 }
 

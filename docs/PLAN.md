@@ -21,7 +21,7 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
 **Cifras al día:**
 - Hasta el PR #196 (23 de diciembre de 2026), cada cambio fusionado y verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **2526 pruebas en 98 archivos** (de 25 a 35 minutos con 4 procesos), en escritorio y tableta.
+- La compuerta de calidad (`npm run comprobar`) tiene **2522 pruebas en 98 archivos** (de 25 a 35 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
 - El juego, en varios archivos desde #96: `index.html` pesa 267 KB (61 KB comprimido, como lo sirve el sitio; antes de partirlo en #154 y #162, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 299 KB de texto comprimido en total en la primera carga, con tope de 305 en una prueba (`pruebas/archivos.spec.mjs`). Sin dependencias externas, y funciona sin internet.
 
@@ -177,6 +177,7 @@ del Hito 8; lo demás conviene decidirlo después de la primera clase.
 |-------|--------|----------|--------------------|--------------|
 | 9.1 El código de la clase | **Hecho** (#157) | No poner la tabla y el tiempo aparato por aparato | La docente proyecta un QR con `#clase=TABLA.MINUTOS`; cada aparato que lo abre queda con esa tabla y empieza a contar ese tiempo | Un aparato que abre el código queda igual que el de la docente |
 | 9.2 Diploma imprimible | **Hecho** (#158) | Celebrar cada tabla aprendida | Una hoja con el nombre, las tablas que se sabe, una flor por tabla y la fecha. Solo se ofrece con al menos una tabla sabida | Se imprime desde la tarjeta de adulto y cabe en una hoja |
+| 9.46 De vuelta a los emojis donde ya se veía bien | **Hecho** (#204) | Los dibujos de #201 y #202 que reemplazaron emojis eran más pobres | Iconos, barra de avance, tarjetas y mapa de tablas vuelven a emojis; se quedan las variedades por mundo. Pendiente del titular: si se contrata ilustración | `pruebas/mundo-congruente.spec.mjs` |
 | 9.45 Los personajes vuelven a ser emojis | **Hecho** (#203) | Los trece personajes dibujados en #202 se veían peor que los emojis | Se regresan los emojis; se quedan las variedades y los iconos. Pendiente: decidir con el titular qué dibujos más revisar | `pruebas/mundo-congruente.spec.mjs` |
 | 9.44 Variedades por mundo, personajes e iconos dibujados | **Hecho** (#202) | Que nueve tarjetas no sean el mismo dibujo, y que personaje e iconos se vean igual en cualquier teléfono | Cinco variedades en seis mundos (24 dibujos nuevos), trece personajes y diez iconos; el dibujo del mundo donde iba su emoji | `pruebas/hija.spec.mjs` y `pruebas/mundo-congruente.spec.mjs` |
 | 9.43 Dibujos propios en lugar de emojis | **Hecho** (#201) | Que se vea igual en cualquier teléfono | Tarjetas de las tablas, mapa de tablas (casillas y leyenda) y barra de avance, con dibujos del mundo; ocho dibujos nuevos de quien avanza. Quedan como emoji el personaje y los iconos de botones | `pruebas/mundo-congruente.spec.mjs` (17 casos) |

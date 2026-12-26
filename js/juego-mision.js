@@ -311,7 +311,7 @@ function mostrarMapa() {
             td.className = `celda-mapa celda-${estado}`;
             td.dataset.hecho = `${a}x${b}`;
             td.dataset.estado = estado;
-            td.innerHTML = `<span aria-hidden="true">${estado === "nuevo" ? "" : svgPlanta(estado, perfilEnUso().mundo, a, variedadDePlanta(a, b))}</span><span class="sr-only">${a} por ${b}: ${NOMBRES_ESTADO[estado]}</span>`;
+            td.innerHTML = `<span aria-hidden="true">${simboloEstado(estado)}</span><span class="sr-only">${a} por ${b}: ${NOMBRES_ESTADO[estado]}</span>`;
         }
     }
     actualizarBotonesFalta();
