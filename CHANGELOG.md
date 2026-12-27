@@ -7,6 +7,21 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-27
+
+- **El resto de las pantallas, sin huerto** (#207). Un recorrido de las 39 pantallas del
+  espacio halló textos y colores del huerto. Con la comparación aprobada por el titular:
+  - «Aquí crece lo que aciertes» dice lo del mundo: «aparece» en el espacio, «llega» en
+    mar, dinosaurios y granja.
+  - La felicitación «¡Tu mundo va creciendo!» lleva el emoji del mundo, no un brote.
+  - En «Mi mundo», el texto al pie ya no habla de plantas ni de sembrar («menos
+    multiplicaciones nuevas: las demás ya salieron») y «lo que practicas avanza».
+  - En espacio, mar y desierto toman el color del mundo: la barra y las tarjetas de «Mi
+    mundo», la tarjeta de Lumi y las fichas de «Mi progreso», los tramos de «Tu camino» y
+    el botón de «Descubre la tabla».
+  - No cambian: Lumi (semilla que crece), los nombres de La Aventura y los amigos de la
+    Tienda: son decisiones pendientes del titular. Las etiquetas verdes de «hecho» siguen verdes.
+
 ## 2026-12-26
 
 - **En la Tienda, el precio vuelve a leerse** (#206). Desde #200, en espacio, mar, desierto y
