@@ -239,3 +239,47 @@ test("en la Tienda, el precio de lo que aún no alcanza se lee en todos los mund
   await page.evaluate(() => { perfilEnUso().mundo = "espacio"; aplicarMundo(); ganarEstrellas(500); mostrarVivero(); });
   expect(await page.locator("#screen-vivero button:not(:disabled)", { hasText: "Comprar" }).first().evaluate((b) => getComputedStyle(b).backgroundColor)).toBe("rgb(55, 48, 163)");
 });
+
+// --- El resto de las pantallas, sin huerto (aprobado por el titular con la comparación antes y después) ---
+test("«Aquí … lo que aciertes» y la felicitación dicen lo del mundo; «Mi mundo» ya no habla de plantas ni de sembrar", async ({ page }) => {
+  await entrarCon(page, "huerto");
+  for (const [mundo, verbo, brote] of [["huerto", "crece", "🌱"], ["espacio", "aparece", "✨"], ["mar", "llega", "💧"], ["dinos", "llega", "🐾"], ["granja", "llega", "🥚"], ["flores", "crece", "🌱"]]) {
+    await page.evaluate((m) => { perfilEnUso().mundo = m; aplicarMundo(); startTable(6); cancelarEspera(); }, mundo);
+    await expect(page.locator("#garden-vacio"), mundo).toHaveText(`Aquí ${verbo} lo que aciertes`);
+    await page.evaluate(() => { const azar = Math.random; Math.random = () => 0.999; cancelarEspera(); evaluar(correctAnswer, null); Math.random = azar; });
+    await expect(page.locator("#game-feedback"), mundo).toContainText(`¡Tu mundo va creciendo! ${brote}`);
+    await page.evaluate(() => { cancelarEspera(); backToSelector(); mostrarJardin(); });
+    await expect(page.locator("#screen-jardin"), mundo).toContainText("Cada tabla trae menos multiplicaciones nuevas: las demás ya salieron en las tablas de antes.");
+    if (!["huerto", "flores"].includes(mundo)) await expect(page.locator("#screen-jardin"), mundo).not.toContainText(/plantas|sembraste/);
+  }
+});
+
+for (const [mundo, acento, suave] of [["espacio", "rgb(55, 48, 163)", "rgb(224, 231, 255)"], ["mar", "rgb(7, 89, 133)", "rgb(224, 242, 254)"], ["desierto", "rgb(154, 52, 18)", "rgb(255, 237, 213)"]]) {
+  test(`en ${mundo}, «Mi mundo», «Mi progreso», «Tu camino» y «Descubre la tabla» llevan el color del mundo, sin verde huerto`, async ({ page }) => {
+    await entrarCon(page, mundo);
+    await page.evaluate(() => { const dia = (k) => fechaMenos(hoy(), k); for (let k = 1; k <= 10; k++) hechos[claveHecho(2, k)] = [{ d: dia(1), m: "e", ok: 1, ms: 2000 }, { d: dia(0), m: "e", ok: 1, ms: 2000 }]; guardarHechos(); mostrarJardin(); });
+    const color = (s, p) => page.locator(s).first().evaluate((e, p) => getComputedStyle(e)[p], p);
+    expect(await color("#jardin-barra", "backgroundImage")).toContain(acento);
+    expect(await color(".bancal-tabla", "backgroundImage")).toContain(suave);
+    expect((await new AxeBuilder({ page }).include("#screen-jardin").analyze()).violations).toEqual([]);
+    await page.evaluate(() => mostrarProgreso());
+    expect(await color(".tarjeta-lumi", "backgroundColor")).toBe(suave);
+    expect(await color("#progreso-lumi", "color")).toBe(acento);
+    expect(await color(".ficha-sabida", "backgroundColor")).toBe(acento);
+    expect((await new AxeBuilder({ page }).include("#screen-progreso").analyze()).violations).toEqual([]);
+    await page.evaluate(() => mostrarCamino());
+    expect(await color(".tramo-hecho > .tramo-caja", "backgroundColor")).toBe(suave);
+    expect(await color(".tramo-cerrado > .tramo-caja", "backgroundColor")).toBe("rgb(243, 244, 246)");   // lo cerrado sigue gris
+    expect((await new AxeBuilder({ page }).include("#screen-camino").analyze()).violations).toEqual([]);
+    await page.evaluate(() => mostrarDescubrir(7));
+    expect(await color("#descubrir-practicar", "backgroundImage")).not.toContain("rgb(134, 239, 172)");   // el verde de antes
+    expect((await new AxeBuilder({ page }).include("#screen-descubrir").analyze()).violations).toEqual([]);
+  });
+}
+
+test("en el huerto esas pantallas siguen verdes", async ({ page }) => {
+  await entrarCon(page, "huerto");
+  await page.evaluate(() => { for (let k = 1; k <= 10; k++) hechos[claveHecho(2, k)] = [{ d: fechaMenos(hoy(), 1), m: "e", ok: 1, ms: 2000 }, { d: hoy(), m: "e", ok: 1, ms: 2000 }]; guardarHechos(); mostrarProgreso(); });
+  expect(await page.locator(".ficha-sabida").first().evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(21, 128, 61)");
+  expect(await page.locator(".tarjeta-lumi").evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(247, 254, 231)");
+});

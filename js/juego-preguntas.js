@@ -55,7 +55,7 @@ function startTable(table) {
     const vacio = document.createElement("p");
     vacio.id = "garden-vacio";
     vacio.className = "absolute inset-0 flex items-center justify-center";
-    vacio.innerHTML = '<span class="bg-black/50 text-white text-sm font-bold rounded-full px-3 py-1">Aquí crece lo que aciertes</span>';
+    vacio.innerHTML = `<span class="bg-black/50 text-white text-sm font-bold rounded-full px-3 py-1">Aquí ${({ "apareció": "aparece", "llegó": "llega" })[mundo().crecio] || "crece"} lo que aciertes</span>`;
     plot.appendChild(vacio);
     if (compras.length > 0) {
         const amigos = document.createElement("div");

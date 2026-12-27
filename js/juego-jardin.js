@@ -524,7 +524,7 @@ function consejoDelJardin(cuenta, marchitas) {
         ? `${mayuscula(mundo().dice.un)} ${mundo().nombreFlor} ${mundo().dice.olvida}: repasa su multiplicación en «Practicar lo que me falta» y ${mundo().dice.vuelve}.`
         : `${marchitas} ${mundo().nombreFlores} ${mundo().dice.olvidan}: repasa sus multiplicaciones en «Practicar lo que me falta» y ${mundo().dice.vuelven}.`;
     if (cuenta.casi > 0) return `Lo que está casi ${mundo().dice.sera} cuando lo escribas rápido otro día.`;
-    if (cuenta.practica > 0) return "Lo que practicas crece cuando aciertas: sigue practicando.";
+    if (cuenta.practica > 0) return "Lo que practicas avanza cuando aciertas: sigue practicando.";
     if (cuenta.nuevo === plantas().length) return `Juega una tabla y verás crecer tu ${mundo().lugar}.`;
     return "¡Qué mundo! Repásalo de vez en cuando para que nada se te olvide.";
 }
@@ -548,7 +548,7 @@ function mostrarJardin() {
     const ahora = {};
     for (let a = 1; a <= TABLAS; a++) {
         const bancal = document.createElement("section");
-        bancal.className = "bg-gradient-to-b from-amber-50 to-amber-100 border-b-4 border-amber-800/40 rounded-2xl px-2 py-2";
+        bancal.className = "bancal-tabla bg-gradient-to-b from-amber-50 to-amber-100 border-b-4 border-amber-800/40 rounded-2xl px-2 py-2";
         bancal.setAttribute("aria-labelledby", `bancal-${a}`);
         const titulo = document.createElement("h3");
         titulo.id = `bancal-${a}`;

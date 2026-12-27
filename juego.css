@@ -1169,3 +1169,19 @@ body[data-mundo="mar"] { --mapa-suave: #e0f2fe; --mapa-borde: #7dd3fc; --mapa-sa
 body[data-mundo="desierto"] { --mapa-suave: #ffedd5; --mapa-borde: #fdba74; --mapa-sabida: #fed7aa; }
 body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) .mapa-fila { background-color: var(--mapa-suave); border-color: var(--mapa-borde); }
 body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) .celda-florecida { background: var(--mapa-sabida); color: var(--acento); }
+
+/* ---- El resto de las pantallas, del color del mundo (diciembre de 2026) ----
+   Un recorrido del espacio halló verdes y cremas del huerto en «Mi cielo», «Mi progreso»,
+   «Tu camino» y «Descubre la tabla». En espacio, mar y desierto toman el color del mundo. */
+/* Sin anidar: las tabletas viejas no entienden el anidado de CSS. */
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) #jardin-barra { background-image: linear-gradient(to right, var(--mapa-borde), var(--acento)); }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) .bancal-tabla { background-image: linear-gradient(to bottom, #fff, var(--mapa-suave)); border-bottom-color: var(--mapa-borde); }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) .tarjeta-lumi { background-color: var(--mapa-suave); border-color: var(--mapa-borde); }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) main .text-green-900 { color: var(--acento); }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) .panel-progreso { border-color: var(--mapa-borde); }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) .ficha-sabida { background: var(--acento); }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) .tramo > .tramo-caja { border-color: var(--mapa-borde); }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) .tramo-hecho > .tramo-caja { background: var(--mapa-suave); border-color: var(--mapa-borde); }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) .tramo-cerrado > .tramo-caja { background: #f3f4f6; border-color: #d1d5db; }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) .tramo-actual > .tramo-caja { border-color: var(--acento); box-shadow: 0 0 0 3px var(--mapa-borde); }
+body:is([data-mundo="espacio"], [data-mundo="mar"], [data-mundo="desierto"]) #descubrir-practicar { background-image: linear-gradient(to right, var(--mapa-sabida), var(--mapa-borde)); }

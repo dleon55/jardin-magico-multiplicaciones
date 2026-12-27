@@ -843,7 +843,7 @@
             </div>
             <div id="jardin-bancales" class="space-y-2"></div>
             <p class="text-gray-600 text-xs text-center max-w-md mx-auto">
-                Cada tabla trae menos plantas nuevas: las demás ya las sembraste en las tablas de antes. Del 9 solo quedan 9 × 9 y 9 × 10.
+                Cada tabla trae menos multiplicaciones nuevas: las demás ya salieron en las tablas de antes. Del 9 solo quedan 9 × 9 y 9 × 10.
             </p>
             <section aria-labelledby="rebeldes-titulo" class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-3 py-2 text-center space-y-1">
                 <h3 id="rebeldes-titulo" class="text-sm font-bold text-amber-900">Las 10 rebeldes</h3>
@@ -1437,7 +1437,7 @@
                 <h2 data-foco class="bubble-font text-2xl text-green-700">Mi progreso</h2>
                 <p class="text-gray-700 text-sm">Lo que llevas aprendido. Arriba, las pestañas llevan a cada parte.</p>
             </div>
-            <div class="max-w-md mx-auto flex items-center gap-3 bg-lime-50 border-2 border-lime-300 rounded-2xl px-3 py-2">
+            <div class="tarjeta-lumi max-w-md mx-auto flex items-center gap-3 bg-lime-50 border-2 border-lime-300 rounded-2xl px-3 py-2">
                 <span id="lumi-progreso" class="lumi-caja flex-none w-16 h-16" data-lumi="contenta"></span>
                 <p id="progreso-lumi" class="font-bold text-green-900"></p>
             </div>
@@ -3180,7 +3180,7 @@
                     setTimeout(() => sonar("racha"), 320);   // tras el del acierto, no encima
                 }
 
-                const felicitaciones = tonoActual() === "pro" ? FELICITACIONES_PRO : ["¡Espectacular! 🎉", "¡Excelente trabajo! 👏", "¡Correcto! ⭐", "¡Súper bien hecho! 🌟", "¡Tu mundo va creciendo! 🌱"];
+                const felicitaciones = tonoActual() === "pro" ? FELICITACIONES_PRO : ["¡Espectacular! 🎉", "¡Excelente trabajo! 👏", "¡Correcto! ⭐", "¡Súper bien hecho! 🌟", `¡Tu mundo va creciendo! ${mundo().brote}`];
                 const rFrase = florecio
                     ? `${mundo().flor} ¡${numA} × ${numB} ${mundo().dice.ya}!`
                     : felicitaciones[Math.floor(Math.random() * felicitaciones.length)];
