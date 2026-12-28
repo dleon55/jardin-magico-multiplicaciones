@@ -283,3 +283,12 @@ test("en el huerto esas pantallas siguen verdes", async ({ page }) => {
   expect(await page.locator(".ficha-sabida").first().evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(21, 128, 61)");
   expect(await page.locator(".tarjeta-lumi").evaluate((e) => getComputedStyle(e).backgroundColor)).toBe("rgb(247, 254, 231)");
 });
+
+test("dos frases sin «crecer»: «Cómo avanza cada tabla» y «Cada respuesta cuenta en el mundo de quien la contesta»", async ({ page }) => {
+  await entrarCon(page, "mar");
+  await page.evaluate(() => mostrarJardin());
+  await expect(page.locator("#estatus-titulo")).toHaveText("Cómo avanza cada tabla");
+  await page.evaluate(() => mostrarEquipo());
+  await expect(page.locator("#screen-equipo")).toContainText("Cada respuesta cuenta en el mundo de quien la contesta");
+  await expect(page.locator("#screen-equipo")).not.toContainText("crece");
+});
