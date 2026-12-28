@@ -59,6 +59,9 @@ const ESCALERAS = {
 // nuevos salen como cuadros vacíos.
 // nombreFlores: lo que se cuenta en el jardín de ese mundo («3 de 54 dinosaurios»).
 // Lo que acompaña al mundo fuera de su jardín, para que nada quede «de huerto» en otro mundo:
+//   sinHuerto: un mundo donde las plantas no son lo suyo (espacio, mar, dinosaurios): ahí Lumi no se
+//     describe como planta y los mundos de La Aventura se nombran por sus enemigos, no por «el huerto»
+//   amigos: cómo se ven ahí los amigos de la Tienda, por id: [emoji, nombre, artículo]
 //   brote: lo que apenas empieza («practicando»): un brote, una chispa, una huella, una gota, un huevo
 //   cuida: el dibujo junto al personaje en la partida (regar, encender, alimentar…)
 //   camina y meta: quién avanza en la barra de la partida y hacia dónde
@@ -79,18 +82,21 @@ const MUNDOS = {
         crecen: ["🌲", "🌳", "🍄", "🌰", "🍁", "🍂", "🦔", "🦉", "🦌", "🐿️"],
     },
     dinos: {
+        sinHuerto: true, amigos: { abeja: ["🦎", "Lagartija", "la"], hongos: ["🌿", "Helecho", "el"], pajarito: ["🦜", "Loro", "el"], buho: ["🐊", "Cocodrilo", "el"], fuente: ["🌴", "Palmera", "la"], conejo: ["🥚", "Nido", "el"], tractor: ["🦴", "Hueso gigante", "el"], casita: ["🏕️", "Campamento", "el"], dinosaurio: ["🦕", "Cuellilargo", "el"], cohete: ["🌋", "Volcán", "el"], unicornio: ["🦖", "Rex", "el"] },
         brote: "🐾", cuida: "🌿", camina: "🦎", meta: "🌴", crecio: "llegó", personaje: "🦖", lugares: ["Nido de las tablas", "Selva de dividir", "Río de los números", "Valle de las partes", "Volcán de medir"],
         nombre: "Selva de dinosaurios", dice: PALABRAS_MUNDO.dinos, crece: ESCALERAS.dinos, lugar: "selva", emoji: "🦖", flor: "🦕", nombreFlor: "dinosaurio", nombreFlores: "dinosaurios", capullo: "🥚", nombreCapullo: "huevo, casi",
         flora: ["🦕", "🦖", "🐊", "🦎", "🐢", "🌴", "🌋", "🐉", "🦕"],
         crecen: ["🦕", "🦖", "🌴", "🐊", "🦎", "🐢", "🌋", "🥚", "🌿", "🐉"],
     },
     espacio: {
+        sinHuerto: true, amigos: { mariposa: ["🛰️", "Satélite", "el"], catarina: ["☄️", "Cometa", "el"], abeja: ["🌠", "Estrella fugaz", "la"], caracol: ["🌙", "Luna", "la"], hongos: ["🔭", "Telescopio", "el"], tortuga: ["🤖", "Robot", "el"], pajarito: ["🛸", "Platillo", "el"], rana: ["👽", "Marcianito", "el"], buho: ["🧑‍🚀", "Astronauta", "el"], fuente: ["🌌", "Galaxia", "la"], conejo: ["🪐", "Planeta con anillos", "el"], tractor: ["🚙", "Explorador lunar", "el"], casita: ["🏠", "Base lunar", "la"], dinosaurio: ["👾", "Monstruito", "el"], arcoiris: ["🌈", "Aurora", "la"], cohete: ["🚀", "Cohete", "el"], unicornio: ["🌟", "Superestrella", "la"], dragon: ["🐉", "Dragón de estrellas", "el"] },
         brote: "✨", cuida: "✨", camina: "🚀", meta: "🪐", crecio: "apareció", personaje: "🚀", lugares: ["Base de las tablas", "Luna de dividir", "Cinturón de los números", "Planeta de las partes", "Estación de medir"],
         nombre: "Espacio", dice: PALABRAS_MUNDO.espacio, crece: ESCALERAS.espacio, lugar: "cielo", emoji: "🚀", flor: "🌍", nombreFlor: "planeta", nombreFlores: "planetas", capullo: "🌙", nombreCapullo: "luna, casi",
         flora: ["🌍", "🌙", "⭐", "☄️", "🛸", "🌌", "🛰️", "🌠", "🚀"],
         crecen: ["⭐", "🌟", "🌙", "☄️", "🛸", "🛰️", "🌠", "🌍", "🌌", "✨"],
     },
     mar: {
+        sinHuerto: true, amigos: { mariposa: ["🐠", "Pez payaso", "el"], catarina: ["🦐", "Camarón", "el"], abeja: ["🦀", "Cangrejo", "el"], caracol: ["🐚", "Caracola", "la"], hongos: ["🌿", "Alga", "el"], tortuga: ["🐢", "Tortuga marina", "la"], pajarito: ["🐡", "Pez globo", "el"], rana: ["🦑", "Calamar", "el"], buho: ["🐙", "Pulpo", "el"], fuente: ["⚓", "Ancla", "el"], conejo: ["🦭", "Foca", "la"], tractor: ["🚤", "Lancha", "la"], casita: ["🏝️", "Isla", "la"], dinosaurio: ["🦈", "Tiburón", "el"], arcoiris: ["🌈", "Arcoíris", "el"], cohete: ["🚢", "Barco", "el"], unicornio: ["🐬", "Delfín", "el"], dragon: ["🐳", "Ballena", "la"] },
         brote: "💧", cuida: "🔍", camina: "🐠", meta: "🐚", crecio: "llegó", personaje: "🐙", lugares: ["Arrecife de las tablas", "Cueva de dividir", "Corriente de los números", "Concha de las partes", "Tesoro de medir"],
         nombre: "Fondo del mar", dice: PALABRAS_MUNDO.mar, crece: ESCALERAS.mar, lugar: "mar", emoji: "🐠", flor: "🐠", nombreFlor: "pez", nombreFlores: "peces", capullo: "🐚", nombreCapullo: "concha, casi",
         flora: ["🐟", "🐠", "🐡", "🐙", "🦀", "🐢", "🐬", "🐳", "🦈"],
@@ -202,13 +208,15 @@ const HEROES = [
     { emoji: "🐯", nombre: "tigrito" }, { emoji: "🐨", nombre: "koala" },
 ];
 const AVENTURA_MUNDOS = [
-    { nombre: "El huerto de los brócolis", enemigo: "🥦", plural: "brócolis", retos: "Tablas del 2 y del 5", cruce: 16, tablas: [2, 5] },
-    { nombre: "El bosque de los monstruos", enemigo: "👾", plural: "monstruos", retos: "Tablas del 3, del 4 y del 6", cruce: 15, tablas: [3, 4, 6] },
-    { nombre: "El castillo de los fantasmas", enemigo: "👻", plural: "fantasmas", retos: "Tablas del 7, del 8 y del 9", cruce: 15, tablas: [7, 8, 9] },
-    { nombre: "La noche de los zombis", enemigo: "🧟", plural: "zombis", retos: "Todas las tablas, más rápido", cruce: 12, tablas: [2, 3, 4, 5, 6, 7, 8, 9] },
-    { nombre: "El espacio de los aliens", enemigo: "👽", plural: "aliens", retos: "Dividir", cruce: 15, tipo: "div" },
-    { nombre: "El mar de las criaturas", enemigo: "🐙", plural: "criaturas", retos: "Fracciones de un número", cruce: 17, tipo: "fraccion" },
+    { nombre: "El huerto de los brócolis", corto: "Los brócolis", enemigo: "🥦", plural: "brócolis", retos: "Tablas del 2 y del 5", cruce: 16, tablas: [2, 5] },
+    { nombre: "El bosque de los monstruos", corto: "Los monstruos", enemigo: "👾", plural: "monstruos", retos: "Tablas del 3, del 4 y del 6", cruce: 15, tablas: [3, 4, 6] },
+    { nombre: "El castillo de los fantasmas", corto: "Los fantasmas", enemigo: "👻", plural: "fantasmas", retos: "Tablas del 7, del 8 y del 9", cruce: 15, tablas: [7, 8, 9] },
+    { nombre: "La noche de los zombis", corto: "Los zombis", enemigo: "🧟", plural: "zombis", retos: "Todas las tablas, más rápido", cruce: 12, tablas: [2, 3, 4, 5, 6, 7, 8, 9] },
+    { nombre: "El espacio de los aliens", corto: "Los aliens", enemigo: "👽", plural: "aliens", retos: "Dividir", cruce: 15, tipo: "div" },
+    { nombre: "El mar de las criaturas", corto: "Las criaturas", enemigo: "🐙", plural: "criaturas", retos: "Fracciones de un número", cruce: 17, tipo: "fraccion" },
 ];
+/** Cómo se llama el mundo `mi` de La Aventura para quien juega: por su lugar («El huerto de los brócolis») o, donde el huerto no es lo suyo, por sus enemigos («Los brócolis»). */
+const nombreAventura = (mi) => (typeof mundo === "function" && mundo().sinHuerto ? AVENTURA_MUNDOS[mi].corto : AVENTURA_MUNDOS[mi].nombre);
 
 // Lo que dice Lumi en los temas nuevos: una frase al empezar la partida y
 // un truco corto si se fallan dos seguidas. Cortas, porque el globo es de

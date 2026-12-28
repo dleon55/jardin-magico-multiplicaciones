@@ -9,6 +9,19 @@ está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
 ## 2026-12-28
 
+- **La Tienda, Lumi y La Aventura, del mundo** (#209). En espacio, mar y dinosaurios, con
+  la comparación aprobada por el titular y solo con emojis y texto:
+  - **La Tienda:** los amigos son del mundo (en el espacio, satélite, cometa, robot,
+    astronauta…; en el mar, pez payaso, cangrejo, delfín, ballena…; con los dinosaurios,
+    lagartija, loro, cuellilargo, volcán…). Mismos precios; lo comprado se conserva y
+    cambia de aspecto con el mundo.
+  - **Lumi** ya no se describe como planta: «Lumi va en su etapa 2 de 5. Con 1 tabla más
+    crecerá otra vez». Su dibujo no cambia.
+  - **La Aventura** nombra sus mundos por los enemigos: «Los brócolis», «Los monstruos»…
+    Los fondos y los enemigos de cada nivel no cambian.
+  - En huerto, bosque, granja, desierto y flores todo sigue igual.
+  - 🪐, 🦭 y 🧑‍🚀 son emojis recientes: en tabletas viejas pueden salir como cuadro vacío.
+
 - **Dos frases sin «crecer»** (#208). Tras recorrer las 39 pantallas en mar, dinosaurios y
   granja (sin más restos de huerto), quedaban dos frases: «Cómo crece cada tabla» pasa a
   «Cómo avanza cada tabla», y en «En equipo», «Cada respuesta crece en el mundo…» pasa a

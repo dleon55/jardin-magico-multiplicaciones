@@ -21,7 +21,7 @@ calidad comparable a los líderes, y después a una plataforma de aprendizaje.
 
 **Cifras al día:**
 - Hasta el PR #196 (23 de diciembre de 2026), cada cambio fusionado y verificado en el sitio publicado.
-- La compuerta de calidad (`npm run comprobar`) tiene **2544 pruebas en 98 archivos** (de 25 a 35 minutos con 4 procesos), en escritorio y tableta.
+- La compuerta de calidad (`npm run comprobar`) tiene **2550 pruebas en 98 archivos** (de 25 a 35 minutos con 4 procesos), en escritorio y tableta.
 - Cada cambio pasó una **comprobación de mutaciones**: romper el código a propósito y ver que una prueba falla.
 - El juego, en varios archivos desde #96: `index.html` pesa 267 KB (61 KB comprimido, como lo sirve el sitio; antes de partirlo en #154 y #162, 568 y 140), más el arte, el sonido, los datos, los estilos propios y un archivo por tema en `js/`: 299 KB de texto comprimido en total en la primera carga, con tope de 305 en una prueba (`pruebas/archivos.spec.mjs`). Sin dependencias externas, y funciona sin internet.
 
@@ -177,6 +177,7 @@ del Hito 8; lo demás conviene decidirlo después de la primera clase.
 |-------|--------|----------|--------------------|--------------|
 | 9.1 El código de la clase | **Hecho** (#157) | No poner la tabla y el tiempo aparato por aparato | La docente proyecta un QR con `#clase=TABLA.MINUTOS`; cada aparato que lo abre queda con esa tabla y empieza a contar ese tiempo | Un aparato que abre el código queda igual que el de la docente |
 | 9.2 Diploma imprimible | **Hecho** (#158) | Celebrar cada tabla aprendida | Una hoja con el nombre, las tablas que se sabe, una flor por tabla y la fecha. Solo se ofrece con al menos una tabla sabida | Se imprime desde la tarjeta de adulto y cabe en una hoja |
+| 9.50 La Tienda, Lumi y La Aventura, del mundo | **Hecho** (#209) | Eran lo último «de huerto» en espacio, mar y dinosaurios | Amigos de la Tienda por mundo (mismos ids y precios), Lumi por etapas y La Aventura nombrada por sus enemigos. Sin dibujos nuevos | `pruebas/mundo-congruente.spec.mjs` |
 | 9.49 Dos frases sin «crecer» | **Hecho** (#208) | Recorrido de mar, dinosaurios y granja: coherentes, salvo dos frases | «Cómo avanza cada tabla» y «Cada respuesta cuenta en el mundo de quien la contesta» | `pruebas/mundo-congruente.spec.mjs` |
 | 9.48 El resto de las pantallas, sin huerto | **Hecho** (#207) | Un recorrido de 39 pantallas del espacio halló textos y colores del huerto | Verbo y emoji del mundo en la partida, texto neutro en «Mi mundo» y color del mundo en cuatro pantallas (espacio, mar, desierto). Pendiente del titular: Lumi, nombres de La Aventura y amigos de la Tienda | `pruebas/mundo-congruente.spec.mjs` |
 | 9.47 El mapa de tablas y los avisos, del mundo | **Hecho** (#205) | En el espacio salían brotes de planta y verde huerto | «Practicando» con el emoji del mundo (✨ 💧 🐾 🥚 🌱), también en los avisos de la partida; color del mundo en el mapa de tablas de espacio, mar y desierto | `pruebas/mundo-congruente.spec.mjs` |

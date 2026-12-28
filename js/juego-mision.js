@@ -76,7 +76,16 @@ function siguienteAntojo() {
     return VIVERO.find((v) => !compras.includes(v.id)) || null;
 }
 
-function articulo(v) {
+/** Un amigo de la Tienda como se ve en el mundo de quien juega: en el espacio, la mariposa es un satélite. Mismo id y mismo precio. */
+function amigoDeMundoEn(clave, v) {
+    const [emoji, nombre, art] = MUNDOS[clave]?.amigos?.[v.id] || [];
+    return emoji ? { ...v, emoji, nombre, art } : v;
+}
+const amigoDeMundo = (v) => amigoDeMundoEn(perfilEnUso().mundo, v);
+
+function articulo(v0) {
+    const v = amigoDeMundo(v0);
+    if (v.art) return `${v.art} ${v.nombre.toLowerCase()}`;
     const femeninos = ["mariposa", "catarina", "abeja", "rana", "fuente", "casita", "tortuga"];
     if (v.id === "hongos") return "los hongos";
     return `${femeninos.includes(v.id) ? "la" : "el"} ${v.nombre.toLowerCase()}`;
@@ -84,8 +93,9 @@ function articulo(v) {
 
 /** Compra un amigo o adorno. Devuelve false si ya se tiene o no alcanza. */
 function comprar(id) {
-    const v = VIVERO.find((x) => x.id === id);
-    if (!v || compras.includes(id) || globalStars < v.precio) return false;
+    const v0 = VIVERO.find((x) => x.id === id);
+    if (!v0 || compras.includes(id) || globalStars < v0.precio) return false;
+    const v = amigoDeMundo(v0);
     compras.push(id);
     almacen.guardar("compras", JSON.stringify(compras));
     ganarEstrellas(-v.precio);
@@ -100,7 +110,7 @@ function comprar(id) {
 function pintarVivero() {
     const lista = document.getElementById("vivero-lista");
     lista.replaceChildren();
-    VIVERO.forEach((v) => {
+    VIVERO.map(amigoDeMundo).forEach((v) => {
         const tiene = compras.includes(v.id);
         const li = document.createElement("li");
         li.dataset.vivero = v.id;
@@ -137,7 +147,7 @@ function pintarAmigos() {
     const ul = document.getElementById("jardin-amigos");
     ul.replaceChildren();
     compras.forEach((id) => {
-        const v = VIVERO.find((x) => x.id === id);
+        const v = amigoDeMundo(VIVERO.find((x) => x.id === id));
         const li = document.createElement("li");
         li.dataset.amigo = id;
         li.innerHTML = `<span aria-hidden="true">${v.emoji}</span><span class="sr-only">${v.nombre}</span>`;
