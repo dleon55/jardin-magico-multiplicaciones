@@ -49,7 +49,7 @@ function siguientePaso(sinAventura = false) {
     const tramo = CAMINO.find((t) => estadoTramo(t).estado === "abierto" && !(t.mundo !== undefined && yaJugoMundo(t.mundo)));
     if (!sinAventura && tramo?.mundo !== undefined) {
         const m = AVENTURA_MUNDOS[tramo.mundo];
-        return { tipo: "aventura", mundo: tramo.mundo, que: `La Aventura: ${m.nombre}`,
+        return { tipo: "aventura", mundo: tramo.mundo, que: `La Aventura: ${nombreAventura(tramo.mundo)}`,
             detalle: tramo.mundo === 0 ? `¡A vencer a los ${m.plural} con lo que sabes!` : `¡Ya sabes sus tablas! Se abrió el mundo de los ${m.plural}.`, cara: "celebrando" };
     }
     const enCurso = ORDEN_TABLAS.find((n) => tablaYaJugada(n) && faltanEnTabla(n) > 0);

@@ -66,7 +66,7 @@ function tramoActual() {
 }
 
 function nombreTramo(t) {
-    return t.tabla ? `Tabla del ${t.tabla}` : `Mundo ${t.mundo + 1}: ${AVENTURA_MUNDOS[t.mundo].nombre}`;
+    return t.tabla ? `Tabla del ${t.tabla}` : `Mundo ${t.mundo + 1}: ${nombreAventura(t.mundo)}`;
 }
 
 function mostrarCamino() {
@@ -157,7 +157,7 @@ function pintarAventura() {
         titulo.className = "font-bold text-indigo-900 flex items-center gap-2";
         titulo.innerHTML = `<span aria-hidden="true" class="text-2xl titulo-mundo-arte">${abierto ? svgEnemigo(mi) : icono("candado")}</span>`;
         const t = document.createElement("span");
-        t.textContent = `${mi + 1}. ${mundo.nombre}`;
+        t.textContent = `${mi + 1}. ${nombreAventura(mi)}`;
         titulo.appendChild(t);
         const retos = document.createElement("p");
         retos.className = "text-sm text-gray-700";
@@ -179,7 +179,7 @@ function pintarAventura() {
                 (disponible ? "bg-indigo-50 hover:bg-indigo-100 border-indigo-300 text-indigo-900" : "bg-white border-dashed border-gray-400 text-gray-700");
             const estrellas = `<span class="estrellas-nivel text-base leading-none tracking-wide"><span class="text-amber-600">${"★".repeat(est)}</span><span class="text-gray-500">${"☆".repeat(3 - est)}</span></span>`;
             b.innerHTML = `<span>${n === NIVELES_POR_MUNDO - 1 ? `${icono("corona")} Jefe` : n + 1}</span><span class="block" aria-hidden="true">${disponible ? estrellas : icono("candado")}</span>`;
-            b.setAttribute("aria-label", `${mundo.nombre}, ${nombreNivel(n)}: ${disponible ? `${est} de 3 estrellas` : "cerrado"}`);
+            b.setAttribute("aria-label", `${nombreAventura(mi)}, ${nombreNivel(n)}: ${disponible ? `${est} de 3 estrellas` : "cerrado"}`);
             b.onclick = () => empezarNivel(mi, n);
             niveles.appendChild(b);
         }
@@ -289,7 +289,7 @@ function empezarNivel(mi, n) {
     pintarDecor(mi);
     document.getElementById("heroe").innerHTML = svgHeroe(aventuraGuardada.heroe);
     estadoHeroe("quieto");
-    document.getElementById("nivel-titulo").textContent = `${AVENTURA_MUNDOS[mi].nombre} · ${nombreNivel(n)}${c.sinPrisa ? " · 🐢 Sin prisa" : ""}`;
+    document.getElementById("nivel-titulo").textContent = `${nombreAventura(mi)} · ${nombreNivel(n)}${c.sinPrisa ? " · 🐢 Sin prisa" : ""}`;
     construirTecladoAventura();
     pintarModoAventura();
     pintarMarcador();

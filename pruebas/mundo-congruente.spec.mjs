@@ -292,3 +292,56 @@ test("dos frases sin «crecer»: «Cómo avanza cada tabla» y «Cada respuesta 
   await expect(page.locator("#screen-equipo")).toContainText("Cada respuesta cuenta en el mundo de quien la contesta");
   await expect(page.locator("#screen-equipo")).not.toContainText("crece");
 });
+
+// --- La Tienda, Lumi y La Aventura, del mundo (aprobado por el titular con la comparación antes y después) ---
+test("la Tienda: en espacio, mar y dinosaurios los amigos son del mundo; mismos ids y precios, y nada se pierde al cambiar de mundo", async ({ page }) => {
+  await entrarCon(page, "huerto");
+  const r = await page.evaluate(() => Object.fromEntries(Object.entries(MUNDOS).map(([k, m]) => [k, m.amigos ? Object.keys(m.amigos).length : 0])));
+  expect(r).toEqual({ huerto: 0, bosque: 0, dinos: 11, espacio: 18, mar: 18, granja: 0, desierto: 0, flores: 0 });
+  // Cada amigo adaptado existe en la Tienda, trae emoji, nombre y artículo, y en un mundo no se repite ninguno.
+  const fallas = await page.evaluate(() => Object.entries(MUNDOS).flatMap(([k, m]) => { if (!m.amigos) return [];
+    const ids = new Set(VIVERO.map((v) => v.id)); const vistos = VIVERO.map((v) => amigoDeMundoEn(k, v)).map((v) => v.nombre);
+    return [...Object.entries(m.amigos).filter(([id, a]) => !ids.has(id) || a.length !== 3 || !a[0] || !a[1] || !["el", "la"].includes(a[2])).map(([id]) => `${k}:${id}`),
+      ...(new Set(vistos).size === vistos.length ? [] : [`${k}: nombres repetidos`])]; }));
+  expect(fallas).toEqual([]);
+  await page.evaluate(() => { ganarEstrellas(60); comprar("mariposa"); mostrarVivero(); });
+  await expect(page.locator("#screen-vivero")).toContainText("Mariposa");
+  for (const [mundo, nombre, emoji, siguiente] of [["espacio", "Satélite", "🛰️", "el cometa"], ["mar", "Pez payaso", "🐠", "el camarón"], ["huerto", "Mariposa", "🦋", "la catarina"]]) {
+    await page.evaluate((m) => { perfilEnUso().mundo = m; aplicarMundo(); actualizarEstrellas(); mostrarVivero(); }, mundo);
+    await expect(page.locator("#screen-vivero li").first(), mundo).toContainText(nombre);
+    await expect(page.locator("#screen-vivero li").first(), mundo).toContainText("En tu mundo");   // lo comprado sigue comprado
+    await expect(page.locator("#vivero-antojo"), mundo).toContainText(siguiente);
+    await page.evaluate(() => mostrarJardin());
+    await expect(page.locator('#jardin-amigos [data-amigo="mariposa"]'), mundo).toContainText(emoji);
+    expect(await page.evaluate(() => JSON.parse(almacen.leer("compras"))), mundo).toEqual(["mariposa"]);
+  }
+  // Los precios son los de siempre en cualquier mundo.
+  await page.evaluate(() => { perfilEnUso().mundo = "espacio"; aplicarMundo(); mostrarVivero(); });
+  await expect(page.locator("#screen-vivero li", { hasText: "Dragón de estrellas" })).toContainText("180");
+});
+
+test("Lumi no se describe como planta donde el huerto no es lo suyo; en el huerto sigue siendo semilla y brote", async ({ page }) => {
+  await entrarCon(page, "espacio");
+  const texto = (m) => page.evaluate((m) => { perfilEnUso().mundo = m; aplicarMundo(); return textoEtapaLumi(); }, m);
+  expect(await texto("espacio")).toBe("Lumi va en su etapa 1 de 5. Con 2 tablas más crecerá otra vez.");
+  for (const m of ["mar", "dinos"]) expect(await texto(m), m).not.toMatch(/semilla|brote|plantita|arbolito|árbol/);
+  for (const m of ["huerto", "bosque", "granja", "desierto", "flores"]) expect(await texto(m), m).toBe("Lumi es una semilla. Con 2 tablas más será un brote.");
+  await page.evaluate(() => { perfilEnUso().mundo = "espacio"; aplicarMundo(); anunciarLumi(2); });
+  await expect(page.locator("#lumi-crecio")).toHaveText(/^¡Lumi creció! Ya va en su etapa 3 de 5: sabes \d+ tablas\.$/);
+  expect(await page.evaluate(() => { for (const a of [1, 2, 3, 4, 5, 6, 7, 8, 9]) for (let k = 1; k <= 10; k++) hechos[claveHecho(a, k)] = [{ d: fechaMenos(hoy(), 1), m: "e", ok: 1, ms: 2000 }, { d: hoy(), m: "e", ok: 1, ms: 2000 }]; guardarHechos(); mostrarPantalla("screen-selector"); return textoEtapaLumi(); }))
+    .toBe("Lumi llegó a su etapa 5 de 5: ¡sabes todas las tablas!");
+});
+
+test("La Aventura se nombra por sus enemigos en espacio, mar y dinosaurios; en los demás, por su lugar", async ({ page }) => {
+  await entrarCon(page, "espacio");
+  expect(await page.evaluate(() => AVENTURA_MUNDOS.map((_, i) => nombreAventura(i)))).toEqual(["Los brócolis", "Los monstruos", "Los fantasmas", "Los zombis", "Los aliens", "Las criaturas"]);
+  await page.evaluate(() => mostrarAventura());
+  await expect(page.locator("#screen-aventura")).toContainText("1. Los brócolis");
+  await expect(page.locator("#screen-aventura")).not.toContainText(/huerto|bosque de|castillo/);
+  await page.evaluate(() => { aventura.manual = true; empezarNivel(0, 0); });
+  await expect(page.locator("#nivel-titulo")).toContainText("Los brócolis · ");
+  await page.evaluate(() => { detenerAventura(); mostrarCamino(); });
+  await expect(page.locator("#screen-camino")).toContainText("Mundo 1: Los brócolis");
+  await page.evaluate(() => { perfilEnUso().mundo = "huerto"; aplicarMundo(); mostrarAventura(); });
+  await expect(page.locator("#screen-aventura")).toContainText("1. El huerto de los brócolis");
+});

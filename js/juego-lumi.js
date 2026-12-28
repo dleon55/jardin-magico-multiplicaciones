@@ -31,7 +31,9 @@ function anunciarLumi(etapa) {
     const aviso = document.getElementById("lumi-crecio");
     aviso.classList.toggle("hidden", etapa === null);
     if (etapa === null) { aviso.textContent = ""; return; }
-    const texto = `¡Lumi creció! Ahora es ${ETAPAS_LUMI[etapa].nombre}: ya sabes ${tablasSabidasLumi()} tablas.`;
+    // Donde el huerto no es lo suyo, Lumi no se describe como planta: se dice en qué etapa va.
+    const texto = mundo().sinHuerto ? `¡Lumi creció! Ya va en su etapa ${etapa + 1} de ${ETAPAS_LUMI.length}: sabes ${tablasSabidasLumi()} tablas.`
+        : `¡Lumi creció! Ahora es ${ETAPAS_LUMI[etapa].nombre}: ya sabes ${tablasSabidasLumi()} tablas.`;
     aviso.textContent = texto;
     lumi("lumi-seguir", "celebrando", 2500);
     sonar("florecer");
@@ -42,6 +44,11 @@ function anunciarLumi(etapa) {
 function textoEtapaLumi() {
     const e = etapaGuardadaLumi();
     const sig = ETAPAS_LUMI[e + 1];
+    if (mundo().sinHuerto) {
+        if (!sig) return `Lumi llegó a su etapa ${ETAPAS_LUMI.length} de ${ETAPAS_LUMI.length}: ¡sabes todas las tablas!`;
+        const f = Math.max(1, sig.desde - tablasSabidasLumi());
+        return `Lumi va en su etapa ${e + 1} de ${ETAPAS_LUMI.length}. Con ${f === 1 ? "1 tabla" : `${f} tablas`} más crecerá otra vez.`;
+    }
     if (!sig) return `Lumi es ${ETAPAS_LUMI[e].nombre}: ¡sabes todas las tablas!`;
     const faltan = Math.max(1, sig.desde - tablasSabidasLumi());
     return `Lumi es ${ETAPAS_LUMI[e].nombre}. Con ${faltan === 1 ? "1 tabla" : `${faltan} tablas`} más será ${sig.nombre}.`;
