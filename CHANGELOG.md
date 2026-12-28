@@ -7,6 +7,13 @@ cambio. El estado actual y los pendientes están en el
 Cada versión publicada se reconoce por el sello de `sw.js`: el sitio en vivo
 está al día cuando su `sw.js` tiene el mismo sello que `main`.
 
+## 2026-12-28
+
+- **Dos frases sin «crecer»** (#208). Tras recorrer las 39 pantallas en mar, dinosaurios y
+  granja (sin más restos de huerto), quedaban dos frases: «Cómo crece cada tabla» pasa a
+  «Cómo avanza cada tabla», y en «En equipo», «Cada respuesta crece en el mundo…» pasa a
+  «Cada respuesta cuenta en el mundo de quien la contesta». Valen para todos los mundos.
+
 ## 2026-12-27
 
 - **El resto de las pantallas, sin huerto** (#207). Un recorrido de las 39 pantallas del
