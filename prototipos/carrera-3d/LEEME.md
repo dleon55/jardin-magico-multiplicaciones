@@ -5,7 +5,8 @@ añadir al juego un modo opcional en 3D.
 
 El volcán despertó y la lava viene detrás. Quien juega lleva un dromeosaurio por un sendero de tres
 carriles. Cada pregunta trae tres portales con un número: hay que cruzar por el de la respuesta correcta
-(tocando el número, un lado de la pantalla, deslizando o con las flechas). Acertar da un impulso y aleja
+(tocando la izquierda, el centro o la derecha de la pantalla, deslizando o con las flechas). La lava se ve
+como una ola que sube por la parte baja de la pantalla. Entre portal y portal hay huevos para recoger. Acertar da un impulso y aleja
 la lava; las rachas dan más. Fallar frena un momento, muestra la respuesta y repite la pregunta. Con ocho
 aciertos se escapa; si la lava alcanza, la partida termina sin castigo y se puede repetir.
 
