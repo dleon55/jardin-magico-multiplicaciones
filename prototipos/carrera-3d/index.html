@@ -16,11 +16,21 @@
     background: linear-gradient(transparent, rgba(0, 0, 0, .55) 38%); }
   #pregunta { text-align: center; font-size: 44px; font-weight: 900; letter-spacing: 1px; margin: 4px 0 2px; }
   #aviso { text-align: center; min-height: 22px; font-weight: 700; font-size: 16px; margin-bottom: 8px; }
-  #opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 520px; margin: 0 auto; }
+  #opciones { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; max-width: 520px; margin: 0 auto; }
   #opciones button { font: inherit; font-size: 28px; font-weight: 800; color: #1f2937; background: #fff; border: 0; border-radius: 16px; min-height: 60px;
     box-shadow: 0 5px 0 rgba(0, 0, 0, .35); text-shadow: none; }
   #opciones button:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
   #opciones button.bien { background: #86efac; } #opciones button.mal { background: #fca5a5; }
+  #opciones button.sel { outline: 5px solid #facc15; outline-offset: -2px; }
+  #lava { position: absolute; top: 60px; left: 14px; right: 14px; height: 18px; border-radius: 999px; background: rgba(0, 0, 0, .38); overflow: visible; }
+  #lava i { position: absolute; left: 0; top: 0; bottom: 0; width: 20%; border-radius: 999px; background: linear-gradient(90deg, #7f1d1d, #f97316, #fde047); transition: width .25s linear; }
+  #lava b { position: absolute; top: -7px; font-size: 22px; text-shadow: none; } #lava b.v { left: -4px; } #lava b.d { right: -4px; }
+  #racha { position: absolute; top: 88px; left: 50%; transform: translateX(-50%); font-weight: 900; font-size: 22px; color: #fde047; opacity: 0; transition: opacity .2s; white-space: nowrap; }
+  #peligro { position: fixed; inset: 0; pointer-events: none; opacity: 0; box-shadow: inset 0 0 120px 40px rgba(255, 60, 0, .85); }
+  #inicio { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, .45); color: #fff; text-align: center; pointer-events: auto; }
+  #inicio div { background: rgba(20, 30, 20, .88); border-radius: 24px; padding: 24px 26px; max-width: 320px; margin: 16px; }
+  #inicio b { display: block; font-size: 30px; margin-bottom: 8px; } #inicio span { font-size: 17px; line-height: 1.4; }
+  #inicio button { font: inherit; font-size: 22px; font-weight: 800; margin-top: 16px; padding: 12px 26px; border-radius: 14px; border: 0; background: #facc15; }
   #cargando { position: fixed; inset: 0; display: grid; place-items: center; background: #1b2a1f; color: #fff; font-weight: 800; font-size: 20px; }
   #final { position: fixed; inset: 0; display: none; place-items: center; background: rgba(0, 0, 0, .45); color: #fff; text-align: center; pointer-events: auto; }
   #final div { background: rgba(20, 30, 20, .85); border-radius: 24px; padding: 26px 30px; }
@@ -34,16 +44,20 @@
 <div id="cargando">Preparando la selva…</div>
 <div id="hud">
   <div id="vel" class="dato">0 <small>km/h</small></div>
-  <div id="aciertos">0 / 5</div>
+  <div id="aciertos">0 / 8</div>
   <div id="dist" class="dato">0 <small>m</small></div>
-  <div id="nota">Prototipo · acierta para correr más rápido</div>
+  <div id="lava"><i></i><b class="v">🌋</b><b class="d">🦖</b></div>
+  <div id="racha"></div>
+  <div id="nota" style="top:auto;bottom:4px;opacity:.6">Prototipo</div>
   <div id="panel">
     <div id="pregunta">7 × 8</div>
     <div id="aviso"></div>
     <div id="opciones"></div>
   </div>
 </div>
-<div id="final"><div><b>¡Llegaste al volcán!</b><span id="resumen"></span><br><button id="otra">Otra carrera</button></div></div>
+<div id="peligro"></div>
+<div id="final"><div><b id="titulo-final">¡Escapaste de la lava!</b><span id="resumen"></span><br><button id="otra">Otra carrera</button></div></div>
+<div id="inicio"><div><b>¡El volcán despertó!</b><span>La lava viene detrás. Cruza por el portal que tiene la respuesta correcta para correr más rápido.</span><br><button id="correr">¡A correr!</button></div></div>
 
 <script type="module">
 import * as THREE from "three";
@@ -311,7 +325,7 @@ const dino = await corredor(2.9); escena.add(dino.raiz); let fase = 0;
 
 // La manada: dos dromeosaurios más corren al lado (el mismo modelo, con otro tono de piel).
 const fondo = [], manada = [];
-for (const [dx, dz, tono, des] of [[4.6, -5.2, "#cfe0b0", 1.9], [1.4, -11.5, "#e9c7a6", 4.1]]) {
+for (const [dx, dz, tono, des] of [[5.6, -4.5, "#cfe0b0", 1.9], [-5.4, -9.5, "#e9c7a6", 4.1]]) {
   const m = SkeletonUtils.clone(dino.raiz); m.traverse((o) => { if (o.isMesh && o.material.normalMap) { o.material = o.material.clone(); o.material.color.set(tono); } });
   const dentro = m.children[0]; dentro.rotation.set(0, 0, 0); const posar = prepararCarrera(dentro); dentro.rotation.set(0, Math.PI, 0);   // los ejes de giro se miden con el modelo de frente
   escena.add(m); manada.push({ m, posar, dx, dz, des });
@@ -325,55 +339,113 @@ for (let k = 0; k < 7; k++) {
   ave.userData = { r: 40 + azar() * 70, v: 0.12 + azar() * 0.15, f: azar() * 6.28, h: 42 + azar() * 45 }; escena.add(ave); aves.push(ave);
 }
 
-// ---------- La partida ----------
+// ---------- La partida: tres carriles, portales con respuestas y la lava detrás ----------
 const el = (id) => document.getElementById(id);
-let camaraLista = false; const META = 5; let aciertos = 0, fallos = 0, pregunta = null, velocidad = 0, objetivo = 9, metros = 0, impulso = 0, terminado = false;
+const CARRILES = [-2.7, 0, 2.7], META = 8, V_BASE = 14, V_IMPULSO = 27, V_TROPIEZO = 9, V_LAVA = 8.6, LAVA_MAX = 45;   // km/h; la lava, en metros por segundo
+let camaraLista = false, aciertos = 0, fallos = 0, racha = 0, mejorRacha = 0, pregunta = null, velocidad = 0, objetivo = V_BASE, metros = 0, impulso = 0, tropiezo = 0, terminado = false, empezado = AUTO;
+let carril = 1, xDino = 0, recorrido = 0, lava = 34, portal = null, proximoPortal = 1.2, repetir = false;
+// Sonido hecho con osciladores: no hay archivos que bajar. Empieza con el primer toque, como exigen los navegadores.
+let audio = null, rugido = null;
+const sonar = (f, dur, tipo = "sine", vol = 0.18, cuando = 0) => { if (!audio) return; const o = audio.createOscillator(), g = audio.createGain(), ini = audio.currentTime + cuando; o.type = tipo; o.frequency.value = f; g.gain.setValueAtTime(vol, ini); g.gain.exponentialRampToValueAtTime(0.001, ini + dur); o.connect(g).connect(audio.destination); o.start(ini); o.stop(ini + dur); };
+function encenderSonido() { if (audio) { audio.resume(); return; } try { audio = new (window.AudioContext || window.webkitAudioContext)(); const o = audio.createOscillator(), filtro = audio.createBiquadFilter(); rugido = audio.createGain(); o.type = "sawtooth"; o.frequency.value = 46; filtro.type = "lowpass"; filtro.frequency.value = 140; rugido.gain.value = 0; o.connect(filtro).connect(rugido).connect(audio.destination); o.start(); } catch (e) { audio = null; } }
+addEventListener("pointerdown", encenderSonido, { passive: true }); addEventListener("keydown", encenderSonido);
+// Los tres portales: un aro que brilla y, encima, el cartel con el número.
+const portales = CARRILES.map((x) => {
+  const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: "#fff7d6", emissive: new THREE.Color("#ffc93a"), emissiveIntensity: 1.8, roughness: 0.35 });
+  const aro = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.13, 10, 44), mat); aro.position.y = 1.6; aro.castShadow = CALIDAD === "alta";
+  const velo = new THREE.Mesh(new THREE.CircleGeometry(1.12, 32), new THREE.MeshBasicMaterial({ color: "#ffe9a0", transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide })); velo.position.y = 1.6;
+  const lienzo = document.createElement("canvas"); lienzo.width = 256; lienzo.height = 160; const tx = new THREE.CanvasTexture(lienzo); tx.colorSpace = THREE.SRGBColorSpace;
+  const cartel = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, fog: false })); cartel.position.y = 4.0; cartel.scale.set(2.9, 1.8, 1);
+  g.add(aro, velo, cartel); g.visible = false; escena.add(g); return { g, mat, velo, lienzo, tx, x };
+});
+function pintarCartel(p, n, fondo = "#ffffff", tinta = "#1f2937") { const c = p.lienzo.getContext("2d"); c.clearRect(0, 0, 256, 160); c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.roundRect(10, 16, 236, 140, 34); c.fill(); c.fillStyle = fondo; c.beginPath(); c.roundRect(10, 8, 236, 140, 34); c.fill(); c.fillStyle = tinta; c.font = "900 104px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(String(n), 128, 82); p.tx.needsUpdate = true; }
+function elegirCarril(i) { if (terminado || i === carril || i < 0 || i > 2) return; carril = i; sonar(520, 0.06, "triangle", 0.07); marcarBotones(); }
+function marcarBotones() { [...el("opciones").children].forEach((b, i) => b.classList.toggle("sel", i === carril)); }
 function nuevaPregunta() {
-  const a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8), bien = a * b;
-  const otras = new Set(); while (otras.size < 3) { const o = [bien + a, bien - a, bien + b, bien - b, (a + 1) * b, a * (b - 1), bien + 10][Math.floor(Math.random() * 7)]; if (o > 0 && o !== bien) otras.add(o); }
-  pregunta = { a, b, bien, opciones: [bien, ...otras].sort(() => Math.random() - 0.5) };
+  if (!repetir) { const a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8); pregunta = { a, b, bien: a * b }; }
+  const { a, b, bien } = pregunta, otras = new Set(); while (otras.size < 2) { const o = [bien + a, bien - a, bien + b, bien - b, (a + 1) * (b - 1), bien + 10][Math.floor(Math.random() * 6)]; if (o > 0 && o !== bien) otras.add(o); }
+  pregunta.opciones = [bien, ...otras].sort(() => Math.random() - 0.5); repetir = false;
+  portal = { rec: recorrido + 54, hecho: false };
+  portales.forEach((p, i) => { pintarCartel(p, pregunta.opciones[i]); p.mat.emissive.set("#ffc93a"); p.velo.material.color.set("#ffe9a0"); p.g.visible = true; });
   el("pregunta").textContent = `${a} × ${b}`; el("aviso").textContent = "";
-  el("opciones").replaceChildren(...pregunta.opciones.map((n) => { const bt = document.createElement("button"); bt.textContent = n; bt.onclick = () => responder(n, bt); return bt; }));
+  el("opciones").replaceChildren(...pregunta.opciones.map((n, i) => { const bt = document.createElement("button"); bt.textContent = n; bt.onclick = () => elegirCarril(i); return bt; })); marcarBotones();
 }
-function responder(n, bt) {
-  if (terminado || bt.disabled) return;
+// Chispas de celebración.
+const chispas = [];
+{ const l = document.createElement("canvas"); l.width = l.height = 64; const q = l.getContext("2d"), gr = q.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,255,230,1)"); gr.addColorStop(0.35, "rgba(255,220,90,.8)"); gr.addColorStop(1, "rgba(255,200,60,0)"); q.fillStyle = gr; q.fillRect(0, 0, 64, 64);
+  const tx = new THREE.CanvasTexture(l); tx.colorSpace = THREE.SRGBColorSpace; for (let k = 0; k < 36; k++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, opacity: 0 })); s.userData = { vida: 9, v: new THREE.Vector3() }; escena.add(s); chispas.push(s); } }
+function celebrar(x, y, zz, cuantas) { let k = 0; for (const s of chispas) { if (k >= cuantas) break; if (s.userData.vida < 0.9) continue; s.position.set(x, y + 1.6, zz); s.userData.vida = 0; s.userData.v.set((Math.random() - 0.5) * 7, 2 + Math.random() * 6, -ritmo() - Math.random() * 5); k++; } }
+const ritmo = () => velocidad / 3.6 * 2.1;
+function resolver() {
+  portal.hecho = true; const n = pregunta.opciones[carril], iBien = pregunta.opciones.indexOf(pregunta.bien), bt = el("opciones").children;
+  portales.forEach((p, i) => { if (i === iBien) { pintarCartel(p, pregunta.opciones[i], "#86efac"); p.mat.emissive.set("#3ddc6a"); p.velo.material.color.set("#86efac"); } });
+  bt[iBien]?.classList.add("bien");
   if (n === pregunta.bien) {
-    bt.classList.add("bien"); aciertos++; impulso = 3.2; el("aciertos").textContent = `${aciertos} / ${META}`; el("aviso").textContent = "¡Bien! ¡A correr!";
-    [...el("opciones").children].forEach((x) => { x.disabled = true; });
-    if (aciertos >= META) setTimeout(terminar, 2600); else setTimeout(nuevaPregunta, 1300);
-  } else { bt.classList.add("mal"); bt.disabled = true; fallos++; objetivo = 5; el("aviso").textContent = `Todavía no. Piensa: ${pregunta.a} veces ${pregunta.b}.`; setTimeout(() => { if (!impulso) objetivo = 9; }, 1500); }
+    aciertos++; racha++; mejorRacha = Math.max(mejorRacha, racha); impulso = 2.3 + Math.min(racha, 4) * 0.25; tropiezo = 0; el("aciertos").textContent = `${aciertos} / ${META}`;
+    el("aviso").textContent = racha >= 3 ? `¡Racha de ${racha}! ¡Más rápido!` : "¡Bien! ¡A correr!"; el("racha").textContent = racha >= 2 ? `🔥 ${racha} seguidas` : ""; el("racha").style.opacity = racha >= 2 ? 1 : 0;
+    [660, 880, 1320].forEach((f, i) => sonar(f, 0.22, "sine", 0.16, i * 0.08)); if (racha >= 3) sonar(1760, 0.3, "sine", 0.14, 0.26);
+    celebrar(xDino, altura(xDino, z), z - 2, 14 + Math.min(racha, 4) * 5);
+    if (aciertos >= META) setTimeout(() => terminar(true), 2300);
+  } else {
+    fallos++; racha = 0; tropiezo = 1.3; impulso = 0; repetir = true; bt[carril]?.classList.add("mal"); el("racha").style.opacity = 0;
+    pintarCartel(portales[carril], n, "#fca5a5"); portales[carril].mat.emissive.set("#ff4b3a");
+    el("aviso").textContent = `Casi: ${pregunta.a} × ${pregunta.b} = ${pregunta.bien}. ¡Otra vez!`; sonar(170, 0.4, "triangle", 0.22); sonar(120, 0.5, "triangle", 0.18, 0.08);
+  }
+  proximoPortal = t + 1.5;
 }
-function terminar() { terminado = true; el("resumen").textContent = `Recorriste ${Math.round(metros)} m con ${aciertos} aciertos y ${fallos} ${fallos === 1 ? "tropiezo" : "tropiezos"}.`; el("final").style.display = "grid"; }
-el("otra").onclick = () => { aciertos = fallos = metros = 0; terminado = false; el("aciertos").textContent = `0 / ${META}`; el("final").style.display = "none"; nuevaPregunta(); };
-nuevaPregunta();
-let proximaAuto = 2.2;
+function terminar(gano) {
+  if (terminado) return; terminado = true; portales.forEach((p) => { p.g.visible = false; }); portal = null;
+  el("titulo-final").textContent = gano ? "¡Escapaste de la lava!" : "¡Uy, casi! La lava te alcanzó";
+  el("resumen").textContent = `Corriste ${Math.round(metros)} m, con ${aciertos} ${aciertos === 1 ? "acierto" : "aciertos"}${mejorRacha >= 2 ? ` y una racha de ${mejorRacha}` : ""}.`; el("final").style.display = "grid";
+  if (gano) [523, 659, 784, 1047, 1319].forEach((f, i) => sonar(f, 0.35, "sine", 0.17, i * 0.12)); else sonar(150, 0.7, "sawtooth", 0.12);
+}
+function reiniciar() { aciertos = fallos = metros = racha = mejorRacha = impulso = tropiezo = 0; lava = 34; terminado = false; repetir = false; portal = null; proximoPortal = t + 1.2; carril = 1; objetivo = V_BASE; el("aciertos").textContent = `0 / ${META}`; el("racha").style.opacity = 0; el("final").style.display = "none"; el("pregunta").textContent = "¡Corre!"; el("aviso").textContent = ""; el("opciones").replaceChildren(); }
+el("otra").onclick = reiniciar;
+el("correr").onclick = () => { empezado = true; el("inicio").remove(); proximoPortal = t + 1.0; };
+if (AUTO) el("inicio").remove();
+el("pregunta").textContent = "¡Corre!";
+// Mandos: tocar el número de abajo, tocar un tercio de la pantalla, deslizar o usar las flechas.
+{ let x0 = null; const lienzo = renderer.domElement;
+  lienzo.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+  lienzo.addEventListener("pointerup", (e) => { if (x0 === null) return; const d = e.clientX - x0; if (Math.abs(d) > 36) elegirCarril(carril + Math.sign(d)); else elegirCarril(Math.min(2, Math.floor(e.clientX / innerWidth * 3))); x0 = null; });
+  addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") elegirCarril(carril - 1); if (e.key === "ArrowRight") elegirCarril(carril + 1); if (/^[123]$/.test(e.key)) elegirCarril(+e.key - 1); }); }
 
 // ---------- Bucle ----------
 const reloj = new THREE.Clock(); let z = 0, t = 0;
 const PASO = Q.has("paso");                                    // cuadros fijos de 1/30 s, para grabar video sin depender de la velocidad del aparato
 function cuadro(dtFijo) {
   const dt = PASO ? dtFijo : Math.min(reloj.getDelta(), 0.05); t += dt;
-  if (AUTO && !terminado && t > proximaAuto) { proximaAuto = t + 3.4; const bt = [...el("opciones").children].find((x) => Number(x.textContent) === pregunta.bien && !x.disabled); bt?.click(); }
-  if (impulso > 0) { impulso = Math.max(0, impulso - dt); objetivo = 32; if (!impulso) objetivo = 12; }
+  if (empezado && !terminado && !portal && t > proximoPortal) nuevaPregunta();
+  if (AUTO && portal && !portal.hecho) { const bien = pregunta.opciones.indexOf(pregunta.bien), fallar = Q.get("auto") === "falla" || (Q.get("auto") === "mixto" && (aciertos + fallos) % 3 === 1 ); const quiere = fallar ? (bien + 1) % 3 : bien; if (portal.rec - recorrido < 30 && carril !== quiere) elegirCarril(quiere); }
+  impulso = Math.max(0, impulso - dt); tropiezo = Math.max(0, tropiezo - dt); objetivo = !empezado ? 9 : tropiezo ? V_TROPIEZO : impulso ? V_IMPULSO : V_BASE;
   velocidad += (objetivo - velocidad) * Math.min(1, dt * 1.8);
   const ms = velocidad / 3.6 * 2.1;                             // un poco exagerado, para que se sienta
-  if (!terminado) { z -= ms * dt; metros += (velocidad / 3.6) * dt; }
+  if (!terminado) { z -= ms * dt; recorrido += ms * dt; if (empezado) metros += (velocidad / 3.6) * dt; }
   if (z < -L) { z += L; }                                       // el terreno se repite: vuelve sin que se note
-  const vaiven = Math.sin(t * 0.35) * 1.6;
+  const giroCarril = CARRILES[carril] - xDino; xDino += giroCarril * Math.min(1, dt * 7); const vaiven = xDino;
   dino.raiz.position.set(vaiven, altura(vaiven, z) + 0.02, z);
-  dino.raiz.rotation.y = Math.PI + Math.cos(t * 0.35) * 0.08;
+  dino.raiz.rotation.y = Math.PI - giroCarril * 0.14;
   // Cadencia y apoyo salen de la velocidad real: mientras un pie apoya, el suelo recorre justo una zancada, así no resbala.
   const brio = THREE.MathUtils.clamp(ms / 19, 0.1, 1), cadencia = 1.45 + 1.3 * brio, zancadaM = (1.9 + 0.5 * brio) * dino.escala, apoyo = THREE.MathUtils.clamp(zancadaM * cadencia / Math.max(ms, 0.5), 0.16, 0.6);
-  for (const c of manada) { const cx = vaiven * 0.5 + c.dx, cz = z + c.dz; c.m.position.set(cx, altura(cx, cz) + 0.02, cz); c.m.rotation.y = Math.PI + Math.sin(t * 0.4 + c.des) * 0.06; c.posar(fase + c.des / 6.28, apoyo, brio); }
+  for (const c of manada) { const cx = c.dx, cz = z + c.dz; c.m.position.set(cx, altura(cx, cz) + 0.02, cz); c.m.rotation.y = Math.PI + Math.sin(t * 0.4 + c.des) * 0.06; c.posar(fase + c.des / 6.28, apoyo, brio); }
   fase += dt * cadencia; dino.posar(fase, apoyo, brio);
   viento.value = t;
   const pasoAhora = Math.floor(fase * 2);
   if (pasoAhora !== pasoPrevio) { pasoPrevio = pasoAhora; const f = THREE.MathUtils.clamp(velocidad / 30, 0.25, 1); soltarPolvo(vaiven, altura(vaiven, z), z, f); for (const c of manada) soltarPolvo(c.m.position.x, c.m.position.y, c.m.position.z, f * 0.8); }
   for (const s of polvo) { s.userData.vida += dt; const u = s.userData.vida / 0.9; if (u < 1) { s.scale.setScalar((0.5 + u * 2.2) * (0.6 + s.userData.f)); s.position.y += dt * 0.5; s.material.opacity = 0.55 * s.userData.f * (1 - u); } else s.material.opacity = 0; }
+  // Portales: se acercan con el terreno; al llegar, cuenta el carril en el que va quien corre.
+  if (portal) { const falta = portal.rec - recorrido, pz = z - falta; portales.forEach((p, i) => { p.g.position.set(p.x, altura(p.x, pz) - 0.05, pz); p.mat.emissiveIntensity = 1.5 + 0.5 * Math.sin(t * 6 + i); });
+    if (!portal.hecho && falta <= 0.3) resolver(); if (falta < -2.2) { portales.forEach((p) => { p.g.visible = false; }); portal = null; } }   // se quitan antes de llegar a la cámara
+  // La lava: gana terreno al paso normal y lo pierde con cada impulso.
+  if (empezado && !terminado) { lava = Math.min(LAVA_MAX, lava + (ms - V_LAVA) * dt); if (lava <= 2.5) terminar(false); }
+  const riesgo = terminado ? 0 : THREE.MathUtils.clamp((18 - lava) / 15, 0, 1);
+  el("lava").firstElementChild.style.width = `${Math.round((1 - THREE.MathUtils.clamp(lava / LAVA_MAX, 0, 1)) * 92 + 4)}%`; el("peligro").style.opacity = riesgo * (0.75 + 0.25 * Math.sin(t * 9));
+  if (rugido) rugido.gain.value = riesgo * 0.13;
+  for (const s of chispas) { const d = s.userData; d.vida += dt; const u = d.vida / 0.9; if (u < 1) { s.position.addScaledVector(d.v, dt); d.v.y -= 9 * dt; s.scale.setScalar(0.55 * (1 - u * 0.5)); s.material.opacity = 1 - u; } else s.material.opacity = 0; }
   // Cámara detrás y arriba, con un leve balanceo.
   const VISTA = Q.get("vista");
-  const objetivoCam = VISTA === "lado" ? new THREE.Vector3(vaiven - 9, altura(0, z) + 2.2, z - 1) : new THREE.Vector3(vaiven * 0.7 - 5.4, altura(0, z) + 3.2 + Math.sin(t * 7) * 0.04 * (velocidad / 20), z + 8.8);
-  camara.position.lerp(objetivoCam, camaraLista ? Math.min(1, dt * 9) : 1); camara.position.z = objetivoCam.z; camaraLista = true;   /* en el sentido de la carrera va rígida: si se atrasara, la manada parecería ir hacia atrás */ if (VISTA === "lado") camara.lookAt(vaiven, altura(0, z) + 1.4, z); else camara.lookAt(vaiven * 0.6 + 0.4, altura(0, z) + 0.3, z - 3.2);
+  const objetivoCam = VISTA === "lado" ? new THREE.Vector3(vaiven - 9, altura(0, z) + 2.2, z - 1) : new THREE.Vector3(xDino * 0.6 - 0.9 + (Math.random() - 0.5) * riesgo * 0.07, altura(0, z) + 4.3 + Math.sin(t * 7) * 0.04 * (velocidad / 20) + (Math.random() - 0.5) * riesgo * 0.07, z + 10.8);
+  camara.position.lerp(objetivoCam, camaraLista ? Math.min(1, dt * 9) : 1); camara.position.z = objetivoCam.z; camaraLista = true;   /* en el sentido de la carrera va rígida: si se atrasara, la manada parecería ir hacia atrás */ if (VISTA === "lado") camara.lookAt(vaiven, altura(0, z) + 1.4, z); else camara.lookAt(xDino * 0.6, altura(0, z) + 1.3, z - 9);
   camara.fov = 58 + (velocidad - 10) * 0.42; camara.updateProjectionMatrix();
   // Lo lejano acompaña; el sol ilumina alrededor de quien corre.
   lejano.position.z = z; cielo.position.copy(camara.position); rayos.position.z = z; agua.position.z = z;

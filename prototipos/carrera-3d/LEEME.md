@@ -3,9 +3,11 @@
 Prueba aparte, **no forma parte del juego publicado** y no se despliega. Sirve para decidir si conviene
 añadir al juego un modo opcional en 3D.
 
-Quien juega lleva un dromeosaurio por un sendero hacia un volcán. Abajo aparece una multiplicación con
-cuatro respuestas: al acertar, el dinosaurio acelera unos segundos; al fallar, frena y sale una pista.
-Con cinco aciertos llega al volcán.
+El volcán despertó y la lava viene detrás. Quien juega lleva un dromeosaurio por un sendero de tres
+carriles. Cada pregunta trae tres portales con un número: hay que cruzar por el de la respuesta correcta
+(tocando el número, un lado de la pantalla, deslizando o con las flechas). Acertar da un impulso y aleja
+la lava; las rachas dan más. Fallar frena un momento, muestra la respuesta y repite la pregunta. Con ocho
+aciertos se escapa; si la lava alcanza, la partida termina sin castigo y se puede repetir.
 
 ## Cómo abrirlo
 
@@ -15,7 +17,7 @@ node prototipos/carrera-3d/herramientas/servidor.cjs
 
 y abrir `http://localhost:4311`. Hace falta internet: Three.js se carga desde `cdn.jsdelivr.net`.
 
-Parámetros útiles en la dirección: `?auto` (contesta solo), `?paso` (avanza cuadro a cuadro con
+Parámetros útiles en la dirección: `?auto` (contesta solo; `?auto=falla` falla siempre y `?auto=mixto` falla a veces), `?paso` (avanza cuadro a cuadro con
 `window.avanzar()`, para grabar), `?calidad=baja` (sin sombras ni reflejos, menos plantas),
 `?vista=lado`.
 
@@ -39,7 +41,9 @@ Parámetros útiles en la dirección: `?auto` (contesta solo), `?paso` (avanza c
   sendero ni volcán nuevo). **No se ha medido la versión actual ni se ha probado en una tableta
   escolar.**
 - Sólo existe el mundo de dinosaurios.
-- Pendiente: brazos casi quietos, cada paso idéntico al anterior, botones y números del primer boceto.
+- El sonido se hace con osciladores, sin archivos.
+- **No se ha probado con niñas ni niños.**
+- Pendiente: brazos casi quietos, cada paso idéntico al anterior, colección de dinosaurios, sorpresas en el camino.
 
 ## Créditos y licencias
 
