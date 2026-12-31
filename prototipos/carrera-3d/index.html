@@ -6,7 +6,8 @@
 <title>Prototipo 3D · Carrera de dinosaurios</title>
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2a1f; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  canvas { display: block; width: 100vw; height: 100vh; }
+  canvas { display: block; width: 100vw; height: 100vh; filter: saturate(1.2) contrast(1.08); }
+  #vineta { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 42%, transparent 52%, rgba(8, 18, 10, .5) 100%); }
   #hud { position: fixed; inset: 0; pointer-events: none; color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, .6); }
   .dato { position: absolute; top: max(14px, env(safe-area-inset-top)); font-weight: 800; font-size: 30px; line-height: 1; }
   .dato small { font-size: 14px; font-weight: 700; opacity: .9; }
@@ -65,6 +66,7 @@
   </div>
   <div id="mandos"><span>◀</span><span>▲</span><span>▶</span></div>
 </div>
+<div id="vineta"></div>
 <div id="peligro"></div>
 <div id="final"><div><b id="titulo-final">¡Escapaste de la lava!</b><div id="estrellas" style="background:none;padding:0;font-size:40px;letter-spacing:4px"></div><span id="resumen"></span><div class="nido" id="nido-final"></div><button id="otra">Otra carrera</button></div></div>
 <div id="inicio"><div><b>¡El volcán despertó!</b><span>La lava viene detrás. Toca la izquierda, el centro o la derecha de la pantalla para cruzar por el portal con la respuesta correcta. Esquiva las rocas y recoge huevos: alejan la lava y hacen nacer dinosaurios nuevos.</span><div class="nido" id="nido-inicio"></div><button id="correr">¡A correr!</button></div></div>
@@ -93,8 +95,8 @@ renderer.shadowMap.enabled = CALIDAD === "alta"; renderer.shadowMap.type = THREE
 document.body.prepend(renderer.domElement);
 
 const escena = new THREE.Scene();
-const NIEBLA = new THREE.Color("#b4c6d8");
-escena.fog = new THREE.FogExp2(NIEBLA, 0.0021);                       // la bruma que da profundidad
+const NIEBLA = new THREE.Color("#bcd0d2");
+escena.fog = new THREE.FogExp2(NIEBLA, 0.0027);                       // la bruma que da profundidad
 const camara = new THREE.PerspectiveCamera(58, innerWidth / innerHeight, 0.5, 900);
 
 // Cielo fotográfico (Poly Haven, CC0): la foto se ve de fondo y su versión de alto rango ilumina la escena.
@@ -133,11 +135,12 @@ function altura(x, z) {
 function hacerSuelo() {
   const g = new THREE.PlaneGeometry(ANCHO, L, 120, 100); g.rotateX(-Math.PI / 2);
   const pos = g.attributes.position, col = new Float32Array(pos.count * 3);
-  const pasto = new THREE.Color("#a9c77c"), pasto2 = new THREE.Color("#cfe09a"), tierra = new THREE.Color("#f3d9b4"), arena = new THREE.Color("#fff0cf"), roca = new THREE.Color("#b9b3aa"), c = new THREE.Color();
+  const pasto = new THREE.Color("#a9c77c"), pasto2 = new THREE.Color("#cfe09a"), tierra = new THREE.Color("#f3d9b4"), arena = new THREE.Color("#fff0cf"), roca = new THREE.Color("#b9b3aa"), musgo = new THREE.Color("#6f9450"), seco = new THREE.Color("#e3d49a"), c = new THREE.Color();
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i), y = altura(x, z); pos.setY(i, y);
     const enSendero = Math.exp(-(x * x) / 16), orilla = Math.exp(-((x - RIO_X) ** 2) / 700);
-    c.copy(pasto).lerp(pasto2, 0.5 + 0.5 * Math.sin(x * 0.3 + z * 0.21)).lerp(roca, THREE.MathUtils.clamp((y - 9) / 14, 0, 0.8)).lerp(arena, orilla * 0.9).lerp(tierra, enSendero);
+    const mancha = 0.5 + 0.5 * Math.sin(x * 0.07 + Math.sin(z * (2 * Math.PI / L) * 3) * 2.1) * Math.cos(z * (2 * Math.PI / L) * 4 + x * 0.045), umbria = THREE.MathUtils.smoothstep(Math.abs(x), 6, 16) * 0.5;   // manchas grandes y sombra bajo la selva: rompen la repetición
+    c.copy(pasto).lerp(pasto2, 0.5 + 0.5 * Math.sin(x * 0.3 + z * 0.21)).lerp(musgo, mancha * 0.75).lerp(seco, (1 - mancha) * 0.35 * (1 - umbria)).multiplyScalar(1 - umbria * 0.45).lerp(roca, THREE.MathUtils.clamp((y - 9) / 14, 0, 0.8)).lerp(arena, orilla * 0.9).lerp(tierra, enSendero);
     col.set([c.r, c.g, c.b], i * 3);
   }
   g.setAttribute("color", new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
@@ -146,10 +149,10 @@ function hacerSuelo() {
 }
 const TRAMOS = [];
 const sueloBase = hacerSuelo();
-for (let k = -1; k <= 1; k++) { const t = new THREE.Group(); const su = k === -1 ? sueloBase : sueloBase.clone(); t.add(su); t.position.z = -k * L; escena.add(t); TRAMOS.push(t); }
+for (let k = 0; k <= 1; k++) { const t = new THREE.Group(); const su = k === 0 ? sueloBase : sueloBase.clone();   /* dos tramos bastan: el de quien corre y el de adelante */ t.add(su); t.position.z = -k * L; escena.add(t); TRAMOS.push(t); }
 
 // ---------- Agua con reflejo del paisaje ----------
-let agua;
+let agua, aguaSimple;
 {
   const g = new THREE.PlaneGeometry(150, L * 3);
   if (CALIDAD === "alta") {
@@ -158,6 +161,7 @@ let agua;
     agua.material.uniforms.size.value = 0.6;
   } else agua = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: "#3d7f8f", roughness: 0.25, metalness: 0.3 }));
   agua.rotation.x = -Math.PI / 2; agua.position.set(RIO_X, -3.1, 0); escena.add(agua);
+  aguaSimple = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: "#3d7f8f", roughness: 0.2, metalness: 0.35 })); aguaSimple.rotation.x = -Math.PI / 2; aguaSimple.position.copy(agua.position); aguaSimple.visible = false; escena.add(aguaSimple);
 }
 
 // ---------- Vegetación (instanciada) ----------
@@ -165,11 +169,12 @@ const sombra = (m) => { m.castShadow = CALIDAD === "alta"; m.receiveShadow = tru
 const sitios = (n, filtro) => { const r = []; let i = 0; while (r.length < n && i++ < n * 40) { const x = (azar() - 0.5) * (ANCHO - 30), z = (azar() - 0.5) * L; if (filtro(x, z)) r.push([x, z]); } return r; };
 const cerca = (n, min, max, filtro = () => true) => { const r = []; let i = 0; while (r.length < n && i++ < n * 40) { const x = (azar() < 0.5 ? -1 : 1) * (min + (max - min) * azar() ** 1.6), z = (azar() - 0.5) * L; if (Math.abs(x - RIO_X) > 24 && filtro(x, z)) r.push([x, z]); } return r; };
 const lejosDelCamino = (min) => (x, z) => Math.abs(x) > min && Math.abs(x - RIO_X) > 30;
+let prescindible = false; const prescindibles = [];              // lo que se puede quitar si el aparato va lento
 function instanciar(geo, mat, puntos, escala, giroY = true) {
   for (const t of TRAMOS) {
     const im = sombra(new THREE.InstancedMesh(geo, mat, puntos.length)); const d = new THREE.Object3D();
     puntos.forEach(([x, z, e = 1], i) => { d.position.set(x, altura(x, z) - 0.05, z); d.rotation.set(0, giroY ? (x * 12.9898 + z * 78.233) % 6.28 : 0, 0); d.scale.setScalar(escala * e); d.updateMatrix(); im.setMatrixAt(i, d.matrix); });
-    t.add(im);
+    t.add(im); if (prescindible) prescindibles.push(im);
   }
 }
 function unir(geos) {                                           // junta geometrías sin índice
@@ -275,12 +280,22 @@ const DENS = CALIDAD === "alta" ? 1 : 0.5;
   const altos = arbol.slice().sort((a, b) => b.alto - a.alto);
   const selva = (x, z) => Math.abs(x) > 8 && Math.abs(x - RIO_X) > 30;
   altos.slice(0, 2).forEach((v, i) => sembrar(v, cerca(20 * DENS, 9, 120).map(([x, z]) => [x, z, 0.8 + azar() * 0.6]), i ? 9 : 7));
+  // El pasillo de selva: árboles tupidos a los dos lados del camino, y más ligeros en las colinas, para que no quede campo abierto.
+  const ligeros = altos.slice(2);
+  altos.slice(0, 2).forEach((v, i) => sembrar(v, cerca(14 * DENS, 7.5, 26).map(([x, z]) => [x, z, 0.9 + azar() * 0.7]), i ? 9.5 : 7.5));
+  sembrar(ligeros[0], cerca(46 * DENS, 6.8, 40).map(([x, z]) => [x, z, 0.8 + azar() * 0.8]), 11);
+  prescindible = true;
+  if (ligeros[1]) { sembrar(ligeros[1], cerca(40 * DENS, 9, 60).map(([x, z]) => [x, z, 0.8 + azar() * 0.9]), 17); sembrar(ligeros[1], sitios(90 * DENS, (x) => x < -42 || x > 96).map(([x, z]) => [x, z, 0.8 + azar() * 1.1]), 20); }
+  prescindible = false;
+  helecho.slice(0, 2).forEach((v) => sembrar(v, cerca(34 * DENS, 3.5, 11).map(([x, z]) => [x, z, 0.8 + azar() * 0.7]), 3.6));
+  hojas.slice(0, 2).forEach((v) => sembrar(v, cerca(20 * DENS, 3.8, 12).map(([x, z]) => [x, z, 0.8 + azar() * 0.7]), 4));
+  sembrar(roca2[0], cerca(34 * DENS, 3.25, 5.5).map(([x, z]) => [x, z, 0.25 + azar() * 0.5]), 9);
   sembrar(aloe[0], cerca(5 * DENS, 12, 150).map(([x, z]) => [x, z, 0.8 + azar() * 0.7]), 6.5);
   helecho.forEach((v, i) => sembrar(v, cerca((i < 2 ? 28 : 95) * DENS, 3.6, i < 2 ? 30 : 60).map(([x, z]) => [x, z, 0.7 + azar() * 0.9]), 2.6));
   hojas.forEach((v) => sembrar(v, cerca(12 * DENS, 4.2, 40).map(([x, z]) => [x, z, 0.7 + azar() * 0.8]), 3.4));
-  mata.forEach((v) => sembrar(v, cerca(36 * DENS, 3.3, 28).map(([x, z]) => [x, z, 0.7 + azar() * 0.9]), 3.2));
+  mata.forEach((v) => sembrar(v, cerca(26 * DENS, 3.3, 28).map(([x, z]) => [x, z, 0.7 + azar() * 0.9]), 3.2));
   helecho.slice(2).forEach((v) => sembrar(v, cerca(80 * DENS, 3.4, 15).map(([x, z]) => [x, z, 0.6 + azar() * 0.9]), 2.4));
-  mata.slice(0, 2).forEach((v) => sembrar(v, cerca(45 * DENS, 3.2, 13).map(([x, z]) => [x, z, 0.6 + azar() * 0.8]), 3));
+  mata.slice(0, 2).forEach((v) => sembrar(v, cerca(32 * DENS, 3.2, 13).map(([x, z]) => [x, z, 0.6 + azar() * 0.8]), 3));
   rocaObst = roca1[0];
   sembrar(roca1[0], cerca(26 * DENS, 4.2, 90).map(([x, z]) => [x, z, 0.4 + azar() * 1.4]), 7);
   sembrar(roca2[0], cerca(26 * DENS, 4, 90).map(([x, z]) => [x, z, 0.4 + azar() * 1.6]), 14);
@@ -308,7 +323,7 @@ const viento = { value: 0 };
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.9, envMapIntensity: 0.7 });
   mat.onBeforeCompile = (s) => { s.uniforms.viento = viento; s.vertexShader = "uniform float viento;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vec4 wp = instanceMatrix * vec4(position, 1.0); float m = position.y * position.y; transformed.x += sin(viento * 1.7 + wp.x * 0.35 + wp.z * 0.22) * 0.6 * m; transformed.z += cos(viento * 1.3 + wp.z * 0.31) * 0.35 * m;");
     s.fragmentShader = s.fragmentShader.replace("#include <normal_fragment_begin>", "#include <normal_fragment_begin>\n normal = normalize(vNormal); nonPerturbedNormal = normal;"); };
-  const pts = cerca((CALIDAD === "alta" ? 6500 : 2000), 3.3, 30).map(([x, z]) => [x, z, 0.7 + azar() * 1.1]);
+  const pts = cerca((CALIDAD === "alta" ? 5200 : 1800), 3.3, 30).map(([x, z]) => [x, z, 0.7 + azar() * 1.1]);
   for (const tr of TRAMOS) { const im = new THREE.InstancedMesh(g, mat, pts.length), d = new THREE.Object3D(); pts.forEach(([x, z, e], i) => { d.position.set(x, altura(x, z) - 0.02, z); d.rotation.y = (x * 12.9898 + z * 78.233) % 6.28; d.scale.set(e, e * (0.8 + ((x * 7.3) % 1 + 1) % 1 * 0.6), e); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }); im.receiveShadow = true; tr.add(im); }
 }
 // ---------- Polvo que levantan las patas ----------
@@ -544,7 +559,7 @@ function cuadro(dtFijo) {
   velocidad += (objetivo - velocidad) * Math.min(1, dt * 1.8);
   const ms = velocidad / 3.6 * 2.1;                             // un poco exagerado, para que se sienta
   if (!terminado) { z -= ms * dt; recorrido += ms * dt; if (empezado) metros += (velocidad / 3.6) * dt; }
-  if (z < -L) { z += L; }                                       // el terreno se repite: vuelve sin que se note
+  if (z < -L / 2) { z += L; }                                       // el terreno se repite: vuelve sin que se note
   const giroCarril = CARRILES[carril] - xDino; xDino += giroCarril * Math.min(1, dt * 7); const vaiven = xDino;
   salto = Math.max(0, salto - dt); dino.raiz.position.set(vaiven, altura(vaiven, z) + 0.02 + Math.sin(Math.PI * (1 - salto / 0.5)) * (salto ? 0.9 : 0), z);
   dino.raiz.rotation.y = Math.PI - giroCarril * 0.14;
@@ -586,7 +601,7 @@ function cuadro(dtFijo) {
   camara.position.lerp(objetivoCam, camaraLista ? Math.min(1, dt * 9) : 1); camara.position.z = objetivoCam.z; camaraLista = true;   /* en el sentido de la carrera va rígida: si se atrasara, la manada parecería ir hacia atrás */ if (VISTA === "lado") camara.lookAt(vaiven, altura(0, z) + 1.4, z); else camara.lookAt(xDino * 0.6, altura(0, z) + 0.8, z - 5);
   camara.fov = 58 + (velocidad - 10) * 0.42; camara.updateProjectionMatrix();
   // Lo lejano acompaña; el sol ilumina alrededor de quien corre.
-  lejano.position.z = z; cielo.position.copy(camara.position); rayos.position.z = z; agua.position.z = z;
+  lejano.position.z = z; cielo.position.copy(camara.position); rayos.position.z = z; agua.position.z = z; aguaSimple.position.z = z;
   sol.target.position.set(0, 0, z - 20); sol.position.copy(sol.target.position).addScaledVector(DIR_SOL, 120);
   disco.position.copy(camara.position).addScaledVector(DIR_SOL, 700); disco.lookAt(camara.position); halo.position.copy(disco.position); halo.lookAt(camara.position);
   if (agua.material.uniforms?.time) agua.material.uniforms.time.value = t * 0.6;
@@ -597,6 +612,11 @@ function cuadro(dtFijo) {
   renderer.render(escena, camara);
   cuadros++; if (!PASO) requestAnimationFrame(cuadro);
 }
+// Si el aparato va lento, se baja el detalle sola: primero sombras y nitidez, luego los árboles lejanos.
+let nivelBajado = 0, cuadrosAntes = 0, lentos = 0;
+function bajarCalidad() { nivelBajado++; if (nivelBajado === 1) { renderer.setPixelRatio(1); renderer.shadowMap.enabled = false; sol.castShadow = false; agua.visible = false; aguaSimple.visible = true; escena.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { m.needsUpdate = true; }); }); } else if (nivelBajado === 2) prescindibles.forEach((m) => { m.visible = false; }); }
+if (!PASO) setInterval(() => { const fps = (cuadros - cuadrosAntes) / 2; cuadrosAntes = cuadros; if (document.hidden) { lentos = 0; return; } lentos = fps < 26 ? lentos + 1 : 0; if (lentos >= 2 && nivelBajado < 2) { bajarCalidad(); lentos = 0; } }, 2000);
+window.bajarCalidad = bajarCalidad;
 let cuadros = 0; const inicio = performance.now(); window.medir = () => ({ fps: Math.round(cuadros / ((performance.now() - inicio) / 1000)), tri: renderer.info.render.triangles, llamadas: renderer.info.render.calls });
 addEventListener("resize", () => { renderer.setSize(innerWidth, innerHeight); camara.aspect = innerWidth / innerHeight; camara.updateProjectionMatrix(); });
 el("cargando").remove(); window.LISTO = true; window.avanzar = () => cuadro(1 / 30); cuadro(1 / 30);
