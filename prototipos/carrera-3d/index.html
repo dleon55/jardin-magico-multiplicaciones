@@ -375,27 +375,51 @@ function nuevaPregunta() {
   el("opciones").replaceChildren(...pregunta.opciones.map((n, i) => { const bt = document.createElement("button"); bt.textContent = n; bt.onclick = () => elegirCarril(i); return bt; })); marcarBotones();
 }
 // La lava, a la vista: una ola que avanza por detrás y va subiendo por la pantalla hacia la cola de quien corre.
-const lavaU = { t: { value: 0 } };
-const lavaOla = new THREE.Mesh(new THREE.PlaneGeometry(80, 46).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, uniforms: lavaU,
-  vertexShader: "varying vec2 vU; varying vec3 vW; void main(){ vU = uv; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }",
-  fragmentShader: `uniform float t; varying vec2 vU; varying vec3 vW;
-    float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-    float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
-    float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int k = 0; k < 4; k++) { s += a * n(p); p *= 2.03; a *= 0.5; } return s; }
+const lavaU = { t: { value: 0 }, sol: { value: DIR_SOL.clone() } };
+// El borde del frente: una suma de ondas, igual aquí que en el sombreador, para poner las llamas justo encima.
+const bordeLava = (x, tt) => 0.9 * Math.sin(x * 0.55 + tt * 0.3) + 0.5 * Math.sin(x * 1.3 - tt * 0.2 + 1.7) + 0.3 * Math.sin(x * 2.9 + 0.6);
+const LAVA_GLSL = `uniform float t;
+  float borde(float x){ return 0.9 * sin(x * 0.55 + t * 0.3) + 0.5 * sin(x * 1.3 - t * 0.2 + 1.7) + 0.3 * sin(x * 2.9 + 0.6); }
+  float h1(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  vec2 h2(vec2 p){ return fract(sin(vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)))) * 43758.5453); }
+  float ruido(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
+  float fbm(vec2 p){ float a = 0.5, s = 0.0; for (int k = 0; k < 4; k++) { s += a * ruido(p); p *= 2.03; a *= 0.5; } return s; }
+  float grosor(float x, float dd){ return (0.55 + 0.45 * fbm(vec2(x * 0.5, dd * 0.5 + t * 0.12))) * pow(clamp(dd / 1.1, 0.0, 1.0), 0.42) * 0.95; }`;
+const lavaOla = new THREE.Mesh(new THREE.PlaneGeometry(80, 46, 200, 110).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ fog: false, uniforms: lavaU, extensions: { derivatives: true },
+  // Vértices: lo que queda por delante del borde se hunde bajo el suelo; lo de atrás se levanta como una lengua gruesa y redondeada.
+  vertexShader: LAVA_GLSL + `varying vec3 vW; varying float vD; varying float vX;
+    void main(){ float atras = (1.0 - uv.y) * 46.0, dd = atras - (1.6 + borde(position.x)); vec3 p = position; p.y += dd < 0.0 ? -0.9 : grosor(position.x, dd);
+      vD = dd; vX = position.x; vec4 w = modelMatrix * vec4(p, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: LAVA_GLSL + `uniform vec3 sol; varying vec3 vW; varying float vD; varying float vX;
     void main(){
-      float frente = 1.0 - vU.y;                                    // 0 en el borde que avanza
-      vec2 p = vec2(vW.x * 0.75, frente * 36.0 - t * 1.1);           // la corriente empuja hacia adelante
-      float f = fbm(p + fbm(p * 1.6 + t * 0.12) * 1.3);
-      vec3 c = mix(vec3(1.0, 0.62, 0.1), vec3(0.92, 0.17, 0.01), smoothstep(0.24, 0.42, f));
-      c = mix(c, vec3(0.07, 0.015, 0.008), smoothstep(0.5, 0.6, f) * smoothstep(0.008, 0.035, frente));   // costra oscura, salvo en el frente
-      c += vec3(1.0, 0.5, 0.08) * pow(1.0 - min(1.0, frente * 40.0), 2.0) * 0.7;
-      float borde = frente - (0.012 + 0.03 * n(vec2(vW.x * 0.45, t * 0.7)));
-      float a = smoothstep(0.0, 0.012, borde) * smoothstep(0.0, 0.1, vU.x) * smoothstep(1.0, 0.9, vU.x);
-      gl_FragColor = vec4(c * 1.05, a);
+      if (vD < 0.0) discard;
+      vec2 p = vec2(vX * 0.85, vD * 0.85 + t * 0.22);                 // las placas viajan con la corriente hacia el frente
+      vec2 celda = floor(p), dentro = fract(p); float f1 = 9.0, f2 = 9.0;
+      for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 g = vec2(float(i), float(j)), o = h2(celda + g) * 0.8 + 0.1; float d = length(g + o - dentro); if (d < f1) { f2 = f1; f1 = d; } else if (d < f2) { f2 = d; } }
+      float grieta = f2 - f1;                                          // cerca de 0 en las grietas entre placas
+      float calor = exp(-vD * 0.75) * 0.85 + 0.3 * fbm(p * 0.7 + t * 0.1);   // más caliente junto al frente
+      float placa = smoothstep(0.04, 0.16, grieta) * smoothstep(0.5, 0.26, calor);
+      vec3 n = normalize(cross(dFdx(vW), dFdy(vW))); if (n.y < 0.0) n = -n;
+      float relieve = fbm(p * 5.0);
+      vec3 costra = mix(vec3(0.025, 0.02, 0.02), vec3(0.11, 0.085, 0.075), relieve) * (0.35 + 1.3 * max(dot(n, sol), 0.0));
+      float pulso = 0.85 + 0.15 * sin(t * 2.3 + vX * 0.7);
+      vec3 fuego = mix(vec3(0.85, 0.1, 0.0), vec3(1.0, 0.36, 0.02), smoothstep(0.15, 0.5, calor)); fuego = mix(fuego, vec3(1.0, 0.72, 0.2), smoothstep(0.6, 0.95, calor));
+      fuego *= (0.75 + 0.9 * (1.0 - smoothstep(0.0, 0.1, grieta))) * pulso;       // las grietas brillan más que el resto
+      vec3 c = mix(fuego, costra + vec3(1.0, 0.3, 0.02) * 0.35 * (1.0 - smoothstep(0.05, 0.32, grieta)), placa);   // el rojo se asoma por el canto de cada placa
+      c += vec3(1.0, 0.5, 0.1) * (1.0 - smoothstep(0.0, 0.3, vD)) * 0.45;        // el canto del frente, al blanco
+      gl_FragColor = vec4(c, 1.0);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
     }` }));
-lavaOla.renderOrder = 2; escena.add(lavaOla);
+escena.add(lavaOla);
+// Llamas sobre el borde y humo detrás.
+const llamas = [], humosLava = [];
+{ const l = document.createElement("canvas"); l.width = 64; l.height = 128; const q = l.getContext("2d"), gr = q.createRadialGradient(32, 100, 2, 32, 78, 60); gr.addColorStop(0, "rgba(255,250,200,1)"); gr.addColorStop(0.25, "rgba(255,190,60,.9)"); gr.addColorStop(0.6, "rgba(255,90,10,.45)"); gr.addColorStop(1, "rgba(255,40,0,0)"); q.fillStyle = gr; q.beginPath(); q.moveTo(32, 0); q.bezierCurveTo(70, 50, 62, 110, 32, 126); q.bezierCurveTo(2, 110, -6, 50, 32, 0); q.fill();
+  const tx = new THREE.CanvasTexture(l); tx.colorSpace = THREE.SRGBColorSpace;
+  for (let k = 0; k < 22; k++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); s.center.set(0.5, 0.08); s.userData = { x: -13 + k * 1.24 + (rh(k, 21) - 0.5) * 0.8, alto: 0.9 + rh(k, 22) * 1.3, f: rh(k, 23) * 6.28 }; escena.add(s); llamas.push(s); }
+  const l2 = document.createElement("canvas"); l2.width = l2.height = 128; const q2 = l2.getContext("2d"); for (let k = 0; k < 7; k++) { const px = 40 + azar() * 48, py = 40 + azar() * 48, g2 = q2.createRadialGradient(px, py, 0, px, py, 38); g2.addColorStop(0, "rgba(255,255,255,.5)"); g2.addColorStop(1, "rgba(255,255,255,0)"); q2.fillStyle = g2; q2.fillRect(0, 0, 128, 128); }
+  const tx2 = new THREE.CanvasTexture(l2); tx2.colorSpace = THREE.SRGBColorSpace;
+  for (let k = 0; k < 14; k++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx2, color: "#2a2423", depthWrite: false, fog: false, rotation: k * 1.7 })); s.userData = { k, x: (rh(k, 31) - 0.5) * 26, v: 0.16 + rh(k, 32) * 0.12 }; escena.add(s); humosLava.push(s); } }
 const lavaLuz = new THREE.PointLight("#ff6a1a", 0, 16, 1.6); escena.add(lavaLuz);
 const brasas = [];
 { const l = document.createElement("canvas"); l.width = l.height = 32; const q = l.getContext("2d"), gr = q.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, "rgba(255,240,170,1)"); gr.addColorStop(0.4, "rgba(255,130,20,.8)"); gr.addColorStop(1, "rgba(255,60,0,0)"); q.fillStyle = gr; q.fillRect(0, 0, 32, 32);
@@ -411,7 +435,7 @@ const obstaculos = []; let invulnerable = 0, temblor = 0;
   const tx = new THREE.CanvasTexture(l); tx.colorSpace = THREE.SRGBColorSpace;
   for (let k = 0; k < 4; k++) { const g = new THREE.Group(), roca = new THREE.Mesh(geo, fria); roca.scale.set(11, 8.5, 6.4); roca.castShadow = CALIDAD === "alta"; roca.receiveShadow = true;
     const fuego = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); fuego.scale.setScalar(3.4); fuego.position.y = 0.6;
-    const aro = new THREE.Mesh(new THREE.RingGeometry(0.85, 1.2, 30).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#ff3b1f", transparent: true, depthWrite: false, fog: false })); aro.renderOrder = 3; escena.add(aro);
+    const aro = new THREE.Mesh(new THREE.RingGeometry(0.85, 1.2, 30).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#ff3b1f", transparent: true, depthWrite: false, fog: false })); aro.renderOrder = 3; aro.visible = false; escena.add(aro);
     g.add(roca, fuego); g.visible = false; escena.add(g); obstaculos.push({ g, roca, fuego, aro, fria, ardiente, rec: 0, carril: 0, bomba: false, activo: false }); } }
 function ponerCamino() {
   const nivel = aciertos + fallos < 1 ? 0 : aciertos < 4 ? 1 : 2, filas = [recorrido + 11, recorrido + 28], libres = []; let k = 0;   // la primera pregunta va sin obstáculos
@@ -500,8 +524,10 @@ function cuadro(dtFijo) {
   el("lava").firstElementChild.style.width = `${Math.round((1 - THREE.MathUtils.clamp(lava / LAVA_MAX, 0, 1)) * 92 + 4)}%`; el("peligro").style.opacity = riesgo * (0.75 + 0.25 * Math.sin(t * 9));
   if (rugido) rugido.gain.value = riesgo * 0.13;
   // La ola de lava se dibuja de 1,5 a 5 m por detrás, que es lo que alcanza a ver la cámara: de lejos asoma abajo, de cerca casi toca la cola.
-  const dLava = 1.5 + THREE.MathUtils.clamp(lava / LAVA_MAX, 0, 1) * 3.6, zLava = z + dLava; lavaU.t.value = t;
-  lavaOla.position.set(0, altura(0, zLava) + 0.16, zLava + 23); lavaLuz.position.set(xDino, altura(0, zLava) + 1.6, zLava + 1.5); lavaLuz.intensity = 12 + 160 * riesgo;
+  const dLava = 1.3 + THREE.MathUtils.clamp(lava / LAVA_MAX, 0, 1) * 3.2, zLava = z + dLava; lavaU.t.value = t;
+  lavaOla.position.set(0, altura(0, zLava) - 0.05, zLava + 23 - 1.6);
+  for (const s of llamas) { const d = s.userData, zf = zLava + bordeLava(d.x, t), vivo = 0.75 + 0.25 * Math.sin(t * 13 + d.f) + 0.2 * Math.sin(t * 7.3 + d.f * 2); s.position.set(d.x + Math.sin(t * 5 + d.f) * 0.08, altura(0, zLava) + 0.25, zf + 0.25); s.scale.set(0.8 * vivo, d.alto * (0.7 + 0.5 * vivo), 1); s.material.opacity = 0.85; }
+  for (const s of humosLava) { const d = s.userData, u = (t * d.v + d.k / 14) % 1; s.position.set(d.x + u * 1.5, altura(0, zLava) + 1 + u * 7, zLava + 3 + (d.k % 4) * 1.5 + u * 2); s.scale.setScalar(2 + u * 5); s.material.opacity = 0.5 * Math.min(1, u * 5) * (1 - u); } lavaLuz.position.set(xDino, altura(0, zLava) + 1.6, zLava + 1.5); lavaLuz.intensity = 30 + 170 * riesgo;
   for (const s of brasas) { const d = s.userData, u = (t * d.v + d.k / 30) % 1; s.position.set(d.x + d.lado * u * 3, altura(0, zLava) + 0.3 + u * (2.5 + d.v * 3), zLava + 1.5 + d.k % 5 - u * 4); s.scale.setScalar(0.28 * (1 - u * 0.5)); s.material.opacity = Math.min(1, u * 6) * (1 - u); }
   invulnerable = Math.max(0, invulnerable - dt); temblor = Math.max(0, temblor - dt); dino.raiz.visible = invulnerable > 0 ? Math.floor(t * 14) % 2 === 0 : true;
   for (const o of obstaculos) { if (!o.activo) continue; const falta = o.rec - recorrido, oz = z - falta, ox = CARRILES[o.carril], suelo = altura(ox, oz), alto = o.bomba ? Math.max(0, falta - 9) * 0.95 : 0;
