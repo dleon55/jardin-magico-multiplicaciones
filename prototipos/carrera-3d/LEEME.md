@@ -6,7 +6,9 @@ añadir al juego un modo opcional en 3D.
 El volcán despertó y la lava viene detrás. Quien juega lleva un dromeosaurio por un sendero de tres
 carriles. Cada pregunta trae tres portales con un número: hay que cruzar por el de la respuesta correcta
 (tocando la izquierda, el centro o la derecha de la pantalla, deslizando o con las flechas). La lava se ve
-como una ola que sube por la parte baja de la pantalla. Entre portal y portal hay huevos para recoger. Acertar da un impulso y aleja
+como una ola que sube por la parte baja de la pantalla. Entre portal y portal hay huevos para recoger
+y obstáculos que esquivar: rocas y bolas de lava que caen con un aro rojo de aviso. Chocar hace tropezar
+un momento; siempre queda un carril libre y la primera pregunta va sin obstáculos. Acertar da un impulso y aleja
 la lava; las rachas dan más. Fallar frena un momento, muestra la respuesta y repite la pregunta. Con ocho
 aciertos se escapa; si la lava alcanza, la partida termina sin castigo y se puede repetir.
 
@@ -18,7 +20,7 @@ node prototipos/carrera-3d/herramientas/servidor.cjs
 
 y abrir `http://localhost:4311`. Hace falta internet: Three.js se carga desde `cdn.jsdelivr.net`.
 
-Parámetros útiles en la dirección: `?auto` (contesta solo; `?auto=falla` falla siempre y `?auto=mixto` falla a veces), `?paso` (avanza cuadro a cuadro con
+Parámetros útiles en la dirección: `?auto` (contesta solo; `?auto=falla` falla siempre y `?auto=mixto` falla a veces, `?auto=choca` no esquiva), `?paso` (avanza cuadro a cuadro con
 `window.avanzar()`, para grabar), `?calidad=baja` (sin sombras ni reflejos, menos plantas),
 `?vista=lado`.
 
