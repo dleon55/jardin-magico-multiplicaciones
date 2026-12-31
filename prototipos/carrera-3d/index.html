@@ -31,7 +31,15 @@
   #inicio { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(0, 0, 0, .45); color: #fff; text-align: center; pointer-events: auto; }
   #inicio div { background: rgba(20, 30, 20, .88); border-radius: 24px; padding: 24px 26px; max-width: 320px; margin: 16px; }
   #inicio b { display: block; font-size: 30px; margin-bottom: 8px; } #inicio span { font-size: 17px; line-height: 1.4; }
-  #inicio button { font: inherit; font-size: 22px; font-weight: 800; margin-top: 16px; padding: 12px 26px; border-radius: 14px; border: 0; background: #facc15; }
+  .nido { background: none !important; padding: 0 !important; margin: 12px 0 0 !important; max-width: none !important; font-size: 16px; }
+  .nido b { display: inline !important; font-size: 18px !important; margin: 0 !important; }
+  .pieles { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .pieles button { all: unset; box-sizing: border-box; width: 46px; height: 46px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .5); display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000; cursor: pointer; }
+  .pieles button.sel { border-color: #facc15; box-shadow: 0 0 0 3px #facc15; } .pieles button.cerrada { opacity: .5; cursor: default; }
+  .nuevo { color: #fde047; font-weight: 800; }
+  #final .pieles button, #inicio .pieles button { all: unset; box-sizing: border-box; width: 46px; height: 46px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .5); display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; text-shadow: 0 1px 3px #000; cursor: pointer; margin: 0; padding: 0; }
+  #final .pieles button.sel, #inicio .pieles button.sel { border-color: #facc15; box-shadow: 0 0 0 3px #facc15; } #final .pieles button.cerrada, #inicio .pieles button.cerrada { opacity: .5; cursor: default; }
+  #inicio button#correr { font: inherit; font-size: 22px; font-weight: 800; margin-top: 16px; padding: 12px 26px; border-radius: 14px; border: 0; background: #facc15; }
   #cargando { position: fixed; inset: 0; display: grid; place-items: center; background: #1b2a1f; color: #fff; font-weight: 800; font-size: 20px; }
   #final { position: fixed; inset: 0; display: none; place-items: center; background: rgba(0, 0, 0, .45); color: #fff; text-align: center; pointer-events: auto; }
   #final div { background: rgba(20, 30, 20, .85); border-radius: 24px; padding: 26px 30px; }
@@ -58,8 +66,8 @@
   <div id="mandos"><span>◀</span><span>▲</span><span>▶</span></div>
 </div>
 <div id="peligro"></div>
-<div id="final"><div><b id="titulo-final">¡Escapaste de la lava!</b><div id="estrellas" style="background:none;padding:0;font-size:40px;letter-spacing:4px"></div><span id="resumen"></span><br><button id="otra">Otra carrera</button></div></div>
-<div id="inicio"><div><b>¡El volcán despertó!</b><span>La lava viene detrás. Toca la izquierda, el centro o la derecha de la pantalla para cruzar por el portal con la respuesta correcta. Recoge los huevos y esquiva las rocas.</span><br><button id="correr">¡A correr!</button></div></div>
+<div id="final"><div><b id="titulo-final">¡Escapaste de la lava!</b><div id="estrellas" style="background:none;padding:0;font-size:40px;letter-spacing:4px"></div><span id="resumen"></span><div class="nido" id="nido-final"></div><button id="otra">Otra carrera</button></div></div>
+<div id="inicio"><div><b>¡El volcán despertó!</b><span>La lava viene detrás. Toca la izquierda, el centro o la derecha de la pantalla para cruzar por el portal con la respuesta correcta. Esquiva las rocas y recoge huevos: alejan la lava y hacen nacer dinosaurios nuevos.</span><div class="nido" id="nido-inicio"></div><button id="correr">¡A correr!</button></div></div>
 
 <script type="module">
 import * as THREE from "three";
@@ -323,7 +331,7 @@ async function corredor(alto) {
   m.updateWorldMatrix(true, true); const caja = new THREE.Box3(); m.traverse((o) => { if (o.isBone) caja.expandByPoint(o.getWorldPosition(new THREE.Vector3())); });
   const posar = prepararCarrera(m);
   const esc = alto / (caja.max.y - caja.min.y + 0.5), raiz = new THREE.Group(); m.scale.setScalar(esc); m.position.y = -(caja.min.y - 0.12) * esc; m.rotation.y = Math.PI; raiz.add(m);
-  return { raiz, posar, escala: esc };
+  return { raiz, posar, escala: esc, piel };
 }
 const dino = await corredor(2.9); escena.add(dino.raiz); let fase = 0;
 
@@ -345,6 +353,21 @@ for (let k = 0; k < 7; k++) {
 
 // ---------- La partida: tres carriles, portales con respuestas y la lava detrás ----------
 const el = (id) => document.getElementById(id);
+// El nido: los huevos recogidos se guardan entre partidas y, al juntar bastantes, nace un dinosaurio de otro color.
+const PIELES = [{ nombre: "Arena", color: "#ffffff", cuesta: 0 }, { nombre: "Selva", color: "#8fd66a", cuesta: 8 }, { nombre: "Fuego", color: "#ff8a5c", cuesta: 20 }, { nombre: "Cielo", color: "#7fc4ff", cuesta: 36 }, { nombre: "Noche", color: "#7a6cc0", cuesta: 56 }, { nombre: "Sol", color: "#ffd84a", cuesta: 80 }];
+const guardado = (clave, valor) => { try { if (valor === undefined) return Number(localStorage.getItem(clave)) || 0; localStorage.setItem(clave, String(valor)); } catch (e) { /* sin almacenamiento: el nido dura lo que la visita */ } return valor ?? 0; };
+let nido = guardado("carrera3d-huevos"), pielElegida = Math.min(guardado("carrera3d-piel"), PIELES.length - 1); if (PIELES[pielElegida].cuesta > nido) pielElegida = 0;
+function ponerPiel(i) { if (PIELES[i].cuesta > nido) return; pielElegida = i; guardado("carrera3d-piel", i); dino.piel.color.set(PIELES[i].color); pintarNido(); }
+function pintarNido(nacidos = []) {
+  const falta = PIELES.find((p) => p.cuesta > nido);
+  for (const id of ["nido-inicio", "nido-final"]) { const caja = el(id); if (!caja) continue;
+    const fila = document.createElement("div"); fila.className = "pieles nido";
+    PIELES.forEach((p, i) => { const b = document.createElement("button"), abierta = p.cuesta <= nido; b.style.background = p.color === "#ffffff" ? "#d8b98a" : p.color; b.className = (i === pielElegida ? "sel " : "") + (abierta ? "" : "cerrada"); b.textContent = abierta ? "" : `🥚${p.cuesta}`; b.title = p.nombre; b.setAttribute("aria-label", abierta ? `Dinosaurio ${p.nombre}` : `Dinosaurio ${p.nombre}: se abre con ${p.cuesta} huevos`); b.onclick = () => ponerPiel(i); fila.append(b); });
+    const texto = document.createElement("span"); texto.innerHTML = `Tu nido: <b>🥚 ${nido}</b>` + (falta ? ` · faltan ${falta.cuesta - nido} para el dinosaurio ${falta.nombre}` : " · ¡tienes todos!");
+    const aviso = document.createElement("div"); aviso.className = "nido nuevo"; aviso.textContent = nacidos.length ? `¡Nació el dinosaurio ${nacidos.map((p) => p.nombre).join(" y ")}! Tócalo para elegirlo.` : "";
+    caja.replaceChildren(texto, aviso, fila); }
+}
+dino.piel.color.set(PIELES[pielElegida].color); pintarNido();
 const CARRILES = [-2.7, 0, 2.7], META = 8, V_BASE = 14, V_IMPULSO = 27, V_TROPIEZO = 9, V_LAVA = 8.6, LAVA_MAX = 45;   // km/h; la lava, en metros por segundo
 let camaraLista = false, aciertos = 0, fallos = 0, racha = 0, mejorRacha = 0, pregunta = null, velocidad = 0, objetivo = V_BASE, metros = 0, impulso = 0, tropiezo = 0, terminado = false, empezado = AUTO;
 let salto = 0, carril = 1, xDino = 0, recorrido = 0, lava = 34, portal = null, proximoPortal = 1.2, repetir = false;
@@ -413,11 +436,27 @@ const lavaOla = new THREE.Mesh(new THREE.PlaneGeometry(80, 46, 200, 110).rotateX
     }` }));
 escena.add(lavaOla);
 // Llamas sobre el borde y humo detrás.
-const llamas = [], humosLava = [];
-{ const l = document.createElement("canvas"); l.width = 64; l.height = 128; const q = l.getContext("2d"), gr = q.createRadialGradient(32, 100, 2, 32, 78, 60); gr.addColorStop(0, "rgba(255,250,200,1)"); gr.addColorStop(0.22, "rgba(255,200,60,1)"); gr.addColorStop(0.55, "rgba(255,105,10,.92)"); gr.addColorStop(0.85, "rgba(225,40,0,.6)"); gr.addColorStop(1, "rgba(200,20,0,0)"); q.fillStyle = gr; q.beginPath(); q.moveTo(32, 0); q.bezierCurveTo(70, 50, 62, 110, 32, 126); q.bezierCurveTo(2, 110, -6, 50, 32, 0); q.fill();
-  const tx = new THREE.CanvasTexture(l); tx.colorSpace = THREE.SRGBColorSpace;
-  // Tres filas: una cortina baja y tupida sobre el borde, llamas altas entre medias y otras más atrás, sobre la lava viva.
-  for (let k = 0; k < 84; k++) { const fila = k % 3, s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, blending: fila === 2 ? THREE.AdditiveBlending : THREE.NormalBlending, depthWrite: false, fog: false, toneMapped: false }));   /* sólidas: con mezcla aditiva se perdían sobre el camino claro */ s.center.set(0.5, 0.08); s.userData = { fila, x: -14 + (k / 84) * 28 + (rh(k, 21) - 0.5) * 0.5, alto: fila === 0 ? 1.1 + rh(k, 22) * 0.8 : fila === 1 ? 1.8 + rh(k, 22) * 1.6 : 1.2 + rh(k, 22) * 1.0, ancho: fila === 0 ? 0.75 : 0.85, atras: fila === 2 ? 0.8 + rh(k, 24) * 0.9 : -0.12 + fila * 0.1, f: rh(k, 23) * 6.28 }; escena.add(s); llamas.push(s); }
+// Fuego sobre el borde: una cortina calculada punto por punto. Un ruido que sube forma lenguas irregulares que se adelgazan y se deshacen arriba.
+function cortinaFuego(alto, atras, semilla, fuerza) {
+  const g = new THREE.PlaneGeometry(30, alto, 160, 1); g.translate(0, alto / 2, 0);
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide, uniforms: { t: lavaU.t, atras: { value: atras }, sem: { value: semilla }, fuerza: { value: fuerza } },
+    vertexShader: LAVA_GLSL + `uniform float atras; varying float vX; varying float vY;
+      void main(){ vec3 p = position; p.z += borde(position.x) + atras; vX = position.x; vY = uv.y; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }`,
+    fragmentShader: LAVA_GLSL + `uniform float sem; uniform float fuerza; varying float vX; varying float vY;
+      void main(){
+        float x = vX + sem;
+        float lengua = 0.22 + 1.25 * pow(fbm(vec2(x * 1.1, t * 0.6 + sem)), 1.6);                    // cada tramo arde a distinta altura, y cambia
+        float n = fbm(vec2(x * 1.5, vY * 2.4 - t * 2.6)) * 0.62 + fbm(vec2(x * 3.9 + 4.0, vY * 5.0 - t * 4.1)) * 0.38;
+        float i = clamp(n * 1.5 + 0.42 - vY / lengua * 1.25, 0.0, 1.0); i = i * i * (3.0 - 2.0 * i);
+        vec3 c = mix(vec3(0.75, 0.07, 0.0), vec3(1.0, 0.38, 0.02), smoothstep(0.1, 0.4, i)); c = mix(c, vec3(1.0, 0.8, 0.25), smoothstep(0.45, 0.75, i)); c = mix(c, vec3(1.0, 0.97, 0.8), smoothstep(0.82, 1.0, i));
+        float a = smoothstep(0.04, 0.3, i) * fuerza * smoothstep(15.0, 12.0, abs(vX));
+        gl_FragColor = vec4(c, a);
+        #include <colorspace_fragment>
+      }` }));
+  m.renderOrder = 4; escena.add(m); return m;
+}
+const cortinas = [cortinaFuego(4.4, 0.9, 7.3, 0.7), cortinaFuego(3.2, -0.05, 0.0, 0.95)], humosLava = [];
+{
   const l2 = document.createElement("canvas"); l2.width = l2.height = 128; const q2 = l2.getContext("2d"); for (let k = 0; k < 7; k++) { const px = 40 + azar() * 48, py = 40 + azar() * 48, g2 = q2.createRadialGradient(px, py, 0, px, py, 38); g2.addColorStop(0, "rgba(255,255,255,.5)"); g2.addColorStop(1, "rgba(255,255,255,0)"); q2.fillStyle = g2; q2.fillRect(0, 0, 128, 128); }
   const tx2 = new THREE.CanvasTexture(l2); tx2.colorSpace = THREE.SRGBColorSpace;
   for (let k = 0; k < 14; k++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx2, color: "#2a2423", depthWrite: false, fog: false, rotation: k * 1.7 })); s.userData = { k, x: (rh(k, 31) - 0.5) * 26, v: 0.16 + rh(k, 32) * 0.12 }; escena.add(s); humosLava.push(s); } }
@@ -446,7 +485,7 @@ function ponerCamino() {
   const alAzar = (a) => a[Math.floor(Math.random() * a.length)];
   huevos.forEach((h, i) => { h.rec = [recorrido + 11, recorrido + 19.5, recorrido + 28][i] ?? 0; h.carril = i === 0 ? alAzar(libres[0]) : i === 2 ? alAzar(libres[1]) : Math.floor(Math.random() * 3); h.activo = i < 3; h.m.visible = h.activo; });
 }
-window.JUEGO = { elegirCarril: (i) => elegirCarril(i), obstaculos: () => obstaculos.filter((o) => o.activo).map((o) => ({ falta: +(o.rec - recorrido).toFixed(1), carril: o.carril, bomba: o.bomba, y: +o.g.position.y.toFixed(1) })), estado: () => ({ carril, lava: +lava.toFixed(1), huevosN, aciertos, fallos, invulnerable: +invulnerable.toFixed(2), aviso: el("aviso").textContent }) };   // para las pruebas
+window.JUEGO = { darHuevos: (k) => { huevosN += k; }, terminar: (g) => terminar(g), ponerPiel: (i) => ponerPiel(i), elegirCarril: (i) => elegirCarril(i), obstaculos: () => obstaculos.filter((o) => o.activo).map((o) => ({ falta: +(o.rec - recorrido).toFixed(1), carril: o.carril, bomba: o.bomba, y: +o.g.position.y.toFixed(1) })), estado: () => ({ carril, lava: +lava.toFixed(1), huevosN, aciertos, fallos, invulnerable: +invulnerable.toFixed(2), aviso: el("aviso").textContent }) };   // para las pruebas
 function chocar() { if (invulnerable > 0 || terminado) return; invulnerable = 1.3; temblor = 0.45; tropiezo = 1.0; impulso = 0; sonar(95, 0.22, "square", 0.2); sonar(60, 0.4, "sawtooth", 0.14, 0.05); el("aviso").textContent = "¡Ay! ¡Esquiva las rocas!"; el("aviso").classList.remove("pop"); void el("aviso").offsetWidth; el("aviso").classList.add("pop"); }
 // Chispas de celebración.
 const chispas = [];
@@ -475,6 +514,7 @@ function resolver() {
 function terminar(gano) {
   if (terminado) return; terminado = true; portales.forEach((p) => { p.g.visible = false; }); portal = null;
   el("titulo-final").textContent = gano ? "¡Escapaste de la lava!" : "¡Uy, casi! La lava te alcanzó";
+  const antes = nido; nido += huevosN; guardado("carrera3d-huevos", nido); pintarNido(PIELES.filter((p) => p.cuesta > antes && p.cuesta <= nido));
   const estrellas = gano ? (fallos === 0 ? 3 : fallos <= 2 ? 2 : 1) : 0; el("estrellas").textContent = gano ? "⭐".repeat(estrellas) + "☆".repeat(3 - estrellas) : "";
   let marca = 0; try { marca = Number(localStorage.getItem("carrera3d-marca")) || 0; if (metros > marca) localStorage.setItem("carrera3d-marca", String(Math.round(metros))); } catch (e) { /* sin almacenamiento: no hay marca */ }
   el("resumen").textContent = `Corriste ${Math.round(metros)} m, con ${aciertos} ${aciertos === 1 ? "acierto" : "aciertos"} y ${huevosN} ${huevosN === 1 ? "huevo" : "huevos"}.` + (metros > marca && marca > 0 ? " ¡Nueva marca!" : marca > 0 ? ` Tu marca: ${Math.round(Math.max(marca, metros))} m.` : ""); el("final").style.display = "grid";
@@ -527,7 +567,7 @@ function cuadro(dtFijo) {
   // La ola de lava se dibuja de 1,5 a 5 m por detrás, que es lo que alcanza a ver la cámara: de lejos asoma abajo, de cerca casi toca la cola.
   const dLava = 1.3 + THREE.MathUtils.clamp(lava / LAVA_MAX, 0, 1) * 3.2, zLava = z + dLava; lavaU.t.value = t;
   lavaOla.position.set(0, altura(0, zLava) - 0.05, zLava + 23 - 1.6);
-  for (const s of llamas) { const d = s.userData, zf = zLava + bordeLava(d.x, t), vivo = 0.75 + 0.25 * Math.sin(t * 13 + d.f) + 0.2 * Math.sin(t * 7.3 + d.f * 2); s.position.set(d.x + Math.sin(t * 5 + d.f) * 0.1, altura(0, zLava) + (d.fila === 2 ? 0.8 : 0.05), zf + d.atras); s.scale.set(d.ancho * (0.85 + 0.25 * vivo), d.alto * (0.65 + 0.55 * vivo), 1); s.material.opacity = d.fila === 0 ? 1 : 0.9; }
+  for (const c of cortinas) c.position.set(0, altura(0, zLava) + 0.04, zLava);
   for (const s of humosLava) { const d = s.userData, u = (t * d.v + d.k / 14) % 1; s.position.set(d.x + u * 1.5, altura(0, zLava) + 1 + u * 7, zLava + 3 + (d.k % 4) * 1.5 + u * 2); s.scale.setScalar(2 + u * 5); s.material.opacity = 0.5 * Math.min(1, u * 5) * (1 - u); } lavaLuz.position.set(xDino, altura(0, zLava) + 1.6, zLava + 1.5); lavaLuz.intensity = 30 + 170 * riesgo;
   for (const s of brasas) { const d = s.userData, u = (t * d.v + d.k / 30) % 1; s.position.set(d.x + d.lado * u * 3, altura(0, zLava) + 0.3 + u * (2.5 + d.v * 3), zLava + 1.5 + d.k % 5 - u * 4); s.scale.setScalar(0.28 * (1 - u * 0.5)); s.material.opacity = Math.min(1, u * 6) * (1 - u); }
   invulnerable = Math.max(0, invulnerable - dt); temblor = Math.max(0, temblor - dt); dino.raiz.visible = invulnerable > 0 ? Math.floor(t * 14) % 2 === 0 : true;
@@ -537,7 +577,7 @@ function cuadro(dtFijo) {
     if (Math.abs(falta) < 1.0 && Math.abs(xDino - ox) < 1.2) chocar();
     if (falta < -2.2) { o.activo = false; o.g.visible = false; o.aro.visible = false; } }
   for (const h of huevos) { if (!h.activo) continue; const falta = h.rec - recorrido, hz = z - falta, hx = CARRILES[h.carril]; h.m.position.set(hx, altura(hx, hz) + 0.85 + Math.sin(t * 4 + h.rec) * 0.14, hz); h.m.rotation.y = t * 2;
-    if (Math.abs(falta) < 0.9 && Math.abs(xDino - hx) < 1.1 && !terminado) { h.activo = false; h.m.visible = false; huevosN++; sonar(990, 0.1, "sine", 0.14); sonar(1480, 0.14, "sine", 0.12, 0.06); celebrar(hx, altura(hx, hz) - 0.8, hz, 5); }
+    if (Math.abs(falta) < 0.9 && Math.abs(xDino - hx) < 1.1 && !terminado) { h.activo = false; h.m.visible = false; huevosN++; lava = Math.min(LAVA_MAX, lava + 1.5); sonar(990, 0.1, "sine", 0.14); sonar(1480, 0.14, "sine", 0.12, 0.06); celebrar(hx, altura(hx, hz) - 0.8, hz, 5); }
     else if (falta < -2) { h.activo = false; h.m.visible = false; } }
   for (const s of chispas) { const d = s.userData; d.vida += dt; const u = d.vida / 0.9; if (u < 1) { s.position.addScaledVector(d.v, dt); d.v.y -= 9 * dt; s.scale.setScalar(0.55 * (1 - u * 0.5)); s.material.opacity = 1 - u; } else s.material.opacity = 0; }
   // Cámara detrás y arriba, con un leve balanceo.

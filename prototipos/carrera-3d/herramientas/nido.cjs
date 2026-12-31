@@ -1,0 +1,11 @@
+const { chromium } = require("playwright"); const { execSync } = require("child_process");
+(async () => { const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium", args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+  const p = await b.newPage({ viewport: { width: 390, height: 844 } }); p.on("pageerror", (e) => console.log("ERR " + e.message));
+  await p.goto("http://localhost:4311/?paso&calidad=baja"); await p.waitForFunction(() => window.LISTO === true, null, { timeout: 100000 }); await p.waitForTimeout(800);
+  await p.evaluate(() => window.avanzar()); await p.screenshot({ path: "/tmp/n_0.png" });
+  await p.click("#correr"); for (let i = 0; i < 20; i++) await p.evaluate(() => window.avanzar());
+  await p.evaluate(() => { window.JUEGO.darHuevos(9); window.JUEGO.terminar(true); window.avanzar(); }); await p.screenshot({ path: "/tmp/n_1.png" });
+  const txt = await p.evaluate(() => document.getElementById("nido-final").innerText); console.log(JSON.stringify(txt));
+  await p.click("#nido-final .pieles button:nth-child(2)"); await p.click("#otra"); for (let i = 0; i < 25; i++) await p.evaluate(() => window.avanzar()); await p.screenshot({ path: "/tmp/n_2.png" });
+  console.log(await p.evaluate(() => [localStorage.getItem("carrera3d-huevos"), localStorage.getItem("carrera3d-piel")].join(",")));
+  await b.close(); execSync(`ffmpeg -loglevel error -y -i /tmp/n_0.png -i /tmp/n_1.png -i /tmp/n_2.png -filter_complex hstack=3 ${process.argv[2]}`); })();
