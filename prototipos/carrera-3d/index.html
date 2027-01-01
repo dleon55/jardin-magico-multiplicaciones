@@ -391,16 +391,38 @@ let audio = null, rugido = null;
 const sonar = (f, dur, tipo = "sine", vol = 0.18, cuando = 0) => { if (!audio) return; const o = audio.createOscillator(), g = audio.createGain(), ini = audio.currentTime + cuando; o.type = tipo; o.frequency.value = f; g.gain.setValueAtTime(vol, ini); g.gain.exponentialRampToValueAtTime(0.001, ini + dur); o.connect(g).connect(audio.destination); o.start(ini); o.stop(ini + dur); };
 function encenderSonido() { if (audio) { audio.resume(); return; } try { audio = new (window.AudioContext || window.webkitAudioContext)(); const o = audio.createOscillator(), filtro = audio.createBiquadFilter(); rugido = audio.createGain(); o.type = "sawtooth"; o.frequency.value = 46; filtro.type = "lowpass"; filtro.frequency.value = 140; rugido.gain.value = 0; o.connect(filtro).connect(rugido).connect(audio.destination); o.start(); } catch (e) { audio = null; } }
 addEventListener("pointerdown", encenderSonido, { passive: true }); addEventListener("keydown", encenderSonido);
-// Los tres portales: un aro que brilla y, encima, el cartel con el número.
-const portales = CARRILES.map((x) => {
-  const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ color: "#fff7d6", emissive: new THREE.Color("#ffc93a"), emissiveIntensity: 1.8, roughness: 0.35 });
-  const aro = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.13, 10, 44), mat); aro.position.y = 1.6; aro.castShadow = CALIDAD === "alta";
-  const velo = new THREE.Mesh(new THREE.CircleGeometry(1.12, 32), new THREE.MeshBasicMaterial({ color: "#ffe9a0", transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide })); velo.position.y = 1.6;
-  const lienzo = document.createElement("canvas"); lienzo.width = 256; lienzo.height = 160; const tx = new THREE.CanvasTexture(lienzo); tx.colorSpace = THREE.SRGBColorSpace;
-  const cartel = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, fog: false })); cartel.position.y = 4.1; cartel.scale.set(3.3, 2.06, 1);
-  g.add(aro, velo, cartel); g.visible = false; escena.add(g); return { g, mat, velo, lienzo, tx, x };
+// Los portales: una arcada de piedra de tres arcos. Arriba de cada arco, una tablilla con el número encendido; dentro, un velo de luz.
+const PILAR = 1.55, RADIO = 1.1, RELOJ_U = { value: 0 };
+const arcada = new THREE.Group(); escena.add(arcada); arcada.visible = false;
+{ const piezas = [], bloque = (w, h, d, x, y, giro = 0) => { const g = new THREE.BoxGeometry(w, h, d); g.rotateZ(giro); g.translate(x, y, 0); piezas.push(g); };
+  for (const x of [-4.05, -1.35, 1.35, 4.05]) { bloque(0.62, 0.22, 0.72, x, 0.11); for (let k = 0; k < 3; k++) bloque(0.5 - (k % 2) * 0.04, 0.44, 0.58 + (k % 2) * 0.05, x + (rh(x * 3, k) - 0.5) * 0.05, 0.44 + k * 0.45); bloque(0.66, 0.2, 0.74, x, PILAR + 0.03); }
+  for (const cx of CARRILES) for (let k = 0; k < 9; k++) { const ang = Math.PI * (k + 0.5) / 9, r = RADIO + 0.24; bloque(k === 4 ? 0.52 : 0.44, 0.5, 0.56 + (k % 2) * 0.06, cx + Math.cos(ang) * r, PILAR + 0.12 + Math.sin(ang) * r, ang - Math.PI / 2); }
+  bloque(8.9, 0.26, 0.5, 0, PILAR + RADIO + 0.62);                                                                 // el dintel que une los tres arcos
+  const piedra = matPH("rock_07").clone(); piedra.color.setRGB(2.3, 2.15, 1.95); piedra.roughness = 0.95;   /* la textura es oscura: se aclara para que se lea como piedra */
+  const m = new THREE.Mesh(unir(piezas), piedra); m.castShadow = CALIDAD === "alta"; m.receiveShadow = true; arcada.add(m); }
+const formaArco = new THREE.Shape(); formaArco.moveTo(-RADIO, 0.05); formaArco.lineTo(-RADIO, PILAR + 0.1); formaArco.absarc(0, PILAR + 0.1, RADIO, Math.PI, 0, true); formaArco.lineTo(RADIO, 0.05); formaArco.closePath();
+const veloGeo = new THREE.ShapeGeometry(formaArco, 24);
+const portales = CARRILES.map((x, i) => {
+  const g = new THREE.Group();
+  // El velo: luz que sube en ondas dentro del arco.
+  const velo = new THREE.Mesh(veloGeo, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { t: RELOJ_U, color: { value: new THREE.Color("#ffd65a") }, fase: { value: i * 2.1 } },
+    vertexShader: "varying vec2 p; void main(){ p = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform float t; uniform vec3 color; uniform float fase; varying vec2 p; void main(){ float onda = 0.5 + 0.5 * sin(p.y * 5.0 - t * 4.0 + sin(p.x * 3.0 + fase) * 1.5); float borde = smoothstep(0.0, 0.9, abs(p.x)); float a = (0.16 + 0.26 * onda * onda + 0.3 * borde * borde) * smoothstep(0.0, 0.5, p.y + 0.2); gl_FragColor = vec4(color * a * 1.6, a); }" }));
+  const mat = new THREE.MeshStandardMaterial({ color: "#fff7d6", emissive: new THREE.Color("#ffc93a"), emissiveIntensity: 2.2, roughness: 0.3 });
+  const gema = new THREE.Mesh(new THREE.OctahedronGeometry(0.2), mat); gema.position.set(0, PILAR + RADIO + 0.36, 0.32);
+  const lienzo = document.createElement("canvas"); lienzo.width = 320; lienzo.height = 200; const tx = new THREE.CanvasTexture(lienzo); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8;
+  const cartel = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 1.56), new THREE.MeshBasicMaterial({ map: tx, transparent: true, fog: false, toneMapped: false })); cartel.position.set(0, PILAR + RADIO + 1.62, 0.05); cartel.rotation.x = -0.2;
+  g.add(velo, gema, cartel); g.visible = false; escena.add(g); return { g, mat, velo: { material: { color: velo.material.uniforms.color.value } }, lienzo, tx, x };
 });
-function pintarCartel(p, n, fondo = "#ffffff", tinta = "#1f2937") { const c = p.lienzo.getContext("2d"); c.clearRect(0, 0, 256, 160); c.fillStyle = "rgba(0,0,0,.35)"; c.beginPath(); c.roundRect(10, 16, 236, 140, 34); c.fill(); c.fillStyle = fondo; c.beginPath(); c.roundRect(10, 8, 236, 140, 34); c.fill(); c.fillStyle = tinta; c.font = "900 104px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(String(n), 128, 82); p.tx.needsUpdate = true; }
+// La tablilla: piedra oscura con el número encendido. El tono cambia a verde o rojo al cruzar.
+function pintarCartel(p, n, fondo = "#ffffff") {
+  const c = p.lienzo.getContext("2d"), tono = fondo === "#ffffff" ? "#ffe27a" : fondo; c.clearRect(0, 0, 320, 200);
+  c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 10; c.shadowOffsetY = 6; c.fillStyle = "#2a2521"; c.beginPath(); c.roundRect(14, 10, 292, 172, 26); c.fill(); c.shadowColor = "transparent"; c.shadowBlur = 0; c.shadowOffsetY = 0;
+  const gr = c.createLinearGradient(0, 10, 0, 182); gr.addColorStop(0, "rgba(255,255,255,.10)"); gr.addColorStop(1, "rgba(0,0,0,.25)"); c.fillStyle = gr; c.beginPath(); c.roundRect(14, 10, 292, 172, 26); c.fill();
+  c.lineWidth = 7; c.strokeStyle = tono; c.globalAlpha = 0.85; c.beginPath(); c.roundRect(24, 20, 272, 152, 19); c.stroke(); c.globalAlpha = 1;
+  c.font = "900 128px system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.shadowColor = tono; c.shadowBlur = 26; c.fillStyle = tono; c.fillText(String(n), 160, 102); c.shadowBlur = 8; c.fillStyle = "#fffdf0"; c.globalAlpha = 0.55; c.fillText(String(n), 160, 102); c.globalAlpha = 1; c.shadowBlur = 0;
+  p.tx.needsUpdate = true;
+}
 function elegirCarril(i) { if (terminado || i === carril || i < 0 || i > 2) return; carril = i; el("mandos").style.opacity = 0; sonar(520, 0.06, "triangle", 0.07); marcarBotones(); }
 function marcarBotones() { [...el("opciones").children].forEach((b, i) => b.classList.toggle("sel", i === carril)); }
 function nuevaPregunta() {
@@ -527,7 +549,7 @@ function resolver() {
   proximoPortal = t + 1.5;
 }
 function terminar(gano) {
-  if (terminado) return; terminado = true; portales.forEach((p) => { p.g.visible = false; }); portal = null;
+  if (terminado) return; terminado = true; portales.forEach((p) => { p.g.visible = false; }); arcada.visible = false; portal = null;
   el("titulo-final").textContent = gano ? "¡Escapaste de la lava!" : "¡Uy, casi! La lava te alcanzó";
   const antes = nido; nido += huevosN; guardado("carrera3d-huevos", nido); pintarNido(PIELES.filter((p) => p.cuesta > antes && p.cuesta <= nido));
   const estrellas = gano ? (fallos === 0 ? 3 : fallos <= 2 ? 2 : 1) : 0; el("estrellas").textContent = gano ? "⭐".repeat(estrellas) + "☆".repeat(3 - estrellas) : "";
@@ -572,15 +594,15 @@ function cuadro(dtFijo) {
   if (pasoAhora !== pasoPrevio) { pasoPrevio = pasoAhora; const f = THREE.MathUtils.clamp(velocidad / 30, 0.25, 1); soltarPolvo(vaiven, altura(vaiven, z), z, f); for (const c of manada) soltarPolvo(c.m.position.x, c.m.position.y, c.m.position.z, f * 0.8); }
   for (const s of polvo) { s.userData.vida += dt; const u = s.userData.vida / 0.9; if (u < 1) { s.scale.setScalar((0.5 + u * 2.2) * (0.6 + s.userData.f)); s.position.y += dt * 0.5; s.material.opacity = 0.55 * s.userData.f * (1 - u); } else s.material.opacity = 0; }
   // Portales: se acercan con el terreno; al llegar, cuenta el carril en el que va quien corre.
-  if (portal) { const falta = portal.rec - recorrido, pz = z - falta; portales.forEach((p, i) => { p.g.position.set(p.x, altura(p.x, pz) - 0.05, pz); p.mat.emissiveIntensity = 1.5 + 0.5 * Math.sin(t * 6 + i); });
-    if (!portal.hecho && falta <= 0.3) resolver(); if (falta < -2.2) { portales.forEach((p) => { p.g.visible = false; }); portal = null; } }   // se quitan antes de llegar a la cámara
+  if (portal) { const falta = portal.rec - recorrido, pz = z - falta; portales.forEach((p, i) => { p.g.position.set(p.x, altura(0, pz) - 0.05, pz); p.mat.emissiveIntensity = 1.9 + 0.7 * Math.sin(t * 6 + i); }); arcada.position.set(0, altura(0, pz) - 0.08, pz); arcada.visible = true;
+    if (!portal.hecho && falta <= 0.3) resolver(); if (falta < -2.2) { portales.forEach((p) => { p.g.visible = false; }); arcada.visible = false; portal = null; } }   // se quitan antes de llegar a la cámara
   // La lava: gana terreno al paso normal y lo pierde con cada impulso.
   if (empezado && !terminado) { lava = Math.min(LAVA_MAX, lava + (ms - V_LAVA) * dt); if (lava <= 2.5) terminar(false); }
   const riesgo = terminado ? 0 : THREE.MathUtils.clamp((18 - lava) / 15, 0, 1);
   el("lava").firstElementChild.style.width = `${Math.round((1 - THREE.MathUtils.clamp(lava / LAVA_MAX, 0, 1)) * 92 + 4)}%`; el("peligro").style.opacity = riesgo * (0.75 + 0.25 * Math.sin(t * 9));
   if (rugido) rugido.gain.value = riesgo * 0.13;
   // La ola de lava se dibuja de 1,5 a 5 m por detrás, que es lo que alcanza a ver la cámara: de lejos asoma abajo, de cerca casi toca la cola.
-  const dLava = 1.3 + THREE.MathUtils.clamp(lava / LAVA_MAX, 0, 1) * 3.2, zLava = z + dLava; lavaU.t.value = t;
+  const dLava = 1.3 + THREE.MathUtils.clamp(lava / LAVA_MAX, 0, 1) * 3.2, zLava = z + dLava; lavaU.t.value = t; RELOJ_U.value = t;
   lavaOla.position.set(0, altura(0, zLava) - 0.05, zLava + 23 - 1.6);
   for (const c of cortinas) c.position.set(0, altura(0, zLava) + 0.04, zLava);
   for (const s of humosLava) { const d = s.userData, u = (t * d.v + d.k / 14) % 1; s.position.set(d.x + u * 1.5, altura(0, zLava) + 1 + u * 7, zLava + 3 + (d.k % 4) * 1.5 + u * 2); s.scale.setScalar(2 + u * 5); s.material.opacity = 0.5 * Math.min(1, u * 5) * (1 - u); } lavaLuz.position.set(xDino, altura(0, zLava) + 1.6, zLava + 1.5); lavaLuz.intensity = 30 + 170 * riesgo;
