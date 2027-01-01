@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prototipo 3D · Carrera de dinosaurios</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #1b2a1f; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
   canvas { display: block; width: 100vw; height: 100vh; filter: saturate(1.2) contrast(1.08); }
@@ -47,16 +48,33 @@
   #final b { display: block; font-size: 34px; margin-bottom: 8px; }
   #final button { font: inherit; font-size: 20px; font-weight: 800; margin-top: 14px; padding: 12px 22px; border-radius: 14px; border: 0; background: #facc15; }
   #nota { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); font-size: 12px; opacity: .85; white-space: nowrap; }
+  /* ---- Marcador y tarjetas, con diseño ---- */
+  html, body, button { font-family: "Baloo 2", "Trebuchet MS", system-ui, sans-serif; }
+  .dato { top: max(12px, env(safe-area-inset-top)); display: flex; align-items: center; gap: 6px; font-size: 26px; padding: 3px 14px 3px 10px; border-radius: 999px; background: rgba(18, 30, 20, .62); border: 2px solid rgba(255, 255, 255, .22); box-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+  .dato small { display: inline-flex; opacity: 1; font-size: 15px; } .dato svg { width: 22px; height: 22px; } #vel { left: 12px; flex-direction: row-reverse; } #dist { right: 12px; padding: 3px 12px 3px 14px; }
+  #aciertos { top: max(14px, env(safe-area-inset-top)); display: flex; gap: 5px; padding: 8px 12px; background: rgba(18, 30, 20, .62); border: 2px solid rgba(255, 255, 255, .22); box-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+  #aciertos i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, .22); } #aciertos i.si { background: #7be08c; box-shadow: 0 0 8px #7be08c; }
+  #lava { top: 66px; left: 30px; right: 30px; height: 14px; background: rgba(18, 30, 20, .7); border: 2px solid rgba(255, 255, 255, .25); box-sizing: content-box; }
+  #lava i { background: repeating-linear-gradient(110deg, #ff7a18 0 14px, #ffb020 14px 28px); background-size: 56px 100%; animation: corre 1s linear infinite; box-shadow: 0 0 10px rgba(255, 120, 20, .8); }
+  @keyframes corre { to { background-position: 56px 0; } }
+  #lava b { top: -11px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #1c2a1e; border: 2px solid rgba(255, 255, 255, .45); } #lava b.v { left: -22px; } #lava b.d { right: -22px; } #lava b svg { width: 22px; height: 22px; }
+  #panel { top: 96px; } #pregunta { width: fit-content; margin: 4px auto 2px; padding: 0 26px; font-size: 52px; line-height: 1.25; border-radius: 22px; background: rgba(18, 30, 20, .58); border: 3px solid rgba(255, 226, 122, .85); box-shadow: 0 4px 0 rgba(0, 0, 0, .28); text-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+  #aviso { font-size: 20px; margin-top: 6px; } #racha { top: 214px; display: flex; align-items: center; gap: 6px; padding: 2px 14px; border-radius: 999px; background: rgba(18, 30, 20, .62); } #racha svg { width: 22px; height: 22px; }
+  #mandos span { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(18, 30, 20, .5); border: 2px solid rgba(255, 255, 255, .35); } #mandos svg { width: 26px; height: 26px; }
+  #inicio div, #final div { border: 3px solid rgba(255, 226, 122, .55); box-shadow: 0 8px 0 rgba(0, 0, 0, .3); } .nido, #estrellas { border: 0 !important; box-shadow: none !important; }
+  #inicio button#correr, #final button#otra { font-size: 24px; padding: 8px 30px; border-radius: 18px; background: #ffd23a; color: #3a2a00; box-shadow: 0 6px 0 #b98a00; } #inicio button#correr:active, #final button#otra:active { transform: translateY(4px); box-shadow: 0 2px 0 #b98a00; }
+  #estrellas svg { width: 46px; height: 46px; margin: 0 2px; } .nido svg { width: 18px; height: 18px; vertical-align: -3px; } .pieles button svg { width: 13px; height: 13px; vertical-align: -2px; }
+  #nota { display: none; } #pregunta:empty { display: none; }
 </style>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 </head>
 <body>
 <div id="cargando">Preparando la selva…</div>
 <div id="hud">
-  <div id="vel" class="dato">0 <small>🥚</small></div>
-  <div id="aciertos">0 / 8</div>
+  <div id="vel" class="dato">0 <small><svg viewBox="0 0 24 24"><path d="M12 2C8 2 4.5 8.5 4.5 14a7.5 7.5 0 0 0 15 0C19.5 8.5 16 2 12 2z" fill="#fff3d0" stroke="#b98a3a" stroke-width="1.4"/><circle cx="9.5" cy="11" r="1.1" fill="#d9a85a"/><circle cx="14" cy="15.5" r="1.4" fill="#d9a85a"/><circle cx="13.5" cy="8.5" r=".8" fill="#d9a85a"/></svg></small></div>
+  <div id="aciertos"></div>
   <div id="dist" class="dato">0 <small>m</small></div>
-  <div id="lava"><i></i><b class="v">🌋</b><b class="d">🦖</b></div>
+  <div id="lava"><i></i><b class="v"><svg viewBox="0 0 24 24"><path d="M3 21 9.5 8h5L21 21z" fill="#6b4a3a"/><path d="M9.5 8h5l-1 3-1.5-1.2L10.5 11z" fill="#ff7a18"/><path d="M12 10.5 11 16l1.2-1 .8 4" stroke="#ffb020" stroke-width="1.3" fill="none" stroke-linecap="round"/><circle cx="12" cy="4.5" r="2" fill="#b9b3ad"/><circle cx="14.5" cy="3" r="1.4" fill="#d6d1cb"/></svg></b><b class="d"><svg viewBox="0 0 24 24"><path d="M4 13c0-4 3-7.5 8-7.5 4.5 0 8 2 8 5 0 1.6-1.4 2.6-3.5 2.8L20 15l-5 .3c-1 2.4-3 3.7-6 3.7-3 0-5-2.200-5-6z" fill="#8fd66a" stroke="#3f7a2a" stroke-width="1.2"/><circle cx="14" cy="9.500" r="1.400" fill="#1c2a1e"/><path d="M13.500 14.500l1 1.500 1-1.400 1 1.300" stroke="#fff" stroke-width=".9" fill="none"/></svg></b></div>
   <div id="racha"></div>
   <div id="nota" style="top:auto;bottom:4px;opacity:.6">Prototipo</div>
   <div id="panel">
@@ -64,7 +82,7 @@
     <div id="aviso"></div>
     <div id="opciones"></div>
   </div>
-  <div id="mandos"><span>◀</span><span>▲</span><span>▶</span></div>
+  <div id="mandos"><span><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M4 15l8-8 8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 </div>
 <div id="vineta"></div>
 <div id="peligro"></div>
@@ -368,6 +386,11 @@ for (let k = 0; k < 7; k++) {
 
 // ---------- La partida: tres carriles, portales con respuestas y la lava detrás ----------
 const el = (id) => document.getElementById(id);
+// Iconos dibujados, para no depender de los emojis de cada aparato.
+const ICONO = { huevo: el("vel").querySelector("svg").outerHTML,
+  llama: '<svg viewBox="0 0 24 24"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.500 2-5 .5 2 1.500 2.500 2 2 .8-2-.5-5 1-8z" fill="#ff7a18"/><path d="M12 11c.6 2 2.500 3 2.500 5.200a2.500 2.500 0 0 1-5 0c0-1.600 1.500-2.700 2.500-5.200z" fill="#ffd84a"/></svg>',
+  estrella: (llena) => `<svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.900z" fill="${llena ? "#ffd23a" : "rgba(255,255,255,.18)"}" stroke="${llena ? "#b98a00" : "rgba(255,255,255,.45)"}" stroke-width="1.300" stroke-linejoin="round"/></svg>` };
+function pintarAciertos() { el("aciertos").innerHTML = Array.from({ length: META }, (_, i) => `<i class="${i < aciertos ? "si" : ""}"></i>`).join(""); el("aciertos").setAttribute("aria-label", `${aciertos} de ${META} aciertos`); }
 // El nido: los huevos recogidos se guardan entre partidas y, al juntar bastantes, nace un dinosaurio de otro color.
 const PIELES = [{ nombre: "Arena", color: "#ffffff", cuesta: 0 }, { nombre: "Selva", color: "#8fd66a", cuesta: 8 }, { nombre: "Fuego", color: "#ff8a5c", cuesta: 20 }, { nombre: "Cielo", color: "#7fc4ff", cuesta: 36 }, { nombre: "Noche", color: "#7a6cc0", cuesta: 56 }, { nombre: "Sol", color: "#ffd84a", cuesta: 80 }];
 const guardado = (clave, valor) => { try { if (valor === undefined) return Number(localStorage.getItem(clave)) || 0; localStorage.setItem(clave, String(valor)); } catch (e) { /* sin almacenamiento: el nido dura lo que la visita */ } return valor ?? 0; };
@@ -377,8 +400,8 @@ function pintarNido(nacidos = []) {
   const falta = PIELES.find((p) => p.cuesta > nido);
   for (const id of ["nido-inicio", "nido-final"]) { const caja = el(id); if (!caja) continue;
     const fila = document.createElement("div"); fila.className = "pieles nido";
-    PIELES.forEach((p, i) => { const b = document.createElement("button"), abierta = p.cuesta <= nido; b.style.background = p.color === "#ffffff" ? "#d8b98a" : p.color; b.className = (i === pielElegida ? "sel " : "") + (abierta ? "" : "cerrada"); b.textContent = abierta ? "" : `🥚${p.cuesta}`; b.title = p.nombre; b.setAttribute("aria-label", abierta ? `Dinosaurio ${p.nombre}` : `Dinosaurio ${p.nombre}: se abre con ${p.cuesta} huevos`); b.onclick = () => ponerPiel(i); fila.append(b); });
-    const texto = document.createElement("span"); texto.innerHTML = `Tu nido: <b>🥚 ${nido}</b>` + (falta ? ` · faltan ${falta.cuesta - nido} para el dinosaurio ${falta.nombre}` : " · ¡tienes todos!");
+    PIELES.forEach((p, i) => { const b = document.createElement("button"), abierta = p.cuesta <= nido; b.style.background = p.color === "#ffffff" ? "#d8b98a" : p.color; b.className = (i === pielElegida ? "sel " : "") + (abierta ? "" : "cerrada"); b.innerHTML = abierta ? "" : `${ICONO.huevo}${p.cuesta}`; b.title = p.nombre; b.setAttribute("aria-label", abierta ? `Dinosaurio ${p.nombre}` : `Dinosaurio ${p.nombre}: se abre con ${p.cuesta} huevos`); b.onclick = () => ponerPiel(i); fila.append(b); });
+    const texto = document.createElement("span"); texto.innerHTML = `Tu nido: <b>${ICONO.huevo} ${nido}</b>` + (falta ? ` · faltan ${falta.cuesta - nido} para el dinosaurio ${falta.nombre}` : " · ¡tienes todos!");
     const aviso = document.createElement("div"); aviso.className = "nido nuevo"; aviso.textContent = nacidos.length ? `¡Nació el dinosaurio ${nacidos.map((p) => p.nombre).join(" y ")}! Tócalo para elegirlo.` : "";
     caja.replaceChildren(texto, aviso, fila); }
 }
@@ -503,8 +526,16 @@ const brasas = [];
   const tx = new THREE.CanvasTexture(l); tx.colorSpace = THREE.SRGBColorSpace; for (let k = 0; k < 30; k++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); s.userData = { k, x: (rh(k, 7) - 0.5) * 22, v: 0.5 + rh(k, 8) * 0.8, lado: rh(k, 9) - 0.5 }; escena.add(s); brasas.push(s); } }
 // Huevos para recoger entre un portal y el siguiente: dan algo que hacer mientras llega la pregunta.
 let huevosN = 0; const huevos = [];
-{ const g = new THREE.SphereGeometry(0.34, 14, 12); g.scale(1, 1.32, 1); const mat = new THREE.MeshStandardMaterial({ color: "#fff6d8", emissive: new THREE.Color("#ffb020"), emissiveIntensity: 0.55, roughness: 0.35 });
-  for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(g, mat); m.castShadow = CALIDAD === "alta"; m.visible = false; escena.add(m); huevos.push({ m, rec: 0, carril: 0, activo: false }); } }
+{ const g = new THREE.SphereGeometry(0.4, 20, 16); g.scale(1, 1.32, 1);
+  const l = document.createElement("canvas"); l.width = 128; l.height = 64; const q = l.getContext("2d"); q.fillStyle = "#fff4d6"; q.fillRect(0, 0, 128, 64); for (let k = 0; k < 26; k++) { q.fillStyle = k % 3 ? "#d9a85a" : "#b9823a"; q.beginPath(); q.ellipse(azar() * 128, 6 + azar() * 52, 2 + azar() * 4, 2 + azar() * 3, azar() * 3, 0, 6.28); q.fill(); }
+  const motas = new THREE.CanvasTexture(l); motas.colorSpace = THREE.SRGBColorSpace; motas.wrapS = THREE.RepeatWrapping;
+  const mat = new THREE.MeshStandardMaterial({ map: motas, emissive: new THREE.Color("#ffb020"), emissiveIntensity: 0.28, roughness: 0.32, envMapIntensity: 1.2 });
+  const l2 = document.createElement("canvas"); l2.width = l2.height = 64; const q2 = l2.getContext("2d"), gr = q2.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(255,236,150,.85)"); gr.addColorStop(0.5, "rgba(255,200,80,.3)"); gr.addColorStop(1, "rgba(255,190,60,0)"); q2.fillStyle = gr; q2.fillRect(0, 0, 64, 64);
+  const halo = new THREE.CanvasTexture(l2); halo.colorSpace = THREE.SRGBColorSpace;
+  for (let k = 0; k < 4; k++) { const m = new THREE.Group(), huevo = new THREE.Mesh(g, mat); huevo.castShadow = CALIDAD === "alta"; huevo.rotation.z = 0.18;
+    const luz = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); luz.scale.setScalar(2.3);
+    const anillo = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.6, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: "#ffe27a", transparent: true, opacity: 0.55, depthWrite: false, fog: false })); anillo.position.y = -0.8;
+    m.add(huevo, luz, anillo); m.visible = false; escena.add(m); huevos.push({ m, rec: 0, carril: 0, activo: false }); } }
 // Obstáculos: rocas en el camino y bolas de lava que caen del volcán (un aro rojo avisa dónde). Siempre queda un carril libre.
 const obstaculos = []; let invulnerable = 0, temblor = 0;
 { const geo = rocaObst.piezas[0].geo, fria = rocaObst.piezas[0].mat, ardiente = fria.clone(); ardiente.emissive = new THREE.Color("#ff5a14"); ardiente.emissiveIntensity = 1.5;
@@ -535,8 +566,8 @@ function resolver() {
   portales.forEach((p, i) => { if (i === iBien) { pintarCartel(p, pregunta.opciones[i], "#86efac"); p.mat.emissive.set("#3ddc6a"); p.velo.material.color.set("#86efac"); } });
   bt[iBien]?.classList.add("bien");
   if (n === pregunta.bien) {
-    aciertos++; racha++; salto = 0.5; mejorRacha = Math.max(mejorRacha, racha); impulso = 2.3 + Math.min(racha, 4) * 0.25; tropiezo = 0; el("aciertos").textContent = `${aciertos} / ${META}`;
-    el("aviso").textContent = racha >= 3 ? `¡Racha de ${racha}! ¡Más rápido!` : "¡Bien! ¡A correr!"; el("racha").textContent = racha >= 2 ? `🔥 ${racha} seguidas` : ""; el("racha").style.opacity = racha >= 2 ? 1 : 0;
+    aciertos++; racha++; salto = 0.5; mejorRacha = Math.max(mejorRacha, racha); impulso = 2.3 + Math.min(racha, 4) * 0.25; tropiezo = 0; pintarAciertos();
+    el("aviso").textContent = racha >= 3 ? `¡Racha de ${racha}! ¡Más rápido!` : "¡Bien! ¡A correr!"; el("racha").innerHTML = racha >= 2 ? `${ICONO.llama} ${racha} seguidas` : ""; el("racha").style.opacity = racha >= 2 ? 1 : 0;
     [660, 880, 1320].forEach((f, i) => sonar(f, 0.22, "sine", 0.16, i * 0.08)); if (racha >= 3) sonar(1760, 0.3, "sine", 0.14, 0.26);
     celebrar(xDino, altura(xDino, z), z - 2, 14 + Math.min(racha, 4) * 5);
     if (aciertos >= META) setTimeout(() => terminar(true), 2300);
@@ -552,16 +583,16 @@ function terminar(gano) {
   if (terminado) return; terminado = true; portales.forEach((p) => { p.g.visible = false; }); arcada.visible = false; portal = null;
   el("titulo-final").textContent = gano ? "¡Escapaste de la lava!" : "¡Uy, casi! La lava te alcanzó";
   const antes = nido; nido += huevosN; guardado("carrera3d-huevos", nido); pintarNido(PIELES.filter((p) => p.cuesta > antes && p.cuesta <= nido));
-  const estrellas = gano ? (fallos === 0 ? 3 : fallos <= 2 ? 2 : 1) : 0; el("estrellas").textContent = gano ? "⭐".repeat(estrellas) + "☆".repeat(3 - estrellas) : "";
+  const estrellas = gano ? (fallos === 0 ? 3 : fallos <= 2 ? 2 : 1) : 0; el("estrellas").innerHTML = gano ? [0, 1, 2].map((i) => ICONO.estrella(i < estrellas)).join("") : "";
   let marca = 0; try { marca = Number(localStorage.getItem("carrera3d-marca")) || 0; if (metros > marca) localStorage.setItem("carrera3d-marca", String(Math.round(metros))); } catch (e) { /* sin almacenamiento: no hay marca */ }
   el("resumen").textContent = `Corriste ${Math.round(metros)} m, con ${aciertos} ${aciertos === 1 ? "acierto" : "aciertos"} y ${huevosN} ${huevosN === 1 ? "huevo" : "huevos"}.` + (metros > marca && marca > 0 ? " ¡Nueva marca!" : marca > 0 ? ` Tu marca: ${Math.round(Math.max(marca, metros))} m.` : ""); el("final").style.display = "grid";
   if (gano) [523, 659, 784, 1047, 1319].forEach((f, i) => sonar(f, 0.35, "sine", 0.17, i * 0.12)); else sonar(150, 0.7, "sawtooth", 0.12);
 }
-function reiniciar() { aciertos = fallos = metros = racha = mejorRacha = impulso = tropiezo = huevosN = 0; huevos.forEach((h) => { h.activo = false; h.m.visible = false; }); obstaculos.forEach((o) => { o.activo = false; o.g.visible = false; o.aro.visible = false; }); invulnerable = 0; dino.raiz.visible = true; lava = 34; terminado = false; repetir = false; portal = null; proximoPortal = t + 1.2; carril = 1; objetivo = V_BASE; el("aciertos").textContent = `0 / ${META}`; el("racha").style.opacity = 0; el("final").style.display = "none"; el("pregunta").textContent = "¡Corre!"; el("aviso").textContent = ""; el("opciones").replaceChildren(); }
+function reiniciar() { aciertos = fallos = metros = racha = mejorRacha = impulso = tropiezo = huevosN = 0; huevos.forEach((h) => { h.activo = false; h.m.visible = false; }); obstaculos.forEach((o) => { o.activo = false; o.g.visible = false; o.aro.visible = false; }); invulnerable = 0; dino.raiz.visible = true; lava = 34; terminado = false; repetir = false; portal = null; proximoPortal = t + 1.2; carril = 1; objetivo = V_BASE; pintarAciertos(); el("racha").style.opacity = 0; el("final").style.display = "none"; el("pregunta").textContent = "¡Corre!"; el("aviso").textContent = ""; el("opciones").replaceChildren(); }
 el("otra").onclick = reiniciar;
-el("correr").onclick = () => { empezado = true; el("inicio").remove(); proximoPortal = t + 1.0; };
+el("correr").onclick = () => { empezado = true; el("inicio").remove(); el("pregunta").textContent = "¡Corre!"; proximoPortal = t + 1.0; };
 if (AUTO) el("inicio").remove();
-el("pregunta").textContent = "¡Corre!";
+el("pregunta").textContent = AUTO ? "¡Corre!" : ""; pintarAciertos();
 // Mandos: tocar el número de abajo, tocar un tercio de la pantalla, deslizar o usar las flechas.
 { let x0 = null; const lienzo = renderer.domElement;
   lienzo.addEventListener("pointerdown", (e) => { x0 = e.clientX; });

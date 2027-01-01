@@ -60,4 +60,5 @@ Todo el material es de uso libre.
 | Texturas: `forrest_ground_01`, `brown_mud_leaves_01`, `aerial_rocks_02` | Poly Haven | CC0 |
 | Cielo: `kloofendal_48d_partly_cloudy_puresky` (`cielo.*`) | Poly Haven | CC0 |
 | Ondas del agua (`agua.jpg`) | ejemplos de Three.js | MIT |
+| Tipografía Baloo 2 (se carga desde Google Fonts, no está en el repositorio) | Ek Type | SIL Open Font License |
 | Three.js 0.160 (se carga desde la red, no está en el repositorio) | autores de Three.js | MIT |
